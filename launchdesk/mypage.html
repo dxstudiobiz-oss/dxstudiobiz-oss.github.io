@@ -395,7 +395,15 @@ const fmtClock = () => {
   const d = new Date(); const p = (n) => String(n).padStart(2, '0');
   return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
 };
-const iso = (v) => (v && parseInt(v, 10) < 1e6) ? new Date(parseInt(v, 10) * 1000).toISOString() : v;
+const iso = (v) => {
+  if (v === null || v === undefined) return v;
+  const s = String(v);
+  if (/^\d+$/.test(s)){
+    const n = Number(s);
+    return new Date(n < 1e11 ? n * 1000 : n).toISOString();
+  }
+  return v;   // '2026-12-07T13:52:34.45+00:00' 같은 ISO 문자열은 그대로
+};
 
 async function rpc(fn, body, accessToken){
   const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
