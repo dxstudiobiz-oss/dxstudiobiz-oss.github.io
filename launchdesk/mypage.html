@@ -45,6 +45,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.light:hover{border-color:#b9c6e6;background:#fff}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pay{background:#ffc439;border-color:#e8b32c;color:#0b1220;font-weight:850}
+.btn.pay:hover{background:#f5b52c;border-color:#d9a521}
 .btn.sm{padding:9px 15px;font-size:13.5px}
 .btn[disabled]{opacity:.65;cursor:progress;transform:none}
 
@@ -129,6 +131,8 @@ main{padding:34px 0 70px}
 .links li a:hover{text-decoration:underline}
 .links li .d{margin-left:auto;color:#94a3b8;font-size:11.6px;white-space:nowrap}
 .links .none{font-size:13px;color:var(--muted);background:#f7f9fd;border:1px dashed var(--line);border-radius:9px;padding:12px}
+.payline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:#fffaeb;border:1px solid #f2dfae;border-radius:10px}
+.payline .payhint{font-size:12.2px;color:#7a5b16;flex:1;min-width:160px}
 .order .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 .order .foot .acts{display:flex;gap:8px;flex-wrap:wrap}
 .empty{text-align:center;padding:44px 24px;color:var(--muted)}
@@ -301,6 +305,8 @@ const I18N = {
     'o.sent': 'Ordered', 'o.token': 'Order token', 'o.pkg': 'Package',
     'o.copyLink': 'Copy my page link', 'o.copyToken': 'Copy token', 'o.copied': 'Copied',
     'o.openOrder': 'Open order', 'o.updated': 'Updated {t}',
+    'o.pay': 'Pay {p} with PayPal',
+    'o.payHint': 'Payment for this package is still open. The link and amount were set when the order was placed.',
     'st.pending': 'Received', 'st.awaiting_payment': 'Awaiting payment', 'st.in_progress': 'In progress',
     'st.completed': 'Completed', 'st.on_hold': 'On hold', 'st.refunded': 'Refunded',
     'pkg.starter': 'Starter · 30 directories', 'pkg.growth': 'Growth · 60 directories', 'pkg.full': 'Everything · 101 directories',
@@ -349,6 +355,8 @@ const I18N = {
     'o.sent': '주문일', 'o.token': '주문 토큰', 'o.pkg': '패키지',
     'o.copyLink': '내 페이지 링크 복사', 'o.copyToken': '토큰 복사', 'o.copied': '복사됨',
     'o.openOrder': '주문 열기', 'o.updated': '갱신 {t}',
+    'o.pay': 'PayPal로 {p} 결제',
+    'o.payHint': '이 주문은 아직 결제 전입니다. 금액과 결제 링크는 주문할 때 정해진 그대로입니다.',
     'st.pending': '접수 대기', 'st.awaiting_payment': '결제 대기', 'st.in_progress': '진행 중',
     'st.completed': '완료', 'st.on_hold': '보류', 'st.refunded': '환불',
     'pkg.starter': 'Starter · 30곳', 'pkg.growth': 'Growth · 60곳', 'pkg.full': 'Everything · 101곳',
@@ -444,6 +452,11 @@ function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+/* PayPal.Me amount is fixed per package (same values as the landing page). */
+const PAYPAL_ME = 'https://paypal.me/dxstudiobiz';
+const PAYPAL_PRICE = {starter: 79, growth: 129, full: 189};
+function paypalUrl(tier){ return PAYPAL_PRICE[tier] ? PAYPAL_ME + '/' + PAYPAL_PRICE[tier] : null; }
+
 function showMsg(kind, text){
   const el = $('#authMsg');
   el.className = 'msg show ' + kind;
@@ -485,6 +498,8 @@ function orderCard(o){
   const stepCls = (i) => i < stepDone ? 'done' : (i === stepDone ? 'on' : '');
   const myLink = location.origin + location.pathname + '?token=' + encodeURIComponent(o.access_token || tokenOnly || '');
   const token = o.access_token || (tokenOnly || '');
+  const payUrl = (st === 'pending' || st === 'awaiting_payment') ? paypalUrl(o.package_tier) : null;
+  const payPrice = PAYPAL_PRICE[o.package_tier] ? '$' + PAYPAL_PRICE[o.package_tier] : '';
   return `
   <article class="card order" data-id="${esc(o.id)}">
     <div class="top">
@@ -508,6 +523,7 @@ function orderCard(o){
           <li><span class="ok">✓</span><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name || l.url)}</a>${l.date ? '<span class="d">' + esc(fmtTime(iso(l.date))) + '</span>' : ''}</li>`).join('') + '</ul>'
         : '<div class="none">' + esc(t('o.nolinks')) + '</div>'}
       </div>
+      ${payUrl ? `<div class="payline"><a class="btn pay sm" href="${esc(payUrl)}" target="_blank" rel="noopener">${esc(t('o.pay', {p: payPrice}))}</a><span class="payhint">${esc(t('o.payHint'))}</span></div>` : ''}
       <div class="foot">
         <span class="num">${esc(t('o.of', {d: done, t: total}))}${o.updated_at ? ' · ' + esc(t('o.updated', {t: fmtTime(iso(o.updated_at))})) : ''}</span>
         <span class="acts">
