@@ -703,8 +703,8 @@ const RESULT = {
     ko: ['접수됐습니다', '내용은 저희 쪽에 들어왔고, 확인 메일이 고객 이메일로 곧 도착합니다. 영업일 1일 안에 패키지 안내를 회신드립니다.']
   },
   bad: {
-    en: ['Send it by email', 'The form couldn’t reach us just now. Send it from your email app instead — everything is already filled in.'],
-    ko: ['메일로 보내주세요', '방금 폼 전송이 막혔습니다. 아래 버튼으로 메일 앱에서 보내주세요. 내용은 이미 채워져 있습니다.']
+    en: ['Send it by email', 'We’re opening your email app with everything filled in — just press send. Nothing else to type.'],
+    ko: ['메일 앱으로 보내드립니다', '메일 앱을 열고 내용을 다 채워뒀습니다. 보내기만 누르면 접수됩니다.']
   }
 };
 function renderResult(kind){
@@ -817,6 +817,8 @@ $('#orderForm').addEventListener('submit', async (e) => {
     renderResult('ok');
   }catch(fail){
     renderResult('bad');
+    // 폼 중계가 막히면 고객 메일 앱을 그대로 연다 (내용은 이미 채워져 있음)
+    setTimeout(() => { try{ window.location.href = mailtoHref; }catch(e){} }, 900);
   }finally{
     btn.disabled = false;
     btn.textContent = label;
