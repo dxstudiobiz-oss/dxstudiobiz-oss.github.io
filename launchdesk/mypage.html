@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchDesk — My page</title>
+<meta name="description" content="Track your LaunchDesk order in real time: received, in progress, completed — with every live directory link as it goes up.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --ink:#0b1220;--ink-2:#1e293b;--muted:#5b6b84;--line:#e3e8f1;--panel:#fff;--bg:#f7f9fc;
+  --brand:#2f5bdb;--brand-600:#2447b8;--brand-50:#eef3ff;
+  --lime:#c9f26a;--green:#0e9f6e;--green-50:#e6f8f0;
+  --amber:#b45309;--amber-50:#fff7ed;
+  --navy:#0b1220;--navy-2:#131f38;
+  --max:1040px;--r:16px;
+  --shadow:0 1px 2px rgba(11,18,32,.06),0 18px 44px -28px rgba(11,18,32,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;letter-spacing:-.03em;line-height:1.12;word-break:keep-all}
+p{margin:0;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+
+/* nav (same as landing) */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.04em;text-decoration:none}
+.logo .mk{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#4a76f5,#1e3fa6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.logo em{font-style:normal;color:var(--brand)}
+.logo small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px;text-transform:uppercase}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:650;color:#334155}
+.nav nav a{text-decoration:none}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--brand)}
+.nav .right{display:flex;align-items:center;gap:10px;margin-left:18px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:750;cursor:pointer}
+.lang:hover{border-color:#b9c6e6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;padding:12px 20px;font-weight:750;font-size:15px;text-decoration:none;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--brand-600);border-color:var(--brand-600);transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.light:hover{border-color:#b9c6e6;background:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:9px 15px;font-size:13.5px}
+.btn[disabled]{opacity:.65;cursor:progress;transform:none}
+
+/* header band */
+.band{position:relative;background:radial-gradient(900px 380px at 82% -20%,#1c3a7d 0%,transparent 60%),var(--navy);color:#fff;overflow:hidden}
+.band:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 10%,#000,transparent 75%)}
+.band .wrap{position:relative;padding:44px 24px 38px}
+.band h1{font-size:clamp(26px,3.6vw,38px);margin:10px 0 10px}
+.band p{color:#b9c7e2;max-width:640px;font-size:15px}
+.band .eye{color:var(--lime)}
+.live{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#dbe6fb}
+.live i{width:7px;height:7px;border-radius:50%;background:#8ea2c6}
+.live.on i{background:var(--lime);box-shadow:0 0 0 3px rgba(201,242,106,.2)}
+
+/* layout */
+main{padding:34px 0 70px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .band .wrap{padding-top:34px}
+  .nav nav{display:none}
+  .nav .right{margin-left:auto}
+  .nav .wrap{gap:12px;height:60px}
+  .nav .btn{padding:8px 12px;font-size:13px}
+  .nav .right .lang{padding:6px 9px}
+  .logo small{display:none}
+}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:22px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card .hint{color:var(--muted);font-size:13px;margin-bottom:16px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;background:#eef2f9;border-radius:10px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px;font-size:13.5px;font-weight:750;color:#4c5b74;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,18,32,.12)}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:750;margin-bottom:5px;color:#33415a}
+.field input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:14.5px;background:#fff}
+.field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,91,219,.12)}
+.stack>*+*{margin-top:9px}
+.msg{font-size:12.6px;border-radius:9px;padding:10px 12px;display:none;margin-top:10px}
+.msg.show{display:block}
+.msg.bad{background:var(--amber-50);border:1px solid #fbd0a6;color:#8a4b16}
+.msg.ok{background:var(--green-50);border:1px solid #b7e4cd;color:#0b6b45}
+.sep{display:flex;align-items:center;gap:10px;color:#93a0b8;font-size:11.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 12px}
+.sep:before,.sep:after{content:"";height:1px;background:var(--line);flex:1}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brand-50);border:1px solid #d6e2ff;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;word-break:break-all}
+.who b{font-weight:800}
+.linkbtn{border:0;background:none;color:var(--brand);font-weight:750;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
+
+/* order cards */
+.orders{display:grid;gap:18px}
+.order{padding:0;overflow:hidden}
+.order .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.order .top h3{font-size:20px}
+.order .meta{color:var(--muted);font-size:12.6px;margin-top:4px}
+.order .meta code{background:#f1f4fa;border-radius:5px;padding:1px 5px;font-size:11.6px}
+.pill{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;border:1px solid transparent;white-space:nowrap}
+.pill.pending{background:var(--amber-50);border-color:#fbd0a6;color:var(--amber)}
+.pill.in_progress{background:var(--brand-50);border-color:#d6e2ff;color:var(--brand-600)}
+.pill.completed{background:var(--green-50);border-color:#b7e4cd;color:#0b6b45}
+.pill.other{background:#f3f4f6;border-color:#e0e3ea;color:#4b5563}
+.order .body{padding:18px 22px 22px}
+.prog-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:750;color:#33415a;margin-bottom:8px}
+.prog-head .num{font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:999px;background:#eaeefa;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4a76f5,#0e9f6e);width:0;transition:width .5s ease}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.step{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.4px;color:#64748b;font-weight:700}
+.step.on{background:var(--brand-50);border-color:#c9d9ff;color:var(--brand-600)}
+.step.done{background:var(--green-50);border-color:#b7e4cd;color:#0b6b45}
+.step b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.links{margin-top:18px}
+.links h4{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin-bottom:8px}
+.links ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.links li{display:flex;align-items:center;gap:9px;font-size:13.4px;background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.links li .ok{width:16px;height:16px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto}
+.links li a{font-weight:700;color:var(--brand-600);text-decoration:none;word-break:break-all}
+.links li a:hover{text-decoration:underline}
+.links li .d{margin-left:auto;color:#94a3b8;font-size:11.6px;white-space:nowrap}
+.links .none{font-size:13px;color:var(--muted);background:#f7f9fd;border:1px dashed var(--line);border-radius:9px;padding:12px}
+.order .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.order .foot .acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;padding:44px 24px;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+.notice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12.7px;color:#5b6b84;margin-top:18px}
+.skel{background:linear-gradient(90deg,#f1f4fa,#e7ecf6,#f1f4fa);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:14px;margin:9px 0}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+footer{padding:26px 0 40px;color:#8a97ad;font-size:12.4px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mk">LD</span><span>Launch<em>Desk</em></span><small>by DX Studio</small></a>
+    <nav>
+      <a href="index.html#how" data-t="nav.how">How it works</a>
+      <a href="index.html#pricing" data-t="nav.pricing">Pricing</a>
+      <a href="index.html" data-t="nav.mypage" aria-current="page">My page</a>
+      <a href="index.html#faq" data-t="nav.faq">FAQ</a>
+    </nav>
+    <div class="right">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">한국어</button>
+      <a class="btn sm" href="index.html#order" data-t="nav.cta">Get listed</a>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow eye" data-t="m.kicker">My page</div>
+    <h1 data-t="m.title">Your 24 hours, live.</h1>
+    <p data-t="m.sub">Every order you sent us, with the status as we work: received → in progress → completed. Each live directory link appears here the moment it goes up.</p>
+    <div class="live" id="liveChip"><i></i><span id="liveText" data-t="m.connecting">Connecting…</span></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap grid">
+
+    <!-- left: access -->
+    <div>
+      <div class="card pad" id="accessCard">
+        <h3 data-t="a.title">Sign in</h3>
+        <p class="hint" data-t="a.hint">Use the email you ordered with. Or open the private link we gave you after ordering.</p>
+
+        <div class="msg" id="authMsg"></div>
+
+        <div id="signedOut">
+          <div class="tabs" role="tablist">
+            <button type="button" id="tabIn" class="on" data-t="a.tabIn">Sign in</button>
+            <button type="button" id="tabUp" data-t="a.tabUp">Create account</button>
+          </div>
+          <form id="authForm" novalidate>
+            <div class="field">
+              <label for="a_email" data-t="a.email">Email</label>
+              <input id="a_email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com">
+            </div>
+            <div class="field">
+              <label for="a_pw" data-t="a.pw">Password</label>
+              <input id="a_pw" type="password" autocomplete="current-password" placeholder="••••••••">
+            </div>
+            <button class="btn" id="authSubmit" type="submit" data-t="a.signIn">Sign in</button>
+          </form>
+
+          <div class="sep"><span data-t="a.or">or</span></div>
+          <button class="btn light" id="magicBtn" type="button" data-t="a.magic">Email me a sign-in link</button>
+
+          <div class="sep"><span data-t="a.tokenSep">have an order link?</span></div>
+          <form id="tokenForm">
+            <div class="field">
+              <label for="t_token" data-t="a.token">Order token</label>
+              <input id="t_token" type="text" spellcheck="false" placeholder="00000000-0000-0000-0000-000000000000">
+            </div>
+            <button class="btn light" type="submit" data-t="a.tokenBtn">Open my order</button>
+          </form>
+        </div>
+
+        <div id="signedIn" style="display:none">
+          <div class="who"><span><b data-t="a.signedAs">Signed in as</b><br><span id="whoEmail">—</span></span>
+            <button class="linkbtn" id="signOutBtn" type="button" data-t="a.signOut">Sign out</button>
+          </div>
+          <button class="btn light" id="refreshBtn" type="button" data-t="a.refresh">Refresh now</button>
+        </div>
+      </div>
+
+      <div class="notice" data-t="a.notice">Your order link works without an account. Keep it private — anyone with the link can see that one order's progress, so don't post it publicly.</div>
+    </div>
+
+    <!-- right: orders -->
+    <div>
+      <div id="ordersWrap">
+        <div class="card pad" id="loadingCard" style="display:none">
+          <div class="skel" style="width:40%"></div>
+          <div class="skel" style="width:82%"></div>
+          <div class="skel" style="width:66%"></div>
+        </div>
+        <div class="card empty" id="emptyCard" style="display:none">
+          <h3 data-t="e.title">No order loaded yet</h3>
+          <p data-t="e.sub">Sign in with the email you used, or paste the order link / token we sent you.</p>
+          <a class="btn" href="index.html#order" data-t="e.cta">Send a product</a>
+        </div>
+        <div class="orders" id="orders"></div>
+      </div>
+      <p class="notice" id="pollNote" style="display:none" data-t="p.note">This page also checks for updates every 10 seconds while it is open, so a status change shows up without a refresh.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="f.copy">LaunchDesk — a service by DX Studio · </span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+
+/* ---------------------------------------------------------------- config */
+const SUPABASE_URL = 'https://czloroteotthrhzhgzuj.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoaGd6dWoiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjYzNzA1MCwiZXhwIjoyMTEyMjEzMDUwfQ.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
+const TOKEN_KEY = 'launchdesk.token';
+
+let sb = null;
+try{
+  if (window.supabase && window.supabase.createClient){
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+      auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce'}
+    });
+  }
+}catch(e){ console.warn('supabase-js unavailable', e); }
+
+/* ---------------------------------------------------------------- strings */
+const I18N = {
+  en: {
+    title: 'LaunchDesk — My page',
+    'nav.how': 'How it works', 'nav.pricing': 'Pricing', 'nav.mypage': 'My page', 'nav.faq': 'FAQ', 'nav.cta': 'Get listed',
+    'm.kicker': 'My page',
+    'm.title': 'Your 24 hours, live.',
+    'm.sub': 'Every order you sent us, with the status as we work: received → in progress → completed. Each live directory link appears here the moment it goes up.',
+    'm.connecting': 'Connecting…',
+    'm.live': 'Realtime on · last update {t}',
+    'm.poll': 'Auto-refresh every 10s · last update {t}',
+    'm.offline': 'Offline · last update {t}',
+    'a.title': 'Sign in',
+    'a.hint': 'Use the email you ordered with. Or open the private link we gave you after ordering.',
+    'a.tabIn': 'Sign in', 'a.tabUp': 'Create account',
+    'a.email': 'Email', 'a.pw': 'Password',
+    'a.signIn': 'Sign in', 'a.signUp': 'Create account',
+    'a.or': 'or',
+    'a.magic': 'Email me a sign-in link',
+    'a.tokenSep': 'have an order link?',
+    'a.token': 'Order token', 'a.tokenBtn': 'Open my order',
+    'a.signedAs': 'Signed in as', 'a.signOut': 'Sign out', 'a.refresh': 'Refresh now',
+    'a.notice': 'Your order link works without an account. Keep it private — anyone with the link can see that one order\u2019s progress, so don\u2019t post it publicly.',
+    'e.title': 'No order loaded yet',
+    'e.sub': 'Sign in with the email you used, or paste the order link / token we sent you.',
+    'e.cta': 'Send a product',
+    'p.note': 'This page also checks for updates every 10 seconds while it is open, so a status change shows up without a refresh.',
+    'f.copy': 'LaunchDesk — a service by DX Studio · ',
+    'o.progress': 'Progress',
+    'o.of': '{d} of {t} submitted',
+    'o.step1': 'Received', 'o.step2': 'In progress', 'o.step3': 'Completed',
+    'o.links': 'Live links',
+    'o.nolinks': 'No live link yet. They appear here the moment a directory publishes your listing.',
+    'o.sent': 'Ordered', 'o.token': 'Order token', 'o.pkg': 'Package',
+    'o.copyLink': 'Copy my page link', 'o.copyToken': 'Copy token', 'o.copied': 'Copied',
+    'o.openOrder': 'Open order', 'o.updated': 'Updated {t}',
+    'st.pending': 'Received', 'st.awaiting_payment': 'Awaiting payment', 'st.in_progress': 'In progress',
+    'st.completed': 'Completed', 'st.on_hold': 'On hold', 'st.refunded': 'Refunded',
+    'pkg.starter': 'Starter · 30 directories', 'pkg.growth': 'Growth · 60 directories', 'pkg.full': 'Everything · 101 directories',
+    'err.badEmail': 'Check the email address.', 'err.badPw': 'Password must be at least 6 characters.',
+    'err.login': 'Email or password is not right.',
+    'err.signupExists': 'That email already has an account — sign in instead.',
+    'err.confirm': 'Account created. Check your inbox and click the link to confirm, then sign in.',
+    'err.magic': 'Sign-in link sent. Open it on this device to sign in.',
+    'err.magicFail': 'Could not send the link right now. Try signing in with a password.',
+    'err.tokenFormat': 'That is not a valid order token (it looks like a UUID).',
+    'err.tokenMissing': 'No order found for that token. Check the link we sent you.',
+    'err.generic': 'Something went wrong. Try again in a moment.',
+    'err.authOff': 'Sign-in service is not reachable right now. You can still open your order with its link.'
+  },
+  ko: {
+    title: 'LaunchDesk — 마이페이지',
+    'nav.how': '진행 방식', 'nav.pricing': '가격', 'nav.mypage': '마이페이지', 'nav.faq': '자주 묻는 질문', 'nav.cta': '신청하기',
+    'm.kicker': '마이페이지',
+    'm.title': '24시간 진행 상황, 실시간으로.',
+    'm.sub': '보내주신 주문 전부와 그 진행 상태입니다. 접수 대기 → 진행 중 → 완료. 라이브로 올라간 디렉터리 링크는 올라오는 즉시 여기에 뜹니다.',
+    'm.connecting': '연결 중…',
+    'm.live': '실시간 연결됨 · 마지막 갱신 {t}',
+    'm.poll': '10초마다 자동 갱신 · 마지막 갱신 {t}',
+    'm.offline': '오프라인 · 마지막 갱신 {t}',
+    'a.title': '로그인',
+    'a.hint': '주문할 때 쓴 이메일로 로그인하세요. 주문 직후 받은 전용 링크로도 바로 볼 수 있습니다.',
+    'a.tabIn': '로그인', 'a.tabUp': '회원가입',
+    'a.email': '이메일', 'a.pw': '비밀번호',
+    'a.signIn': '로그인', 'a.signUp': '회원가입',
+    'a.or': '또는',
+    'a.magic': '로그인 링크 메일로 받기',
+    'a.tokenSep': '주문 링크가 있나요?',
+    'a.token': '주문 토큰', 'a.tokenBtn': '내 주문 열기',
+    'a.signedAs': '로그인 계정', 'a.signOut': '로그아웃', 'a.refresh': '지금 새로고침',
+    'a.notice': '주문 링크는 계정 없이도 열립니다. 그 링크를 가진 사람은 해당 주문 하나의 진행 상황만 볼 수 있으니, 공개된 곳에 올리지는 마세요.',
+    'e.title': '아직 불러온 주문이 없습니다',
+    'e.sub': '주문에 쓴 이메일로 로그인하거나, 받으신 주문 링크·토큰을 붙여넣으세요.',
+    'e.cta': '제품 신청하기',
+    'p.note': '이 페이지는 열려 있는 동안 10초마다 상태를 다시 확인합니다. 새로고침 없이 바뀐 진행 상황이 표시됩니다.',
+    'f.copy': 'LaunchDesk — DX Studio의 서비스 · ',
+    'o.progress': '진행률',
+    'o.of': '{t}곳 중 {d}곳 제출',
+    'o.step1': '접수 대기', 'o.step2': '진행 중', 'o.step3': '완료',
+    'o.links': '라이브 링크',
+    'o.nolinks': '아직 라이브 링크가 없습니다. 디렉터리에 게시되는 즉시 여기에 추가됩니다.',
+    'o.sent': '주문일', 'o.token': '주문 토큰', 'o.pkg': '패키지',
+    'o.copyLink': '내 페이지 링크 복사', 'o.copyToken': '토큰 복사', 'o.copied': '복사됨',
+    'o.openOrder': '주문 열기', 'o.updated': '갱신 {t}',
+    'st.pending': '접수 대기', 'st.awaiting_payment': '결제 대기', 'st.in_progress': '진행 중',
+    'st.completed': '완료', 'st.on_hold': '보류', 'st.refunded': '환불',
+    'pkg.starter': 'Starter · 30곳', 'pkg.growth': 'Growth · 60곳', 'pkg.full': 'Everything · 101곳',
+    'err.badEmail': '이메일 주소를 확인하세요.', 'err.badPw': '비밀번호는 6자 이상이어야 합니다.',
+    'err.login': '이메일 또는 비밀번호가 맞지 않습니다.',
+    'err.signupExists': '이미 가입된 이메일입니다. 로그인해 주세요.',
+    'err.confirm': '가입됐습니다. 메일함에서 확인 링크를 누른 뒤 로그인하세요.',
+    'err.magic': '로그인 링크를 보냈습니다. 이 기기에서 메일의 링크를 열면 로그인됩니다.',
+    'err.magicFail': '지금은 링크를 보낼 수 없습니다. 비밀번호로 로그인해 주세요.',
+    'err.tokenFormat': '주문 토큰 형식이 아닙니다(UUID 형태여야 합니다).',
+    'err.tokenMissing': '그 토큰의 주문을 찾을 수 없습니다. 받으신 링크를 확인하세요.',
+    'err.generic': '문제가 발생했습니다. 잠시 후 다시 시도하세요.',
+    'err.authOff': '로그인 서비스에 연결하지 못했습니다. 주문 링크로는 계속 볼 수 있습니다.'
+  }
+};
+let lang = 'en';
+function t(key, vars){
+  let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  if (vars) Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const k = el.dataset.t;
+    if (I18N[lang] && I18N[lang][k]) el.innerHTML = I18N[lang][k];
+  });
+  $('#langBtn').textContent = lang === 'en' ? '한국어' : 'English';
+  $('#authSubmit').textContent = authMode === 'up' ? t('a.signUp') : t('a.signIn');
+  renderOrders();
+  setLiveText();
+}
+
+/* ---------------------------------------------------------------- helpers */
+const fmtTime = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+};
+const fmtClock = () => {
+  const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+};
+const iso = (v) => (v && parseInt(v, 10) < 1e6) ? new Date(parseInt(v, 10) * 1000).toISOString() : v;
+
+async function rpc(fn, body, accessToken){
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_ANON,
+      'Authorization': 'Bearer ' + (accessToken || SUPABASE_ANON)
+    },
+    body: JSON.stringify(body || {})
+  });
+  if (!res.ok){
+    let data = {}; try{ data = await res.json(); }catch(e){}
+    const err = new Error(data.message || (fn + ' ' + res.status));
+    err.code = data.message || String(res.status);
+    throw err;
+  }
+  const rows = await res.json();
+  return Array.isArray(rows) ? rows : (rows ? [rows] : []);
+}
+
+function normLinks(raw){
+  let v = raw;
+  if (typeof v === 'string'){ try{ v = JSON.parse(v); }catch(e){ v = []; } }
+  if (!Array.isArray(v)) return [];
+  return v.map((it) => {
+    if (typeof it === 'string') return {url: it, name: it, date: null};
+    if (it && typeof it === 'object') return {
+      url: it.url || it.href || it.link || '',
+      name: it.name || it.site || it.directory || it.url || '',
+      date: it.date || it.live_at || it.added_at || null
+    };
+    return null;
+  }).filter(x => x && x.url);
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showMsg(kind, text){
+  const el = $('#authMsg');
+  el.className = 'msg show ' + kind;
+  el.textContent = text;
+}
+function hideMsg(){ $('#authMsg').className = 'msg'; }
+
+/* ---------------------------------------------------------------- state */
+let authMode = 'in';
+let session = null;
+let orders = [];
+let tokenOnly = null;    // token loaded from ?token= or local storage (no auth)
+let realtimeChannels = [];
+let pollTimer = null;
+let lastLoaded = null;
+let liveMode = 'idle';   // 'realtime' | 'poll' | 'offline'
+
+function setLiveText(){
+  const key = liveMode === 'realtime' ? 'm.live' : (liveMode === 'poll' ? 'm.poll' : 'm.connecting');
+  $('#liveText').textContent = t(key, {t: lastLoaded ? fmtClock() : '—'});
+  $('#liveChip').classList.toggle('on', liveMode !== 'idle');
+}
+
+/* ---------------------------------------------------------------- rendering */
+function statusClass(s){ return ({pending: 'pending', in_progress: 'in_progress', completed: 'completed'})[s] || 'other'; }
+function statusLabel(s){ return t('st.' + s) === 'st.' + s ? s : t('st.' + s); }
+function tierLabel(p){ return t('pkg.' + p) === 'pkg.' + p ? p : t('pkg.' + p); }
+
+function orderCard(o){
+  const done = Number(o.progress_done || 0);
+  const total = Number(o.progress_total || 0);
+  const pct = total > 0 ? Math.min(100, Math.round(done / total * 100)) : 0;
+  const st = o.status || 'pending';
+  const links = normLinks(o.live_links);
+  const stepDone = {pending: 0, awaiting_payment: 0, in_progress: 1, completed: 2, on_hold: 1, refunded: 0}[st] ?? 0;
+  const stepCls = (i) => i < stepDone ? 'done' : (i === stepDone ? 'on' : '');
+  const myLink = location.origin + location.pathname + '?token=' + encodeURIComponent(o.access_token || tokenOnly || '');
+  const token = o.access_token || (tokenOnly || '');
+  return `
+  <article class="card order" data-id="${esc(o.id)}">
+    <div class="top">
+      <div>
+        <h3>${esc(o.product_name)}</h3>
+        <div class="meta">${esc(tierLabel(o.package_tier))} · <span class="num">${esc(t('o.sent'))} ${esc(fmtTime(iso(o.created_at)))}</span>${o.product_url ? ' · <a href="' + esc(o.product_url) + '" target="_blank" rel="noopener">' + esc(String(o.product_url).replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' : ''}</div>
+      </div>
+      <span class="pill ${statusClass(st)}">${esc(statusLabel(st))}</span>
+    </div>
+    <div class="body">
+      <div class="prog-head"><span>${esc(t('o.progress'))}</span><span class="num">${done} / ${total} · ${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="steps">
+        <div class="step ${stepCls(0)}"><b>01</b>${esc(t('o.step1'))}</div>
+        <div class="step ${stepCls(1)}"><b>02</b>${esc(t('o.step2'))}</div>
+        <div class="step ${stepCls(2)}"><b>03</b>${esc(t('o.step3'))}</div>
+      </div>
+      <div class="links">
+        <h4>${esc(t('o.links'))} · ${links.length}</h4>
+        ${links.length ? '<ul>' + links.map(l => `
+          <li><span class="ok">✓</span><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name || l.url)}</a>${l.date ? '<span class="d">' + esc(fmtTime(iso(l.date))) + '</span>' : ''}</li>`).join('') + '</ul>'
+        : '<div class="none">' + esc(t('o.nolinks')) + '</div>'}
+      </div>
+      <div class="foot">
+        <span class="num">${esc(t('o.of', {d: done, t: total}))}${o.updated_at ? ' · ' + esc(t('o.updated', {t: fmtTime(iso(o.updated_at))})) : ''}</span>
+        <span class="acts">
+          ${token ? '<button class="btn light sm" data-copy="' + esc(myLink) + '">' + esc(t('o.copyLink')) + '</button>' : ''}
+        </span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderOrders(){
+  const wrap = $('#orders');
+  const loading = $('#loadingCard'), empty = $('#emptyCard');
+  loading.style.display = 'none';
+  if (!orders.length){
+    wrap.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  wrap.innerHTML = orders.map(orderCard).join('');
+  wrap.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const txt = btn.getAttribute('data-copy');
+      try{
+        await navigator.clipboard.writeText(txt);
+        const old = btn.textContent; btn.textContent = t('o.copied');
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      }catch(e){
+        window.prompt(t('o.copyLink'), txt);
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------------- data load */
+async function loadByToken(token, {silent} = {}){
+  if (!silent){ $('#loadingCard').style.display = ''; }
+  try{
+    const rows = await rpc('get_order_by_token', {p_token: token});
+    if (!rows.length){
+      orders = [];
+      if (!silent) showMsg('bad', t('err.tokenMissing'));
+      renderOrders();
+      return false;
+    }
+    orders = rows.map(r => Object.assign({}, r, {access_token: token}));
+    lastLoaded = Date.now();
+    renderOrders();
+    setLiveText();
+    setupTokenRealtime(token);
+    return true;
+  }catch(e){
+    console.warn('get_order_by_token', e);
+    if (!silent) showMsg('bad', t('err.generic'));
+    renderOrders();
+    return false;
+  }
+}
+
+async function loadMyOrders({silent} = {}){
+  if (!session) return;
+  if (!silent) $('#loadingCard').style.display = '';
+  try{
+    const rows = await rpc('my_orders', {}, session.access_token);
+    // 토큰 링크로 열린 주문이 있으면 합쳐서 보여준다(중복 제거)
+    const byId = new Map();
+    rows.forEach(r => byId.set(r.id, r));
+    if (tokenOnly && orders.length){
+      orders.forEach(o => { if (!byId.has(o.id)) byId.set(o.id, o); });
+    }
+    orders = Array.from(byId.values()).sort((a, b) => String(iso(b.created_at)).localeCompare(String(iso(a.created_at))));
+    lastLoaded = Date.now();
+    renderOrders();
+    setLiveText();
+    setupAuthRealtime(session.user.email);
+  }catch(e){
+    console.warn('my_orders', e);
+    if (!silent) showMsg('bad', t('err.generic'));
+    renderOrders();
+  }
+}
+
+async function refresh({silent = true} = {}){
+  if (session) return loadMyOrders({silent});
+  if (tokenOnly) return loadByToken(tokenOnly, {silent});
+  renderOrders();
+}
+
+/* ---------------------------------------------------------------- realtime */
+function teardownChannels(){
+  realtimeChannels.forEach(ch => { try{ sb.removeChannel(ch); }catch(e){} });
+  realtimeChannels = [];
+}
+
+function setupAuthRealtime(email){
+  if (!sb || !email) { startPolling(); return; }
+  teardownChannels();
+  try{
+    const ch = sb.channel('my-orders-' + String(email).toLowerCase())
+      .on('postgres_changes', {event: '*', schema: 'public', table: 'orders', filter: 'customer_email=eq.' + String(email).toLowerCase()},
+        () => { refresh({silent: true}); })
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED'){ liveMode = 'realtime'; setLiveText(); }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){ liveMode = 'poll'; setLiveText(); }
+      });
+    realtimeChannels.push(ch);
+  }catch(e){ console.warn('realtime auth', e); }
+  startPolling(30000);
+}
+
+function setupTokenRealtime(token){
+  if (!sb) { liveMode = 'poll'; setLiveText(); startPolling(); return; }
+  if (realtimeChannels.length) return;   // 이미 연결됨
+  try{
+    // 서버 트리거가 order-<token> 공개 채널로 변경을 브로드캐스트한다(로그인 없이도 즉시 갱신)
+    const ch = sb.channel('order-' + token)
+      .on('broadcast', {event: '*'}, () => { loadByToken(token, {silent: true}); })
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED'){ liveMode = 'realtime'; setLiveText(); }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){ liveMode = 'poll'; setLiveText(); }
+      });
+    realtimeChannels.push(ch);
+  }catch(e){ console.warn('realtime token', e); }
+  startPolling();
+}
+
+function startPolling(ms = 10000){
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') refresh({silent: true});
+  }, ms);
+}
+
+/* ---------------------------------------------------------------- auth */
+function setAuthMode(mode){
+  authMode = mode;
+  $('#tabIn').classList.toggle('on', mode === 'in');
+  $('#tabUp').classList.toggle('on', mode === 'up');
+  $('#authSubmit').textContent = mode === 'up' ? t('a.signUp') : t('a.signIn');
+  $('#a_pw').setAttribute('autocomplete', mode === 'up' ? 'new-password' : 'current-password');
+}
+
+function setSessionUI(){
+  const signedIn = !!session;
+  $('#signedOut').style.display = signedIn ? 'none' : '';
+  $('#signedIn').style.display = signedIn ? '' : 'none';
+  if (signedIn) $('#whoEmail').textContent = session.user.email || '—';
+}
+
+async function handleAuthSubmit(e){
+  e.preventDefault();
+  if (!sb){ showMsg('bad', t('err.authOff')); return; }
+  const email = $('#a_email').value.trim();
+  const pw = $('#a_pw').value;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('bad', t('err.badEmail')); return; }
+  if (pw.length < 6){ showMsg('bad', t('err.badPw')); return; }
+  const btn = $('#authSubmit'); const label = btn.textContent;
+  btn.disabled = true; btn.textContent = '…';
+  try{
+    if (authMode === 'up'){
+      const {data, error} = await sb.auth.signUp({email, password: pw, options: {emailRedirectTo: location.origin + location.pathname}});
+      if (error) throw error;
+      if (data && data.session){
+        session = data.session; setSessionUI(); hideMsg(); await loadMyOrders({});
+      }else{
+        showMsg('ok', t('err.confirm'));
+      }
+    }else{
+      const {data, error} = await sb.auth.signInWithPassword({email, password: pw});
+      if (error) throw error;
+      session = data.session; setSessionUI(); hideMsg(); await loadMyOrders({});
+    }
+  }catch(err){
+    console.warn('auth', err);
+    const m = String(err && err.message || '');
+    if (/already registered|already exists/i.test(m)) showMsg('bad', t('err.signupExists'));
+    else if (/Invalid login credentials/i.test(m)) showMsg('bad', t('err.login'));
+    else if (/Email not confirmed/i.test(m)) showMsg('bad', t('err.confirm'));
+    else showMsg('bad', t('err.generic'));
+  }finally{
+    btn.disabled = false; btn.textContent = label === '…' ? (authMode === 'up' ? t('a.signUp') : t('a.signIn')) : label;
+  }
+}
+
+async function sendMagicLink(){
+  if (!sb){ showMsg('bad', t('err.authOff')); return; }
+  const email = $('#a_email').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('bad', t('err.badEmail')); $('#a_email').focus(); return; }
+  const btn = $('#magicBtn'); btn.disabled = true;
+  try{
+    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname}});
+    if (error) throw error;
+    showMsg('ok', t('err.magic'));
+  }catch(err){
+    console.warn('otp', err);
+    showMsg('bad', t('err.magicFail'));
+  }finally{ btn.disabled = false; }
+}
+
+async function signOut(){
+  try{ if (sb) await sb.auth.signOut(); }catch(e){}
+  session = null; orders = []; tokenOnly = null;
+  try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
+  teardownChannels();
+  setSessionUI(); renderOrders();
+  history.replaceState(null, '', location.pathname);
+  hideMsg();
+}
+
+/* ---------------------------------------------------------------- boot */
+async function boot(){
+  let saved = 'en';
+  try{ saved = localStorage.getItem('launchdesk.lang') || 'en'; }catch(e){}
+  lang = saved === 'ko' ? 'ko' : 'en';
+
+  try{ const savedTok = localStorage.getItem(TOKEN_KEY); if (savedTok) tokenOnly = savedTok; }catch(e){}
+
+  const params = new URLSearchParams(location.search);
+  const qToken = params.get('token');
+  if (qToken){
+    tokenOnly = qToken.trim();
+    try{ localStorage.setItem(TOKEN_KEY, tokenOnly); }catch(e){}
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tokenOnly)){
+      // 형식이 아니면 조회하지 않고 안내만
+      setTimeout(() => showMsg('bad', t('err.tokenFormat')), 60);
+      tokenOnly = null;
+    }
+  }
+
+  applyLang();
+  setAuthMode('in');
+
+  if (sb){
+    try{
+      const {data} = await sb.auth.getSession();
+      session = data && data.session ? data.session : null;
+    }catch(e){ console.warn('getSession', e); }
+    sb.auth.onAuthStateChange(async (_evt, s) => {
+      session = s || null;
+      setSessionUI();
+      if (session){ hideMsg(); await loadMyOrders({}); }
+    });
+  }else{
+    showMsg('bad', t('err.authOff'));
+  }
+  setSessionUI();
+
+  if (session) await loadMyOrders({});
+  else if (tokenOnly) await loadByToken(tokenOnly);
+  else renderOrders();
+
+  $('#pollNote').style.display = '';
+  if (!sb || (!session && !tokenOnly)) { liveMode = 'idle'; setLiveText(); }
+  startPolling();
+
+  // tab focus → immediate refresh
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh({silent: true});
+  });
+}
+
+/* events */
+$('#langBtn').addEventListener('click', () => {
+  lang = lang === 'en' ? 'ko' : 'en';
+  try{ localStorage.setItem('launchdesk.lang', lang); }catch(e){}
+  applyLang();
+});
+$('#tabIn').addEventListener('click', () => setAuthMode('in'));
+$('#tabUp').addEventListener('click', () => setAuthMode('up'));
+$('#authForm').addEventListener('submit', handleAuthSubmit);
+$('#magicBtn').addEventListener('click', sendMagicLink);
+$('#signOutBtn').addEventListener('click', signOut);
+$('#refreshBtn').addEventListener('click', () => refresh({silent: false}));
+$('#tokenForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = $('#t_token').value.trim();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)){
+    showMsg('bad', t('err.tokenFormat')); return;
+  }
+  tokenOnly = v;
+  try{ localStorage.setItem(TOKEN_KEY, v); }catch(e2){}
+  const ok = await loadByToken(v);
+  if (ok) history.replaceState(null, '', location.pathname + '?token=' + encodeURIComponent(v));
+});
+
+boot();
+</script>
+</body>
+</html>

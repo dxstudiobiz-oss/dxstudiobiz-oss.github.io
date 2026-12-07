@@ -266,6 +266,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
     <nav>
       <a href="#how" data-t="nav.how">How it works</a>
       <a href="#pricing" data-t="nav.pricing">Pricing</a>
+      <a href="mypage.html" data-t="nav.mypage">My page</a>
       <a href="#faq" data-t="nav.faq">FAQ</a>
     </nav>
     <div class="right">
@@ -311,7 +312,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
           </div>
           <div class="mock-foot"><span>report.html</span><span>Every live link included</span></div>
         </div>
-        <div class="float"><small>Paid placements</small><b>0</b></div>
+        <div class="float"><small data-t="hero.feeL">Extra listing fees</small><b data-t="hero.feeV">$0</b></div>
         <p class="mock-cap">Sample. Directory names and links appear only in your report.</p>
       </div>
     </div>
@@ -320,7 +321,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
   <section class="stats">
     <div class="wrap">
       <div class="stat"><b>101</b><span data-t="s1">curated directories, opened and checked by hand</span></div>
-      <div class="stat"><b>0</b><span data-t="s2">paid directories or upsells in any package</span></div>
+      <div class="stat"><b data-t="s2v">$0</b><span data-t="s2">extra listing fees — no separate listing fees or upsells</span></div>
       <div class="stat"><b data-t="s3v">24 hours</b><span data-t="s3">to finish every submission</span></div>
       <div class="stat"><b>100%</b><span data-t="s4">of live listings linked in your report</span></div>
     </div>
@@ -494,6 +495,9 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
             <h4 id="resultTitle">Request received</h4>
             <p id="resultMsg">We’ve got your details. A confirmation is on its way to your inbox, and we’ll reply within one business day.</p>
             <p class="alt" id="resultAlt"><a id="mailOrder" href="mailto:dxstudio.biz@gmail.com">Prefer your email app? Send it from there instead.</a></p>
+            <div class="btns" id="resultBtns" style="display:none">
+              <a id="resultMypage" class="btn" href="mypage.html" data-t="r.mypage">Track it on my page</a>
+            </div>
           </div>
         </form>
         <aside class="aside">
@@ -541,6 +545,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
     <div class="cols">
       <a href="#how" data-t="nav.how">How it works</a>
       <a href="#pricing" data-t="nav.pricing">Pricing</a>
+      <a href="mypage.html" data-t="nav.mypage">My page</a>
       <a href="#faq" data-t="nav.faq">FAQ</a>
       <a href="#order" data-t="nav.cta">Get listed</a>
     </div>
@@ -556,6 +561,7 @@ const $ = (s) => document.querySelector(s);
 const KO = {
   'nav.how': '진행 방식',
   'nav.pricing': '가격',
+  'nav.mypage': '마이페이지',
   'nav.faq': '자주 묻는 질문',
   'nav.cta': '신청하기',
   'hero.badge': '검증한 디렉터리 101곳 · 2026년 12월 기준',
@@ -566,8 +572,11 @@ const KO = {
   'hero.m1': '무료 등록만',
   'hero.m2': '리포트에 라이브 링크 전부',
   'hero.m3': '24시간 안에 제출 완료',
+  'hero.feeL': '추가 등록비',
+  'hero.feeV': '0원',
   's1': '직접 열어 확인한 디렉터리',
-  's2': '유료 디렉터리·업셀',
+  's2v': '0원',
+  's2': '추가 등록비 (별도 등록비·업셀 없음)',
   's3v': '24시간',
   's3': '모든 제출 완료까지',
   's4': '라이브로 올라간 등록의 링크 제공률',
@@ -677,7 +686,8 @@ const KO = {
   'f.a6': '아니요. 고객 계정 로그인이나 회사 도메인 이메일이 필요한 곳은 시작 전에 어디인지, 왜인지 정확히 알려드립니다. 계정은 고객 것으로 남습니다.',
   'f.q7': '제가 준비할 것은?',
   'f.a7': '위 신청서면 충분합니다. 제품명, URL, 한 줄 소개, 짧은 설명, 이메일. 스크린샷이나 로고는 나중에 보내주셔도 됩니다.',
-  'ft.fine': '가격은 USD. 디렉터리 목록과 가격은 2026년 12월 기준이며, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.'
+  'ft.fine': '가격은 USD. 디렉터리 목록과 가격은 2026년 12월 기준이며, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.',
+  'r.mypage': '마이페이지에서 확인',
 };
 
 /* snapshot English */
@@ -701,8 +711,12 @@ let lastResult = null;
 
 const RESULT = {
   ok: {
-    en: ['Request received', 'We’ve got your details. A confirmation is on its way to your inbox, and a reply with your package details follows within one business day.'],
-    ko: ['접수됐습니다', '내용은 저희 쪽에 들어왔고, 확인 메일이 고객 이메일로 곧 도착합니다. 영업일 1일 안에 패키지 안내를 회신드립니다.']
+    en: ['Request received — you’re in', 'Track the next 24 hours on your my page, live: received → in progress → completed, with every live link as it goes up. Bookmark the link below — it is your private order token.'],
+    ko: ['접수 완료!', '마이페이지에서 24시간 진행 상황을 실시간으로 확인하세요. 접수 대기 → 진행 중 → 완료, 라이브 링크는 올라가는 대로 바로 뜹니다. 아래 링크가 내 주문 전용 주소이니 즐겨찾기해 두세요.']
+  },
+  mail: {
+    en: ['Request received', 'We’ve got your details and a copy is on its way to your inbox. We reply within one business day with your package details.'],
+    ko: ['접수됐습니다', '내용이 접수되어 고객 이메일로 확인 메일이 발송됩니다. 영업일 1일 안에 패키지 안내를 회신드립니다.']
   },
   bad: {
     en: ['Send it by email', 'We’re opening your email app with everything filled in — just press send. Nothing else to type.'],
@@ -718,6 +732,7 @@ function renderResult(kind){
   mm.href = mailtoHref;
   mm.textContent = lang === 'ko' ? '메일 앱으로 보내기 (내용 채워져 있음)' : 'Send it from your email app (already filled in)';
   $('#resultAlt').style.display = kind === 'bad' ? '' : 'none';
+  $('#resultBtns').style.display = kind === 'ok' ? '' : 'none';
   $('#result').classList.toggle('bad', kind === 'bad');
   $('#result').classList.add('show');
 }
@@ -750,8 +765,44 @@ document.querySelectorAll('.pick').forEach((b) => {
   });
 });
 
-/* order form — posts straight to the inbox, no JSON files */
+/* order intake — Supabase orders 테이블에 직접 접수(create_order RPC), 메일은 보조 알림 */
+const SUPABASE_URL = 'https://czloroteotthrhzhgzuj.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoaGd6dWoiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjYzNzA1MCwiZXhwIjoyMTEyMjEzMDUwfQ.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
+const MYPAGE_URL = 'mypage.html';
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/dxstudio.biz@gmail.com';
+
+/* 주문 → orders 테이블. 성공하면 {id, access_token, status} 를 돌려준다. */
+async function createOrder(payload){
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/create_order', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON},
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok){
+    let data = {};
+    try{ data = await res.json(); }catch(e){}
+    const err = new Error(data.message || ('create_order ' + res.status));
+    err.code = data.message || String(res.status);
+    throw err;
+  }
+  const rows = await res.json();
+  const row = Array.isArray(rows) ? rows[0] : rows;
+  if (!row || !row.access_token) throw new Error('create_order returned no token');
+  return row;
+}
+
+/* 관리자 메일함에 사본 남기기(실패해도 접수는 이미 끝난 상태) */
+function notifyInbox(subject, fields){
+  try{
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(Object.assign({_subject: subject, _template: 'table', _captcha: 'false'}, fields)),
+      keepalive: true
+    }).catch(() => {});
+  }catch(e){}
+}
+
 function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; }catch(e){ return false; } }
 const PKG_INFO = {
   starter: {label: 'Starter', count: 30, price: 79},
@@ -794,38 +845,62 @@ $('#orderForm').addEventListener('submit', async (e) => {
   btn.disabled = true;
   btn.textContent = lang === 'ko' ? '보내는 중…' : 'Sending…';
   $('#result').classList.remove('show', 'bad');
+  $('#resultBtns').style.display = 'none';
 
+  const fields = {
+    _subject: subject,
+    Product: name,
+    Website: url,
+    Package: info.label + ' — ' + info.count + ' directories — $' + info.price,
+    'One-line pitch': tagline || '(not provided)',
+    Description: desc || '(not provided)',
+    'Customer email': email,
+    Notes: note || '-',
+    Source: location.href
+  };
+
+  // 1순위: Supabase orders 테이블에 직접 접수 (create_order RPC, status='pending', access_token 반환)
+  let saved = null;
   try{
-    const res = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
-        Product: name,
-        Website: url,
-        Package: info.label + ' — ' + info.count + ' directories — $' + info.price,
-        'One-line pitch': tagline || '(not provided)',
-        Description: desc || '(not provided)',
-        'Customer email': email,
-        Notes: note || '-',
-        Source: location.href
-      })
+    saved = await createOrder({
+      p_customer_email: email,
+      p_product_name: name,
+      p_product_url: url,
+      p_description: [tagline, desc, note].filter(Boolean).join('\n\n'),
+      p_package_tier: pkg
     });
-    let data = {};
-    try{ data = await res.json(); }catch(e){}
-    if (!res.ok || String(data.success) === 'false') throw new Error('form endpoint ' + res.status);
-    renderResult('ok');
-  }catch(fail){
-    renderResult('bad');
-    // 폼 중계가 막히면 고객 메일 앱을 그대로 연다 (내용은 이미 채워져 있음)
-    setTimeout(() => { try{ window.location.href = mailtoHref; }catch(e){} }, 900);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = label;
-    $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
+  }catch(orderErr){
+    saved = null;
+    console.warn('create_order failed:', orderErr && (orderErr.code || orderErr.message));
   }
+
+  if (saved){
+    try{ localStorage.setItem('launchdesk.token', saved.access_token); }catch(e){}
+    $('#resultMypage').href = MYPAGE_URL + '?token=' + encodeURIComponent(saved.access_token);
+    renderResult('ok');
+    notifyInbox(subject, fields);   // 관리자 메일에 사본(보조)
+  }else{
+    // 2순위: 기존 메일 중계 → 3순위: 고객 메일 앱
+    try{
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(fields)
+      });
+      let data = {};
+      try{ data = await res.json(); }catch(e){}
+      if (!res.ok || String(data.success) === 'false') throw new Error('form endpoint ' + res.status);
+      renderResult('mail');
+    }catch(fail){
+      renderResult('bad');
+      // 폼 중계까지 막히면 고객 메일 앱을 그대로 연다 (내용은 이미 채워져 있음)
+      setTimeout(() => { try{ window.location.href = mailtoHref; }catch(e){} }, 900);
+    }
+  }
+
+  btn.disabled = false;
+  btn.textContent = label;
+  $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
 });
 </script>
 </body>
