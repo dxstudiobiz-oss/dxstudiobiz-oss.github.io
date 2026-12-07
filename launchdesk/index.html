@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaunchDesk — 101 pre-set, verified directories, submitted by hand</title>
-<meta name="description" content="We hand-submit your startup to up to 101 pre-set, verified free directories — 74 accounts already created, 27 with no account needed — and send you a report with every live URL. Packages from $79.">
-<meta property="og:title" content="LaunchDesk — 101 pre-set, verified directory listings, done for you">
-<meta property="og:description" content="One week. Up to 101 pre-set, verified free directories. A report with every live URL.">
+<title>LaunchDesk — 101 verified directories, submitted for you in 24 hours</title>
+<meta name="description" content="Send your product details once. We submit it to 101 curated free directories — launch boards, AI and SaaS directories, developer and product communities — and send you a report with every live link. Packages from $79.">
+<meta property="og:title" content="LaunchDesk — 101 verified directories, submitted for you">
+<meta property="og:description" content="One brief. 24 hours. 101 curated directories. A report with every live link.">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -51,6 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.light:hover{border-color:#b9c6e6;background:#fff}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.sm{padding:9px 15px;font-size:13.5px}
+.btn[disabled]{opacity:.65;cursor:progress;transform:none}
 .nav .btn{padding:9px 16px;font-size:14px}
 
 /* hero */
@@ -84,9 +85,10 @@ html[lang="ko"] .hero h1{line-height:1.16}
 .mock-list{border-top:1px solid var(--line)}
 .mock-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid #eef2f8;font-size:12px}
 .mock-row b{font-weight:750}
-.mock-row .u{color:#8a99b2;font-size:10.5px;margin-left:auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-row .u{color:#8a99b2;font-size:10.5px;margin-left:auto;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mock-row .ok{width:15px;height:15px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto}
 .mock-foot{margin-top:12px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mock-cap{margin:16px 0 0 8px;font-size:11px;color:#93a6c6;letter-spacing:.01em;max-width:60%;line-height:1.45}
 .float{position:absolute;right:-6px;bottom:-18px;background:var(--lime);color:#16240a;border-radius:11px;padding:9px 14px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(1.5deg);line-height:1.15}
 .float small{display:block;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.72}
 .float b{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em}
@@ -135,6 +137,7 @@ html[lang="ko"] .hero h1{line-height:1.16}
 .spec-row:last-child{border-bottom:0}
 .spec-row .ok{width:16px;height:16px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto}
 .spec-row .u{margin-left:auto;font-size:10.5px;color:#8a99b2;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spec-note{margin-top:14px;font-size:10.5px;color:var(--muted);line-height:1.5}
 
 /* pricing */
 .pricing-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -197,11 +200,15 @@ html[lang="ko"] .hero h1{line-height:1.16}
 /* result */
 .result{margin-top:18px;border:1px solid #b7e4cd;background:#f3fbf6;border-radius:14px;padding:18px;display:none}
 .result.show{display:block}
+.result.bad{border-color:#fbd0a6;background:#fff8f0}
 .result h4{margin:0 0 6px;font-size:15px}
-.result p{font-size:12.5px;color:#3f5c4c}
-.result textarea{width:100%;min-height:130px;margin-top:10px;border:1px solid #cfe6da;border-radius:9px;padding:10px;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;resize:vertical}
-.result .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.result .btns button,.result .btns a{font-size:12.5px;padding:8px 12px;border-radius:8px;border:1px solid #cfe6da;background:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.result p{font-size:12.8px;color:#3f5c4c}
+.result.bad p{color:#8a4b16}
+.result .alt{margin-top:10px;font-size:12.5px}
+.result .alt a{font-weight:800;color:#0b6b45;text-decoration:underline}
+.result.bad .alt a{color:#9a3412}
+.result .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.result .btns a{font-size:12.5px;padding:8px 12px;border-radius:8px;border:1px solid #cfe6da;background:#fff;font-weight:700;text-decoration:none}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
@@ -272,17 +279,17 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="badge"><i></i><span data-t="hero.badge">101 directories pre-set &amp; verified · December 2026</span></div>
-        <h1 data-t="hero.title">Get your startup listed on up to 101 <em>pre-set, verified</em> directories — in one week.</h1>
-        <p class="sub" data-t="hero.sub">We submit your product for you. 74 directories already have our submission account set up, 27 need no account at all. Every one is a free path we opened and checked ourselves — no dead links, no paid-only traps. You get a report with each live URL.</p>
+        <div class="badge"><i></i><span data-t="hero.badge">101 curated directories · checked by hand · December 2026</span></div>
+        <h1 data-t="hero.title">Submit your startup to 101 <em>verified directories</em> — without spending weeks filling forms.</h1>
+        <p class="sub" data-t="hero.sub">Send your product details once. We write each submission to fit its limits, put it in front of launch boards, AI and SaaS directories, and developer and product communities — then send you a report with every live link.</p>
         <div class="cta">
           <a class="btn" href="#pricing" data-t="hero.cta1">See packages</a>
           <a class="btn light" href="#how" data-t="hero.cta2">How it works</a>
         </div>
         <div class="micro">
           <span data-t="hero.m1">Free listings only</span>
-          <span data-t="hero.m2">Live URLs in your report</span>
-          <span data-t="hero.m3">Accounts already set up</span>
+          <span data-t="hero.m2">Every live link in your report</span>
+          <span data-t="hero.m3">24-hour turnaround</span>
         </div>
       </div>
       <div style="position:relative;padding-bottom:18px">
@@ -296,37 +303,38 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
             <div><b>68%</b><span>Coverage</span></div>
           </div>
           <div class="mock-list">
-            <div class="mock-row"><span class="ok">✓</span><b>Peerlist</b><span class="u">peerlist.io/acme/project</span></div>
-            <div class="mock-row"><span class="ok">✓</span><b>Hacker News</b><span class="u">news.ycombinator.com/item</span></div>
-            <div class="mock-row"><span class="ok">✓</span><b>DEV.to</b><span class="u">dev.to/acme</span></div>
-            <div class="mock-row"><span class="ok">✓</span><b>FutureTools</b><span class="u">futuretools.io/tools/acme</span></div>
-            <div class="mock-row"><span class="ok">✓</span><b>Disquiet</b><span class="u">disquiet.io/product/acme</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>AI Tool Hub #01</b><span class="u">Live</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>Startup Launchpad #02</b><span class="u">Live</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>Developer Community #07</b><span class="u">Live</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>SaaS Directory #12</b><span class="u">Live</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>Product Community #04</b><span class="u">Live</span></div>
           </div>
-          <div class="mock-foot"><span>report.html</span><span>Every live URL included</span></div>
+          <div class="mock-foot"><span>report.html</span><span>Every live link included</span></div>
         </div>
         <div class="float"><small>Paid placements</small><b>0</b></div>
+        <p class="mock-cap">Sample. Directory names and links appear only in your report.</p>
       </div>
     </div>
   </section>
 
   <section class="stats">
     <div class="wrap">
-      <div class="stat"><b>101</b><span data-t="s1">pre-set &amp; verified directories in the database</span></div>
-      <div class="stat"><b>74</b><span data-t="s2">of them with our account already created</span></div>
-      <div class="stat"><b>0</b><span data-t="s3">paid directories or upsells</span></div>
-      <div class="stat"><b>≤5 days</b><span data-t="s4">to finish every submission</span></div>
+      <div class="stat"><b>101</b><span data-t="s1">curated directories, opened and checked by hand</span></div>
+      <div class="stat"><b>0</b><span data-t="s2">paid directories or upsells in any package</span></div>
+      <div class="stat"><b>24 hours</b><span data-t="s3">to finish every submission</span></div>
+      <div class="stat"><b>100%</b><span data-t="s4">of live listings linked in your report</span></div>
     </div>
   </section>
 
   <section class="section problem">
     <div class="wrap">
       <div class="eyebrow" data-t="p.kicker">The problem</div>
-      <h2 data-t="p.title">Directory listings work. Doing them yourself doesn’t.</h2>
-      <p class="lead" data-t="p.sub">Every launch guide tells founders to hit 100 directories. What they don’t say is that half the lists are dead, paid, or require weeks of waiting — and each form asks for the same thing again.</p>
+      <h2 data-t="p.title">Directory listings work. Filling out a hundred forms doesn’t.</h2>
+      <p class="lead" data-t="p.sub">Every launch guide says the same thing: get listed everywhere. Then you open the list and half of it is dead, paid or booked months out — and every form asks for the same blurb again, at a different length.</p>
       <div class="grid3">
-        <div class="card"><div class="n">1</div><h3 data-t="p.c1t">Half the list is noise</h3><p data-t="p.c1b">Old roundups are full of directories that charge for a listing, never approve anyone, or died last year. We opened 137, kept the 101 we could actually submit to, and created the account for 74 of them.</p></div>
-        <div class="card"><div class="n">2</div><h3 data-t="p.c2t">It eats a full day</h3><p data-t="p.c2b">Sign-up, email verification, category pickers, 10-word limits, badge rules. A serious submission run is 10–15 hours of copy-paste — and it's never just once.</p></div>
-        <div class="card"><div class="n">3</div><h3 data-t="p.c3t">You can't tell what worked</h3><p data-t="p.c3b">Most services send a spreadsheet of “submitted” rows. You want the actual live page, so you can check it, share it, and count the links.</p></div>
+        <div class="card"><div class="n">1</div><h3 data-t="p.c1t">The list is the hard part</h3><p data-t="p.c1b">Public roundups mix real directories with dead links and paid-only upsells. We keep free, open submission paths only, and open each one ourselves before it goes on the list.</p></div>
+        <div class="card"><div class="n">2</div><h3 data-t="p.c2t">It eats a full week</h3><p data-t="p.c2b">Sign-ups, email checks, category pickers, 10-word limits, badge rules. A serious run is 10–15 hours of copy-paste — and it’s never just once.</p></div>
+        <div class="card"><div class="n">3</div><h3 data-t="p.c3t">You can’t tell what went live</h3><p data-t="p.c3b">Most services send a spreadsheet of “submitted” rows. You want the page itself — a link you can open, share and count.</p></div>
       </div>
     </div>
   </section>
@@ -334,12 +342,12 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
   <section class="section" id="how">
     <div class="wrap">
       <div class="eyebrow" data-t="h.kicker">How it works</div>
-      <h2 data-t="h.title">Three steps. One week. Zero forms for you.</h2>
-      <p class="lead" data-t="h.sub">You send the product details once. We handle the accounts, the forms and the follow-up, then hand you the proof.</p>
+      <h2 data-t="h.title">Three steps. 24 hours. No forms for you.</h2>
+      <p class="lead" data-t="h.sub">You send the product details once. We handle the writing, the submissions and the follow-up, then hand you the proof.</p>
       <div class="how-grid">
-        <div class="step"><div class="num">STEP 01</div><h3 data-t="h.s1t">Send your product</h3><p data-t="h.s1b">Name, URL, one-line pitch and a short description. Pick a package. That's the whole brief — we write the rest to fit each directory's limits.</p></div>
-        <div class="step"><div class="num">STEP 02</div><h3 data-t="h.s2t">We submit</h3><p data-t="h.s2b">Every directory in your package, one by one, from our own submission accounts. Free paths only. No paid placement is bought on your behalf, ever.</p></div>
-        <div class="step"><div class="num">STEP 03</div><h3 data-t="h.s3t">You get the report</h3><p data-t="h.s3b">A clean HTML report listing what went live, with clickable URLs, category breakdown and what's still in review. Yours to keep, forward or print.</p></div>
+        <div class="step"><div class="num">STEP 01</div><h3 data-t="h.s1t">Send your product</h3><p data-t="h.s1b">Name, URL, one-line pitch and a short description. Pick a package. That’s the whole brief — every directory gets copy written to fit its limit.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3 data-t="h.s2t">We submit</h3><p data-t="h.s2b">One by one, in each directory’s own format, on the free path. We never buy a paid placement or a “featured” slot in your name.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3 data-t="h.s3t">You get the report</h3><p data-t="h.s3b">A clean HTML report of what went live, with clickable links, a category breakdown and what’s still in review. Yours to keep, forward or print.</p></div>
       </div>
     </div>
   </section>
@@ -349,15 +357,15 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
       <div>
         <div class="eyebrow" data-t="i.kicker">What you get</div>
         <h2 data-t="i.title">A report, not a promise.</h2>
-        <p class="lead" data-t="i.sub">We only count a listing as done when the page is actually live and we can link to it. Until then it sits in “in review”.</p>
+        <p class="lead" data-t="i.sub">A listing counts only when the page is live and the link is in your hands. Until then it’s shown as in review.</p>
         <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l1"><b>Every live URL</b> — clickable, dated, in one report.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l2"><b>Free submissions only</b> — no paid directory fees, no “featured” upsells.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l3"><b>Realistic statuses</b> — anything waiting on a months-long queue is flagged before you buy.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l4"><b>Copy written per directory</b> — 10-word intros, taglines and category picks, not one pasted block.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l5"><b>Your accounts stay yours</b> — where a directory needs the founder's email, we tell you exactly which one and why.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l1"><b>Every live link</b> — clickable, dated, in one report.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l2"><b>Free submissions only</b> — no directory fees, no “featured” upsells.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l3"><b>Honest statuses</b> — anything waiting on a long review or queue is marked as such, not sold as live.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l4"><b>Copy written per directory</b> — short intros, taglines and category picks, not one pasted block.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l5"><b>Your brand stays yours</b> — where a directory needs your own login, we tell you which one before we start.</span></li>
         </ul>
-        <p class="quote" data-t="i.quote">“No dead links, no paid-only traps” is the whole product. The list is the work — 101 directories opened, submitted to and dated by hand on 7 December 2026, 74 of them with the account already set up.</p>
+        <p class="quote" data-t="i.quote">The directory list itself stays private. You get the count and the category mix up front; the names, and every live link, arrive in your report.</p>
       </div>
       <div class="spec">
         <div class="spec-top"><span>report.html</span><span>Preview</span></div>
@@ -369,12 +377,13 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
             <div><b>41</b><span>Live</span></div>
             <div><b>68%</b><span>Coverage</span></div>
           </div>
-          <div class="spec-row"><span class="ok">✓</span><b>Hacker News</b><span class="u">news.ycombinator.com/item</span></div>
-          <div class="spec-row"><span class="ok">✓</span><b>Indie Hackers</b><span class="u">indiehackers.com/product/acme</span></div>
-          <div class="spec-row"><span class="ok">✓</span><b>Peerlist</b><span class="u">peerlist.io/acme</span></div>
-          <div class="spec-row"><span class="ok">✓</span><b>BuildVoyage</b><span class="u">buildvoyage.com/p/acme</span></div>
-          <div class="spec-row"><span class="ok">✓</span><b>Disquiet</b><span class="u">disquiet.io/product/acme</span></div>
-          <div class="spec-row" style="color:#94a3b8"><span class="ok" style="background:#fff4e5;color:#b45309">•</span><b>FutureTools</b><span class="u">in review · low approval rate</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>AI Tool Hub #01</b><span class="u">Live</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Startup Launchpad #02</b><span class="u">Live</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Developer Community #07</b><span class="u">Live</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>SaaS Directory #12</b><span class="u">Live</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Product Community #04</b><span class="u">Live</span></div>
+          <div class="spec-row" style="color:#94a3b8"><span class="ok" style="background:#fff4e5;color:#b45309">•</span><b>AI Directory #09</b><span class="u">In review</span></div>
+          <div class="spec-note">Preview with names masked. Your report lists each directory with the live URL and the date it went up.</div>
         </div>
       </div>
     </div>
@@ -386,7 +395,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
         <div>
           <div class="eyebrow" data-t="pr.kicker">Pricing</div>
           <h2 data-t="pr.title">Pay once. No subscription.</h2>
-          <p class="lead" data-t="pr.sub">Three packages, same promise: verified free directories, submitted by hand, with a report of every live link.</p>
+          <p class="lead" data-t="pr.sub">Three packages, same promise: curated free directories, submitted by hand, with a report of every live link.</p>
         </div>
       </div>
       <div class="pricing-grid">
@@ -394,12 +403,12 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
           <h3>Starter</h3>
           <div class="price"><b>$79</b><span data-t="pr.one">one-time</span></div>
           <div class="cnt" data-t="pr.c1">30 directories</div>
-          <p class="desc" data-t="pr.d1">The 30 that matter for any launch — Hacker News, Indie Hackers, Peerlist, DEV, GitHub, Disquiet — all with the account already set up and approval inside a week.</p>
+          <p class="desc" data-t="pr.d1">The essentials for any launch: the launch boards, product communities and developer platforms where a first wave of users actually comes from.</p>
           <ul>
             <li data-t="pr.f1">30 free submissions</li>
-            <li data-t="pr.f2">Live URL report (HTML)</li>
+            <li data-t="pr.f2">Live-link report (HTML)</li>
             <li data-t="pr.f3">Copy tailored per directory</li>
-            <li data-t="pr.f4">Done within 5 business days</li>
+            <li data-t="pr.f4">Done within 24 hours</li>
           </ul>
           <button class="btn light pick" data-pkg="starter" data-t="pr.cta1" type="button">Order Starter</button>
         </div>
@@ -408,12 +417,12 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
           <h3>Growth</h3>
           <div class="price"><b>$129</b><span data-t="pr.one">one-time</span></div>
           <div class="cnt" data-t="pr.c2">60 directories</div>
-          <p class="desc" data-t="pr.d2">Everything in Starter plus the AI and startup directories that actually drive traffic: FutureTools, Fazier, Dang.ai, TinyLaunch and more.</p>
+          <p class="desc" data-t="pr.d2">Starter plus the AI, SaaS and startup directories that review new tools and keep sending traffic long after launch week.</p>
           <ul>
             <li data-t="pr.f5">60 free submissions</li>
-            <li data-t="pr.f6">Live URL report (HTML)</li>
+            <li data-t="pr.f6">Live-link report (HTML)</li>
             <li data-t="pr.f7">Copy tailored per directory</li>
-            <li data-t="pr.f8">$2.15 per directory — cheaper than Starter</li>
+            <li data-t="pr.f8">$2.15 per directory — 19% less than Starter</li>
           </ul>
           <button class="btn pick" data-pkg="growth" data-t="pr.cta2" type="button">Order Growth</button>
         </div>
@@ -421,12 +430,12 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
           <h3>Everything</h3>
           <div class="price"><b>$189</b><span data-t="pr.one">one-time</span></div>
           <div class="cnt" data-t="pr.c3">101 directories</div>
-          <p class="desc" data-t="pr.d3">All 101 submittable directories, including the 14 long queues the other packages leave out (Uneed, PeerPush, Aura++, 600.tools, AlternativeTo) and the 17 badge-or-backlink boards we only sell with your OK. Every wait and condition is labelled before you buy.</p>
+          <p class="desc" data-t="pr.d3">Every directory on the list — including the boards with long review queues and the few that ask for a badge or backlink, which we only add with your OK. Nothing held back.</p>
           <ul>
             <li data-t="pr.f9">101 free submissions</li>
-            <li data-t="pr.f10">Live URL report (HTML)</li>
-            <li data-t="pr.f11">Slow queues &amp; badge rules labelled</li>
-            <li data-t="pr.f12">Every submittable directory — nothing held back</li>
+            <li data-t="pr.f10">Live-link report (HTML)</li>
+            <li data-t="pr.f11">Badge &amp; backlink boards included — opt-in only</li>
+            <li data-t="pr.f12">The complete list, nothing held back</li>
           </ul>
           <button class="btn light pick" data-pkg="full" data-t="pr.cta3" type="button">Order Everything</button>
         </div>
@@ -441,24 +450,24 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
   <section class="compare">
     <div class="wrap inner">
       <div>
-        <h2 data-t="c.title">Half the price of the big names.</h2>
-        <p data-t="c.sub">Comparison services charge $297–$299 for 50–100 listings. We do the same work from a list we verified ourselves, and we show you the live URLs.</p>
+        <h2 data-t="c.title">Half the price of a full-service agency.</h2>
+        <p data-t="c.sub">Managed submission services typically charge around $300 for 50–100 listings. We do the same work from a list we check ourselves, and you see every live link.</p>
       </div>
       <div class="ctable">
-        <div class="hd"><span>Service</span><span>Price</span><span>Listings</span></div>
-        <div><span>Submit Juice</span><span>$297</span><span>50</span></div>
-        <div><span>ListingBott</span><span>$299</span><span>~100</span></div>
+        <div class="hd"><span data-t="c.h1">Option</span><span data-t="c.h2">Price</span><span data-t="c.h3">Listings</span></div>
+        <div><span data-t="c.rA1">Full-service agency</span><span>$297–$299</span><span data-t="c.rA3">50–100</span></div>
+        <div><span data-t="c.rB1">Doing it yourself</span><span data-t="c.rB2">$0 + 10–15 hrs</span><span data-t="c.rB3">you pick</span></div>
         <div class="us"><b>LaunchDesk Growth</b><span><b>$129</b></span><span><b>60</b></span></div>
-        <div class="fine" style="grid-template-columns:1fr"><span>Prices as published by each service in December 2026. Package contents differ; we compare price and count only.</span></div>
+        <div class="fine" style="grid-template-columns:1fr"><span data-t="c.fine">Prices quoted by comparable services as published in December 2026. Package contents differ; we compare price and volume only.</span></div>
       </div>
     </div>
   </section>
 
   <section class="section order" id="order">
     <div class="wrap">
-      <div class="eyebrow" data-t="o.kicker">Start an order</div>
+      <div class="eyebrow" data-t="o.kicker">Get listed</div>
       <h2 data-t="o.title">Send your product. We’ll take it from there.</h2>
-      <p class="lead" data-t="o.sub">Fill this in once. It becomes the order we work from — and the copy we adapt for every directory.</p>
+      <p class="lead" data-t="o.sub">Fill this in once and hit send. It reaches us straight away — and it becomes the copy we adapt for every directory.</p>
       <div class="order-grid">
         <form class="form" id="orderForm" novalidate>
           <div class="two">
@@ -478,30 +487,25 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
             </div>
           </div>
           <div class="field"><label for="f_note" data-t="o.note">Anything we should know? <span>(optional)</span></label><input id="f_note" name="note" placeholder="Launch date, competitors, regions, existing listings…"></div>
-          <button class="btn" type="submit" data-t="o.submit">Create my order</button>
+          <button class="btn" id="orderSubmit" type="submit" data-t="o.submit">Send my request</button>
           <p class="fine" data-t="o.fine">We use these details only to submit your product. No newsletter, no resale. Payment is arranged by email after we confirm your product fits.</p>
           <p class="err" id="formErr"></p>
+          <div class="result" id="result" role="status" aria-live="polite">
+            <h4 id="resultTitle">Request received</h4>
+            <p id="resultMsg">We’ve got your details. A confirmation is on its way to your inbox, and we’ll reply within one business day.</p>
+            <p class="alt" id="resultAlt"><a id="mailOrder" href="mailto:dxstudio.biz@gmail.com">Prefer your email app? Send it from there instead.</a></p>
+          </div>
         </form>
         <aside class="aside">
           <h3 data-t="o.next">What happens next</h3>
           <ol class="next">
-            <li><span class="k">1</span><span data-t="o.n1">You get an order JSON to send us. Copy it, download it, or open it in your email app.</span></li>
-            <li><span class="k">2</span><span data-t="o.n2">We reply within one business day with the exact directory list for your package and a payment link.</span></li>
-            <li><span class="k">3</span><span data-t="o.n3">Submissions start the day payment clears. Your report follows within 5 business days.</span></li>
+            <li><span class="k">1</span><span data-t="o.n1">Your request lands in our inbox the moment you send it. A copy goes to your email.</span></li>
+            <li><span class="k">2</span><span data-t="o.n2">We reply within one business day with the category mix for your package and a payment link.</span></li>
+            <li><span class="k">3</span><span data-t="o.n3">Submissions start as soon as payment clears. Your report follows within 24 hours.</span></li>
           </ol>
           <div class="box">
             <b data-t="o.b1">Prefer email?</b><br>
             <span data-t="o.b2">Send the same details to</span> <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.
-          </div>
-          <div class="result" id="result">
-            <h4 data-t="o.r1">Order ready</h4>
-            <p data-t="o.r2">Send this JSON to dxstudio.biz@gmail.com — copy it, download it, or open your email app with the details filled in.</p>
-            <textarea id="payload" readonly aria-label="Order JSON"></textarea>
-            <div class="btns">
-              <button type="button" id="copyJson" data-t="o.r3">Copy JSON</button>
-              <button type="button" id="downloadJson" data-t="o.r4">Download JSON</button>
-              <a id="mailOrder" href="#" data-t="o.r5">Open email</a>
-            </div>
           </div>
         </aside>
       </div>
@@ -516,12 +520,13 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
         <p class="lead" data-t="f.sub">Anything else — email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.</p>
       </div>
       <div>
-        <details open><summary data-t="f.q1">Which directories are included?</summary><p data-t="f.a1">101 directories we could actually submit to on 7 December 2026: 74 where our account is already set up and 27 with a public form and no account. The mix: launch boards (Peerlist, Uneed, Fazier, TinyLaunch), AI directories (FutureTools, Dang.ai, AIHuntList, MossAI), developer platforms (DEV, GitHub, LibHunt), SaaS listings (AlternativeTo, StackShare) and Korean communities (Disquiet, OKKY). Directories that block automation or demand a company-domain email (Product Hunt, G2, Capterra, Crunchbase) are not in the list. You get the exact list for your package before you pay.</p></details>
-        <details><summary data-t="f.q2">Are any of them paid directories?</summary><p data-t="f.a2">No. Every one is a free submission path. 27 of them list you free in exchange for a badge or backlink on your site — we flag those up front and never add one without your OK. Many also sell optional fast-tracks; we don’t buy them.</p></details>
-        <details><summary data-t="f.q3">Do you guarantee listings?</summary><p data-t="f.a3">No one can. Each directory decides whether to approve and when. We guarantee the submission and the proof: every listing that goes live gets a URL in your report, and anything still pending is shown as pending.</p></details>
-        <details><summary data-t="f.q4">How long does it take?</summary><p data-t="f.a4">All submissions go out within 5 business days. Profile, article and product pages (Peerlist, DEV, Hashnode, Disquiet) get a live URL the same day. Launch boards assign a weekly slot or a queue — some free queues are months long (Aura++ 200+ days, 600.tools and Dirs.cc 180+ days), and those sit in Everything, labelled with the wait.</p></details>
-        <details><summary data-t="f.q5">Do I have to create accounts?</summary><p data-t="f.a5">No. 74 accounts are already set up and 27 directories take a public form. Where a directory needs your own company account or a company-domain email, we tell you exactly which one and why before starting.</p></details>
-        <details><summary data-t="f.q6">What do you need from me?</summary><p data-t="f.a6">The form above: name, URL, one-line pitch, short description, email. If you have screenshots or a logo, send them later — not required to start.</p></details>
+        <details open><summary data-t="f.q1">How long does it take?</summary><p data-t="f.a1">All submissions go out within 24 hours, and the report follows as listings go live. Profile, article and product pages usually have a link the same day. Launch boards and review queues take longer — some weeks, some months — and anything still waiting is shown as in review, never counted as live.</p></details>
+        <details><summary data-t="f.q2">What do I get at the end?</summary><p data-t="f.a2">One HTML report: every listing that went live, each with a dated clickable link, a category breakdown, and what’s still in review. You keep it — forward it to your team or print it.</p></details>
+        <details><summary data-t="f.q3">What’s your refund and edit policy?</summary><p data-t="f.a3">Full refund any time before we start submitting. Once submissions have begun, we refund the channels we haven’t touched. Copy changes are free before submission; after that, each directory’s own edit rules apply and we request the change for you.</p></details>
+        <details><summary data-t="f.q4">Do you guarantee listings?</summary><p data-t="f.a4">No one can. Each directory decides whether and when to approve. What we guarantee is the submission and the proof: live listings get a link in your report, pending ones are shown as pending.</p></details>
+        <details><summary data-t="f.q5">Can I see the full list before I order?</summary><p data-t="f.a5">You see the count and the category mix for every package — launch boards, AI and SaaS directories, developer and product communities. The full list, with every live link, comes with your report. We don’t publish it; keeping it private is part of what you’re paying for.</p></details>
+        <details><summary data-t="f.q6">Do I need to create accounts?</summary><p data-t="f.a6">No. Where a directory needs your own login or a company email, we tell you exactly which one and why before we start — and your accounts stay yours.</p></details>
+        <details><summary data-t="f.q7">What do you need from me?</summary><p data-t="f.a7">The form above: product name, URL, one-line pitch, short description, email. Screenshots or a logo can come later — not required to start.</p></details>
       </div>
     </div>
   </section>
@@ -553,117 +558,123 @@ const KO = {
   'nav.pricing': '가격',
   'nav.faq': '자주 묻는 질문',
   'nav.cta': '신청하기',
-  'hero.badge': '2026년 12월 미리 세팅·검증한 디렉터리 101곳',
-  'hero.title': '스타트업을 미리 세팅·검증한 디렉터리 <em>101곳</em>까지 — 일주일 안에 올려드립니다.',
-  'hero.sub': '등록은 저희가 대신 합니다. 74곳은 제출 계정이 이미 만들어져 있고, 27곳은 계정 없이 공개 폼으로 넣습니다. 리스트의 모든 디렉터리는 직접 접속해 확인한 무료 등록 경로입니다. 죽은 링크도, 유료 전용 함정도 없습니다. 실제 라이브 URL이 담긴 리포트를 받으세요.',
+  'hero.badge': '검증한 디렉터리 101곳 · 2026년 12월 기준',
+  'hero.title': '폼 채우느라 몇 주 쓰지 말고, 검증된 디렉터리 <em>101곳</em>에 올려드립니다.',
+  'hero.sub': '제품 정보를 한 번만 보내주세요. 디렉터리마다 제한에 맞춰 문구를 새로 쓰고, 런치보드·AI·SaaS 디렉터리·개발자·프로덕트 커뮤니티에 등록한 뒤 라이브 링크가 담긴 리포트를 드립니다.',
   'hero.cta1': '패키지 보기',
   'hero.cta2': '진행 방식',
   'hero.m1': '무료 등록만',
-  'hero.m2': '리포트에 라이브 URL',
-  'hero.m3': '계정은 이미 세팅됨',
-  's1': '미리 세팅·검증한 디렉터리',
-  's2': '계정을 미리 만들어 둔 곳',
-  's3': '유료 디렉터리·업셀',
-  's4': '모든 등록 완료까지',
+  'hero.m2': '리포트에 라이브 링크 전부',
+  'hero.m3': '24시간 안에 제출 완료',
+  's1': '직접 열어 확인한 디렉터리',
+  's2': '유료 디렉터리·업셀',
+  's3': '모든 제출 완료까지',
+  's4': '라이브로 올라간 등록의 링크 제공률',
   'p.kicker': '문제',
-  'p.title': '디렉터리 등록은 효과가 있습니다. 직접 하는 게 문제죠.',
-  'p.sub': '모든 런치 가이드가 “100곳에 올려라”라고 말합니다. 그런데 그 리스트의 절반은 죽었거나, 유료거나, 몇 주씩 기다려야 하고, 폼마다 같은 정보를 또 요구합니다.',
-  'p.c1t': '리스트의 절반은 쓰레기',
-  'p.c1b': '오래된 모음집에는 등록비를 받거나, 아무도 승인하지 않거나, 작년에 망한 사이트가 가득합니다. 137곳을 전부 열어보고 실제로 제출 가능한 101곳만 남겼으며, 그중 74곳은 계정까지 만들어 뒀습니다.',
-  'p.c2t': '하루가 통째로 날아갑니다',
-  'p.c2b': '가입, 이메일 인증, 카테고리 선택, 10단어 제한, 배지 조건. 제대로 된 등록 한 바퀴는 10~15시간의 복붙 노가다입니다.',
+  'p.title': '디렉터리 등록은 효과가 있습니다. 폼 백 개를 채우는 게 문제죠.',
+  'p.sub': '런치 가이드는 하나같이 “곳곳에 올려라”라고 합니다. 그런데 리스트를 열어보면 절반은 죽었거나, 유료거나, 몇 달 뒤로 예약이 차 있고, 폼마다 같은 소개를 또 다른 글자 수로 요구합니다.',
+  'p.c1t': '리스트 자체가 일입니다',
+  'p.c1b': '공개 모음집에는 진짜 디렉터리와 죽은 링크·유료 업셀이 섞여 있습니다. 저희는 무료 공개 제출 경로만 남기고, 하나씩 직접 열어 확인한 뒤 목록에 넣습니다.',
+  'p.c2t': '일주일이 통째로 날아갑니다',
+  'p.c2b': '가입, 이메일 확인, 카테고리 선택, 10단어 제한, 배지 조건. 제대로 한 바퀴 돌리면 10~15시간의 복붙입니다. 한 번으로 끝나지도 않고요.',
   'p.c3t': '뭐가 됐는지 알 수 없습니다',
-  'p.c3b': '대부분의 서비스는 “제출 완료” 엑셀만 보냅니다. 필요한 건 실제 게시된 페이지입니다. 직접 열어보고, 공유하고, 링크를 셀 수 있어야 하니까요.',
+  'p.c3b': '대부분의 서비스는 “제출 완료” 엑셀만 보냅니다. 필요한 건 게시된 페이지입니다. 열어보고, 공유하고, 셀 수 있는 링크요.',
   'h.kicker': '진행 방식',
-  'h.title': '세 단계, 일주일. 작성할 폼은 없습니다.',
-  'h.sub': '제품 정보를 한 번만 보내주세요. 계정·폼·후속 확인은 저희가 처리하고 증빙을 드립니다.',
+  'h.title': '세 단계, 24시간. 작성할 폼은 없습니다.',
+  'h.sub': '제품 정보를 한 번만 보내주세요. 문구 작성, 제출, 후속 확인은 저희가 하고 증빙을 드립니다.',
   'h.s1t': '제품 정보 전달',
-  'h.s1b': '제품명, URL, 한 줄 소개, 짧은 설명. 패키지만 고르시면 됩니다. 나머지는 디렉터리별 제한에 맞춰 저희가 씁니다.',
+  'h.s1b': '제품명, URL, 한 줄 소개, 짧은 설명. 패키지만 고르시면 됩니다. 디렉터리마다 제한에 맞춰 문구를 새로 씁니다.',
   'h.s2t': '저희가 등록',
-  'h.s2b': '패키지의 모든 디렉터리에 하나씩 등록합니다. 무료 경로만, 저희 제출 계정으로. 대신 유료 노출을 사는 일은 없습니다.',
+  'h.s2b': '디렉터리별 양식에 맞춰 하나씩, 무료 경로로만. 대신 유료 노출이나 “추천” 자리를 사는 일은 없습니다.',
   'h.s3t': '리포트 수령',
-  'h.s3b': '게시된 목록, 클릭 가능한 URL, 카테고리 분포, 아직 심사 중인 항목이 담긴 깔끔한 HTML 리포트를 받습니다.',
+  'h.s3b': '게시된 목록, 클릭 가능한 링크, 카테고리 분포, 아직 심사 중인 항목이 담긴 HTML 리포트. 보관하고, 공유하고, 출력하세요.',
   'i.kicker': '받는 것',
   'i.title': '약속이 아니라 리포트.',
-  'i.sub': '실제 페이지가 열리고 링크가 확인되어야 완료로 칩니다. 그 전까지는 “심사 중”입니다.',
-  'i.l1': '<b>라이브 URL 전부</b> — 클릭 가능하고 날짜가 찍힌 리포트 하나.',
-  'i.l2': '<b>무료 등록만</b> — 유료 디렉터리비, “Featured” 업셀 없음.',
-  'i.l3': '<b>현실적인 상태 표기</b> — 몇 달짜리 대기열은 결제 전에 미리 알려드립니다.',
-  'i.l4': '<b>디렉터리별 문구</b> — 10단어 소개, 태그라인, 카테고리를 각각 맞춰 씁니다.',
-  'i.l5': '<b>계정은 고객 것</b> — 회사 이메일이 꼭 필요한 곳은 어디인지, 왜인지 먼저 알려드립니다.',
-  'i.quote': '“죽은 링크 없음, 유료 함정 없음”이 제품의 전부입니다. 2026년 12월 7일, 101곳을 직접 열어 제출까지 확인했고 그중 74곳은 계정을 미리 세팅했습니다.',
+  'i.sub': '페이지가 실제로 열리고 링크가 손에 들어와야 완료로 칩니다. 그 전까지는 심사 중입니다.',
+  'i.l1': '<b>라이브 링크 전부</b> — 클릭 가능하고 날짜가 찍힌 리포트 하나.',
+  'i.l2': '<b>무료 등록만</b> — 디렉터리 등록비나 “추천” 업셀 없음.',
+  'i.l3': '<b>정직한 상태 표기</b> — 오래 걸리는 심사·대기열은 라이브로 팔지 않고 심사 중으로 표시합니다.',
+  'i.l4': '<b>디렉터리별 문구</b> — 짧은 소개, 태그라인, 카테고리를 각각 맞춰 씁니다.',
+  'i.l5': '<b>브랜드는 고객 것</b> — 고객 계정 로그인이 필요한 곳은 시작 전에 어디인지 알려드립니다.',
+  'i.quote': '디렉터리 목록 자체는 공개하지 않습니다. 규모와 카테고리 구성은 결제 전에 보여드리고, 이름과 라이브 링크는 리포트로 받으십니다.',
   'pr.kicker': '가격',
   'pr.title': '한 번 결제. 구독 없음.',
-  'pr.sub': '세 가지 패키지, 같은 약속: 검증된 무료 디렉터리에 직접 등록하고, 라이브 링크 리포트를 드립니다.',
+  'pr.sub': '세 패키지 모두 같은 약속입니다. 검증한 무료 디렉터리에 직접 등록하고, 라이브 링크 리포트를 드립니다.',
   'pr.one': '1회',
   'pr.c1': '30곳',
   'pr.c2': '60곳',
-  'pr.c3': '모든 디렉터리 101곳',
+  'pr.c3': '101곳 전체',
   'pr.o1': 'Starter — 30곳 · $79',
   'pr.o2': 'Growth — 60곳 · $129',
   'pr.o3': 'Everything — 101곳 · $189',
-  'pr.d1': '모든 런치에 필요한 30곳: Hacker News, Indie Hackers, Peerlist, DEV, GitHub, Disquiet — 계정은 이미 세팅되어 있고 승인은 1주 안쪽입니다.',
-  'pr.d2': 'Starter 전체에 실제 트래픽이 나오는 AI·스타트업 디렉터리를 더합니다: FutureTools, Fazier, Dang.ai, TinyLaunch 등.',
-  'pr.d3': '제출 가능한 101곳 전체. 다른 패키지에서 빼둔 장기 대기열 14곳(Uneed, PeerPush, Aura++, 600.tools, AlternativeTo)과, 고객 승인 없이는 넣지 않는 배지·백링크 조건 17곳까지 포함하며 대기 기간과 조건을 결제 전에 전부 표기합니다.',
+  'pr.d1': '첫 런치에 꼭 필요한 30곳. 런치보드, 프로덕트 커뮤니티, 개발자 플랫폼 — 첫 사용자가 실제로 모이는 자리들입니다.',
+  'pr.d2': 'Starter 전체에 AI·SaaS·스타트업 디렉터리를 더합니다. 새 툴을 직접 리뷰하고, 런치 주간이 지나도 계속 유입이 남는 채널입니다.',
+  'pr.d3': '목록의 101곳 전체. 심사가 긴 보드와 배지·백링크를 요구하는 몇 곳까지 포함하되, 후자는 고객 승인 없이는 넣지 않습니다. 빼놓는 곳은 없습니다.',
   'pr.cta1': 'Starter 신청',
   'pr.cta2': 'Growth 신청',
   'pr.cta3': 'Everything 신청',
   'pr.f1': '무료 등록 30곳',
-  'pr.f2': '라이브 URL 리포트 (HTML)',
+  'pr.f2': '라이브 링크 리포트 (HTML)',
   'pr.f3': '디렉터리별 맞춤 문구',
-  'pr.f4': '영업일 5일 내 완료',
+  'pr.f4': '24시간 내 완료',
   'pr.f5': '무료 등록 60곳',
-  'pr.f6': '라이브 URL 리포트 (HTML)',
+  'pr.f6': '라이브 링크 리포트 (HTML)',
   'pr.f7': '디렉터리별 맞춤 문구',
-  'pr.f8': '건당 $2.15 — Starter보다 저렴',
+  'pr.f8': '건당 $2.15 — Starter보다 19% 저렴',
   'pr.f9': '무료 등록 101곳',
-  'pr.f10': '라이브 URL 리포트 (HTML)',
-  'pr.f11': '느린 대기열·배지 조건 표기',
-  'pr.f12': '제출 가능한 전부, 남기지 않음',
+  'pr.f10': '라이브 링크 리포트 (HTML)',
+  'pr.f11': '배지·백링크 보드 포함 — 원하실 때만',
+  'pr.f12': '목록 전체, 남기지 않음',
   'pr.pop': '가장 인기',
   'pr.n1': '유료 디렉터리 없음.',
   'pr.n2': '모든 패키지의 모든 등록은 무료 경로입니다.',
   'pr.n3': '가격은 USD. 적합성 확인 후 결제합니다.',
-  'c.title': '유명 서비스의 절반 가격.',
-  'c.sub': '비슷한 서비스는 50~100곳에 $297~$299를 받습니다. 저희는 직접 검증한 리스트로 같은 일을 하고, 라이브 URL까지 보여드립니다.',
-  'o.kicker': '주문 시작',
+  'c.title': '에이전시 절반 가격.',
+  'c.sub': '대행 서비스는 보통 50~100곳에 $300 안팎을 받습니다. 저희는 직접 확인한 목록으로 같은 일을 하고, 라이브 링크까지 보여드립니다.',
+  'c.h1': '선택지',
+  'c.h2': '가격',
+  'c.h3': '등록 수',
+  'c.rA1': '풀서비스 대행사',
+  'c.rA3': '50~100곳',
+  'c.rB1': '직접 하기',
+  'c.rB2': '0원 + 10~15시간',
+  'c.rB3': '직접 추린 곳',
+  'c.fine': '비교 서비스들이 2026년 12월에 공개한 가격입니다. 패키지 구성은 다르므로 가격과 등록 수만 비교했습니다.',
+  'o.kicker': '신청',
   'o.title': '제품만 보내주세요. 나머지는 저희가.',
-  'o.sub': '한 번만 작성하시면 주문서가 되고, 모든 디렉터리에 맞춰 쓰는 원본 문구가 됩니다.',
+  'o.sub': '한 번만 작성해서 보내시면 바로 접수됩니다. 이 내용이 모든 디렉터리에 맞춰 쓰는 원본 문구가 됩니다.',
   'o.name': '제품명',
   'o.url': '웹사이트 URL',
-  'o.tag': '한 줄 소개 <span>(최대 100자)</span>',
-  'o.tagHint': '(최대 100자)',
+  'o.tag': '한 줄 소개 (최대 100자)',
   'o.desc': '짧은 설명',
   'o.email': '이메일',
   'o.pkg': '패키지',
   'o.note': '알려주실 내용 <span>(선택)</span>',
-  'o.submit': '주문서 만들기',
+  'o.submit': '신청 보내기',
   'o.fine': '입력 정보는 제품 등록에만 사용합니다. 뉴스레터·판매 없음. 결제는 적합성 확인 후 이메일로 안내합니다.',
   'o.next': '다음 순서',
-  'o.n1': '주문 JSON을 받습니다. 복사하거나, 내려받거나, 메일 앱으로 바로 엽니다.',
-  'o.n2': '영업일 1일 안에 패키지별 정확한 디렉터리 목록과 결제 링크를 회신합니다.',
-  'o.n3': '결제 확인 당일 등록을 시작하고, 영업일 5일 안에 리포트를 보냅니다.',
+  'o.n1': '보내는 즉시 저희 메일함에 접수되고, 같은 내용이 고객 이메일로도 갑니다.',
+  'o.n2': '영업일 1일 안에 패키지별 카테고리 구성과 결제 링크를 회신합니다.',
+  'o.n3': '결제가 확인되는 즉시 등록을 시작하고, 24시간 안에 리포트를 보냅니다.',
   'o.b1': '이메일이 편하신가요?',
   'o.b2': '같은 내용을 보내주세요:',
-  'o.r1': '주문서 준비 완료',
-  'o.r2': '이 JSON을 dxstudio.biz@gmail.com으로 보내주세요. 복사하거나, 내려받거나, 메일 앱으로 열 수 있습니다.',  'o.r3': 'JSON 복사',
-  'o.r4': 'JSON 다운로드',
-  'o.r5': '메일 열기',
   'f.kicker': 'FAQ',
   'f.title': '창업자들이 묻는 것들',
   'f.sub': '그 외 문의: <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
-  'f.q1': '어떤 디렉터리가 포함되나요?',
-  'f.a1': '2026년 12월 7일 기준 실제로 제출 가능한 101곳입니다. 74곳은 제출 계정이 이미 세팅되어 있고 27곳은 계정 없는 공개 폼입니다. 구성: 런치보드(Peerlist, Uneed, Fazier, TinyLaunch), AI 디렉터리(FutureTools, Dang.ai, AIHuntList, MossAI), 개발자 플랫폼(DEV, GitHub, LibHunt), SaaS 리스팅(AlternativeTo, StackShare), 국내 커뮤니티(Disquiet, OKKY). 자동화를 막거나 회사 도메인 메일만 받는 곳(Product Hunt, G2, Capterra, Crunchbase)은 리스트에 없습니다. 결제 전에 패키지별 정확한 목록을 보내드립니다.',
-  'f.q2': '유료 디렉터리도 있나요?',
-  'f.a2': '없습니다. 전부 무료 등록 경로입니다. 그중 27곳은 고객 사이트에 배지·백링크를 넣는 조건으로 무료 등재하며, 이 조건은 미리 표기하고 임의로 넣지 않습니다. 유료 패스트트랙을 파는 곳도 많지만 저희는 사지 않습니다.',
-  'f.q3': '등록을 보장하나요?',
-  'f.a3': '누구도 보장할 수 없습니다. 승인 여부와 시점은 각 디렉터리가 정합니다. 저희가 보장하는 것은 제출과 증빙입니다. 게시된 건은 전부 URL로 리포트에 들어가고, 심사 중인 건은 심사 중으로 표시됩니다.',
-  'f.q4': '얼마나 걸리나요?',
-  'f.a4': '모든 제출은 영업일 5일 안에 나갑니다. 프로필·아티클·제품 페이지형(Peerlist, DEV, Hashnode, Disquiet)은 같은 날 라이브 URL이 생깁니다. 런치보드는 주간 보드·대기열로 배정되고, Aura++(200일+)·600.tools·Dirs.cc(180일+)처럼 긴 무료 큐는 Everything에만 넣고 대기 기간을 표기합니다.',
-  'f.q5': '제가 계정을 만들어야 하나요?',
-  'f.a5': '아니요. 74곳은 계정이 이미 세팅되어 있고 27곳은 공개 폼입니다. 회사 계정이나 회사 도메인 이메일이 꼭 필요한 곳은 시작 전에 어디인지, 무엇이 필요한지 정확히 알려드립니다.',
-  'f.q6': '제가 준비할 것은?',
-  'f.a6': '위 주문서면 충분합니다. 제품명, URL, 한 줄 소개, 짧은 설명, 이메일. 스크린샷이나 로고는 나중에 보내주셔도 됩니다.',
+  'f.q1': '얼마나 걸리나요?',
+  'f.a1': '모든 제출은 24시간 안에 나가고, 리포트는 등록이 올라가는 대로 따라갑니다. 프로필·아티클·제품 페이지형은 보통 같은 날 링크가 생깁니다. 런치보드와 심사 대기열은 더 걸립니다 — 몇 주, 때로는 몇 달 — 그런 건 라이브로 세지 않고 심사 중으로 표시합니다.',
+  'f.q2': '마지막에 무엇을 받나요?',
+  'f.a2': 'HTML 리포트 하나입니다. 라이브로 올라간 등록 전부, 날짜가 찍힌 클릭 링크, 카테고리 분포, 아직 심사 중인 항목까지. 계속 보관하고 팀에 공유하거나 출력하실 수 있습니다.',
+  'f.q3': '환불·수정 기준은요?',
+  'f.a3': '등록을 시작하기 전에는 언제든 전액 환불합니다. 시작한 뒤에는 아직 손대지 않은 채널을 환불합니다. 문구 수정은 제출 전까지 무료이고, 그 뒤에는 각 디렉터리의 수정 규칙에 따라 저희가 대신 요청드립니다.',
+  'f.q4': '등록을 보장하나요?',
+  'f.a4': '누구도 보장할 수 없습니다. 승인 여부와 시점은 각 디렉터리가 정합니다. 저희가 보장하는 건 제출과 증빙입니다. 라이브가 되면 리포트에 링크가 들어가고, 심사 중인 건은 심사 중으로 표시됩니다.',
+  'f.q5': '결제 전에 전체 목록을 볼 수 있나요?',
+  'f.a5': '패키지별 규모와 카테고리 구성은 결제 전에 보여드립니다 — 런치보드, AI·SaaS 디렉터리, 개발자·프로덕트 커뮤니티. 전체 목록과 라이브 링크는 리포트로 받으십니다. 목록은 공개하지 않습니다. 그게 이 서비스의 값어치이기도 하고요.',
+  'f.q6': '제가 계정을 만들어야 하나요?',
+  'f.a6': '아니요. 고객 계정 로그인이나 회사 도메인 이메일이 필요한 곳은 시작 전에 어디인지, 왜인지 정확히 알려드립니다. 계정은 고객 것으로 남습니다.',
+  'f.q7': '제가 준비할 것은?',
+  'f.a7': '위 신청서면 충분합니다. 제품명, URL, 한 줄 소개, 짧은 설명, 이메일. 스크린샷이나 로고는 나중에 보내주셔도 됩니다.',
   'ft.fine': '가격은 USD. 디렉터리 목록과 가격은 2026년 12월 기준이며, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.'
 };
 
@@ -679,10 +690,36 @@ const PH_KO = {
   'o.email': 'you@company.com', 'o.note': '런치 일정, 경쟁사, 지역, 이미 등록한 곳 등'
 };
 const TITLE = {
-  en: 'LaunchDesk — 101 pre-set, verified directories, submitted by hand',
-  ko: 'LaunchDesk — 미리 세팅·검증한 디렉터리 101곳에 스타트업을 등록해 드립니다'
+  en: 'LaunchDesk — 101 verified directories, submitted for you in 24 hours',
+  ko: 'LaunchDesk — 스타트업을 검증된 디렉터리 101곳에 24시간 안에'
 };
 let lang = 'en';
+let mailtoHref = 'mailto:dxstudio.biz@gmail.com';
+let lastResult = null;
+
+const RESULT = {
+  ok: {
+    en: ['Request received', 'We’ve got your details. A confirmation is on its way to your inbox, and a reply with your package details follows within one business day.'],
+    ko: ['접수됐습니다', '내용은 저희 쪽에 들어왔고, 확인 메일이 고객 이메일로 곧 도착합니다. 영업일 1일 안에 패키지 안내를 회신드립니다.']
+  },
+  bad: {
+    en: ['Send it by email', 'The form couldn’t reach us just now. Send it from your email app instead — everything is already filled in.'],
+    ko: ['메일로 보내주세요', '방금 폼 전송이 막혔습니다. 아래 버튼으로 메일 앱에서 보내주세요. 내용은 이미 채워져 있습니다.']
+  }
+};
+function renderResult(kind){
+  lastResult = kind;
+  const pair = RESULT[kind][lang] || RESULT[kind].en;
+  $('#resultTitle').textContent = pair[0];
+  $('#resultMsg').textContent = pair[1];
+  const mm = $('#mailOrder');
+  mm.href = mailtoHref;
+  mm.textContent = lang === 'ko' ? '메일 앱으로 보내기 (내용 채워져 있음)' : 'Send it from your email app (already filled in)';
+  $('#resultAlt').style.display = kind === 'bad' ? '' : 'none';
+  $('#result').classList.toggle('bad', kind === 'bad');
+  $('#result').classList.add('show');
+}
+
 function setLang(l){
   lang = l;
   document.documentElement.lang = l;
@@ -696,6 +733,7 @@ function setLang(l){
     }
   });
   $('#langBtn').textContent = l === 'en' ? '한국어' : 'English';
+  if (lastResult) renderResult(lastResult);
   try{ localStorage.setItem('launchdesk.lang', l); }catch(e){}
 }
 $('#langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'ko' : 'en'));
@@ -710,21 +748,24 @@ document.querySelectorAll('.pick').forEach((b) => {
   });
 });
 
-/* order form */
+/* order form — posts straight to the inbox, no JSON files */
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/dxstudio.biz@gmail.com';
 function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; }catch(e){ return false; } }
 const PKG_INFO = {
   starter: {label: 'Starter', count: 30, price: 79},
   growth: {label: 'Growth', count: 60, price: 129},
   full: {label: 'Everything', count: 101, price: 189}
 };
-let currentOrder = null;
 
-$('#orderForm').addEventListener('submit', (e) => {
+$('#orderForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('#formErr');
   const name = $('#f_name').value.trim();
   const url = $('#f_url').value.trim();
   const email = $('#f_email').value.trim();
+  const tagline = $('#f_tagline').value.trim();
+  const desc = $('#f_desc').value.trim();
+  const note = $('#f_note').value.trim();
   if (!name){ err.textContent = lang === 'ko' ? '제품명을 입력하세요.' : 'Please enter your product name.'; err.classList.add('show'); $('#f_name').focus(); return; }
   if (!validUrl(url)){ err.textContent = lang === 'ko' ? 'http(s)로 시작하는 웹사이트 주소를 입력하세요.' : 'Enter a valid website URL starting with http(s).'; err.classList.add('show'); $('#f_url').focus(); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = lang === 'ko' ? '이메일 주소를 확인하세요.' : 'Please check your email address.'; err.classList.add('show'); $('#f_email').focus(); return; }
@@ -732,58 +773,55 @@ $('#orderForm').addEventListener('submit', (e) => {
 
   const pkg = $('#f_pkg').value;
   const info = PKG_INFO[pkg];
-  const orderId = 'LD-' + new Date().toISOString().slice(2,10).replace(/-/g,'') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
-  currentOrder = {
-    type: 'directory-order',
-    version: 1,
-    orderId,
-    createdAt: new Date().toISOString(),
-    package: pkg,
-    packageLabel: info.label + ' · ' + info.count + ' directories · $' + info.price,
-    customer: {name: '', email, note: $('#f_note').value.trim()},
-    product: {name, url, tagline: $('#f_tagline').value.trim(), description: $('#f_desc').value.trim()},
-    source: 'landing'
-  };
-  const json = JSON.stringify(currentOrder, null, 2);
-  $('#payload').value = json;
-  $('#result').classList.add('show');
-
-  const subject = 'Directory submission order — ' + name + ' (' + info.label + ')';
-  const bodyLines = [
-    'Order: ' + orderId,
-    'Package: ' + info.label + ' (' + info.count + ' directories, $' + info.price + ')',
+  const subject = 'LaunchDesk order — ' + name + ' (' + info.label + ' · ' + info.count + ' directories · $' + info.price + ')';
+  const lines = [
     'Product: ' + name,
-    'URL: ' + url,
-    'Email: ' + email,
-    '',
-    'The order JSON follows below (or attach the downloaded .json file).'
+    'Website: ' + url,
+    'Package: ' + info.label + ' (' + info.count + ' directories, $' + info.price + ')',
+    'Customer email: ' + email,
+    'Pitch: ' + (tagline || '-'),
+    'Description: ' + (desc || '-'),
+    'Notes: ' + (note || '-'),
+    'Sent from: ' + location.href
   ];
-  let body = bodyLines.join('\n');
-  if ((body + json).length < 1800) body += '\n\n--- ORDER JSON ---\n' + json;
-  $('#mailOrder').href = 'mailto:dxstudio.biz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  mailtoHref = 'mailto:dxstudio.biz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  $('#mailOrder').href = mailtoHref;
+
+  const btn = $('#orderSubmit');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = lang === 'ko' ? '보내는 중…' : 'Sending…';
+  $('#result').classList.remove('show', 'bad');
 
   try{
-    const all = JSON.parse(localStorage.getItem('launchdesk.orders') || '[]');
-    all.unshift(currentOrder);
-    localStorage.setItem('launchdesk.orders', JSON.stringify(all.slice(0, 20)));
-  }catch(e){}
-
-  $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
-});
-
-$('#copyJson').addEventListener('click', async () => {
-  const text = $('#payload').value;
-  try{ await navigator.clipboard.writeText(text); $('#copyJson').textContent = lang === 'ko' ? '복사됨 ✓' : 'Copied ✓'; }
-  catch(e){ $('#payload').select(); document.execCommand('copy'); }
-  setTimeout(() => { $('#copyJson').textContent = lang === 'ko' ? 'JSON 복사' : 'Copy JSON'; }, 1800);
-});
-$('#downloadJson').addEventListener('click', () => {
-  const blob = new Blob([$('#payload').value], {type: 'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = (currentOrder ? currentOrder.orderId : 'order') + '.json';
-  document.body.append(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        Product: name,
+        Website: url,
+        Package: info.label + ' — ' + info.count + ' directories — $' + info.price,
+        'One-line pitch': tagline || '(not provided)',
+        Description: desc || '(not provided)',
+        'Customer email': email,
+        Notes: note || '-',
+        Source: location.href
+      })
+    });
+    let data = {};
+    try{ data = await res.json(); }catch(e){}
+    if (!res.ok || String(data.success) === 'false') throw new Error('form endpoint ' + res.status);
+    renderResult('ok');
+  }catch(fail){
+    renderResult('bad');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = label;
+    $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
 });
 </script>
 </body>
