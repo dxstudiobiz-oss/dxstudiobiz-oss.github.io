@@ -321,7 +321,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
     <div class="wrap">
       <div class="stat"><b>101</b><span data-t="s1">curated directories, opened and checked by hand</span></div>
       <div class="stat"><b>0</b><span data-t="s2">paid directories or upsells in any package</span></div>
-      <div class="stat"><b>24 hours</b><span data-t="s3">to finish every submission</span></div>
+      <div class="stat"><b data-t="s3v">24 hours</b><span data-t="s3">to finish every submission</span></div>
       <div class="stat"><b>100%</b><span data-t="s4">of live listings linked in your report</span></div>
     </div>
   </section>
@@ -471,13 +471,13 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
       <div class="order-grid">
         <form class="form" id="orderForm" novalidate>
           <div class="two">
-            <div class="field"><label for="f_name" data-t="o.name">Product name</label><input id="f_name" name="name" autocomplete="organization" placeholder="Acme Analytics"></div>
-            <div class="field"><label for="f_url" data-t="o.url">Website URL</label><input id="f_url" name="url" type="url" inputmode="url" placeholder="https://acme.com"></div>
+            <div class="field"><label for="f_name" data-t="o.name">Product name</label><input id="f_name" name="name" data-t="o.name" autocomplete="organization" placeholder="Acme Analytics"></div>
+            <div class="field"><label for="f_url" data-t="o.url">Website URL</label><input id="f_url" name="url" data-t="o.url" type="url" inputmode="url" placeholder="https://acme.com"></div>
           </div>
-          <div class="field"><label for="f_tagline" data-t="o.tag">One-line pitch (max 100 characters)</label><input id="f_tagline" name="tagline" maxlength="120" placeholder="Privacy-first analytics for indie SaaS"></div>
-          <div class="field"><label for="f_desc" data-t="o.desc">Short description</label><textarea id="f_desc" name="description" placeholder="What it does, who it’s for, and what makes it different. 2–4 sentences is plenty."></textarea></div>
+          <div class="field"><label for="f_tagline" data-t="o.tag">One-line pitch (max 100 characters)</label><input id="f_tagline" name="tagline" data-t="o.tag" maxlength="120" placeholder="Privacy-first analytics for indie SaaS"></div>
+          <div class="field"><label for="f_desc" data-t="o.desc">Short description</label><textarea id="f_desc" name="description" data-t="o.desc" placeholder="What it does, who it’s for, and what makes it different. 2–4 sentences is plenty."></textarea></div>
           <div class="two">
-            <div class="field"><label for="f_email" data-t="o.email">Your email</label><input id="f_email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com"></div>
+            <div class="field"><label for="f_email" data-t="o.email">Your email</label><input id="f_email" name="email" data-t="o.email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com"></div>
             <div class="field"><label for="f_pkg" data-t="o.pkg">Package</label>
               <select id="f_pkg" name="package">
                 <option value="starter" data-t="pr.o1">Starter — 30 directories · $79</option>
@@ -486,7 +486,7 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
               </select>
             </div>
           </div>
-          <div class="field"><label for="f_note" data-t="o.note">Anything we should know? <span>(optional)</span></label><input id="f_note" name="note" placeholder="Launch date, competitors, regions, existing listings…"></div>
+          <div class="field"><label for="f_note" data-t="o.note">Anything we should know? <span>(optional)</span></label><input id="f_note" name="note" data-t="o.note" placeholder="Launch date, competitors, regions, existing listings…"></div>
           <button class="btn" id="orderSubmit" type="submit" data-t="o.submit">Send my request</button>
           <p class="fine" data-t="o.fine">We use these details only to submit your product. No newsletter, no resale. Payment is arranged by email after we confirm your product fits.</p>
           <p class="err" id="formErr"></p>
@@ -568,6 +568,7 @@ const KO = {
   'hero.m3': '24시간 안에 제출 완료',
   's1': '직접 열어 확인한 디렉터리',
   's2': '유료 디렉터리·업셀',
+  's3v': '24시간',
   's3': '모든 제출 완료까지',
   's4': '라이브로 올라간 등록의 링크 제공률',
   'p.kicker': '문제',
@@ -648,6 +649,7 @@ const KO = {
   'o.tag': '한 줄 소개 (최대 100자)',
   'o.desc': '짧은 설명',
   'o.email': '이메일',
+  'o.phName': '예: Acme Analytics',
   'o.pkg': '패키지',
   'o.note': '알려주실 내용 <span>(선택)</span>',
   'o.submit': '신청 보내기',
