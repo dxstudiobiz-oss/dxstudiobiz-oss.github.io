@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchDesk — Get your startup listed on 60+ verified directories</title>
+<meta name="description" content="We hand-submit your startup to 60+ verified free startup directories and send you a report with every live URL. No paid directories, no dead links. Packages from $79.">
+<meta property="og:title" content="LaunchDesk — 60+ verified directory listings, done for you">
+<meta property="og:description" content="One week. 60+ hand-verified free directories. A report with every live URL.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#0b1220;--ink-2:#1e293b;--muted:#5b6b84;--line:#e3e8f1;--panel:#fff;--bg:#f7f9fc;
+  --brand:#2f5bdb;--brand-600:#2447b8;--brand-50:#eef3ff;
+  --lime:#c9f26a;--green:#0e9f6e;--green-50:#e6f8f0;
+  --navy:#0b1220;--navy-2:#131f38;
+  --max:1120px;--r:16px;
+  --shadow:0 1px 2px rgba(11,18,32,.06),0 18px 44px -28px rgba(11,18,32,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.1;word-break:keep-all}
+.lead,p{word-break:keep-all}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+.section{padding:86px 0}
+.section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.lead{color:var(--muted);font-size:17px;max-width:620px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.04em;text-decoration:none}
+.logo .mk{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#4a76f5,#1e3fa6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.logo em{font-style:normal;color:var(--brand)}
+.logo small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px;text-transform:uppercase}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:650;color:#334155}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--brand)}
+.nav .right{display:flex;align-items:center;gap:10px;margin-left:18px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:750;cursor:pointer}
+.lang:hover{border-color:#b9c6e6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;padding:12px 20px;font-weight:750;font-size:15px;text-decoration:none;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--brand-600);border-color:var(--brand-600);transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.light:hover{border-color:#b9c6e6;background:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:9px 15px;font-size:13.5px}
+.nav .btn{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1100px 460px at 78% -10%,#1c3a7d 0%,transparent 60%),radial-gradient(700px 380px at 8% 110%,#12305f 0%,transparent 55%),var(--navy);color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 20%,#000,transparent 72%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;padding-top:76px;padding-bottom:86px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#cfe0ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(201,242,106,.18)}
+.hero h1{font-size:clamp(34px,4.6vw,57px);margin:20px 0 18px;letter-spacing:-.045em;line-height:1.04}
+html[lang="ko"] .hero h1{line-height:1.16}
+.hero h1 em{font-style:normal;color:var(--lime);position:relative;white-space:nowrap}
+.hero p.sub{color:#b7c6e2;font-size:17.5px;max-width:520px;line-height:1.6}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 16px}
+.hero .btn.light{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.hero .btn.light:hover{background:rgba(255,255,255,.16)}
+.micro{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#93a6c6}
+.micro span{display:inline-flex;align-items:center;gap:6px}
+.micro svg{width:13px;height:13px;stroke:var(--lime)}
+
+/* mock report */
+.mock{background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.65);color:var(--ink);padding:20px 20px 18px;transform:rotate(-1.2deg);border:1px solid rgba(255,255,255,.5)}
+.mock-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mock-top .d{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.mock-tag{margin-left:auto;background:#f1f4fa;border-radius:5px;padding:2px 7px;font-size:9.5px;letter-spacing:.12em;color:#7a8aa5}
+.mock h3{font-size:24px;margin:12px 0 2px;letter-spacing:-.045em}
+.mock .msub{font-size:12px;color:var(--muted)}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 14px}
+.mock-kpis div{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.mock-kpis b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.04em}
+.mock-kpis span{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:750}
+.mock-list{border-top:1px solid var(--line)}
+.mock-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid #eef2f8;font-size:12px}
+.mock-row b{font-weight:750}
+.mock-row .u{color:#8a99b2;font-size:10.5px;margin-left:auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-row .ok{width:15px;height:15px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto}
+.mock-foot{margin-top:12px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.float{position:absolute;right:-6px;bottom:-18px;background:var(--lime);color:#16240a;border-radius:11px;padding:9px 14px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(1.5deg);line-height:1.15}
+.float small{display:block;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.72}
+.float b{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em}
+
+/* stats */
+.stats{border-bottom:1px solid var(--line);background:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px}
+.stat b{display:block;font-size:29px;letter-spacing:-.04em;line-height:1.15}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* problem */
+.problem{background:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:16.5px;margin-bottom:7px;letter-spacing:-.02em}
+.card p{color:var(--muted);font-size:14px}
+.card .n{width:26px;height:26px;border-radius:8px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:900;margin-bottom:12px}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:#fff}
+.step .num{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--brand)}
+.step h3{font-size:18px;margin:9px 0 8px}
+.step p{color:var(--muted);font-size:14px}
+.step:after{content:"";position:absolute;top:50%;right:-9px;width:16px;height:1px;background:var(--line)}
+.step:last-child:after{display:none}
+
+/* included */
+.included{background:var(--bg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:13px}
+.checks li{display:flex;gap:11px;font-size:15px;color:#26334a}
+.checks li svg{flex:0 0 auto;width:19px;height:19px;margin-top:2px;stroke:var(--green)}
+.checks b{font-weight:750}
+.quote{border-left:3px solid var(--brand);padding:2px 0 2px 14px;margin-top:26px;color:var(--muted);font-size:13.5px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.spec-top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.spec-body{padding:18px}
+.spec h4{margin:0 0 3px;font-size:17px;letter-spacing:-.03em}
+.spec .ps{font-size:11.5px;color:var(--muted);margin-bottom:16px}
+.spec-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.spec-kpis div{background:var(--bg);border-radius:9px;padding:9px 10px}
+.spec-kpis b{display:block;font-size:21px;letter-spacing:-.04em}
+.spec-kpis span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.spec-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #eef2f8;font-size:12.5px}
+.spec-row:last-child{border-bottom:0}
+.spec-row .ok{width:16px;height:16px;border-radius:50%;background:var(--green-50);color:var(--green);display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto}
+.spec-row .u{margin-left:auto;font-size:10.5px;color:#8a99b2;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* pricing */
+.pricing-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;align-items:stretch}
+.tier{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;display:flex;flex-direction:column;position:relative}
+.tier.pop{border:2px solid var(--ink);box-shadow:0 28px 60px -34px rgba(11,18,32,.55)}
+.tier .pop-tag{position:absolute;top:-12px;left:24px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.tier h3{font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.tier .price{display:flex;align-items:baseline;gap:4px;margin:10px 0 2px}
+.tier .price b{font-size:44px;letter-spacing:-.05em;line-height:1}
+.tier .price span{font-size:13px;color:var(--muted)}
+.tier .cnt{font-size:13.5px;color:#334155;font-weight:700;margin-bottom:10px}
+.tier .desc{font-size:13px;color:var(--muted);min-height:58px}
+.tier ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:13.5px;color:#26334a}
+.tier li{display:flex;gap:9px}
+.tier li:before{content:"";width:15px;height:15px;flex:0 0 auto;margin-top:4px;border-radius:50%;background:var(--green-50);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e9f6e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");background-size:10px;background-repeat:no-repeat;background-position:center}
+.tier .btn{margin-top:auto;width:100%}
+.tier.pop .btn{background:var(--ink);border-color:var(--ink)}
+.tier.pop .btn:hover{background:#1d2b45}
+.price-note{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.price-note b{color:#26334a}
+
+/* compare */
+.compare{background:var(--bg);padding:52px 0}
+.compare .inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.compare h2{font-size:26px;margin:0 0 8px}
+.compare p{color:var(--muted);font-size:14px}
+.ctable{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.ctable div{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:11px 15px;border-bottom:1px solid #eef2f8;gap:8px}
+.ctable div:last-child{border-bottom:0}
+.ctable .hd{background:#f7f9fd;font-size:10.5px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctable .us{background:#f3fbf6}
+.ctable b{font-weight:800}
+.ctable .fine{font-size:10.5px;color:var(--muted);padding-top:0}
+
+/* order */
+.order{background:linear-gradient(180deg,#fff,#f7f9fc)}
+.order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;margin-top:38px}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.02em;color:#3f4d63;margin-bottom:6px}
+.field label span{color:#94a3b8;font-weight:600}
+.field input,.field textarea,.field select{width:100%;border:1px solid #d6deec;border-radius:9px;padding:11px 12px;background:#fff;font-size:14.5px}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,91,219,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;margin-top:6px}
+.form .fine{font-size:11.5px;color:var(--muted);margin-top:12px;text-align:center}
+.err{color:#b42318;font-size:12.5px;margin-top:10px;display:none}
+.err.show{display:block}
+.aside{position:sticky;top:86px}
+.aside h3{font-size:18px;margin-bottom:14px}
+.next{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.next li{display:flex;gap:11px;font-size:13.5px;color:#334155}
+.next .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:900;margin-top:2px}
+.aside .box{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px;color:var(--muted)}
+.aside .box b{color:var(--ink)}
+.aside .box a{color:var(--brand)}
+
+/* result */
+.result{margin-top:18px;border:1px solid #b7e4cd;background:#f3fbf6;border-radius:14px;padding:18px;display:none}
+.result.show{display:block}
+.result h4{margin:0 0 6px;font-size:15px}
+.result p{font-size:12.5px;color:#3f5c4c}
+.result textarea{width:100%;min-height:130px;margin-top:10px;border:1px solid #cfe6da;border-radius:9px;padding:10px;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;resize:vertical}
+.result .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.result .btns button,.result .btns a{font-size:12.5px;padding:8px 12px;border-radius:8px;border:1px solid #cfe6da;background:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:750;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:var(--muted);font-weight:400;font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{background:var(--navy);color:#a9b8d6;padding:44px 0 36px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{color:#cfe0ff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .cols{display:flex;gap:34px;flex-wrap:wrap}
+footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-height:1.65}
+
+@media (max-width:900px){
+  .section{padding:58px 0}
+  .nav nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:52px;padding-bottom:64px}
+  .mock{transform:none;max-width:430px}
+  .float{right:8px;bottom:-14px}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:24px 18px}
+  .grid3,.how-grid,.pricing-grid{grid-template-columns:1fr}
+  .step:after{display:none}
+  .split,.compare .inner,.order-grid,.faq-grid{grid-template-columns:1fr;gap:32px}
+  .aside{position:static}
+  .tier .desc{min-height:0}
+  .two{grid-template-columns:1fr}
+  .nav .right .lang{padding:6px 9px}
+  .nav .wrap{gap:12px;height:60px}
+  .logo small{display:none}
+  .nav .btn{padding:8px 12px;font-size:13px}
+  .hero h1{font-size:clamp(31px,8.4vw,42px)}
+  .compare .inner{gap:26px}
+  .form{padding:20px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .hero h1 em{white-space:normal}
+  .price{flex-wrap:wrap}
+  .stats .wrap{padding-top:22px;padding-bottom:22px}
+  .stat b{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mk">LD</span><span>Launch<em>Desk</em></span><small>by DX Studio</small></a>
+    <nav>
+      <a href="#how" data-t="nav.how">How it works</a>
+      <a href="#pricing" data-t="nav.pricing">Pricing</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
+    </nav>
+    <div class="right">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">한국어</button>
+      <a class="btn" href="#order" data-t="nav.cta">Get listed</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="badge"><i></i><span data-t="hero.badge">95 directories verified by hand · December 2026</span></div>
+        <h1 data-t="hero.title">Get your startup listed on 60+ <em>verified</em> directories — in one week.</h1>
+        <p class="sub" data-t="hero.sub">We submit your product for you. Every directory on the list is a free path we opened and checked ourselves — no dead links, no paid-only traps. You get a report with each live URL.</p>
+        <div class="cta">
+          <a class="btn" href="#pricing" data-t="hero.cta1">See packages</a>
+          <a class="btn light" href="#how" data-t="hero.cta2">How it works</a>
+        </div>
+        <div class="micro">
+          <span data-t="hero.m1">Free listings only</span>
+          <span data-t="hero.m2">Live URLs in your report</span>
+          <span data-t="hero.m3">No accounts to create</span>
+        </div>
+      </div>
+      <div style="position:relative;padding-bottom:18px">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top"><span class="d"></span>LaunchDesk Report <span class="mock-tag">SAMPLE</span></div>
+          <h3>Acme Analytics</h3>
+          <div class="msub">Growth package · 60 directories · Dec 2026</div>
+          <div class="mock-kpis">
+            <div><b>60</b><span>In package</span></div>
+            <div><b>41</b><span>Live</span></div>
+            <div><b>68%</b><span>Coverage</span></div>
+          </div>
+          <div class="mock-list">
+            <div class="mock-row"><span class="ok">✓</span><b>Product Hunt</b><span class="u">producthunt.com/posts/acme</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>Hacker News</b><span class="u">news.ycombinator.com/item</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>DEV.to</b><span class="u">dev.to/acme</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>FutureTools</b><span class="u">futuretools.io/tools/acme</span></div>
+            <div class="mock-row"><span class="ok">✓</span><b>GeekNews</b><span class="u">news.hada.io/topic</span></div>
+          </div>
+          <div class="mock-foot"><span>report.html</span><span>Every live URL included</span></div>
+        </div>
+        <div class="float"><small>Paid placements</small><b>0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat"><b>95</b><span data-t="s1">verified directories in the database</span></div>
+      <div class="stat"><b>60</b><span data-t="s2">in the most popular package</span></div>
+      <div class="stat"><b>0</b><span data-t="s3">paid directories or upsells</span></div>
+      <div class="stat"><b>≤5 days</b><span data-t="s4">to finish every submission</span></div>
+    </div>
+  </section>
+
+  <section class="section problem">
+    <div class="wrap">
+      <div class="eyebrow" data-t="p.kicker">The problem</div>
+      <h2 data-t="p.title">Directory listings work. Doing them yourself doesn’t.</h2>
+      <p class="lead" data-t="p.sub">Every launch guide tells founders to hit 100 directories. What they don’t say is that half the lists are dead, paid, or require weeks of waiting — and each form asks for the same thing again.</p>
+      <div class="grid3">
+        <div class="card"><div class="n">1</div><h3 data-t="p.c1t">Half the list is noise</h3><p data-t="p.c1b">Old roundups are full of directories that charge for a listing, never approve anyone, or died last year. We opened all 95 and kept only free paths that still work.</p></div>
+        <div class="card"><div class="n">2</div><h3 data-t="p.c2t">It eats a full day</h3><p data-t="p.c2b">Sign-up, email verification, category pickers, 10-word limits, badge rules. A serious submission run is 10–15 hours of copy-paste — and it's never just once.</p></div>
+        <div class="card"><div class="n">3</div><h3 data-t="p.c3t">You can't tell what worked</h3><p data-t="p.c3b">Most services send a spreadsheet of “submitted” rows. You want the actual live page, so you can check it, share it, and count the links.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="eyebrow" data-t="h.kicker">How it works</div>
+      <h2 data-t="h.title">Three steps. One week. Zero forms for you.</h2>
+      <p class="lead" data-t="h.sub">You send the product details once. We handle the accounts, the forms and the follow-up, then hand you the proof.</p>
+      <div class="how-grid">
+        <div class="step"><div class="num">STEP 01</div><h3 data-t="h.s1t">Send your product</h3><p data-t="h.s1b">Name, URL, one-line pitch and a short description. Pick a package. That's the whole brief — we write the rest to fit each directory's limits.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3 data-t="h.s2t">We submit</h3><p data-t="h.s2b">Every directory in your package, one by one, from our own submission accounts. Free paths only. No paid placement is bought on your behalf, ever.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3 data-t="h.s3t">You get the report</h3><p data-t="h.s3b">A clean HTML report listing what went live, with clickable URLs, category breakdown and what's still in review. Yours to keep, forward or print.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section included">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow" data-t="i.kicker">What you get</div>
+        <h2 data-t="i.title">A report, not a promise.</h2>
+        <p class="lead" data-t="i.sub">We only count a listing as done when the page is actually live and we can link to it. Until then it sits in “in review”.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l1"><b>Every live URL</b> — clickable, dated, in one report.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l2"><b>Free submissions only</b> — no paid directory fees, no “featured” upsells.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l3"><b>Realistic statuses</b> — anything waiting on a months-long queue is flagged before you buy.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l4"><b>Copy written per directory</b> — 10-word intros, taglines and category picks, not one pasted block.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-t="i.l5"><b>Your accounts stay yours</b> — where a directory needs the founder's email, we tell you exactly which one and why.</span></li>
+        </ul>
+        <p class="quote" data-t="i.quote">“No dead links, no paid-only traps” is the whole product. The list is the work — 95 directories opened, dated and checked by hand on 7 December 2026.</p>
+      </div>
+      <div class="spec">
+        <div class="spec-top"><span>report.html</span><span>Preview</span></div>
+        <div class="spec-body">
+          <h4>Acme Analytics</h4>
+          <div class="ps">Growth package · 60 directories · prepared 12 Dec 2026</div>
+          <div class="spec-kpis">
+            <div><b>60</b><span>In package</span></div>
+            <div><b>41</b><span>Live</span></div>
+            <div><b>68%</b><span>Coverage</span></div>
+          </div>
+          <div class="spec-row"><span class="ok">✓</span><b>Product Hunt</b><span class="u">producthunt.com/posts/acme</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Indie Hackers</b><span class="u">indiehackers.com/product/acme</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Peerlist</b><span class="u">peerlist.io/acme</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>BuildVoyage</b><span class="u">buildvoyage.com/p/acme</span></div>
+          <div class="spec-row"><span class="ok">✓</span><b>Disquiet</b><span class="u">disquiet.io/product/acme</span></div>
+          <div class="spec-row" style="color:#94a3b8"><span class="ok" style="background:#fff4e5;color:#b45309">•</span><b>FutureTools</b><span class="u">in review · low approval rate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div>
+          <div class="eyebrow" data-t="pr.kicker">Pricing</div>
+          <h2 data-t="pr.title">Pay once. No subscription.</h2>
+          <p class="lead" data-t="pr.sub">Three packages, same promise: verified free directories, submitted by hand, with a report of every live link.</p>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="tier">
+          <h3>Starter</h3>
+          <div class="price"><b>$79</b><span data-t="pr.one">one-time</span></div>
+          <div class="cnt" data-t="pr.c1">30 directories</div>
+          <p class="desc" data-t="pr.d1">The 30 that matter for any launch: Product Hunt, Hacker News, Indie Hackers, DEV, GitHub and the fastest startup lists.</p>
+          <ul>
+            <li data-t="pr.f1">30 free submissions</li>
+            <li data-t="pr.f2">Live URL report (HTML)</li>
+            <li data-t="pr.f3">Copy tailored per directory</li>
+            <li data-t="pr.f4">Done within 5 business days</li>
+          </ul>
+          <button class="btn light pick" data-pkg="starter" data-t="pr.cta1" type="button">Order Starter</button>
+        </div>
+        <div class="tier pop">
+          <div class="pop-tag" data-t="pr.pop">Most popular</div>
+          <h3>Growth</h3>
+          <div class="price"><b>$129</b><span data-t="pr.one">one-time</span></div>
+          <div class="cnt" data-t="pr.c2">60 directories</div>
+          <p class="desc" data-t="pr.d2">Everything in Starter plus the AI and startup directories that actually drive traffic: FutureTools, Fazier, Dang.ai, TinyLaunch and more.</p>
+          <ul>
+            <li data-t="pr.f5">60 free submissions</li>
+            <li data-t="pr.f6">Live URL report (HTML)</li>
+            <li data-t="pr.f7">Copy tailored per directory</li>
+            <li data-t="pr.f8">$2.15 per directory — cheaper than Starter</li>
+          </ul>
+          <button class="btn pick" data-pkg="growth" data-t="pr.cta2" type="button">Order Growth</button>
+        </div>
+        <div class="tier">
+          <h3>Everything</h3>
+          <div class="price"><b>$189</b><span data-t="pr.one">one-time</span></div>
+          <div class="cnt" data-t="pr.c3">95 directories</div>
+          <p class="desc" data-t="pr.d3">All 95 verified directories, including slower review queues like G2, Crunchbase, AlternativeTo and Aura++. Queue lengths are disclosed upfront.</p>
+          <ul>
+            <li data-t="pr.f9">95 free submissions</li>
+            <li data-t="pr.f10">Live URL report (HTML)</li>
+            <li data-t="pr.f11">Slow-queue directories labelled</li>
+            <li data-t="pr.f12">Every verified directory — nothing held back</li>
+          </ul>
+          <button class="btn light pick" data-pkg="full" data-t="pr.cta3" type="button">Order Everything</button>
+        </div>
+      </div>
+      <div class="price-note">
+        <span><b data-t="pr.n1">No paid directories.</b> <span data-t="pr.n2">Every listing in every package is a free submission path.</span></span>
+        <span data-t="pr.n3">Prices in USD. We confirm fit before you pay.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="wrap inner">
+      <div>
+        <h2 data-t="c.title">Half the price of the big names.</h2>
+        <p data-t="c.sub">Comparison services charge $297–$299 for 50–100 listings. We do the same work from a list we verified ourselves, and we show you the live URLs.</p>
+      </div>
+      <div class="ctable">
+        <div class="hd"><span>Service</span><span>Price</span><span>Listings</span></div>
+        <div><span>Submit Juice</span><span>$297</span><span>50</span></div>
+        <div><span>ListingBott</span><span>$299</span><span>~100</span></div>
+        <div class="us"><b>LaunchDesk Growth</b><span><b>$129</b></span><span><b>60</b></span></div>
+        <div class="fine" style="grid-template-columns:1fr"><span>Prices as published by each service in December 2026. Package contents differ; we compare price and count only.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section order" id="order">
+    <div class="wrap">
+      <div class="eyebrow" data-t="o.kicker">Start an order</div>
+      <h2 data-t="o.title">Send your product. We’ll take it from there.</h2>
+      <p class="lead" data-t="o.sub">Fill this in once. It becomes the order we work from — and the copy we adapt for every directory.</p>
+      <div class="order-grid">
+        <form class="form" id="orderForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="f_name" data-t="o.name">Product name</label><input id="f_name" name="name" autocomplete="organization" placeholder="Acme Analytics"></div>
+            <div class="field"><label for="f_url" data-t="o.url">Website URL</label><input id="f_url" name="url" type="url" inputmode="url" placeholder="https://acme.com"></div>
+          </div>
+          <div class="field"><label for="f_tagline" data-t="o.tag">One-line pitch (max 100 characters)</label><input id="f_tagline" name="tagline" maxlength="120" placeholder="Privacy-first analytics for indie SaaS"></div>
+          <div class="field"><label for="f_desc" data-t="o.desc">Short description</label><textarea id="f_desc" name="description" placeholder="What it does, who it’s for, and what makes it different. 2–4 sentences is plenty."></textarea></div>
+          <div class="two">
+            <div class="field"><label for="f_email" data-t="o.email">Your email</label><input id="f_email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com"></div>
+            <div class="field"><label for="f_pkg" data-t="o.pkg">Package</label>
+              <select id="f_pkg" name="package">
+                <option value="starter" data-t="pr.o1">Starter — 30 directories · $79</option>
+                <option value="growth" selected data-t="pr.o2">Growth — 60 directories · $129</option>
+                <option value="full" data-t="pr.o3">Everything — 95 directories · $189</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="f_note" data-t="o.note">Anything we should know? <span>(optional)</span></label><input id="f_note" name="note" placeholder="Launch date, competitors, regions, existing listings…"></div>
+          <button class="btn" type="submit" data-t="o.submit">Create my order</button>
+          <p class="fine" data-t="o.fine">We use these details only to submit your product. No newsletter, no resale. Payment is arranged by email after we confirm your product fits.</p>
+          <p class="err" id="formErr"></p>
+        </form>
+        <aside class="aside">
+          <h3 data-t="o.next">What happens next</h3>
+          <ol class="next">
+            <li><span class="k">1</span><span data-t="o.n1">You get an order JSON to send us. Copy it, download it, or open it in your email app.</span></li>
+            <li><span class="k">2</span><span data-t="o.n2">We reply within one business day with the exact directory list for your package and a payment link.</span></li>
+            <li><span class="k">3</span><span data-t="o.n3">Submissions start the day payment clears. Your report follows within 5 business days.</span></li>
+          </ol>
+          <div class="box">
+            <b data-t="o.b1">Prefer email?</b><br>
+            <span data-t="o.b2">Send the same details to</span> <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.
+          </div>
+          <div class="result" id="result">
+            <h4 data-t="o.r1">Order ready</h4>
+            <p data-t="o.r2">Send this JSON to dxstudio.biz@gmail.com — copy it, download it, or open your email app with the details filled in.</p>
+            <textarea id="payload" readonly aria-label="Order JSON"></textarea>
+            <div class="btns">
+              <button type="button" id="copyJson" data-t="o.r3">Copy JSON</button>
+              <button type="button" id="downloadJson" data-t="o.r4">Download JSON</button>
+              <a id="mailOrder" href="#" data-t="o.r5">Open email</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="eyebrow" data-t="f.kicker">FAQ</div>
+        <h2 data-t="f.title">Questions founders ask</h2>
+        <p class="lead" data-t="f.sub">Anything else — email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.</p>
+      </div>
+      <div>
+        <details open><summary data-t="f.q1">Which directories are included?</summary><p data-t="f.a1">95 directories, all opened and checked on 7 December 2026: launch platforms (Product Hunt, Hacker News, Peerlist), AI directories (FutureTools, Dang.ai, AI tool lists), SaaS review sites (G2, Capterra, SaaSHub), developer communities (DEV, GitHub, LibHunt) and Korean communities (GeekNews, Disquiet, OKKY). You get the exact list for your package before you pay.</p></details>
+        <details><summary data-t="f.q2">Are any of them paid directories?</summary><p data-t="f.a2">No. Every one is a free submission path. Many offer optional paid fast-tracks — we don’t buy them. If a directory ever starts charging for a basic listing, it comes off the list.</p></details>
+        <details><summary data-t="f.q3">Do you guarantee listings?</summary><p data-t="f.a3">No one can. Each directory decides whether to approve and when. We guarantee the submission and the proof: every listing that goes live gets a URL in your report, and anything still pending is shown as pending.</p></details>
+        <details><summary data-t="f.q4">How long does it take?</summary><p data-t="f.a4">All submissions are done within 5 business days. Approvals range from same-day (Product Hunt, DEV, GitHub) to 2–4 weeks (AI directories). A handful of slow queues — 6 months or more — only appear in Everything, and they’re labelled in the list.</p></details>
+        <details><summary data-t="f.q5">Do I have to create accounts?</summary><p data-t="f.a5">No. We submit from our own accounts and email. A few directories only accept a company-domain email — we tell you exactly which ones and what we need from you before starting.</p></details>
+        <details><summary data-t="f.q6">What do you need from me?</summary><p data-t="f.a6">The form above: name, URL, one-line pitch, short description, email. If you have screenshots or a logo, send them later — not required to start.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>LaunchDesk</b> — a service by DX Studio<br>
+      <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+    </div>
+    <div class="cols">
+      <a href="#how" data-t="nav.how">How it works</a>
+      <a href="#pricing" data-t="nav.pricing">Pricing</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
+      <a href="#order" data-t="nav.cta">Get listed</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fine" data-t="ft.fine">Prices in USD. Directory list and pricing verified December 2026; availability and approval rules are set by each directory and can change. LaunchDesk is not affiliated with the directories listed. Listings are earned through each directory’s free submission process.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const KO = {
+  'nav.how': '진행 방식',
+  'nav.pricing': '가격',
+  'nav.faq': '자주 묻는 질문',
+  'nav.cta': '신청하기',
+  'hero.badge': '2026년 12월 직접 검증한 디렉터리 95곳',
+  'hero.title': '스타트업을 검증된 디렉터리 <em>60곳</em>에 — 일주일 안에 올려드립니다.',
+  'hero.sub': '등록은 저희가 대신 합니다. 리스트의 모든 디렉터리는 직접 접속해 확인한 무료 등록 경로입니다. 죽은 링크도, 유료 전용 함정도 없습니다. 실제 라이브 URL이 담긴 리포트를 받으세요.',
+  'hero.cta1': '패키지 보기',
+  'hero.cta2': '진행 방식',
+  'hero.m1': '무료 등록만',
+  'hero.m2': '리포트에 라이브 URL',
+  'hero.m3': '계정 만들 필요 없음',
+  's1': '직접 검증한 디렉터리',
+  's2': '가장 인기 있는 패키지 기준',
+  's3': '유료 디렉터리·업셀',
+  's4': '모든 등록 완료까지',
+  'p.kicker': '문제',
+  'p.title': '디렉터리 등록은 효과가 있습니다. 직접 하는 게 문제죠.',
+  'p.sub': '모든 런치 가이드가 “100곳에 올려라”라고 말합니다. 그런데 그 리스트의 절반은 죽었거나, 유료거나, 몇 주씩 기다려야 하고, 폼마다 같은 정보를 또 요구합니다.',
+  'p.c1t': '리스트의 절반은 쓰레기',
+  'p.c1b': '오래된 모음집에는 등록비를 받거나, 아무도 승인하지 않거나, 작년에 망한 사이트가 가득합니다. 95곳을 전부 열어보고 지금도 살아 있는 무료 경로만 남겼습니다.',
+  'p.c2t': '하루가 통째로 날아갑니다',
+  'p.c2b': '가입, 이메일 인증, 카테고리 선택, 10단어 제한, 배지 조건. 제대로 된 등록 한 바퀴는 10~15시간의 복붙 노가다입니다.',
+  'p.c3t': '뭐가 됐는지 알 수 없습니다',
+  'p.c3b': '대부분의 서비스는 “제출 완료” 엑셀만 보냅니다. 필요한 건 실제 게시된 페이지입니다. 직접 열어보고, 공유하고, 링크를 셀 수 있어야 하니까요.',
+  'h.kicker': '진행 방식',
+  'h.title': '세 단계, 일주일. 작성할 폼은 없습니다.',
+  'h.sub': '제품 정보를 한 번만 보내주세요. 계정·폼·후속 확인은 저희가 처리하고 증빙을 드립니다.',
+  'h.s1t': '제품 정보 전달',
+  'h.s1b': '제품명, URL, 한 줄 소개, 짧은 설명. 패키지만 고르시면 됩니다. 나머지는 디렉터리별 제한에 맞춰 저희가 씁니다.',
+  'h.s2t': '저희가 등록',
+  'h.s2b': '패키지의 모든 디렉터리에 하나씩 등록합니다. 무료 경로만, 저희 제출 계정으로. 대신 유료 노출을 사는 일은 없습니다.',
+  'h.s3t': '리포트 수령',
+  'h.s3b': '게시된 목록, 클릭 가능한 URL, 카테고리 분포, 아직 심사 중인 항목이 담긴 깔끔한 HTML 리포트를 받습니다.',
+  'i.kicker': '받는 것',
+  'i.title': '약속이 아니라 리포트.',
+  'i.sub': '실제 페이지가 열리고 링크가 확인되어야 완료로 칩니다. 그 전까지는 “심사 중”입니다.',
+  'i.l1': '<b>라이브 URL 전부</b> — 클릭 가능하고 날짜가 찍힌 리포트 하나.',
+  'i.l2': '<b>무료 등록만</b> — 유료 디렉터리비, “Featured” 업셀 없음.',
+  'i.l3': '<b>현실적인 상태 표기</b> — 몇 달짜리 대기열은 결제 전에 미리 알려드립니다.',
+  'i.l4': '<b>디렉터리별 문구</b> — 10단어 소개, 태그라인, 카테고리를 각각 맞춰 씁니다.',
+  'i.l5': '<b>계정은 고객 것</b> — 회사 이메일이 꼭 필요한 곳은 어디인지, 왜인지 먼저 알려드립니다.',
+  'i.quote': '“죽은 링크 없음, 유료 함정 없음”이 제품의 전부입니다. 2026년 12월 7일, 95곳을 직접 열어 날짜를 찍어 확인했습니다.',
+  'pr.kicker': '가격',
+  'pr.title': '한 번 결제. 구독 없음.',
+  'pr.sub': '세 가지 패키지, 같은 약속: 검증된 무료 디렉터리에 직접 등록하고, 라이브 링크 리포트를 드립니다.',
+  'pr.one': '1회',
+  'pr.c1': '30곳',
+  'pr.c2': '60곳',
+  'pr.c3': '모든 디렉터리 95곳',
+  'pr.o1': 'Starter — 30곳 · $79',
+  'pr.o2': 'Growth — 60곳 · $129',
+  'pr.o3': 'Everything — 95곳 · $189',
+  'pr.d1': '모든 런치에 필요한 30곳: Product Hunt, Hacker News, Indie Hackers, DEV, GitHub와 가장 빠른 스타트업 리스트.',
+  'pr.d2': 'Starter 전체에 실제 트래픽이 나오는 AI·스타트업 디렉터리를 더합니다: FutureTools, Fazier, Dang.ai, TinyLaunch 등.',
+  'pr.d3': '검증한 95곳 전체. G2, Crunchbase, AlternativeTo, Aura++처럼 심사가 느린 곳도 포함되며 대기 기간을 미리 표기합니다.',
+  'pr.cta1': 'Starter 신청',
+  'pr.cta2': 'Growth 신청',
+  'pr.cta3': 'Everything 신청',
+  'pr.f1': '무료 등록 30곳',
+  'pr.f2': '라이브 URL 리포트 (HTML)',
+  'pr.f3': '디렉터리별 맞춤 문구',
+  'pr.f4': '영업일 5일 내 완료',
+  'pr.f5': '무료 등록 60곳',
+  'pr.f6': '라이브 URL 리포트 (HTML)',
+  'pr.f7': '디렉터리별 맞춤 문구',
+  'pr.f8': '건당 $2.15 — Starter보다 저렴',
+  'pr.f9': '무료 등록 95곳',
+  'pr.f10': '라이브 URL 리포트 (HTML)',
+  'pr.f11': '느린 대기열 표기',
+  'pr.f12': '가진 것 전부, 남기지 않음',
+  'pr.pop': '가장 인기',
+  'pr.n1': '유료 디렉터리 없음.',
+  'pr.n2': '모든 패키지의 모든 등록은 무료 경로입니다.',
+  'pr.n3': '가격은 USD. 적합성 확인 후 결제합니다.',
+  'c.title': '유명 서비스의 절반 가격.',
+  'c.sub': '비슷한 서비스는 50~100곳에 $297~$299를 받습니다. 저희는 직접 검증한 리스트로 같은 일을 하고, 라이브 URL까지 보여드립니다.',
+  'o.kicker': '주문 시작',
+  'o.title': '제품만 보내주세요. 나머지는 저희가.',
+  'o.sub': '한 번만 작성하시면 주문서가 되고, 모든 디렉터리에 맞춰 쓰는 원본 문구가 됩니다.',
+  'o.name': '제품명',
+  'o.url': '웹사이트 URL',
+  'o.tag': '한 줄 소개 <span>(최대 100자)</span>',
+  'o.tagHint': '(최대 100자)',
+  'o.desc': '짧은 설명',
+  'o.email': '이메일',
+  'o.pkg': '패키지',
+  'o.note': '알려주실 내용 <span>(선택)</span>',
+  'o.submit': '주문서 만들기',
+  'o.fine': '입력 정보는 제품 등록에만 사용합니다. 뉴스레터·판매 없음. 결제는 적합성 확인 후 이메일로 안내합니다.',
+  'o.next': '다음 순서',
+  'o.n1': '주문 JSON을 받습니다. 복사하거나, 내려받거나, 메일 앱으로 바로 엽니다.',
+  'o.n2': '영업일 1일 안에 패키지별 정확한 디렉터리 목록과 결제 링크를 회신합니다.',
+  'o.n3': '결제 확인 당일 등록을 시작하고, 영업일 5일 안에 리포트를 보냅니다.',
+  'o.b1': '이메일이 편하신가요?',
+  'o.b2': '같은 내용을 보내주세요:',
+  'o.r1': '주문서 준비 완료',
+  'o.r2': '이 JSON을 dxstudio.biz@gmail.com으로 보내주세요. 복사하거나, 내려받거나, 메일 앱으로 열 수 있습니다.',  'o.r3': 'JSON 복사',
+  'o.r4': 'JSON 다운로드',
+  'o.r5': '메일 열기',
+  'f.kicker': 'FAQ',
+  'f.title': '창업자들이 묻는 것들',
+  'f.sub': '그 외 문의: <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
+  'f.q1': '어떤 디렉터리가 포함되나요?',
+  'f.a1': '2026년 12월 7일 직접 열어 확인한 95곳입니다. 런치 플랫폼(Product Hunt, Hacker News, Peerlist), AI 디렉터리(FutureTools, Dang.ai 등), SaaS 리뷰(G2, Capterra, SaaSHub), 개발자 커뮤니티(DEV, GitHub, LibHunt), 국내 커뮤니티(GeekNews, Disquiet, OKKY)가 포함됩니다. 결제 전에 패키지별 정확한 목록을 보내드립니다.',
+  'f.q2': '유료 디렉터리도 있나요?',
+  'f.a2': '없습니다. 전부 무료 등록 경로입니다. 많은 곳이 유료 패스트트랙을 팔지만 저희는 사지 않습니다. 기본 등록이 유료로 바뀌면 리스트에서 뺍니다.',
+  'f.q3': '등록을 보장하나요?',
+  'f.a3': '누구도 보장할 수 없습니다. 승인 여부와 시점은 각 디렉터리가 정합니다. 저희가 보장하는 것은 제출과 증빙입니다. 게시된 건은 전부 URL로 리포트에 들어가고, 심사 중인 건은 심사 중으로 표시됩니다.',
+  'f.q4': '얼마나 걸리나요?',
+  'f.a4': '모든 제출은 영업일 5일 안에 끝냅니다. 승인은 당일(Product Hunt, DEV, GitHub)부터 2~4주(AI 디렉터리)까지 다양합니다. 6개월 이상 걸리는 대기열은 Everything에만 있고, 목록에 표기합니다.',
+  'f.q5': '제가 계정을 만들어야 하나요?',
+  'f.a5': '아니요. 저희 계정과 이메일로 제출합니다. 회사 도메인 이메일만 받는 곳은 시작 전에 어디인지, 무엇이 필요한지 정확히 알려드립니다.',
+  'f.q6': '제가 준비할 것은?',
+  'f.a6': '위 주문서면 충분합니다. 제품명, URL, 한 줄 소개, 짧은 설명, 이메일. 스크린샷이나 로고는 나중에 보내주셔도 됩니다.',
+  'ft.fine': '가격은 USD. 디렉터리 목록과 가격은 2026년 12월 기준이며, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.'
+};
+
+/* snapshot English */
+const NODES = [...document.querySelectorAll('[data-t]')];
+NODES.forEach((el) => {
+  el.dataset.enHtml = el.innerHTML;
+  if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.dataset.enPh = el.placeholder || '';
+});
+const PH_KO = {
+  'o.name': '예: Acme Analytics', 'o.url': 'https://acme.com',
+  'o.tag': '인디 SaaS를 위한 프라이버시 우선 분석', 'o.desc': '무엇을 하는지, 누구를 위한지, 무엇이 다른지 2~4문장.',
+  'o.email': 'you@company.com', 'o.note': '런치 일정, 경쟁사, 지역, 이미 등록한 곳 등'
+};
+const TITLE = {
+  en: 'LaunchDesk — Get your startup listed on 60+ verified directories',
+  ko: 'LaunchDesk — 검증된 디렉터리 60곳에 스타트업을 등록해 드립니다'
+};
+let lang = 'en';
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = TITLE[l];
+  NODES.forEach((el) => {
+    const k = el.dataset.t;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'){
+      el.placeholder = l === 'en' ? (el.dataset.enPh || '') : (PH_KO[k] || el.dataset.enPh || '');
+    } else {
+      el.innerHTML = l === 'en' ? el.dataset.enHtml : (KO[k] || el.dataset.enHtml);
+    }
+  });
+  $('#langBtn').textContent = l === 'en' ? '한국어' : 'English';
+  try{ localStorage.setItem('launchdesk.lang', l); }catch(e){}
+}
+$('#langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'ko' : 'en'));
+try{ const saved = localStorage.getItem('launchdesk.lang'); if (saved === 'ko') setLang('ko'); }catch(e){}
+
+/* pricing pickers */
+document.querySelectorAll('.pick').forEach((b) => {
+  b.addEventListener('click', () => {
+    $('#f_pkg').value = b.dataset.pkg;
+    document.getElementById('order').scrollIntoView({behavior: 'smooth', block: 'start'});
+    setTimeout(() => $('#f_name').focus({preventScroll: true}), 450);
+  });
+});
+
+/* order form */
+function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; }catch(e){ return false; } }
+const PKG_INFO = {
+  starter: {label: 'Starter', count: 30, price: 79},
+  growth: {label: 'Growth', count: 60, price: 129},
+  full: {label: 'Everything', count: 95, price: 189}
+};
+let currentOrder = null;
+
+$('#orderForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const err = $('#formErr');
+  const name = $('#f_name').value.trim();
+  const url = $('#f_url').value.trim();
+  const email = $('#f_email').value.trim();
+  if (!name){ err.textContent = lang === 'ko' ? '제품명을 입력하세요.' : 'Please enter your product name.'; err.classList.add('show'); $('#f_name').focus(); return; }
+  if (!validUrl(url)){ err.textContent = lang === 'ko' ? 'http(s)로 시작하는 웹사이트 주소를 입력하세요.' : 'Enter a valid website URL starting with http(s).'; err.classList.add('show'); $('#f_url').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = lang === 'ko' ? '이메일 주소를 확인하세요.' : 'Please check your email address.'; err.classList.add('show'); $('#f_email').focus(); return; }
+  err.classList.remove('show');
+
+  const pkg = $('#f_pkg').value;
+  const info = PKG_INFO[pkg];
+  const orderId = 'LD-' + new Date().toISOString().slice(2,10).replace(/-/g,'') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  currentOrder = {
+    type: 'directory-order',
+    version: 1,
+    orderId,
+    createdAt: new Date().toISOString(),
+    package: pkg,
+    packageLabel: info.label + ' · ' + info.count + ' directories · $' + info.price,
+    customer: {name: '', email, note: $('#f_note').value.trim()},
+    product: {name, url, tagline: $('#f_tagline').value.trim(), description: $('#f_desc').value.trim()},
+    source: 'landing'
+  };
+  const json = JSON.stringify(currentOrder, null, 2);
+  $('#payload').value = json;
+  $('#result').classList.add('show');
+
+  const subject = 'Directory submission order — ' + name + ' (' + info.label + ')';
+  const bodyLines = [
+    'Order: ' + orderId,
+    'Package: ' + info.label + ' (' + info.count + ' directories, $' + info.price + ')',
+    'Product: ' + name,
+    'URL: ' + url,
+    'Email: ' + email,
+    '',
+    'The order JSON follows below (or attach the downloaded .json file).'
+  ];
+  let body = bodyLines.join('\n');
+  if ((body + json).length < 1800) body += '\n\n--- ORDER JSON ---\n' + json;
+  $('#mailOrder').href = 'mailto:dxstudio.biz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+  try{
+    const all = JSON.parse(localStorage.getItem('launchdesk.orders') || '[]');
+    all.unshift(currentOrder);
+    localStorage.setItem('launchdesk.orders', JSON.stringify(all.slice(0, 20)));
+  }catch(e){}
+
+  $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+
+$('#copyJson').addEventListener('click', async () => {
+  const text = $('#payload').value;
+  try{ await navigator.clipboard.writeText(text); $('#copyJson').textContent = lang === 'ko' ? '복사됨 ✓' : 'Copied ✓'; }
+  catch(e){ $('#payload').select(); document.execCommand('copy'); }
+  setTimeout(() => { $('#copyJson').textContent = lang === 'ko' ? 'JSON 복사' : 'Copy JSON'; }, 1800);
+});
+$('#downloadJson').addEventListener('click', () => {
+  const blob = new Blob([$('#payload').value], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (currentOrder ? currentOrder.orderId : 'order') + '.json';
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+});
+</script>
+</body>
+</html>
