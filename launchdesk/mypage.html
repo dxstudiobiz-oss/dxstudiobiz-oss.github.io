@@ -611,7 +611,7 @@ function setupAuthRealtime(email){
       .on('postgres_changes', {event: '*', schema: 'public', table: 'orders', filter: 'customer_email=eq.' + String(email).toLowerCase()},
         () => { broadcastSeen = true; refresh({silent: true}); })
       .subscribe((status) => {
-        if (status === 'SUBSCRIBED'){ liveMode = 'realtime'; setLiveText(); }
+        if (status === 'SUBSCRIBED'){ broadcastSeen = true; liveMode = 'realtime'; setLiveText(); }
       });
     realtimeChannels.push(ch);
   }catch(e){ console.warn('realtime auth', e); }
