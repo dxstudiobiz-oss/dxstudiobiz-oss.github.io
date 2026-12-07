@@ -275,7 +275,7 @@ const I18N = {
     'm.sub': 'Every order you sent us, with the status as we work: received → in progress → completed. Each live directory link appears here the moment it goes up.',
     'm.connecting': 'Connecting…',
     'm.live': 'Realtime on · last update {t}',
-    'm.poll': 'Auto-refresh every 10s · last update {t}',
+    'm.poll': 'Auto-refresh every {n}s · last update {t}',
     'm.offline': 'Offline · last update {t}',
     'a.title': 'Sign in',
     'a.hint': 'Use the email you ordered with. Or open the private link we gave you after ordering.',
@@ -291,7 +291,7 @@ const I18N = {
     'e.title': 'No order loaded yet',
     'e.sub': 'Sign in with the email you used, or paste the order link / token we sent you.',
     'e.cta': 'Send a product',
-    'p.note': 'This page also checks for updates every 10 seconds while it is open, so a status change shows up without a refresh.',
+    'p.note': 'This page keeps checking for updates while it is open — instantly when the live connection is up, otherwise every few seconds.',
     'f.copy': 'LaunchDesk — a service by DX Studio · ',
     'o.progress': 'Progress',
     'o.of': '{d} of {t} submitted',
@@ -323,7 +323,7 @@ const I18N = {
     'm.sub': '보내주신 주문 전부와 그 진행 상태입니다. 접수 대기 → 진행 중 → 완료. 라이브로 올라간 디렉터리 링크는 올라오는 즉시 여기에 뜹니다.',
     'm.connecting': '연결 중…',
     'm.live': '실시간 연결됨 · 마지막 갱신 {t}',
-    'm.poll': '10초마다 자동 갱신 · 마지막 갱신 {t}',
+    'm.poll': '{n}초마다 자동 갱신 · 마지막 갱신 {t}',
     'm.offline': '오프라인 · 마지막 갱신 {t}',
     'a.title': '로그인',
     'a.hint': '주문할 때 쓴 이메일로 로그인하세요. 주문 직후 받은 전용 링크로도 바로 볼 수 있습니다.',
@@ -339,7 +339,7 @@ const I18N = {
     'e.title': '아직 불러온 주문이 없습니다',
     'e.sub': '주문에 쓴 이메일로 로그인하거나, 받으신 주문 링크·토큰을 붙여넣으세요.',
     'e.cta': '제품 신청하기',
-    'p.note': '이 페이지는 열려 있는 동안 10초마다 상태를 다시 확인합니다. 새로고침 없이 바뀐 진행 상황이 표시됩니다.',
+    'p.note': '이 페이지는 열려 있는 동안 상태를 계속 다시 확인합니다. 실시간 연결이 되면 즉시, 아니면 몇 초 간격으로 갱신됩니다.',
     'f.copy': 'LaunchDesk — DX Studio의 서비스 · ',
     'o.progress': '진행률',
     'o.of': '{t}곳 중 {d}곳 제출',
@@ -460,11 +460,14 @@ let realtimeChannels = [];
 let pollTimer = null;
 let lastLoaded = null;
 let liveMode = 'idle';   // 'realtime' | 'poll' | 'offline'
+let broadcastSeen = false;
+let pollMs = 10000;
 
 function setLiveText(){
-  const key = liveMode === 'realtime' ? 'm.live' : (liveMode === 'poll' ? 'm.poll' : 'm.connecting');
-  $('#liveText').textContent = t(key, {t: lastLoaded ? fmtClock() : '—'});
-  $('#liveChip').classList.toggle('on', liveMode !== 'idle');
+  const hasData = orders.length > 0 || !!lastLoaded;
+  const key = (liveMode === 'realtime' && broadcastSeen) ? 'm.live' : (hasData ? 'm.poll' : 'm.connecting');
+  $('#liveText').textContent = t(key, {t: lastLoaded ? fmtClock() : '—', n: Math.round(pollMs / 1000)});
+  $('#liveChip').classList.toggle('on', hasData);
 }
 
 /* ---------------------------------------------------------------- rendering */
@@ -606,37 +609,43 @@ function setupAuthRealtime(email){
   try{
     const ch = sb.channel('my-orders-' + String(email).toLowerCase())
       .on('postgres_changes', {event: '*', schema: 'public', table: 'orders', filter: 'customer_email=eq.' + String(email).toLowerCase()},
-        () => { refresh({silent: true}); })
+        () => { broadcastSeen = true; refresh({silent: true}); })
       .subscribe((status) => {
         if (status === 'SUBSCRIBED'){ liveMode = 'realtime'; setLiveText(); }
-        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){ liveMode = 'poll'; setLiveText(); }
       });
     realtimeChannels.push(ch);
   }catch(e){ console.warn('realtime auth', e); }
-  startPolling(30000);
+  startPolling(20000);
 }
 
 function setupTokenRealtime(token){
   if (!sb) { liveMode = 'poll'; setLiveText(); startPolling(); return; }
   if (realtimeChannels.length) return;   // 이미 연결됨
   try{
-    // 서버 트리거가 order-<token> 공개 채널로 변경을 브로드캐스트한다(로그인 없이도 즉시 갱신)
+    // 서버 트리거가 order-<token> 채널로 변경을 브로드캐스트한다(로그인 없이도 즉시 갱신)
+    const onMsg = () => {
+      broadcastSeen = true; liveMode = 'realtime'; setLiveText();
+      loadByToken(token, {silent: true});
+    };
     const ch = sb.channel('order-' + token)
-      .on('broadcast', {event: '*'}, () => { loadByToken(token, {silent: true}); })
+      .on('broadcast', {event: '*'}, onMsg)
+      .on('broadcast', {event: 'UPDATE'}, onMsg)
+      .on('broadcast', {event: 'INSERT'}, onMsg)
       .subscribe((status) => {
-        if (status === 'SUBSCRIBED'){ liveMode = 'realtime'; setLiveText(); }
-        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){ liveMode = 'poll'; setLiveText(); }
+        if (status === 'SUBSCRIBED'){ setLiveText(); }
       });
     realtimeChannels.push(ch);
   }catch(e){ console.warn('realtime token', e); }
-  startPolling();
+  startPolling(5000);
 }
 
 function startPolling(ms = 10000){
+  pollMs = ms;
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(() => {
     if (document.visibilityState === 'visible') refresh({silent: true});
   }, ms);
+  setLiveText();
 }
 
 /* ---------------------------------------------------------------- auth */
@@ -758,8 +767,7 @@ async function boot(){
   else renderOrders();
 
   $('#pollNote').style.display = '';
-  if (!sb || (!session && !tokenOnly)) { liveMode = 'idle'; setLiveText(); }
-  startPolling();
+  if (!pollTimer) startPolling();
 
   // tab focus → immediate refresh
   document.addEventListener('visibilitychange', () => {
