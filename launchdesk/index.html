@@ -214,6 +214,12 @@ html[lang="ko"] .hero h1{line-height:1.16}
 .result .btns a{font-size:12.5px;padding:8px 12px;border-radius:8px;border:1px solid #cfe6da;background:#fff;font-weight:700;text-decoration:none}
 .result .btns a.btn{background:var(--brand);border-color:var(--brand);color:#fff;padding:10px 16px;font-size:13.5px;font-weight:800}
 .result .btns a.btn:hover{background:var(--brand-600)}
+.result .btns a.btn.light{background:#fff;color:var(--ink);border-color:#cfe6da;font-weight:750}
+.result .btns a.btn.light:hover{border-color:#a9d8c3;background:#fff}
+.paybox{margin-top:12px}
+.paybox .btn{display:flex;width:100%;gap:8px;background:#ffc439;border-color:#e8b32c;color:#0b1220;font-weight:850;font-size:14.5px;padding:12px 16px}
+.paybox .btn:hover{background:#f5b52c;border-color:#d9a521}
+.result .paynote{margin-top:8px;font-size:11.8px;line-height:1.5;color:#45604f}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
@@ -499,23 +505,27 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
             <span data-t="o.agree">I confirm this is a legal product. Illegal, adult, gambling, scam or spam services are not accepted — every order is checked before submission and refunded or declined if it does not qualify.</span>
           </label>
           <button class="btn" id="orderSubmit" type="submit" data-t="o.submit">Send my request</button>
-          <p class="fine" data-t="o.fine">We use these details only to submit your product. No newsletter, no resale. Every order is reviewed before submission, and payment is arranged by email after we confirm your product fits.</p>
+          <p class="fine" data-t="o.fine">We use these details only to submit your product. No newsletter, no resale. Your PayPal payment link for the package you chose appears the moment you send this — nothing is submitted before payment, and an order that fails the pre-check is refunded in full.</p>
           <p class="err" id="formErr"></p>
           <div class="result" id="result" role="status" aria-live="polite">
             <h4 id="resultTitle">Request received</h4>
             <p id="resultMsg">We’ve got your details. A confirmation is on its way to your inbox, and we’ll reply within one business day.</p>
+            <div class="paybox" id="resultPayBox" style="display:none">
+              <a id="resultPay" class="btn" href="https://paypal.me/dxstudiobiz/129" target="_blank" rel="noopener">Pay $129 with PayPal</a>
+              <p class="paynote" id="resultPayNote" data-t="r.paynote">The amount is already set for your package, in USD, and opens on PayPal in a new tab. Once it clears we run the pre-check — if your product doesn’t qualify, you’re refunded in full and nothing is submitted.</p>
+            </div>
             <p class="alt" id="resultAlt"><a id="mailOrder" href="mailto:dxstudio.biz@gmail.com">Prefer your email app? Send it from there instead.</a></p>
             <div class="btns" id="resultBtns" style="display:none">
-              <a id="resultMypage" class="btn" href="mypage.html" data-t="r.mypage">Track it on my page</a>
+              <a id="resultMypage" class="btn light" href="mypage.html" data-t="r.mypage">Track it on my page</a>
             </div>
           </div>
         </form>
         <aside class="aside">
           <h3 data-t="o.next">What happens next</h3>
           <ol class="next">
-            <li><span class="k">1</span><span data-t="o.n1">Your request lands in our system the moment you send it. We check it first — legal, legit products only — then reply within one business day.</span></li>
-            <li><span class="k">2</span><span data-t="o.n2">We reply within one business day with the category mix for your package and a payment link.</span></li>
-            <li><span class="k">3</span><span data-t="o.n3">Submissions start as soon as payment clears. Your report follows within 24 hours.</span></li>
+            <li><span class="k">1</span><span data-t="o.n1">You send the form. Your PayPal payment link for that package — amount already set — appears on the spot, and stays on your my page.</span></li>
+            <li><span class="k">2</span><span data-t="o.n2">Pay with PayPal. Then we run the pre-check — legal, legit products only. If it doesn’t qualify, the payment is refunded in full and nothing is submitted.</span></li>
+            <li><span class="k">3</span><span data-t="o.n3">Once payment clears and the check passes, submissions start within 24 hours. Your report follows as listings go live.</span></li>
           </ol>
           <div class="box">
             <b data-t="o.b1">Prefer email?</b><br>
@@ -534,14 +544,15 @@ footer .fine{font-size:11px;color:#7d8fb0;margin-top:18px;max-width:760px;line-h
         <p class="lead" data-t="f.sub">Anything else — email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.</p>
       </div>
       <div>
-        <details open><summary data-t="f.q1">How long does it take?</summary><p data-t="f.a1">All submissions go out within 24 hours, and the report follows as listings go live. Profile, article and product pages usually have a link the same day. Launch boards and review queues take longer — some weeks, some months — and anything still waiting is shown as in review, never counted as live.</p></details>
+        <details open><summary data-t="f.q1">How long does it take?</summary><p data-t="f.a1">Submissions start within 24 hours of your PayPal payment clearing and the pre-check passing, and go out in one run. The report follows as listings go live. Profile, article and product pages usually have a link the same day. Launch boards and review queues take longer — some weeks, some months — and anything still waiting is shown as in review, never counted as live.</p></details>
         <details><summary data-t="f.q2">What do I get at the end?</summary><p data-t="f.a2">One HTML report: every listing that went live, each with a dated clickable link, a category breakdown, and what’s still in review. You keep it — forward it to your team or print it.</p></details>
-        <details><summary data-t="f.q3">What’s your refund and edit policy?</summary><p data-t="f.a3">Full refund any time before we start submitting. Once submissions have begun, we refund the channels we haven’t touched. Copy changes are free before submission; after that, each directory’s own edit rules apply and we request the change for you.</p></details>
+        <details><summary data-t="f.q3">What’s your refund and edit policy?</summary><p data-t="f.a3">Nothing is submitted before you pay, and if the pre-check finds the product doesn’t qualify — illegal, adult, gambling, scam or spam — the PayPal payment is refunded in full and no submission is made. Once submissions have begun, we refund the channels we haven’t touched. Copy changes are free before submission; after that, each directory’s own edit rules apply and we request the change for you.</p></details>
         <details><summary data-t="f.q4">Do you guarantee listings?</summary><p data-t="f.a4">No one can. Each directory decides whether and when to approve. What we guarantee is the submission and the proof: live listings get a link in your report, pending ones are shown as pending.</p></details>
         <details><summary data-t="f.q5">Can I see the full list before I order?</summary><p data-t="f.a5">You see the count and the category mix for every package — launch boards, AI and SaaS directories, developer and product communities. The full list, with every live link, comes with your report. We don’t publish it; keeping it private is part of what you’re paying for.</p></details>
         <details><summary data-t="f.q6">Do I need to create accounts?</summary><p data-t="f.a6">No. Where a directory needs your own login or a company email, we tell you exactly which one and why before we start — and your accounts stay yours.</p></details>
         <details><summary data-t="f.q7">What do you need from me?</summary><p data-t="f.a7">The form above: product name, URL, one-line pitch, short description and email. A logo, screenshots, GitHub or X links help us write better copy but are optional.</p></details>
-        <details><summary data-t="f.q8">Do you accept illegal, adult, gambling or scam services?</summary><p data-t="f.a8">No. Every order is reviewed before we submit anything. If a product is illegal, adult, gambling, scam or spam, or breaks a directory’s rules, we do not submit it — the order is declined or refunded in full. Only orders that pass the review move to in progress.</p></details>
+        <details><summary data-t="f.q8">Do you accept illegal, adult, gambling or scam services?</summary><p data-t="f.a8">No. Every order is reviewed before we submit anything. If a product is illegal, adult, gambling, scam or spam, or breaks a directory’s rules, we do not submit it — the PayPal payment is refunded in full. Only orders that pass the review move to in progress.</p></details>
+        <details><summary data-t="f.q9">How do I pay?</summary><p data-t="f.a9">By PayPal, right after you send the form. The button appears on your confirmation and again on your my page, with the amount already set for your package ($79 Starter / $129 Growth / $189 Everything, USD). No card details go through this site. If the pre-check fails, that same payment is refunded in full.</p></details>
       </div>
     </div>
   </section>
@@ -675,22 +686,22 @@ const KO = {
   'o.assets': '로고·스크린샷·추가 링크 <span>(선택)</span>',
   'o.agree': '불법·성인·도박·사기·스팸 서비스는 등록할 수 없음을 확인합니다. 모든 주문은 등록 전 사전 검수하고, 부적합하면 등록 없이 전액 환불하거나 거절합니다.',
   'o.submit': '신청 보내기',
-  'o.fine': '입력 정보는 제품 등록에만 사용합니다. 뉴스레터·판매 없음. 모든 주문은 등록 전에 검수하고, 적합성 확인 후 이메일로 결제를 안내합니다.',
+  'o.fine': '입력 정보는 제품 등록에만 사용합니다. 뉴스레터·판매 없음. 보내는 즉시 선택한 패키지의 PayPal 결제 링크가 나오고, 결제 전에는 아무것도 제출하지 않습니다. 사전 검수에서 부적합하면 전액 환불합니다.',
   'o.next': '다음 순서',
-  'o.n1': '보내는 즉시 접수됩니다. 먼저 등록 가능한 제품인지 검수한 뒤, 영업일 1일 안에 패키지 안내를 회신합니다.',
-  'o.n2': '영업일 1일 안에 패키지별 카테고리 구성과 결제 링크를 회신합니다.',
-  'o.n3': '결제가 확인되는 즉시 등록을 시작하고, 24시간 안에 리포트를 보냅니다.',
+  'o.n1': '신청서를 보내면 패키지에 맞는 PayPal 결제 링크가 바로 뜹니다. 금액은 이미 지정되어 있고, 마이페이지에도 남아 있습니다.',
+  'o.n2': 'PayPal로 결제해 주세요. 이어서 사전 검수(불법·부적합 제외)를 진행하고, 등록이 불가하면 제출 없이 전액 환불합니다.',
+  'o.n3': '결제가 확인되고 검수를 통과하면 24시간 안에 등록을 시작합니다. 리포트는 등록이 올라가는 대로 따라갑니다.',
   'o.b1': '이메일이 편하신가요?',
   'o.b2': '같은 내용을 보내주세요:',
   'f.kicker': 'FAQ',
   'f.title': '창업자들이 묻는 것들',
   'f.sub': '그 외 문의: <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
   'f.q1': '얼마나 걸리나요?',
-  'f.a1': '모든 제출은 24시간 안에 나가고, 리포트는 등록이 올라가는 대로 따라갑니다. 프로필·아티클·제품 페이지형은 보통 같은 날 링크가 생깁니다. 런치보드와 심사 대기열은 더 걸립니다 — 몇 주, 때로는 몇 달 — 그런 건 라이브로 세지 않고 심사 중으로 표시합니다.',
+  'f.a1': 'PayPal 결제가 확인되고 사전 검수를 통과하면 24시간 안에 등록을 시작해 한 번에 제출합니다. 리포트는 등록이 올라가는 대로 따라갑니다. 프로필·아티클·제품 페이지형은 보통 같은 날 링크가 생깁니다. 런치보드와 심사 대기열은 더 걸립니다 — 몇 주, 때로는 몇 달 — 그런 건 라이브로 세지 않고 심사 중으로 표시합니다.',
   'f.q2': '마지막에 무엇을 받나요?',
   'f.a2': 'HTML 리포트 하나입니다. 라이브로 올라간 등록 전부, 날짜가 찍힌 클릭 링크, 카테고리 분포, 아직 심사 중인 항목까지. 계속 보관하고 팀에 공유하거나 출력하실 수 있습니다.',
   'f.q3': '환불·수정 기준은요?',
-  'f.a3': '등록을 시작하기 전에는 언제든 전액 환불합니다. 시작한 뒤에는 아직 손대지 않은 채널을 환불합니다. 문구 수정은 제출 전까지 무료이고, 그 뒤에는 각 디렉터리의 수정 규칙에 따라 저희가 대신 요청드립니다.',
+  'f.a3': '결제 전에는 아무것도 제출하지 않으므로, 사전 검수에서 등록 불가(불법·성인·도박·사기·스팸)로 판정되면 PayPal 결제를 전액 환불하고 제출하지 않습니다. 등록을 시작한 뒤에는 아직 손대지 않은 채널을 환불합니다. 문구 수정은 제출 전까지 무료이고, 그 뒤에는 각 디렉터리의 수정 규칙에 따라 저희가 대신 요청드립니다.',
   'f.q4': '등록을 보장하나요?',
   'f.a4': '누구도 보장할 수 없습니다. 승인 여부와 시점은 각 디렉터리가 정합니다. 저희가 보장하는 건 제출과 증빙입니다. 라이브가 되면 리포트에 링크가 들어가고, 심사 중인 건은 심사 중으로 표시됩니다.',
   'f.q5': '결제 전에 전체 목록을 볼 수 있나요?',
@@ -699,10 +710,13 @@ const KO = {
   'f.a6': '아니요. 고객 계정 로그인이나 회사 도메인 이메일이 필요한 곳은 시작 전에 어디인지, 왜인지 정확히 알려드립니다. 계정은 고객 것으로 남습니다.',
   'f.q7': '제가 준비할 것은?',
   'f.q8': '불법·성인·도박·사기 서비스도 등록해 주나요?',
-  'f.a8': '아니요. 접수된 모든 주문은 등록 전에 사전 검수합니다. 불법·성인·도박·사기·스팸에 해당하거나 디렉터리 자체 규칙에 어긋나면 등록하지 않고 거절하거나 전액 환불합니다. 검수를 통과한 주문만 진행 중으로 넘어갑니다.',
+  'f.a8': '아니요. 접수된 모든 주문은 등록 전에 사전 검수합니다. 불법·성인·도박·사기·스팸에 해당하거나 디렉터리 자체 규칙에 어긋나면 등록하지 않고 PayPal 결제를 전액 환불합니다. 검수를 통과한 주문만 진행 중으로 넘어갑니다.',
+  'f.q9': '결제는 어떻게 하나요?',
+  'f.a9': 'PayPal로, 신청서를 보낸 직후에 바로 하십니다. 결제 버튼은 확인 화면에 바로 뜨고 마이페이지에서도 다시 열 수 있으며, 금액은 패키지에 맞게($79 Starter / $129 Growth / $189 Everything, USD) 지정되어 있습니다. 이 사이트에는 카드 정보를 입력하지 않습니다. 사전 검수에서 부적합하면 같은 결제를 전액 환불합니다.',
   'f.a7': '위 신청서면 충분합니다. 제품명, URL, 한 줄 소개, 짧은 설명, 이메일. 로고·스크린샷·GitHub·X 링크는 있으면 더 좋은 문구가 나오지만 필수는 아닙니다.',
   'ft.fine': '가격은 USD. 디렉터리 목록과 가격은 2026년 12월 기준이며, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.',
   'r.mypage': '마이페이지에서 확인',
+  'r.paynote': '금액은 선택한 패키지로 USD 고정되어 있고, 새 탭에서 PayPal로 열립니다. 결제가 확인되면 사전 검수를 진행하고, 등록이 불가한 제품이면 제출 없이 전액 환불합니다.',
 };
 
 /* snapshot English */
@@ -727,8 +741,8 @@ let lastResult = null;
 
 const RESULT = {
   ok: {
-    en: ['Request received — you’re in', 'Track the next 24 hours on your my page, live: received → in progress → completed, with every live link as it goes up. Bookmark the link below — it is your private order token.'],
-    ko: ['접수 완료!', '마이페이지에서 24시간 진행 상황을 실시간으로 확인하세요. 접수 대기 → 진행 중 → 완료, 라이브 링크는 올라가는 대로 바로 뜹니다. 아래 링크가 내 주문 전용 주소이니 즐겨찾기해 두세요.']
+    en: ['Request received — one step left', 'Pay with PayPal below and we start the pre-check. Once it clears and the check passes, submissions begin within 24 hours; your my page tracks it live — received → in progress → completed — with every live link as it goes up. Bookmark that link: it is your private order token.'],
+    ko: ['접수 완료 — 결제만 남았습니다', '아래 PayPal 버튼으로 결제하시면 사전 검수가 시작됩니다. 결제가 확인되고 검수를 통과하면 24시간 안에 등록을 시작하고, 마이페이지에서 실시간으로 확인하실 수 있습니다. 접수 대기 → 진행 중 → 완료, 라이브 링크는 올라오는 대로 바로 뜹니다. 아래 링크가 내 주문 전용 주소이니 즐겨찾기해 두세요.']
   },
   mail: {
     en: ['Request received', 'We’ve got your details and a copy is on its way to your inbox. We reply within one business day with your package details.'],
@@ -751,6 +765,27 @@ function renderResult(kind){
   $('#resultBtns').style.display = kind === 'ok' ? '' : 'none';
   $('#result').classList.toggle('bad', kind === 'bad');
   $('#result').classList.add('show');
+  renderPay(kind);
+}
+
+/* Pay for the package that was just ordered: paypal.me amount is fixed per tier. */
+const PAYPAL_ME = 'https://paypal.me/dxstudiobiz';
+const PAYPAL_AMOUNT = {starter: 79, growth: 129, full: 189};
+let paidPkg = 'growth';
+
+function paypalUrl(pkg){ return PAYPAL_ME + '/' + (PAYPAL_AMOUNT[pkg] || PAYPAL_AMOUNT.growth); }
+
+function renderPay(kind){
+  const on = kind === 'ok';
+  $('#resultPayBox').style.display = on ? '' : 'none';
+  if (!on) return;
+  const info = PKG_INFO[paidPkg] || PKG_INFO.growth;
+  const link = paypalUrl(paidPkg);
+  const a = $('#resultPay');
+  a.href = link;
+  a.textContent = lang === 'ko'
+    ? 'PayPal로 $' + info.price + ' 결제 — ' + info.ko
+    : 'Pay $' + info.price + ' with PayPal — ' + info.label + ' · ' + info.count + ' directories';
 }
 
 function setLang(l){
@@ -821,9 +856,9 @@ function notifyInbox(subject, fields){
 
 function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:'; }catch(e){ return false; } }
 const PKG_INFO = {
-  starter: {label: 'Starter', count: 30, price: 79},
-  growth: {label: 'Growth', count: 60, price: 129},
-  full: {label: 'Everything', count: 101, price: 189}
+  starter: {label: 'Starter', ko: 'Starter · 30곳', count: 30, price: 79},
+  growth: {label: 'Growth', ko: 'Growth · 60곳', count: 60, price: 129},
+  full: {label: 'Everything', ko: 'Everything · 101곳', count: 101, price: 189}
 };
 
 $('#orderForm').addEventListener('submit', async (e) => {
@@ -851,6 +886,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
 
   const pkg = $('#f_pkg').value;
   const info = PKG_INFO[pkg];
+  paidPkg = pkg;
   const subject = 'LaunchDesk order — ' + name + ' (' + info.label + ' · ' + info.count + ' directories · $' + info.price + ')';
   const lines = [
     'Product: ' + name,
