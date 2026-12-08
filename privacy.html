@@ -22,8 +22,11 @@
   .top-in{width:min(1080px,calc(100% - 40px));margin:auto;height:64px;display:flex;align-items:center;gap:12px}
   .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0f1b;background:linear-gradient(150deg,#ffd98e,#e0a83f)}
   .top b{font-size:14px;letter-spacing:.02em}
-  .top .back{margin-left:auto;font-size:12.5px;color:var(--muted)}
-  .top .back:hover{color:var(--gold);text-decoration:none}
+  .top .chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .top-links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12.5px}
+  .top-links a{color:var(--muted)}
+  .top-links a:hover{color:var(--gold);text-decoration:none}
+  .top-links a.now{color:var(--gold)}
   .layout{width:min(1080px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:56px;padding:56px 0 80px;align-items:start}
   .toc{position:sticky;top:92px;font-size:12.5px}
   .toc h4{font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin:0 0 12px;font-weight:700}
@@ -60,13 +63,19 @@
   .en p,.en li{font-size:13px;color:var(--muted)}
   .en h3{font-size:14.5px;margin-top:18px}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12px;color:var(--dim)}
-  footer .in{width:min(1080px,calc(100% - 40px));margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .in{width:min(1080px,calc(100% - 40px));margin:auto}
+  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .fnav{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}
+  footer .biz{margin-top:14px;line-height:1.8;font-size:11.5px;color:#65738c}
+  footer .biz b{color:#8a98b0;font-weight:700}
   @media (max-width:880px){
     .layout{grid-template-columns:1fr;gap:0;padding-top:36px}
     .toc{position:static;margin-bottom:28px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
     .toc a{display:inline-block;margin-right:14px}
     .toc .sub{margin-top:8px}
     .app{padding:18px}
+    .top-links{gap:12px;font-size:12px}
+    .top-links a.opt{display:none}
   }
 </style>
 </head>
@@ -75,7 +84,13 @@
   <div class="top-in">
     <span class="mark">DX</span>
     <b>DX STUDIO</b>
-    <a class="back" href="index.html">← 포털로 돌아가기</a>
+    <span class="chip">PRIVACY</span>
+    <nav class="top-links" aria-label="관련 페이지">
+      <a href="/">스튜디오</a>
+      <a class="opt" href="/games/">게임 · 앱 라운지</a>
+      <a class="opt" href="/launchdesk/">LaunchDesk</a>
+      <a href="/terms.html">이용약관</a>
+    </nav>
   </div>
 </div>
 
@@ -89,6 +104,7 @@
     <a href="#kids">아동의 개인정보</a>
     <div class="sub">
       <h4>SERVICES</h4>
+      <a href="#launchdesk">LaunchDesk · 웹</a>
       <a href="#cattower">탑 쌓는 고양이</a>
       <a href="#ssumday">썸데이 SSUMDAY</a>
       <a href="#skypost">하늘우체국</a>
@@ -103,13 +119,20 @@
       <a href="#support">고객지원</a>
       <a href="#english">English</a>
     </div>
+    <div class="sub">
+      <h4>LINKS</h4>
+      <a href="/">스튜디오 메인</a>
+      <a href="/games/">게임 · 앱 라운지</a>
+      <a href="/launchdesk/">LaunchDesk</a>
+      <a href="/terms.html">이용약관</a>
+    </div>
   </aside>
 
   <article>
     <p class="eyebrow">PRIVACY POLICY</p>
     <h1>개인정보처리방침</h1>
     <p class="lead">DX STUDIO(이하 “스튜디오”)가 제공하는 모바일 앱·게임, 토스 미니앱, 웹 서비스에 공통으로 적용되는 개인정보처리방침입니다. 서비스별로 추가되는 내용은 아래 <a href="#services">서비스별 안내</a>에 따로 적었습니다.</p>
-    <span class="stamp">시행일 2026년 12월 7일 · 버전 1.0</span>
+    <span class="stamp">시행일 2026년 12월 8일 · 버전 1.1</span>
 
     <div class="summary">
       <h3>한눈에 보기</h3>
@@ -118,6 +141,7 @@
         <li>앱의 플레이 기록과 설정은 대부분 <strong>이용자 기기 안에만</strong> 저장됩니다.</li>
         <li>무료로 제공되는 앱은 <strong>광고 SDK</strong>를 통해 기기 정보·광고 식별자를 처리할 수 있습니다.</li>
         <li>결제는 Apple·Google·토스가 처리하며, 스튜디오는 카드 정보를 받지 않습니다.</li>
+        <li>LaunchDesk 주문 시에는 <strong>이메일과 제품 정보, 결제 확인 정보</strong>만 받고 카드 정보는 받지 않습니다.</li>
         <li>개인정보 관련 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내면 됩니다.</li>
       </ul>
     </div>
@@ -152,6 +176,9 @@
       <tr><th>Apple Inc.</th><td>App Store 배포·결제, TestFlight 테스트 운영</td></tr>
       <tr><th>비바리퍼블리카(토스)</th><td>토스 미니앱 실행 환경, 토스 계정·결제 처리</td></tr>
       <tr><th>GitHub, Inc.</th><td>웹 서비스 정적 호스팅(GitHub Pages)</td></tr>
+      <tr><th>Supabase, Inc.</th><td>LaunchDesk 주문 정보·마이페이지 계정 저장 및 조회</td></tr>
+      <tr><th>PayPal (PayPal Pte. Ltd. 등)</th><td>LaunchDesk 결제 처리. 결제수단 정보는 PayPal이 처리하며 스튜디오에 전달되지 않습니다.</td></tr>
+      <tr><th>FormSubmit</th><td>LaunchDesk 신청서 내용을 스튜디오 업무 메일로 전달</td></tr>
       <tr><th>외부 데이터 제공자</th><td>온누리의 지도·위성영상·기상 데이터 요청 처리(Esri, Open-Meteo, OpenStreetMap 기반 타일 제공자 등)</td></tr>
     </table>
     <p>법령에 따라 수사기관이 적법한 절차로 요청하는 경우를 제외하고, 이용자의 동의 없이 제3자에게 개인정보를 제공하지 않습니다.</p>
@@ -186,11 +213,29 @@
     <h3>1-10. 문의처</h3>
     <div class="contact-box">
       <b>DX STUDIO · 개인정보 보호 책임자 이관승</b>
-      <span>이메일 dxstudio.biz@gmail.com · 대한민국</span>
+      <span>이메일 dxstudio.biz@gmail.com · 대한민국<br>사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자)</span>
     </div>
 
     <h2 id="services">2. 서비스별 추가 안내</h2>
     <p>아래 내용은 공통 방침에 더해 각 서비스에만 적용되는 사항입니다. 공통 방침과 겹치는 경우 서비스별 안내가 우선합니다.</p>
+
+    <div class="app" id="launchdesk">
+      <h3>LaunchDesk (디렉터리 등록 대행 · 웹 서비스)</h3>
+      <p class="meta">웹 · dxstudio.dev/launchdesk · 계정 없이 주문 가능</p>
+      <p>LaunchDesk는 제품 정보를 받아 디렉터리 등록을 대행하고, 진행 상황과 라이브 링크 리포트를 전달하는 웹 서비스입니다. 주문 이행과 응대에 필요한 정보만 처리합니다.</p>
+      <table>
+        <tr><th>수집 항목</th><td>이메일 주소, 제품명, 제품 URL, 한 줄 소개·설명, (선택) 로고·스크린샷·추가 링크, 주문 패키지와 주문 번호, 결제 확인 정보(PayPal 결제 완료 여부·금액·거래 시각), 마이페이지 계정(이메일·비밀번호 또는 로그인 링크), 접속·오류 로그</td></tr>
+        <tr><th>수집 목적</th><td>주문 접수와 사전 검수, 디렉터리 등록 제출, 진행 상황·리포트 전달, 결제 확인과 환불 처리, 문의 응대</td></tr>
+        <tr><th>보유 기간</th><td>주문·리포트 기록은 서비스 제공과 분쟁 대응을 위해 <strong>등록 완료 후 1년</strong> 보관 뒤 파기합니다. 다만 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 계약·청약철회·대금결제 기록은 5년, 소비자 불만·분쟁처리 기록은 3년, 표시·광고 기록은 6개월 보관합니다.</td></tr>
+        <tr><th>삭제 요청</th><td><strong>dxstudio.biz@gmail.com</strong>으로 주문 이메일과 함께 요청하면 본인 확인 후 지체 없이 삭제합니다. 법정 보유 기간이 있는 기록은 해당 기간이 지난 뒤 삭제합니다.</td></tr>
+      </table>
+      <ul>
+        <li><strong>카드 정보는 받지 않습니다.</strong> 결제는 PayPal이 처리하며, 스튜디오에는 결제 완료 여부와 금액만 전달됩니다.</li>
+        <li>마이페이지는 주문에 쓴 이메일로 로그인하거나, 주문 후 받은 비공개 링크로 열 수 있습니다. <strong>링크를 가진 사람은 그 주문의 진행 상황을 볼 수 있으니</strong> 공개된 곳에 올리지 마세요.</li>
+        <li>신청서 내용은 폼 전송 서비스(FormSubmit)를 거쳐 스튜디오 업무 메일로 전달되며, 주문 정보는 Supabase에 저장됩니다.</li>
+        <li>LaunchDesk 페이지에는 광고 SDK나 행태 추적 스크립트를 넣지 않습니다.</li>
+      </ul>
+    </div>
 
     <div class="app" id="cattower">
       <h3>탑 쌓는 고양이 (Cat Tower)</h3>
@@ -291,7 +336,7 @@
 
     <h2 id="english">4. English Summary</h2>
     <div class="en">
-      <p><strong>DX STUDIO</strong> (“we”) develops mobile games and apps, Toss mini-apps and web services. This policy explains what we process and why.</p>
+      <p><strong>DX STUDIO</strong> (“we”) develops mobile games and apps, Toss mini-apps and web services. This policy explains what we process and why. It was updated on December 8, 2026 (version 1.1) to add the LaunchDesk web service.</p>
       <h3>What we process</h3>
       <ul>
         <li><strong>Game progress and settings</strong> — stored on your device; deleted when you delete the app.</li>
@@ -299,6 +344,7 @@
         <li><strong>Advertising data</strong> — advertising ID, IP-based approximate location, ad impressions, processed by our ad SDK (Google AdMob) to serve ads. You can reset or limit your ad ID in your device settings.</li>
         <li><strong>Support email</strong> — your address and message, used only to answer you.</li>
         <li><strong>Purchases</strong> — handled by Apple, Google or Toss. We never receive your card details.</li>
+        <li><strong>LaunchDesk orders</strong> — your email, product name, URL and description, package and payment confirmation (PayPal status, amount) and an optional my-page account. Used to review, submit and report on your listings, and to handle payment and support. Kept for 1 year after completion, or longer where Korean e-commerce law requires (5 years for contract and payment records, 3 years for complaint records, 6 months for advertising records). Card details are never received. Delete requests go to <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>.</li>
       </ul>
       <h3>Sharing</h3>
       <p>We do not sell personal data. We use Google (AdMob, Play), Apple (App Store, TestFlight), Toss (mini-app platform), GitHub (static web hosting) and map/weather data providers (e.g. Esri, Open-Meteo) as described above.</p>
@@ -311,17 +357,28 @@
         <li><strong>Sky Post</strong>: anonymous letter content is stored on our server to deliver and keep it; no real name required.</li>
         <li><strong>Second Life</strong>: single-player simulation; not real financial trading.</li>
         <li><strong>Toss mini-apps</strong>: run inside the Toss app; Toss handles your Toss account and payments.</li>
+        <li><strong>LaunchDesk</strong>: an order form and my page for directory submissions. We store the email, product details and payment confirmation; PayPal handles the payment and no card data reaches us. Order links let anyone holding them see that one order, so keep them private.</li>
         <li><strong>Onnuri</strong>: no accounts; map tile and weather requests expose your IP to those providers; shared links contain map coordinates.</li>
       </ul>
-      <p>Effective date: December 7, 2026. We will post changes on this page before they take effect.</p>
+      <p>Effective date: December 8, 2026 (version 1.1). We will post changes on this page before they take effect.</p>
     </div>
   </article>
 </div>
 
 <footer>
   <div class="in">
-    <span>© 2026 DX STUDIO. All rights reserved.</span>
-    <span><a href="index.html">포털</a> · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></span>
+    <div class="row">
+      <span>© 2026 DX STUDIO. All rights reserved.</span>
+      <span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></span>
+    </div>
+    <div class="fnav">
+      <a href="/">스튜디오 메인</a>
+      <a href="/games/">게임 · 앱 라운지</a>
+      <a href="/launchdesk/">LaunchDesk</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자)</p>
   </div>
 </footer>
 </body>

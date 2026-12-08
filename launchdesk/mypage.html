@@ -143,6 +143,11 @@ main{padding:34px 0 70px}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 footer{padding:26px 0 40px;color:#8a97ad;font-size:12.4px}
 footer a{color:inherit}
+footer .fnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px}
+footer .fnav a{color:#6b7a92}
+footer .fnav a:hover{color:var(--brand-600)}
+footer .biz{margin-top:10px;font-size:11.3px;color:#94a3b8;line-height:1.8;max-width:840px}
+footer .biz b{color:#5b6b84;font-weight:700}
 </style>
 </head>
 <body>
@@ -246,7 +251,18 @@ footer a{color:inherit}
 
 <footer>
   <div class="wrap">
-    <span data-t="f.copy">LaunchDesk — a service by DX Studio · </span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+    <div>
+      <span data-t="f.copy">LaunchDesk — a service by DX Studio · </span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+      <div class="fnav">
+        <a href="/" data-t="f.studio">DX Studio</a>
+        <a href="/games/" data-t="f.lounge">Game &amp; app lounge</a>
+        <a href="/privacy.html" data-t="f.privacy">Privacy policy</a>
+        <a href="/terms.html" data-t="f.terms">Terms of service</a>
+      </div>
+      <!--email_off-->
+      <p class="biz" data-t="f.biz">DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p>
+      <!--/email_off-->
+    </div>
   </div>
 </footer>
 
@@ -297,6 +313,9 @@ const I18N = {
     'e.cta': 'Send a product',
     'p.note': 'This page keeps checking for updates while it is open — instantly when the live connection is up, otherwise every few seconds.',
     'f.copy': 'LaunchDesk — a service by DX Studio · ',
+    'f.studio': 'DX Studio', 'f.lounge': 'Game & app lounge',
+    'f.privacy': 'Privacy policy', 'f.terms': 'Terms of service',
+    'f.biz': 'DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
     'o.progress': 'Progress',
     'o.of': '{d} of {t} submitted',
     'o.step1': 'Received', 'o.step2': 'In progress', 'o.step3': 'Completed',
@@ -347,6 +366,9 @@ const I18N = {
     'e.cta': '제품 신청하기',
     'p.note': '이 페이지는 열려 있는 동안 상태를 계속 다시 확인합니다. 실시간 연결이 되면 즉시, 아니면 몇 초 간격으로 갱신됩니다.',
     'f.copy': 'LaunchDesk — DX Studio의 서비스 · ',
+    'f.studio': 'DX Studio 메인', 'f.lounge': '게임 · 앱 라운지',
+    'f.privacy': '개인정보처리방침', 'f.terms': '이용약관',
+    'f.biz': '디엑스스튜디오 (DX STUDIO) · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
     'o.progress': '진행률',
     'o.of': '{t}곳 중 {d}곳 제출',
     'o.step1': '접수 대기', 'o.step2': '진행 중', 'o.step3': '완료',
