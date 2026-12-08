@@ -150,7 +150,7 @@
     <p class="eyebrow">PRIVACY POLICY</p>
     <h1>개인정보처리방침</h1>
     <p class="lead">DX STUDIO(이하 “스튜디오”)가 제공하는 모바일 앱·게임, 토스 미니앱, 웹 서비스에 공통으로 적용되는 개인정보처리방침입니다. 서비스별로 추가되는 내용은 아래 <a href="#services">서비스별 안내</a>에 따로 적었습니다.</p>
-    <span class="stamp">시행일 2026년 12월 8일 · 버전 1.3</span>
+    <span class="stamp">시행일 2026년 12월 8일 · 버전 1.4</span>
 
     <div class="summary">
       <h3>한눈에 보기</h3>
@@ -274,23 +274,75 @@
     <div class="app" id="cattower">
       <h3>탑 쌓는 고양이 (Cat Tower)</h3>
       <p class="meta">iOS · Android · 픽셀 아케이드 · 전체이용가</p>
+      <p>이 안내는 공통 방침에 더해 「탑 쌓는 고양이」(이하 “게임”)에만 적용됩니다. 회원가입 없이 게스트로 바로 플레이할 수 있습니다. 스튜디오는 실명, 전화번호, 정밀 위치(GPS), 연락처, 사진을 수집하지 않습니다.</p>
+
+      <h4>1. 처리하는 정보와 목적</h4>
+      <table>
+        <tr><th>구분</th><th>항목</th><th>목적</th></tr>
+        <tr><th>플레이어 식별 · 클라우드 저장</th><td>서버가 만든 플레이어 ID, 앱이 처음 실행될 때 만든 설치 ID, 클라우드 저장 데이터(보유 생선, 보유·선택한 고양이 품종, 보유·장착한 꾸미기, 최고 기록, 일일 도전 기록, 구매 지급 기록, 광고 제거 여부, 최고 기록 고스트)</td><td>플레이어 구분, 여러 기기·재설치 시 진행 복원, 계정 연결</td></tr>
+        <tr><th>온라인 랭킹</th><td>닉네임(2~12자, 한글·영문·숫자), 최고 높이·달성 시각, 주간·일일 기록, 기록 제출 내역(높이, 플레이 시간), 선택한 고양이 품종과 꾸미기</td><td>전체·주간·일일 랭킹 산정, 비정상 기록 검증</td></tr>
+        <tr><th>친구 · 친구 대결</th><td>친구 요청·수락·거절·삭제 기록, 친구 목록, 친구 대결 기록(대결별 높이·플레이 기록, 승·무·패 전적)</td><td>닉네임으로 친구 찾기, 친구 관계 관리, 친구 대결 제공</td></tr>
+        <tr><th>선택적 계정 연결</th><td>Google(Android), 카카오(Android), Apple(iOS) 로그인을 연결한 경우 해당 서비스가 주는 이용자 식별값과 연결한 플레이어 ID. 스튜디오는 비밀번호를 받지 않습니다.</td><td>다른 기기에서 같은 진행으로 이어하기</td></tr>
+        <tr><th>부정 이용 방지</th><td>IP 주소, 재전송 방지용 일회용 값, 요청 횟수</td><td>짧은 시간에 과도한 요청 차단, 기록 조작 방지</td></tr>
+        <tr><th>인앱 결제</th><td>상품 ID, 주문 번호, 구매 영수증(Apple 서명 거래 정보 또는 Google 구매 토큰)의 해시값, 구매 상태</td><td>구매 확인·지급·복원, 환불·분쟁 대응</td></tr>
+        <tr><th>광고</th><td>광고 식별자(iOS IDFA, Android 광고 ID), IP 주소로 추정한 대략적 위치, 기기·OS 정보, 광고 노출·클릭 기록, 광고 동의 선택</td><td>광고 게재, 빈도 제한, 부정 클릭 방지, 성과 측정</td></tr>
+        <tr><th>분석 · 오류 보고</th><td>앱 이용 이벤트(게임 시작·종료, 상점 조회, 구매 결과 등), 기기·OS 정보, 비정상 종료·오류 로그</td><td>게임 개선과 오류 수정</td></tr>
+      </table>
+      <p><strong>다른 이용자에게 보이는 정보:</strong> 랭킹과 친구 화면에서 닉네임, 높이·기록, 순위, 고양이 품종과 꾸미기, 친구 대결 전적이 표시됩니다. 채팅이나 사진 게시 기능은 없습니다.</p>
+      <p><strong>기기에만 저장되는 정보:</strong> 소리 설정, 튜토리얼 완료 여부 등은 기기에 저장되며, 앱을 삭제하면 함께 삭제됩니다.</p>
+
+      <h4>2. 광고와 동의</h4>
       <ul>
-        <li>로그인 없이 게스트로 플레이할 수 있으며, 스튜디오는 별도 계정을 만들지 않습니다.</li>
-        <li>게임 기록·보유 고양이·꾸미기·설정은 기기에 저장되고, 앱을 삭제하면 함께 삭제됩니다.</li>
-        <li>랭킹에 참여하면 <strong>닉네임, 최고 높이, 고양이와 꾸미기 정보</strong>가 다른 이용자에게 공개됩니다. 실명이나 연락처는 표시되지 않습니다.</li>
-        <li>광고 게재를 위해 광고 식별자와 기기 정보가 광고 SDK에 전달될 수 있습니다.</li>
-        <li>인앱 상점에서 일부 상품을 구매할 수 있으며, 결제는 스토어가 처리합니다.</li>
+        <li>게임은 Google AdMob을 통해 보상형·전면 광고를 보여 줍니다. 광고는 AdMob 미디에이션에 연결된 네트워크(Unity Ads, Meta Audience Network, ironSource)를 통해 게재될 수도 있습니다. 각 광고 사업자는 자사 개인정보처리방침에 따라 정보를 처리합니다.</li>
+        <li><strong>iOS:</strong> 광고를 불러오기 전에 App Tracking Transparency(ATT)로 추적 허용 여부를 묻습니다. 허용하지 않아도 게임은 그대로 이용할 수 있습니다. iOS 설정 → 개인정보 보호 및 보안 → 추적에서 바꿀 수 있습니다.</li>
+        <li><strong>Android:</strong> 광고 ID(AAID)가 쓰일 수 있습니다. Android 설정 → Google → 광고에서 광고 ID를 삭제하거나 맞춤 광고를 끌 수 있습니다.</li>
+        <li><strong>동의(UMP):</strong> 유럽 경제 지역 등 동의가 필요한 지역에서는 Google 사용자 메시지 플랫폼(UMP) 동의 창을 먼저 띄웁니다. 동의를 다시 바꿀 수 있는 이용자에게는 상점 화면에 “광고 개인정보 옵션”이 표시됩니다.</li>
+        <li>게임에 나오는 광고는 가족 모두가 볼 수 있는 수준(최대 광고 등급 PG)으로 제한합니다.</li>
+      </ul>
+
+      <h4>3. 처리 위탁과 국외 이전</h4>
+      <ul>
+        <li><strong>Google (Firebase Cloud Functions·Firestore, Analytics, Crashlytics, AdMob, Google Play):</strong> 게임 서버 운영, 분석, 오류 보고, 광고, Android 결제·로그인. 게임 서버와 데이터베이스는 서울 리전(asia-northeast3)을 사용합니다. 분석·오류 보고·광고 정보는 Google이 운영하는 지역(미국 등)에서 처리될 수 있습니다.</li>
+        <li><strong>Apple:</strong> App Store 인앱 결제, Sign in with Apple. Apple이 운영하는 지역에서 처리될 수 있습니다.</li>
+        <li><strong>카카오:</strong> 카카오 로그인을 연결한 경우에만 처리됩니다.</li>
+        <li><strong>광고 미디에이션 파트너(Unity Ads, Meta, ironSource):</strong> 해당 네트워크의 광고가 게재될 때 각 사의 방침에 따라 처리될 수 있습니다.</li>
+      </ul>
+
+      <h4>4. 보유 기간과 삭제</h4>
+      <ul>
+        <li>플레이어 정보, 클라우드 저장, 전체 랭킹, 친구 관계·대결 기록은 이용자가 삭제하거나 서비스를 종료할 때까지 보관합니다.</li>
+        <li>주간·일일 기록과 기록 제출 내역은 90일 뒤 자동으로 삭제됩니다. 부정 이용 방지용 IP·요청 기록은 짧게(최대 약 2시간) 보관합니다.</li>
+        <li>구매 확인 기록은 지급·복원·분쟁 대응에 필요한 기간 동안 보관합니다. 광고·분석·오류 보고 정보는 각 사업자의 보유 기간을 따릅니다.</li>
+        <li><strong>앱에서 삭제:</strong> 설정 → “내 랭킹 데이터 삭제”를 누르면 서버에 저장된 닉네임, 플레이어 ID, 랭킹 기록, 클라우드 저장, 친구 관계·대결 기록, 계정 연결, 구매 확인 기록이 바로 삭제됩니다. 기기에 있는 생선·고양이·꾸미기는 남습니다.</li>
+        <li><strong>앱을 지운 뒤 삭제 요청:</strong> <a href="#support">고객지원</a>의 이메일(dxstudio.biz@gmail.com)로 설정의 플레이어 코드(8자리)와 닉네임을 보내 주세요. 본인 기록인지 확인한 뒤 늦어도 30일 안에 삭제하고 알려 드립니다. 자세한 방법: <a href="https://cattower-dx.web.app/delete_data.html">데이터 삭제 안내</a></li>
+      </ul>
+
+      <h4>5. 다른 이용자 신고와 차단</h4>
+      <ul>
+        <li>닉네임은 스튜디오 서버에서 욕설·사칭 등 부적절한 단어를 거르는 필터를 거칩니다. 필터를 피한 부적절한 닉네임은 통지 없이 변경되거나 삭제될 수 있습니다.</li>
+        <li>부적절한 닉네임이나 부정 이용이 의심되는 이용자를 발견하면 <a href="#support">고객지원</a>의 이메일(dxstudio.biz@gmail.com)로 해당 닉네임, 화면 위치(랭킹·친구 등), 스크린샷을 보내 주세요. 확인 후 필요한 조치를 합니다.</li>
+        <li>친구를 더 이상 원하지 않으면 친구 목록에서 삭제할 수 있습니다.</li>
+        <li>앱 안의 랭킹·친구 화면에서 다른 이용자를 신고하거나 차단할 수 있습니다.</li>
+      </ul>
+
+      <h4>6. 아동의 개인정보</h4>
+      <ul>
+        <li>이 게임은 누구나 즐길 수 있는 일반 게임이며, 아동을 대상으로 하지 않습니다.</li>
+        <li>스튜디오는 대한민국 만 14세 미만, 미국 만 13세 미만 이용자의 개인정보를 알면서 수집하지 않습니다. 수집된 사실을 알게 되면 지체 없이 삭제합니다. 보호자는 <a href="#support">고객지원</a>으로 알려 주세요.</li>
+        <li>게임에는 광고와 선택형 인앱 결제가 있으니 어린 이용자는 보호자의 지도 아래 이용해 주세요.</li>
       </ul>
     </div>
 
     <div class="app" id="ssumday">
       <h3>썸데이 SSUMDAY</h3>
-      <p class="meta">iOS · Android · 연애 시뮬레이션 · 15세이용가</p>
+      <p class="meta">iOS · Android · 연애 시뮬레이션 · 스토어에 표시된 이용 등급을 따릅니다. 선정적 암시·음주 언급 포함, 등장인물 모두 성인</p>
       <ul>
         <li>진행 상황과 설정은 기기에 저장되며, 앱을 삭제하면 함께 삭제됩니다.</li>
-        <li>보상형·전면 광고가 포함되며, 광고 제공을 위해 광고 식별자·기기 정보가 광고 SDK에 전달될 수 있습니다.</li>
-        <li>‘광고 제거’ 등 선택형 인앱 결제가 있으며, 결제는 스토어가 처리합니다.</li>
-        <li>15세이용가 작품으로, 등장인물은 모두 성인입니다. 만 15세 미만 이용자에게는 권장하지 않습니다.</li>
+        <li>광고: Google AdMob과 미디에이션 네트워크(AppLovin, ironSource, Liftoff Monetize, Meta Audience Network, Mintegral, Pangle, Unity Ads)가 광고 식별자(Android 광고 ID·iOS IDFA)·앱 세트 ID·SDK 인스턴스 ID, IP로 추정한 대략적 위치, 앱 활동(실행·탭·광고 조회), 진단 정보를 자동 수집·공유할 수 있습니다. 정밀 위치(GPS)는 요청하지 않습니다. 목적: 광고 제공·성과 측정·부정 방지·분석.</li>
+        <li>iOS는 추적 전 ATT로 동의를 묻고, 동의 지역(EEA 등)은 UMP 동의 창이 뜨며 설정의 "광고 개인정보 옵션"에서 다시 고를 수 있습니다. 광고 ID는 기기 설정에서 재설정·삭제할 수 있습니다.</li>
+        <li>인앱 결제는 Unity IAP를 통해 Apple/Google이 처리하며 카드 정보는 받지 않습니다. 구매 플래그·거래 ID는 기기에만 저장합니다. Unity 엔진 진단이 켜져 있어 Unity가 성능·안정성 진단을 처리할 수 있습니다.</li>
+        <li>삭제 요청: 저장 데이터는 앱 삭제로 삭제, 그 밖의 열람·정정·삭제·처리정지는 <strong>dxstudio.biz@gmail.com</strong>. 광고 네트워크가 이미 처리한 식별자는 개발자가 모두 삭제하지 못할 수 있습니다. 해외(Google·Apple·Unity·미디에이션사)에서 처리될 수 있습니다.</li>
+        <li>스토어에 표시된 이용 등급을 따릅니다. 선정적 암시·음주 언급 포함, 등장인물 모두 성인</li>
       </ul>
     </div>
 
@@ -346,19 +398,78 @@
 
     <div class="app" id="damgeumjil">
       <h3>담금질 키우기 : 방치형 대장간 (Damgeumjil: Idle Forge)</h3>
-      <p class="meta">Android · iOS · 방치형 대장간 RPG · 개발·심사 중</p>
-      <p>회원가입이나 로그인이 없는 게임입니다. 게임 진행 데이터는 이용자 기기 안에만 저장되고, 스튜디오는 게임용 서버를 운영하지 않습니다.</p>
+      <p class="meta">Android · iOS · 앱 ID com.dxstudio.damgeumjil · 문서 작성일 2026년 11월 25일 · 최종 수정 2026년 12월 8일 · 시행일: 이 버전이 반영된 앱 배포일</p>
+      <ul>
+        <li>회원가입·로그인이 없습니다. 실명, 이메일, 전화번호, 위치(GPS), 주소록, 사진은 수집하지 않습니다. 채팅·게시판·랭킹도 없습니다.</li>
+        <li>게임 진행 데이터는 이용자 기기 안에만 저장되며 개발자 서버로 보내지 않습니다. 개발자는 게임용 서버를 운영하지 않습니다.</li>
+        <li>인앱결제는 Google Play 또는 Apple App Store가 처리하고, 구매 확인과 복원은 RevenueCat, Inc.가 익명 앱 사용자 ID로 처리합니다. 개발자는 카드 번호 등 결제 정보를 받지 않습니다.</li>
+        <li>보상형 광고(이용자가 「광고 보기」를 직접 누를 때만 재생)는 Google AdMob이 제공합니다. 광고를 위해 기기의 광고 식별자 등이 Google에 전달될 수 있으며, 게임은 맞춤형(개인화) 광고를 요청하지 않습니다.</li>
+        <li>개인정보를 판매하지 않습니다.</li>
+      </ul>
+      <p><strong>처리하는 정보</strong></p>
+      <ul>
+        <li><strong>기기 안에만 저장되는 게임 진행 정보</strong>: 스테이지 진행, 대장간 레벨, 무기와 강화 단계, 재련·각성 기록, 소리 설정, 튜토리얼 진행 여부, 구매한 상품의 적용 상태 등 게임을 이어 하기 위한 데이터는 기기 내부 WebView의 localStorage(키 이름: damgeumjil-v2)에 저장됩니다. 이 정보는 개발자 서버로 전송되지 않으며, 게임 설정의 「저장 초기화」, 앱 데이터 삭제 또는 앱 삭제로 지워집니다. 클라우드 저장·기기 간 동기화 기능은 없습니다.</li>
+        <li><strong>인앱결제</strong>: 유료 상품(광고 제거, 장인 월정액(30일, 자동 갱신 아님), 패키지, 불씨정수)은 Android에서는 Google Play 결제 시스템, iOS에서는 Apple App Store로 구매합니다. 결제 수단, 청구 주소 등 결제 정보는 Google 또는 Apple이 각자의 개인정보처리방침에 따라 처리하며, 개발자는 이를 받지 않습니다. 게임은 상품을 지급하기 위해 스토어가 알려 주는 상품 ID, 거래 ID, 구매 상태를 기기 안에서 확인하고, 중복 지급을 막기 위한 거래 기록을 기기 안에 저장합니다.</li>
+        <li>구매의 확인·복원(광고 제거, 견습 장인 패키지)과 영수증 검증을 위해 RevenueCat, Inc.가 결제 처리자로 동작합니다. RevenueCat은 개발자가 계정을 만들지 않는 익명 앱 사용자 ID, 상품 ID, 거래 식별자, 구매 시각, 스토어(Google Play 또는 App Store), 앱 버전 등 구매를 맞추는 데 필요한 정보를 처리합니다. 카드 번호나 청구 주소는 RevenueCat에도 전달되지 않습니다. 이 정보는 개발자의 게임 서버로 보내지지 않으며, 개발자는 게임 진행용 서버를 운영하지 않습니다. RevenueCat의 처리에 관해서는 <a href="https://www.revenuecat.com/privacy">RevenueCat 개인정보 처리방침</a>을 참고하세요.</li>
+        <li><strong>보상형 광고 (Google AdMob)</strong>: 게임은 이용자가 「광고 보기」 버튼을 눌러 보상(오프라인 보상 2배, 숯, 풀무질, 담금질 성공률)을 받기로 선택했을 때만 Google AdMob 보상형 광고를 재생합니다. 「광고 제거」를 구매하면 광고 없이 보상이 지급됩니다.
+          <ul>
+            <li>광고를 요청·표시하고, 부정 사용을 막고, 광고 성과를 측정하기 위해 Google은 기기의 광고 식별자(Android 광고 ID, 앱 세트 ID, iOS의 IDFV 등), IP 주소(대략적 위치 추정 포함), 기기·OS 정보, 앱 정보, 광고 상호작용 정보, 오류·성능 진단 정보를 처리할 수 있습니다. 이 처리는 Google의 정책(<a href="https://policies.google.com/technologies/partner-sites">파트너 사이트 및 앱에서의 Google 데이터 사용</a>)을 따릅니다.</li>
+            <li>게임은 비개인화(맞춤형이 아닌) 광고만 요청합니다.</li>
+            <li>iOS에서 앱 추적 투명성(ATT) 권한을 요청하지 않으며 IDFA를 수집하지 않습니다.</li>
+            <li>유럽경제지역(EEA)·영국·스위스 등 동의가 필요한 지역에서는 Google의 동의 관리 도구(UMP)로 동의 화면을 먼저 보여 주며, 게임 설정의 「광고 개인정보 설정」에서 선택을 바꿀 수 있습니다.</li>
+            <li>Android에서는 기기 설정 &gt; Google &gt; 광고 에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li><strong>문의 이메일</strong>: 이용자가 이메일로 문의하면 답변을 위해 이메일 주소와 문의 내용을 받습니다.</li>
+        <li><strong>수집하지 않는 정보</strong>: 계정(이메일·소셜 로그인), 실명, 생년월일, 전화번호, 주소, 정확한 위치, 주소록, 사진·미디어, 결제 수단 정보, IDFA는 수집하지 않습니다. 분석(Analytics)·오류 보고(Crashlytics) SDK를 넣지 않았습니다.</li>
+      </ul>
+      <p><strong>권한과 네트워크</strong></p>
       <table>
-        <tr><th>기기 내 저장</th><td>스테이지 진행, 대장간 레벨, 무기와 강화 단계, 재련·각성 기록, 소리 설정, 튜토리얼 진행 여부, 구매 상품 적용 상태와 중복 지급 방지를 위한 거래 기록 — 앱 내부 저장소에만 보관되며 스튜디오 서버로 전송되지 않습니다. 클라우드 저장·기기 간 동기화는 없습니다.</td></tr>
-        <tr><th>결제</th><td>인앱 결제(광고 제거 5,500원, 장인 월정액 4,400원·30일·자동 갱신 아님, 패키지, 불씨정수)는 <strong>Google Play 또는 Apple App Store</strong>가 처리합니다. 스튜디오는 카드 번호 등 결제 정보를 받지 않습니다.</td></tr>
-        <tr><th>광고</th><td>보상형 광고는 <strong>Google AdMob</strong>이 제공합니다. 이용자가 ‘광고 보기’를 눌렀을 때만 재생되고, 광고 식별자·IP 주소(대략적 위치 포함)·기기 정보·광고 상호작용 정보가 Google에 전달될 수 있습니다. 게임은 <strong>맞춤형(개인화) 광고를 요청하지 않으며</strong>, iOS에서는 앱 추적 투명성(ATT) 권한을 요청하지 않고 IDFA를 수집하지 않습니다.</td></tr>
-        <tr><th>보유·파기</th><td>기기에 저장된 기록은 ‘저장 초기화’, 앱 데이터 삭제, 앱 삭제로 바로 지워집니다. 스튜디오 서버에는 사본이 없습니다. 결제 기록과 광고 관련 정보는 Google·Apple이 각자의 방침에 따라 처리합니다.</td></tr>
+        <tr><th>권한(Android)</th><th>이유</th></tr>
+        <tr><td>INTERNET</td><td>기기 안 로컬 서버(127.0.0.1)로 게임 화면을 열고, 인앱결제(스토어)와 보상형 광고(Google AdMob) 통신에 사용합니다.</td></tr>
+        <tr><td>WAKE_LOCK</td><td>플레이 중 화면이 바로 꺼지지 않게 합니다.</td></tr>
+        <tr><td>BILLING</td><td>Google Play 결제 라이브러리가 인앱결제를 위해 자동으로 추가합니다.</td></tr>
+        <tr><td>AD_ID, ACCESS_NETWORK_STATE, ACCESS_ADSERVICES_AD_ID · ATTRIBUTION · TOPICS, FOREGROUND_SERVICE 등</td><td>Google Mobile Ads SDK가 광고 요청·표시·측정을 위해 자동으로 추가합니다. 게임은 비개인화 광고만 요청합니다.</td></tr>
       </table>
       <ul>
-        <li>실명, 이메일, 전화번호, GPS 위치, 주소록, 사진·미디어를 수집하지 않습니다. 채팅·게시판·랭킹 기능이 없습니다.</li>
-        <li>분석(Analytics)·오류 보고 SDK를 넣지 않았고, 위치·카메라·마이크·주소록·사진 권한을 사용하지 않습니다.</li>
-        <li>개인정보를 제3자에게 <strong>판매하지 않습니다</strong>. 광고·결제 처리 범위에서만 Google·Apple에 전달됩니다.</li>
-        <li>Google Play 비공개 테스트 기간에는 일반 설치가 제한되며, iOS 버전은 출시 준비 중입니다. 정식 배포 시점에 이 방침이 그대로 적용됩니다.</li>
+        <li>위치, 카메라, 마이크, 주소록, 사진 권한은 사용하지 않습니다.</li>
+      </ul>
+      <p><strong>보관 기간과 파기</strong></p>
+      <ul>
+        <li>기기 안 진행 데이터·거래 기록: 앱을 쓰는 동안 기기에 보관되며, 「저장 초기화」·앱 데이터 삭제·앱 삭제로 즉시 지워집니다. 개발자 서버에는 사본이 없습니다.</li>
+        <li>결제 기록: Google·Apple이 각자의 방침과 관계 법령에 따라 보관합니다.</li>
+        <li>광고 관련 정보: Google이 Google의 보관 정책에 따라 처리합니다.</li>
+        <li>문의 이메일: 답변에 필요한 기간만 보관하고 목적을 달성하면 삭제합니다.</li>
+      </ul>
+      <p><strong>처리 위탁과 제3자 제공</strong></p>
+      <table>
+        <tr><th>받는 곳</th><th>목적</th><th>항목</th></tr>
+        <tr><td>Google LLC (Google AdMob, User Messaging Platform)</td><td>보상형 광고 표시·측정, 부정 방지, 동의 관리</td><td>광고 식별자, IP 주소, 기기·앱 정보, 광고 상호작용, 진단 정보</td></tr>
+        <tr><td>Google LLC (Google Play) / Apple Inc. (App Store)</td><td>인앱결제 처리</td><td>결제 정보(각 스토어가 직접 수집)</td></tr>
+        <tr><td>RevenueCat, Inc.</td><td>인앱결제 확인·복원, 영수증 검증</td><td>익명 앱 사용자 ID, 상품 ID, 거래 식별자, 구매 시각, 스토어, 앱 버전</td></tr>
+      </table>
+      <ul>
+        <li>Google의 서비스 특성상 정보가 미국 등 해외에서 처리될 수 있으며, 전송은 HTTPS로 암호화됩니다. 그 밖의 제3자에게 개인정보를 판매하거나 마케팅 목적으로 제공하지 않습니다.</li>
+      </ul>
+      <p><strong>이용자의 권리</strong></p>
+      <ul>
+        <li>게임 진행 데이터는 기기에만 있으므로 이용자가 언제든 「저장 초기화」나 앱 삭제로 직접 지울 수 있습니다. 광고 동의는 동의가 필요한 지역에서 설정의 「광고 개인정보 설정」으로 바꿀 수 있습니다. 그 밖의 열람·정정·삭제·처리 정지 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+      </ul>
+      <p><strong>안전 조치</strong></p>
+      <ul>
+        <li>결제·광고 통신은 HTTPS로 암호화됩니다. 게임 화면은 기기 안 로컬 주소에서만 열리며, 일반 인터넷 주소로 암호화되지 않은 HTTP 통신을 허용하지 않습니다(로컬 루프백 127.0.0.1만 예외).</li>
+      </ul>
+      <p><strong>아동과 연령</strong></p>
+      <ul>
+        <li>이 게임은 아동을 대상으로 설계되지 않았습니다. 만 14세 미만 아동의 개인정보를 알면서 수집하지 않습니다.</li>
+      </ul>
+      <p><strong>문의</strong></p>
+      <ul>
+        <li>운영자: DX Studio · 이메일: <strong>dxstudio.biz@gmail.com</strong> (이메일로만 연락을 받습니다)</li>
+      </ul>
+      <p><strong>방침의 변경</strong></p>
+      <ul>
+        <li>방침을 바꾸면 이 공개 URL의 문서와 최종 수정일을 갱신합니다. 수집 항목이 늘어나는 변경(예: 온라인 랭킹 추가)은 앱 배포 전에 이 문서와 스토어의 개인정보 표시(Google Play 데이터 보안, App Store 개인정보 보호 라벨)를 함께 고칩니다.</li>
       </ul>
     </div>
 
@@ -388,7 +499,7 @@
 
     <h2 id="english">4. English Summary</h2>
     <div class="en">
-      <p><strong>DX STUDIO</strong> (“we”) develops mobile games and apps, Toss mini-apps and web services. This policy explains what we process and why. It was updated on December 8, 2026 (version 1.3) to add the LaunchDesk web service and the Damgeumjil game.</p>
+      <p><strong>DX STUDIO</strong> (“we”) develops mobile games and apps, Toss mini-apps and web services. This policy explains what we process and why. It was updated on December 8, 2026 (version 1.4) to add the LaunchDesk web service and the Damgeumjil game.</p>
       <h3>What we process</h3>
       <ul>
         <li><strong>Game progress and settings</strong> — stored on your device; deleted when you delete the app.</li>
@@ -403,17 +514,78 @@
       <h3>Your rights</h3>
       <p>You may request access, correction or deletion of your personal data at any time by emailing <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>. We do not knowingly collect personal data from children under 14.</p>
       <h3>Service notes</h3>
+        <div class="app" id="cattower-en">
+          <h3>Cat Tower (탑 쌓는 고양이)</h3>
+          <p class="meta">iOS · Android · Pixel arcade · Everyone</p>
+          <p>This notice supplements the common policy and applies only to Cat Tower ("the game"). You can play as a guest without signing up. We do not collect your real name, phone number, precise (GPS) location, contacts or photos. If the Korean and English versions differ, the Korean version prevails.</p>
+
+          <h4>1. Information we process and why</h4>
+          <table>
+            <tr><th>Category</th><th>Data</th><th>Purpose</th></tr>
+            <tr><th>Player identification and cloud save</th><td>Player ID created by our server, install ID created on first launch, cloud save data (fish balance, owned and selected cat breeds, owned and equipped cosmetics, best record, daily challenge record, purchase grant ledger, ad-removal status, best-run ghost)</td><td>Distinguishing players, restoring progress across devices and reinstalls, account linking</td></tr>
+            <tr><th>Online leaderboards</th><td>Nickname (2–12 characters: Korean, English letters, digits), best height and time, weekly and daily records, score submissions (height, play time), selected cat breed and cosmetics</td><td>All-time, weekly and daily rankings; rejecting abnormal scores</td></tr>
+            <tr><th>Friends and friend battles</th><td>Friend request, accept, decline and removal records, friend list, friend-battle records (height and run data per battle, win/draw/loss record)</td><td>Finding friends by nickname, managing friendships, providing friend battles</td></tr>
+            <tr><th>Optional account linking</th><td>If you link Google (Android), Kakao (Android) or Sign in with Apple (iOS): the user identifier provided by that service and the linked player ID. We never receive your password.</td><td>Continuing with the same progress on another device</td></tr>
+            <tr><th>Abuse prevention</th><td>IP address, one-time anti-replay value, request counters</td><td>Blocking excessive requests, preventing score tampering</td></tr>
+            <tr><th>In-app purchases</th><td>Product ID, order ID, a hash of the purchase receipt (Apple signed transaction or Google purchase token), purchase state</td><td>Verifying, granting and restoring purchases; refunds and disputes</td></tr>
+            <tr><th>Advertising</th><td>Advertising ID (iOS IDFA, Android advertising ID), approximate location estimated from IP address, device and OS information, ad impressions and clicks, ad consent choice</td><td>Serving ads, frequency capping, click-fraud prevention, measurement</td></tr>
+            <tr><th>Analytics and crash reporting</th><td>App usage events (run start/end, shop views, purchase results, etc.), device and OS information, crash and error logs</td><td>Improving the game and fixing bugs</td></tr>
+          </table>
+          <p><strong>What other players can see:</strong> your nickname, height and records, rank, cat breed and cosmetics, and friend-battle record on the leaderboard and friend screens. The game has no chat or photo posting.</p>
+          <p><strong>Stored only on your device:</strong> sound settings, tutorial state and similar settings stay on your device and are deleted when you uninstall the app.</p>
+
+          <h4>2. Ads and consent</h4>
+          <ul>
+            <li>The game shows rewarded and interstitial ads through Google AdMob. Ads may also be served by networks connected through AdMob mediation (Unity Ads, Meta Audience Network, ironSource). Each ad provider processes data under its own privacy policy.</li>
+            <li><strong>iOS:</strong> we ask for App Tracking Transparency (ATT) permission before ads load. You can still play if you decline. You can change this in iOS Settings → Privacy &amp; Security → Tracking.</li>
+            <li><strong>Android:</strong> the advertising ID (AAID) may be used. You can delete it or turn off personalized ads in Android Settings → Google → Ads.</li>
+            <li><strong>Consent (UMP):</strong> in regions that require consent, such as the EEA, we show a Google User Messaging Platform (UMP) consent form first. If you can change your choice, an "Ad privacy options" entry appears in the shop.</li>
+            <li>Ads shown in the game are limited to family-appropriate content (maximum ad content rating: PG).</li>
+          </ul>
+
+          <h4>3. Service providers and international transfers</h4>
+          <ul>
+            <li><strong>Google (Firebase Cloud Functions and Firestore, Analytics, Crashlytics, AdMob, Google Play):</strong> game server, analytics, crash reporting, ads, Android billing and sign-in. The game server and database run in the Seoul region (asia-northeast3). Analytics, crash and ad data may be processed in regions Google operates, including the United States.</li>
+            <li><strong>Apple:</strong> App Store in-app purchases and Sign in with Apple, in regions Apple operates.</li>
+            <li><strong>Kakao:</strong> only if you link Kakao sign-in.</li>
+            <li><strong>Ad mediation partners (Unity Ads, Meta, ironSource):</strong> when an ad from that network is served, under that partner's policy.</li>
+          </ul>
+
+          <h4>4. Retention and deletion</h4>
+          <ul>
+            <li>Player information, cloud save, all-time leaderboard data, and friend and battle records are kept until you delete them or we shut down the service.</li>
+            <li>Weekly and daily records and score submissions are deleted automatically after 90 days. IP addresses and request counters used for abuse prevention are kept only briefly (up to about 2 hours).</li>
+            <li>Purchase verification records are kept as long as needed to grant, restore or dispute purchases. Advertising, analytics and crash data follow each provider's retention period.</li>
+            <li><strong>Delete in the app:</strong> Settings → "Delete my ranking data" immediately deletes the nickname, player ID, leaderboard records, cloud save, friend and battle records, account links and purchase verification records stored on our server. Fish, cats and cosmetics stored on your device remain.</li>
+            <li><strong>Request deletion after uninstalling:</strong> email us via <a href="#support">Support</a> (dxstudio.biz@gmail.com) with the 8-character player code shown in Settings and your nickname. After confirming the record is yours, we delete it and reply within 30 days at the latest. Details: <a href="https://cattower-dx.web.app/delete_data.html">data deletion page</a></li>
+          </ul>
+
+          <h4>5. Reporting and blocking other players</h4>
+          <ul>
+            <li>Nicknames pass through a filter on our server that blocks profanity, impersonation and other inappropriate words. Inappropriate nicknames that get past the filter may be changed or removed without notice.</li>
+            <li>If you see an inappropriate nickname or suspect cheating, email us via <a href="#support">Support</a> (dxstudio.biz@gmail.com) with the nickname, where you saw it (leaderboard, friends, etc.) and a screenshot. We will review it and take action as needed.</li>
+            <li>You can remove a friend from your friend list at any time.</li>
+            <li>You can report or block other players from the leaderboard and friend screens in the app.</li>
+          </ul>
+
+          <h4>6. Children's privacy</h4>
+          <ul>
+            <li>The game is a general-audience game that anyone can enjoy. It is not directed to children.</li>
+            <li>We do not knowingly collect personal information from users under 14 in Korea or under 13 in the United States. If we learn that we have, we will delete it promptly. Parents or guardians can contact us via <a href="#support">Support</a>.</li>
+            <li>The game includes ads and optional in-app purchases, so younger players should play with a parent or guardian's guidance.</li>
+          </ul>
+        </div>
+
       <ul>
-        <li><strong>Cat Tower</strong>: no account; leaderboard shows nickname, height and cosmetic items you choose.</li>
-        <li><strong>Ssumday</strong>: progress stored on device; ads and optional in-app purchases; rated 15+.</li>
+        <li><strong>Ssumday</strong>: progress stays on your device (no account). Ads via Google AdMob and mediation partners (AppLovin, ironSource, Liftoff, Meta Audience Network, Mintegral, Pangle, Unity Ads), which may collect advertising IDs, approximate location from IP, app activity and diagnostics; iOS asks via ATT, consent form (UMP) where required, Settings &gt; Ad privacy options. Purchases via Unity IAP/Apple/Google; no card data. Unity engine diagnostics on. Deletion: delete the app, or email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>. Follows the age rating shown on each store. Contains suggestive themes and references to alcohol; all characters are adults.</li>
         <li><strong>Sky Post</strong>: anonymous letter content is stored on our server to deliver and keep it; no real name required.</li>
         <li><strong>Second Life</strong>: single-player simulation; not real financial trading.</li>
         <li><strong>Toss mini-apps</strong>: run inside the Toss app; Toss handles your Toss account and payments.</li>
         <li><strong>LaunchDesk</strong>: an order form and my page for directory submissions. We store the email, product details and payment confirmation; PayPal handles the payment and no card data reaches us. Order links let anyone holding them see that one order, so keep them private.</li>
-        <li><strong>Damgeumjil: Idle Forge</strong>: no account or login; progress (stages, forge level, weapons, upgrades, reforge/awakening, settings, purchase state) is stored only on the device — no game server, no cloud save. In-app purchases (Remove Ads, 30-day Artisan Pass that does not auto-renew, packages, Ember Essence) are processed by Google Play or the App Store; we never receive card details. Rewarded ads come from Google AdMob and may send advertising identifiers, IP address and device data to Google; the game requests non-personalized ads only, does not ask for App Tracking Transparency and does not collect the IDFA. We do not sell personal data. The Android build is in a Google Play closed test and the iOS build is in preparation.</li>
+        <li><strong>Damgeumjil: Idle Forge</strong>: no account or login; progress (stages, forge level, weapons, upgrades, reforge/awakening, settings, purchase state) is stored only on the device — no game server, no cloud save. In-app purchases (Remove Ads, 30-day Artisan Pass that does not auto-renew, packages, Ember Essence) are processed by Google Play or the App Store. Purchase validation and restore are processed by RevenueCat, Inc. using an anonymous app user ID. We never receive card details. Rewarded ads come from Google AdMob and may send advertising identifiers, IP address and device data to Google; the game requests non-personalized ads only, does not ask for App Tracking Transparency and does not collect the IDFA. We do not sell personal data. The Android build is in a Google Play closed test and the iOS build is in preparation.</li>
         <li><strong>Onnuri</strong>: no accounts; map tile and weather requests expose your IP to those providers; shared links contain map coordinates.</li>
       </ul>
-      <p>Effective date: December 8, 2026 (version 1.3). We will post changes on this page before they take effect.</p>
+      <p>Effective date: December 8, 2026 (version 1.4). We will post changes on this page before they take effect.</p>
     </div>
   </article>
 </div>
