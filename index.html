@@ -158,6 +158,12 @@
   .grid-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
   .card:hover{border-color:var(--line-2);box-shadow:0 2px 4px rgba(13,17,23,.04),0 24px 48px -36px rgba(13,17,23,.4);transform:translateY(-2px)}
+  .card-link{display:flex;flex-direction:column;flex:1;min-height:0}
+  .card-act{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 20px}
+  .card.wide{grid-column:1/-1;flex-direction:row;align-items:stretch}
+  .card.wide .card-link{flex-direction:row;align-items:stretch}
+  .card.wide .pmedia{aspect-ratio:auto;width:44%;flex:none;border-bottom:0;border-right:1px solid var(--line)}
+  .card.wide .pbody{justify-content:center}
   .pmedia{position:relative;aspect-ratio:16/9;background:var(--bg-soft);border-bottom:1px solid var(--line);overflow:hidden}
   .pmedia img{width:100%;height:100%;object-fit:cover;object-position:top center}
   .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -170,6 +176,24 @@
   .pbody p{margin-top:9px;font-size:14px;line-height:1.72;color:var(--ink-2)}
   .pbody .go{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:750;color:var(--accent)}
   .card:hover .go{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- games & apps ---------- */
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .app-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .app-row:hover{border-color:var(--line-2);box-shadow:0 16px 32px -26px rgba(13,17,23,.4);transform:translateY(-1px)}
+  .app-hit{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .app-ico{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--bg-soft);font-size:19px;font-weight:900;color:#fff;letter-spacing:0}
+  .app-ico img{width:100%;height:100%;object-fit:cover}
+  .app-ico.star{background:linear-gradient(150deg,#b7a6ff,#4d63e6)}
+  .app-txt{min-width:0}
+  .app-txt b{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-txt span{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:none;max-width:52%}
+  .st-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11.5px;font-weight:750;color:var(--ink-2);white-space:nowrap;transition:border-color .18s,color .18s}
+  a.st-btn:hover{border-color:var(--ink-2);color:var(--ink)}
+  .st-btn.soon{color:var(--dim);border-style:dashed;background:transparent}
+  .apps-note{margin-top:16px;max-width:74ch;font-size:12px;line-height:1.7;color:var(--dim)}
+  .apps-cta{margin-top:18px}
 
   /* ---------- process ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
@@ -240,6 +264,15 @@
     .fact b{font-size:19px}
     .sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px}
     .grid-p{grid-template-columns:1fr;gap:16px}
+    .card.wide{flex-direction:column}
+    .card.wide .card-link{flex-direction:column}
+    .card.wide .pmedia{width:100%;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+    .apps{grid-template-columns:1fr;gap:10px}
+    .app-row{padding:11px 12px}
+    .app-ico{width:38px;height:38px;border-radius:10px}
+    .app-txt b{font-size:13.5px}
+    .app-links{max-width:48%}
+    .st-btn{height:26px;padding:0 8px;font-size:11px}
     .pbody{padding:18px 18px 20px}
     .pbody h3{font-size:17.5px}
     .steps{grid-template-columns:1fr}
@@ -303,11 +336,11 @@
           <a class="btn btn-line" href="/quote/" data-en="Start a project">개발 문의</a>
         </div>
         <div class="facts">
-          <div class="fact"><b>6</b><span data-en="Mobile Projects">모바일 프로젝트</span><em data-en="4 shipped · 2 in dev">출시 4 · 개발·심사 2</em></div>
+          <div class="fact"><b>7</b><span data-en="Mobile Projects">모바일 프로젝트</span><em data-en="4 shipped · 3 in dev">출시 4 · 개발·심사 3</em></div>
           <div class="fact"><b>3</b><span data-en="Toss Mini Apps">토스 미니앱</span></div>
-          <div class="fact"><b>3</b><span data-en="Web Products">웹 프로덕트</span></div>
+          <div class="fact"><b>2</b><span data-en="Web Products">웹 프로덕트</span></div>
         </div>
-        <p class="fact-note" data-en="<b>Shipped 4</b> Cat Tower · SSUMDAY · Sky Post · SECOND LIFE <span>/</span> <b>In development / in review 2</b> Hidden Dugout · Starlight Wizard"><b>출시 완료 4종</b> 탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span>/</span> <b>개발·심사 중 2종</b> 히든 더그아웃 · 별빛 마법사 키우기</p>
+        <p class="fact-note" data-en="<b>Shipped 4</b> Cat Tower · SSUMDAY · Sky Post · SECOND LIFE <span>/</span> <b>In development / in review 3</b> Hidden Dugout · Starlight Wizard · Idle Forge"><b>출시 완료 4종</b> 탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span>/</span> <b>개발·심사 중 3종</b> 히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
       </div>
       <aside class="log" aria-label="릴리스 기록">
         <div class="log-h"><b data-en="RELEASE LOG">릴리스 기록</b><span>2025 – 2026</span></div>
@@ -316,7 +349,7 @@
           <li><i>2026.10</i><span data-en="3 Toss mini apps shipped">토스 미니앱 3종 출시</span></li>
           <li><i>2026.11</i><span data-en="Cat Tower, Sky Post, SECOND LIFE live on stores">탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</span></li>
           <li><i>2026.12</i><span data-en="SSUMDAY on iOS, Hidden Dugout in review">썸데이 iOS 출시 · 히든 더그아웃 심사 준비</span></li>
-          <li class="now"><i data-en="NOW">현재</i><span data-en="ProofWage on Solana Devnet, LaunchDesk in operation">ProofWage Solana Devnet 운영 · LaunchDesk 서비스 중</span></li>
+          <li class="now"><i data-en="NOW">현재</i><span data-en="Damgeumjil in Google Play closed test, LaunchDesk in operation">담금질 키우기 비공개 테스트 · LaunchDesk 운영 중</span></li>
         </ul>
         <div class="log-f" data-en="Updates are announced in the game &amp; app lounge.">업데이트 소식은 게임 · 앱 라운지에 올립니다.</div>
       </aside>
@@ -336,20 +369,20 @@
       <div class="about">
         <div class="about-copy">
           <p data-en="DX STUDIO started in December 2025. We plan and build mobile games, everyday apps, Toss mini apps and web products that run in a browser. Development, store release and operations are all done in-house, with no outsourced team behind it.">DX STUDIO는 2025년 12월에 시작했습니다. 모바일 게임과 생활 앱, 토스 미니앱, 브라우저에서 바로 쓰는 웹 프로덕트를 자체 기획으로 만듭니다. 개발과 스토어 출시, 출시 후 운영까지 외주 없이 직접 합니다.</p>
-          <p data-en="Alongside the app lineup, we run web products of our own: LaunchDesk, which handles directory submissions for startups, and ProofWage, an on-chain settlement protocol for AI agents on Solana Devnet.">앱 라인업과 함께 직접 운영하는 웹 프로덕트도 있습니다. 스타트업 디렉터리 등록을 대행하는 LaunchDesk, AI 에이전트의 작업 결과를 온체인으로 정산하는 ProofWage가 그렇습니다.</p>
+          <p data-en="Alongside the app lineup, we run web products of our own: LaunchDesk, which handles directory submissions for startups, and ONNURI, a 3D aerial map of the peninsula and the world.">앱 라인업과 함께 직접 운영하는 웹 프로덕트도 있습니다. 스타트업 디렉터리 등록을 대행하는 LaunchDesk, 한반도와 전 세계를 공중에서 보는 3D 지도 온누리가 그렇습니다.</p>
           <p data-en="We keep the scope small and finish what we start. Every title on this page is something we still update.">만드는 범위는 작게 잡고, 시작한 것은 끝까지 갑니다. 이 페이지에 있는 작품은 모두 지금도 업데이트하고 있습니다.</p>
           <div class="spec">
             <div><span class="k" data-en="Founded">설립</span><span class="v">2025. 12</span></div>
             <div><span class="k" data-en="Form">형태</span><span class="v" data-en="Independent software studio · Incheon, Korea">독립 소프트웨어 스튜디오 · 대한민국 인천</span></div>
             <div><span class="k" data-en="Platforms">플랫폼</span><span class="v" data-en="iOS · Android · Toss mini apps · Web">iOS · Android · 토스 미니앱 · Web</span></div>
-            <div><span class="k" data-en="Lineup">라인업</span><span class="v" data-en="6 games &amp; apps (4 shipped · 2 in development) · 3 Toss mini apps · 3 web">게임·앱 6종(출시 4 · 개발·심사 2) · 토스 미니앱 3종 · 웹 3종</span></div>
+            <div><span class="k" data-en="Lineup">라인업</span><span class="v" data-en="7 games &amp; apps (4 shipped · 3 in development) · 3 Toss mini apps · 2 web">게임·앱 7종(출시 4 · 개발·심사 3) · 토스 미니앱 3종 · 웹 2종</span></div>
           </div>
         </div>
         <div>
           <ul class="do-list">
             <li><span class="n">01</span><div><b data-en="iOS &amp; Android apps">iOS · Android 앱</b><span data-en="Native apps built and released directly, including App Store and Google Play review.">네이티브로 만들고 App Store·Google Play 심사까지 직접 처리합니다.</span></div></li>
             <li><span class="n">02</span><div><b data-en="Toss mini apps">토스 미니앱</b><span data-en="Mini apps that run inside the Toss app with no install. Three are live.">토스 앱 안에서 설치 없이 쓰는 미니앱. 3종을 출시해 운영 중입니다.</span></div></li>
-            <li><span class="n">03</span><div><b data-en="AI &amp; web automation">AI · 웹 자동화</b><span data-en="Web products that take repetitive work off people's hands — submissions, agent settlement.">반복 작업을 대신 처리하는 웹 프로덕트. 등록 대행, 에이전트 정산 같은 일을 맡습니다.</span></div></li>
+            <li><span class="n">03</span><div><b data-en="AI &amp; web automation">AI · 웹 자동화</b><span data-en="Web products that take repetitive work off people's hands — directory submissions, 3D maps.">반복 작업을 대신 처리하는 웹 프로덕트. 디렉터리 등록 대행과 3D 지도 같은 일을 맡습니다.</span></div></li>
             <li><span class="n">04</span><div><b data-en="Interactive web">인터랙티브 웹</b><span data-en="WebGL 3D maps and visualisations that move in the browser.">WebGL 3D 지도처럼 브라우저에서 바로 움직이는 화면을 만듭니다.</span></div></li>
           </ul>
         </div>
@@ -370,46 +403,146 @@
       </div>
       <div class="grid-p">
 
-        <a class="card" href="/launchdesk/">
-          <div class="pmedia"><img src="/assets/studio/launchdesk.jpg" alt="LaunchDesk 웹사이트 화면" width="1400" height="787" loading="lazy"></div>
-          <div class="pbody">
-            <span class="ptag live"><i></i><span data-en="Service · Live">서비스 · 운영 중</span></span>
-            <h3>LaunchDesk</h3>
-            <p data-en="Directory submission service for startups. Send your product details once and we write and submit them to 102 hand-checked directories, then hand you a report with every live link. Free listing paths only; submissions go out across up to 102 directories within 24 hours (publication timing depends on each directory’s review queue).">스타트업 디렉터리 102곳 등록 자동화 대행. 제품 정보를 한 번 보내면 검증한 목록에 맞춰 등록하고, 실제로 살아난 링크 리포트를 받습니다. 무료 등록 경로만 사용하고, 작업 시작 후 24시간 내 최대 102곳에 제출합니다(실제 공개 시점은 각 사이트 심사에 따름).</p>
-            <span class="go" data-en="Open LaunchDesk →">LaunchDesk 열기 →</span>
+        <article class="card">
+          <a class="card-link" href="/launchdesk/" aria-label="LaunchDesk 열기">
+            <div class="pmedia"><img src="/assets/studio/launchdesk.jpg" alt="LaunchDesk 웹사이트 화면" width="1400" height="787" loading="lazy"></div>
+            <div class="pbody">
+              <span class="ptag live"><i></i><span data-en="Service · Live">서비스 · 운영 중</span></span>
+              <h3>LaunchDesk</h3>
+              <p data-en="Directory submission service for startups. Send your product details once and we write and submit them to 102 hand-checked directories, then hand you a report with every live link. Free listing paths only; submissions go out across up to 102 directories within 24 hours (publication timing depends on each directory’s review queue).">스타트업 디렉터리 102곳 등록 자동화 대행. 제품 정보를 한 번 보내면 검증한 목록에 맞춰 등록하고, 실제로 살아난 링크 리포트를 받습니다. 무료 등록 경로만 사용하고, 작업 시작 후 24시간 내 최대 102곳에 제출합니다(실제 공개 시점은 각 사이트 심사에 따름).</p>
+            </div>
+          </a>
+          <div class="card-act">
+            <a class="st-btn" href="/launchdesk/" data-en="Open LaunchDesk →">LaunchDesk 열기 →</a>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="/agentwage/">
-          <div class="pmedia"><img src="/assets/studio/proofwage.jpg" alt="ProofWage 프로토콜 화면" width="1400" height="787" loading="lazy"></div>
-          <div class="pbody">
-            <span class="ptag test"><i></i><span data-en="Protocol · Devnet test">프로토콜 · Devnet 테스트</span></span>
-            <h3>ProofWage <small>$PWAGE</small></h3>
-            <p data-en="On-chain settlement for AI agents. A job is escrowed, an agent does the work, the result is hashed as Proof of AI Work and settled on Solana — 2% burned, 98% paid to the agent. Currently a Solana Devnet test build: no mainnet deployment, no exchange listing, no token sale.">AI 에이전트 온체인 정산. 작업을 에스크로에 맡기면 에이전트가 수행하고, 결과를 Proof of AI Work 해시로 남겨 Solana에서 정산합니다. 2% 소각·98% 지급. 현재는 Solana Devnet 테스트 단계로, 메인넷 배포·거래소 상장·토큰 판매는 없습니다.</p>
-            <span class="go" data-en="Open ProofWage →">ProofWage 열기 →</span>
+        <article class="card">
+          <a class="card-link" href="/hanbando-sky/" aria-label="온누리 열기">
+            <div class="pmedia"><img src="/assets/studio/onnuri.jpg" alt="온누리 3D 공중 뷰 화면" width="1400" height="787" loading="lazy"></div>
+            <div class="pbody">
+              <span class="ptag live"><i></i><span data-en="Web app · Live">웹 앱 · 라이브</span></span>
+              <h3 data-en="ONNURI <small>온누리</small>">온누리 <small>ONNURI</small></h3>
+              <p data-en="A 3D aerial map of the Korean peninsula and the rest of the world. Snow cover, cloud, sunset and city lights are drawn from live data, and the map flies itself when you leave it alone. No install — it opens in a browser.">한반도와 전 세계를 공중에서 내려다보는 3D 지도. 적설과 구름, 노을과 도시의 밤불빛을 실시간 데이터로 그립니다. 가만히 두면 스스로 비행합니다. 설치 없이 브라우저에서 바로 열립니다.</p>
+            </div>
+          </a>
+          <div class="card-act">
+            <a class="st-btn" href="/hanbando-sky/" data-en="Open ONNURI →">온누리 열기 →</a>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="/hanbando-sky/">
-          <div class="pmedia"><img src="/assets/studio/onnuri.jpg" alt="온누리 3D 공중 뷰 화면" width="1400" height="787" loading="lazy"></div>
-          <div class="pbody">
-            <span class="ptag live"><i></i><span data-en="Web app · Live">웹 앱 · 라이브</span></span>
-            <h3 data-en="ONNURI <small>온누리</small>">온누리 <small>ONNURI</small></h3>
-            <p data-en="A 3D aerial map of the Korean peninsula and the rest of the world. Snow cover, cloud, sunset and city lights are drawn from live data, and the map flies itself when you leave it alone. No install — it opens in a browser.">한반도와 전 세계를 공중에서 내려다보는 3D 지도. 적설과 구름, 노을과 도시의 밤불빛을 실시간 데이터로 그립니다. 가만히 두면 스스로 비행합니다. 설치 없이 브라우저에서 바로 열립니다.</p>
-            <span class="go" data-en="Open ONNURI →">온누리 열기 →</span>
+        <article class="card wide">
+          <a class="card-link" href="/games/" aria-label="게임 · 앱 라운지 입장">
+            <div class="pmedia"><img src="/assets/studio/lounge.jpg" alt="게임 · 앱 라운지 작품 라인업 화면" width="1400" height="787" loading="lazy"></div>
+            <div class="pbody">
+              <span class="ptag"><i></i><span data-en="Official lounge">공식 라운지</span></span>
+              <h3 data-en="Games &amp; apps lounge">게임 · 앱 라운지</h3>
+              <p data-en="The official lounge for 7 mobile games and apps (4 shipped, 3 in development) and 3 Toss mini apps. Story, characters, notices and updates for each title — plus store links and privacy notices.">모바일 게임·앱 7종(출시 완료 4종, 개발·심사 중 3종)과 토스 미니앱 3종의 공식 라운지. 작품별 소개와 스토리, 등장인물, 공지와 업데이트를 한곳에서 볼 수 있습니다.</p>
+            </div>
+          </a>
+          <div class="card-act">
+            <a class="st-btn" href="/games/" data-en="Enter the lounge →">라운지 입장 →</a>
           </div>
-        </a>
+        </article>
 
-        <a class="card" href="/games/">
-          <div class="pmedia"><img src="/assets/studio/lounge.jpg" alt="게임 · 앱 라운지 작품 라인업 화면" width="1400" height="787" loading="lazy"></div>
-          <div class="pbody">
-            <span class="ptag"><i></i><span data-en="Official lounge">공식 라운지</span></span>
-            <h3 data-en="Games &amp; apps lounge">게임 · 앱 라운지</h3>
-            <p data-en="The official lounge for 6 mobile games and apps (4 shipped, 2 in development) and 3 Toss mini apps. Story, characters, notices and updates for each title — plus store links and privacy notices.">모바일 게임·앱 6종(출시 완료 4종, 개발·심사 중 2종)과 토스 미니앱 3종의 공식 라운지. 작품별 소개와 스토리, 등장인물, 공지와 업데이트를 한곳에서 볼 수 있습니다.</p>
-            <span class="go" data-en="Enter the lounge →">라운지 입장 →</span>
-          </div>
-        </a>
+      </div>
+    </div>
+  </section>
 
+  <!-- GAMES & APPS -->
+  <section class="section" id="apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-en="GAMES &amp; APPS">게임 · 앱</p>
+          <h2 data-en="Every title, one tap from the store.">게임·앱은 스토어에서 바로 받습니다.</h2>
+          <p data-en="Released titles open straight in Google Play or the App Store, without going through the lounge. Titles still in development show their current state.">출시한 작품은 게임 라운지를 거치지 않고 Google Play·App Store로 바로 이동합니다. 개발·심사 중인 작품은 현재 상태를 표시합니다.</p>
+        </div>
+        <span class="sec-num">03 / 04</span>
+      </div>
+
+      <div class="apps">
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-cattower" aria-label="탑 쌓는 고양이 라운지 열기">
+            <span class="app-ico"><img src="/games/assets/cattower.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b data-en="Cat Tower">탑 쌓는 고양이</b><span data-en="Pixel arcade · Live on iOS / Android">픽셀 아케이드 · iOS / Android 출시</span></span>
+          </a>
+          <span class="app-links">
+            <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.cattower" target="_blank" rel="noopener">Google Play</a>
+            <a class="st-btn" href="https://apps.apple.com/kr/app/id6831832085" target="_blank" rel="noopener">App Store</a>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-ssumday" aria-label="썸데이 SSUMDAY 라운지 열기">
+            <span class="app-ico"><img src="/games/assets/ssumday.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b>썸데이 SSUMDAY</b><span data-en="Romance simulation · Live on iOS / Android">동거 연애 시뮬레이션 · iOS / Android 출시</span></span>
+          </a>
+          <span class="app-links">
+            <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife" target="_blank" rel="noopener">Google Play</a>
+            <a class="st-btn" href="https://apps.apple.com/kr/app/id6826975241" target="_blank" rel="noopener">App Store</a>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-skypost" aria-label="하늘우체국 라운지 열기">
+            <span class="app-ico"><img src="/games/assets/skypost.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b data-en="Sky Post">하늘우체국</b><span data-en="Anonymous letters · Live on Android">익명 편지 · Android 출시</span></span>
+          </a>
+          <span class="app-links">
+            <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.paperplane" target="_blank" rel="noopener">Google Play</a>
+            <span class="st-btn soon" data-en="iOS soon">iOS 준비중</span>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-secondlife" aria-label="SECOND LIFE 라운지 열기">
+            <span class="app-ico"><img src="/games/assets/secondlife.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b>SECOND LIFE</b><span data-en="Life &amp; capital simulation · Live on Android">인생 · 자본 시뮬레이션 · Android 출시</span></span>
+          </a>
+          <span class="app-links">
+            <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.secondlife.capital" target="_blank" rel="noopener">Google Play</a>
+            <span class="st-btn soon" data-en="iOS soon">iOS 준비중</span>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-dugout" aria-label="히든 더그아웃 라운지 열기">
+            <span class="app-ico"><img src="/games/assets/dugout.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b data-en="Hidden Dugout">히든 더그아웃</b><span data-en="Baseball management · In development">야구 경영 시뮬레이션 · 출시 준비</span></span>
+          </a>
+          <span class="app-links">
+            <span class="st-btn soon" data-en="Coming soon">출시 준비 중</span>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-starlight" aria-label="별빛 마법사 키우기 라운지 열기">
+            <span class="app-ico star">★</span>
+            <span class="app-txt"><b data-en="Starlight Wizard">별빛 마법사 키우기</b><span data-en="Idle RPG · iOS TestFlight test">방치형 RPG · iOS TestFlight 테스트</span></span>
+          </a>
+          <span class="app-links">
+            <span class="st-btn soon" data-en="TestFlight test">TestFlight 테스트</span>
+          </span>
+        </article>
+
+        <article class="app-row">
+          <a class="app-hit" href="/games/#app-damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 라운지 열기">
+            <span class="app-ico"><img src="/assets/damgeumjil.png" alt="" width="42" height="42" loading="lazy"></span>
+            <span class="app-txt"><b data-en="Idle Forge">담금질 키우기</b><span data-en="Idle forge RPG · Android closed test v0.4.4">방치형 대장간 RPG · Android 비공개 테스트</span></span>
+          </a>
+          <span class="app-links">
+            <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil" target="_blank" rel="noopener" data-en="Google Play · closed test">Google Play · 비공개</a>
+            <span class="st-btn soon" data-en="iOS soon">iOS 준비중</span>
+          </span>
+        </article>
+
+      </div>
+
+      <p class="apps-note" data-en="Damgeumjil is in a Google Play closed test, so the store limits public installs; the iOS version is in preparation. Titles still in development show their state instead of a store button.">담금질 키우기는 Google Play 비공개 테스트 중이라 스토어에서 일반 설치가 제한되고, iOS 버전은 출시 준비 중입니다. 개발·심사 중인 작품은 스토어 버튼 대신 현재 상태를 표시합니다.</p>
+      <div class="apps-cta">
+        <a class="btn btn-line" href="/games/" data-en="Enter the games &amp; apps lounge →">게임 · 앱 라운지 전체 보기 →</a>
       </div>
     </div>
   </section>
@@ -422,7 +555,7 @@
           <p class="eyebrow" data-en="PROCESS">작업 방식</p>
           <h2 data-en="How a project runs.">일하는 방식.</h2>
         </div>
-        <span class="sec-num">03 / 04</span>
+        <span class="sec-num">04 / 04</span>
       </div>
       <div class="steps">
         <div class="step"><span class="n">01</span><b data-en="Scope">기획</b><p data-en="What it is, who uses it, and what it must not do. Screens and data come before code.">무엇을, 누가 쓰는지부터 정리합니다. 화면 흐름과 데이터 구조를 코드보다 먼저 확정합니다.</p></div>
@@ -467,7 +600,6 @@
       <div class="fcol">
         <b data-en="PRODUCTS">프로덕트</b>
         <a href="/launchdesk/">LaunchDesk</a>
-        <a href="/agentwage/">ProofWage</a>
         <a href="/hanbando-sky/" data-en="ONNURI">온누리</a>
         <a href="/games/" data-en="Games &amp; apps lounge">게임 · 앱 라운지</a>
       </div>

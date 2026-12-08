@@ -175,6 +175,7 @@
   .slide-media.art-star{background:radial-gradient(620px 420px at 80% 42%,rgba(169,150,255,.34),transparent 64%),radial-gradient(700px 480px at 95% 92%,rgba(95,123,255,.2),transparent 60%),linear-gradient(118deg,#080a17,#12122c 55%,#1d1b45)}
   .slide-media.art-life{background:radial-gradient(620px 420px at 80% 42%,rgba(62,224,176,.26),transparent 64%),linear-gradient(118deg,#05100f,#081c1b 55%,#0d2f2a)}
   .slide-media.art-toss{background:radial-gradient(620px 420px at 80% 42%,rgba(111,155,255,.34),transparent 64%),linear-gradient(118deg,#070b16,#0b1428 55%,#16294d)}
+  .slide-media.art-forge{background:radial-gradient(620px 420px at 80% 42%,rgba(255,176,74,.3),transparent 64%),linear-gradient(118deg,#0b0604,#1d0f07 55%,#3a1c0c)}
   .slide-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);z-index:0;display:grid;place-items:center;pointer-events:none}
   .stamp-frame{width:280px;height:280px;padding:20px;border-radius:22px;border:2px dashed rgba(255,255,255,.42);background:rgba(8,16,30,.55);transform:rotate(-6deg);box-shadow:0 26px 60px rgba(0,0,0,.5);backdrop-filter:blur(4px)}
   .stamp-frame img{width:100%;height:100%;object-fit:contain;border-radius:12px}
@@ -496,6 +497,7 @@
     .slide[data-app="secondlife"] .slide-media.media-wide{background-image:url('assets/m-secondlife.jpg') !important;background-position:center 50%}
     .slide[data-app="starlight"] .slide-media.media-wide{background-image:url('assets/m-starlight.jpg') !important;background-position:center 52%}
     .slide[data-app="toss"] .slide-media.media-wide{background-image:url('assets/m-toss.jpg') !important;background-position:center 50%}
+    .slide[data-app="damgeumjil"] .slide-media.media-wide{background-image:url('assets/m-damgeumjil.jpg') !important;background-position:center 50%}
     .tabs{padding:0 12px;margin-top:10px}
     .tab{padding:12px 10px;font-size:12.5px}
     .panel{padding:20px 18px 26px}
@@ -532,7 +534,7 @@
     </nav>
     <div class="nav-right">
       <a class="nav-back" href="/" aria-label="DX Studio 개발 스튜디오 홈으로"><span class="ar" aria-hidden="true">←</span> DX Studio</a>
-      <span class="live-chip"><i></i>LIVE 8</span>
+      <span class="live-chip"><i></i>LIVE 9</span>
       <a class="btn btn-primary btn-sm" href="#lineup">라운지 입장</a>
     </div>
   </div>
@@ -548,6 +550,7 @@
           <span class="qb-label">게시판</span>
           <div class="qb-scroll">
             <a class="qb" href="#app-dugout" data-app="dugout"><span class="d soon"></span>히든 더그아웃</a>
+            <a class="qb" href="#app-damgeumjil" data-app="damgeumjil"><span class="d soon"></span>담금질 키우기</a>
             <a class="qb" href="#app-ssumday" data-app="ssumday"><span class="d"></span>썸데이</a>
             <a class="qb" href="#app-cattower" data-app="cattower"><span class="d"></span>탑 쌓는 고양이</a>
             <a class="qb" href="#app-skypost" data-app="skypost"><span class="d"></span>하늘우체국</a>
@@ -565,14 +568,14 @@
           <p class="hero-lede">출시한 게임과 앱의 소개, 스토리와 등장인물, 공지와 업데이트를 한곳에 모았습니다. 배너를 넘겨 지금 만나볼 작품을 골라 보세요.</p>
         </div>
         <ul class="hero-side">
-          <li><b>8</b><span>프로젝트</span></li>
-          <li><b>6</b><span>모바일 앱·게임</span></li>
+          <li><b>9</b><span>프로젝트</span></li>
+          <li><b>7</b><span>모바일 앱·게임</span></li>
           <li><b>3</b><span>토스 미니앱</span></li>
           <li><b>1</b><span>웹</span></li>
         </ul>
       </div>
 
-      <p class="hero-split"><b>출시 완료 4종</b>탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span aria-hidden="true">/</span> <b>개발·심사 중 2종</b>히든 더그아웃 · 별빛 마법사 키우기</p>
+      <p class="hero-split"><b>출시 완료 4종</b>탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span aria-hidden="true">/</span> <b>개발·심사 중 3종</b>히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
 
       <div class="carousel" id="carousel" aria-roledescription="캐러셀" aria-label="피처드 작품">
         <div class="car-track" id="carTrack" tabindex="0" aria-live="off">
@@ -655,6 +658,19 @@
             </div>
           </article>
 
+          <article class="slide" data-app="damgeumjil" aria-roledescription="슬라이드" aria-label="담금질 키우기 : 방치형 대장간">
+            <div class="slide-media media-wide" style="background-image:url('assets/banner-damgeumjil.jpg')"></div>
+            <div class="slide-copy">
+              <div class="slide-tags"><span class="s-badge beta"><span class="bd"></span>개발·심사 중</span><span class="s-genre">방치형 대장간 RPG</span></div>
+              <h2>담금질 키우기</h2>
+              <p>장비를 담금질해 강화하는 방치형 대장간 RPG. 꺼 둔 시간은 오프라인 보상으로 돌아옵니다.</p>
+              <div class="slide-actions">
+                <a class="btn btn-primary" href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost" href="#store-damgeumjil" data-app="damgeumjil" data-tab="store">스토어 안내</a>
+              </div>
+            </div>
+          </article>
+
           <article class="slide" data-app="secondlife" aria-roledescription="슬라이드" aria-label="SECOND LIFE">
             <div class="slide-media media-wide" style="background-image:url('assets/banner-secondlife.jpg')"></div>
             <div class="slide-copy">
@@ -692,7 +708,7 @@
 
         <div class="car-dots" id="carDots" role="tablist" aria-label="배너 선택"></div>
       </div>
-      <p class="car-hint" id="carHint">좌우로 넘겨 보세요 · 8개의 라운지</p>
+      <p class="car-hint" id="carHint">좌우로 넘겨 보세요 · 9개의 라운지</p>
     </div>
   </section>
 
@@ -705,7 +721,7 @@
           <h2>작품 라인업</h2>
           <p class="sub">카드를 선택하면 그 작품의 공식 라운지가 열립니다. 소개와 스토리, 등장인물, 게시판, 스토어 안내까지 한 번에 확인하세요.</p>
         </div>
-        <span class="count">8 PROJECTS · 2026.12</span>
+        <span class="count">9 PROJECTS · 2026.12</span>
       </div>
 
       <div class="filters reveal" role="group" aria-label="카테고리 필터">
@@ -816,6 +832,23 @@
           <div class="card-foot"><a href="#app-starlight" data-app="starlight">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-damgeumjil" data-app="damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/damgeumjil.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>담금질 키우기 : 방치형 대장간</h3><span class="en">Idle Forge</span></span>
+            </div>
+            <span class="badge beta"><span class="bd"></span>개발·심사 중 · 비공개 테스트</span>
+            <p class="tagline">장비를 담금질해 강화하는 방치형 대장간 RPG. Google Play 비공개 테스트 v0.4.4, iOS는 출시 준비 중.</p>
+            <div class="chips"><span class="chip">방치형 대장간</span><span class="chip">재련·각성</span><span class="chip">Android · iOS</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play · 비공개 테스트</a>
+            <span class="store soon">iOS 준비중</span>
+          </div>
+          <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+
         <article class="card reveal" data-cat="mini">
           <a class="card-link" href="#app-toss" data-app="toss" aria-label="토스 미니앱 3종 라운지 열기">
             <div class="card-top">
@@ -887,7 +920,7 @@
             <div class="tl"><b>2025.12</b>DX STUDIO 설립</div>
             <div class="tl"><b>2026.10</b>토스 미니앱 3종 출시</div>
             <div class="tl"><b>2026.11</b>탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</div>
-            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비</div>
+            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비 · 담금질 키우기 비공개 테스트</div>
           </div>
         </div>
         <div>
@@ -1404,6 +1437,59 @@
       meta: [["장르", "방치형 RPG"], ["플랫폼", "iOS (TestFlight)"], ["빌드", "4.0.5 (2008)"], ["상태", "출시 전 테스트"]]
     },
 
+    /* ================= 담금질 키우기 ================= */
+    damgeumjil: {
+      name: "담금질 키우기 : 방치형 대장간",
+      en: "Idle Forge",
+      genre: "방치형 대장간 RPG",
+      tagline: "장비를 담금질해 강화하는 방치형 대장간 RPG. 지금 Google Play 비공개 테스트 중입니다.",
+      icon: { img: "assets/damgeumjil.png" },
+      status: { cls: "beta", label: "개발·심사 중 · 비공개 테스트" },
+      art: "assets/banner-damgeumjil.jpg",
+      cover: "assets/banner-damgeumjil.jpg",
+      coverPos: "center 50%",
+      stats: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["Android", "비공개 테스트 v0.4.4"], ["iOS", "출시 준비 중"]],
+      lead: "장비를 만들고 담금질해 강화하는 방치형 대장간 RPG입니다. 지금은 Google Play 비공개 테스트 단계이고, iOS 버전은 출시를 준비하고 있습니다.",
+      intro: [
+        "스테이지가 진행되면 대장간 레벨이 오르고, 무기와 강화 단계, 재련·각성 기록이 차곡차곡 쌓입니다. 앱을 꺼 둔 동안에도 오프라인 보상을 받을 수 있습니다.",
+        "게임 진행 데이터는 기기 안에만 저장되고 회원가입이나 로그인은 없습니다. 비공개 테스트 기간에는 스토어에서 일반 설치가 제한됩니다."
+      ],
+      story: [
+        "담금질은 쇠를 불에 달구고, 두드리고, 다시 달구는 일입니다. 이 게임은 그 반복을 손끝이 아니라 시간에 맡깁니다. 접속하지 않은 동안에도 대장간은 멈추지 않습니다.",
+        "돌아왔을 때 확인하는 것은 쌓인 보상과, 한 단계 더 올라간 장비입니다."
+      ],
+      features: [
+        { i: "🔥", t: "방치형 성장", d: "앱을 꺼 둔 시간에 쌓인 오프라인 보상을 받습니다." },
+        { i: "⚒", t: "담금질 · 강화", d: "무기를 만들고 강화 단계를 올립니다." },
+        { i: "♻", t: "재련 · 각성", d: "재련과 각성으로 장비를 다시 다듬습니다." },
+        { i: "🎬", t: "보상형 광고", d: "‘광고 보기’를 누르면 오프라인 보상 2배 등 보상을 받습니다. ‘광고 제거’를 구매하면 광고 없이 지급됩니다." }
+      ],
+      castTitle: "무엇을 키우나요",
+      castLead: "이 게임의 중심에는 대장간과, 그 안에서 오르는 장비가 있습니다.",
+      cast: [
+        { name: "대장간", role: "성장 거점", initial: "火", c1: "#ffcf8a", c2: "#8a3f10", desc: "스테이지가 진행되면 레벨이 오르는 대장간입니다." },
+        { name: "장비", role: "무기 · 강화", initial: "⚒", c1: "#c9d4e6", c2: "#4a5568", desc: "무기와 강화 단계가 진행 기록으로 남습니다." },
+        { name: "재련 · 각성", role: "다시 다듬기", initial: "♻", c1: "#ffd6a8", c2: "#7a4515", desc: "재련과 각성 기록이 기기에 저장됩니다." },
+        { name: "오프라인 보상", role: "복귀 보상", initial: "🎁", c1: "#ffe3a8", c2: "#7a5a12", desc: "앱을 꺼 둔 시간에 쌓인 보상을 받습니다." }
+      ],
+      posts: [
+        { d: "2026.12.08", cat: "notice", pin: true, title: "담금질 키우기 공식 라운지가 열렸습니다", sum: "개발·심사 중인 작품의 소개와 스토어 안내를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 담금질 키우기 : 방치형 대장간 라운지가 문을 열었습니다.", "지금은 Google Play 비공개 테스트 단계로 일반 설치가 제한됩니다. iOS 버전은 출시를 준비하고 있습니다. 정식 출시 소식과 테스트 참여 안내는 이 게시판과 X(@kivo_ix)에 올립니다."] },
+        { d: "2026.12.03", cat: "update", title: "Google Play 비공개 테스트 v0.4.4", sum: "비공개 테스트 트랙에 0.4.4 버전을 올렸습니다.",
+          body: ["Google Play 비공개 테스트 트랙에 0.4.4 버전을 올렸습니다.", "비공개 테스트 기간에는 테스트 참여자만 설치할 수 있고, 화면과 수치가 바뀔 수 있습니다."] },
+        { d: "2026.12", cat: "notice", title: "유료 상품 안내", sum: "광고 제거 · 장인 월정액 · 패키지 · 불씨정수.",
+          body: ["유료 상품은 광고 제거 5,500원, 장인 월정액 4,400원(30일, 자동 갱신 아님), 패키지, 불씨정수입니다.", "결제는 Google Play 또는 App Store가 처리하며, 개발자는 카드 번호 등 결제 정보를 받지 않습니다."] }
+      ],
+      links: [
+        { t: "Google Play", s: "Android · 비공개 테스트", u: "https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil", i: "▶" },
+        { t: "고객지원", s: "문의 · 버그 제보", u: "https://damgeumjil-dx.web.app/support/", i: "✉" }
+      ],
+      storeNote: "Google Play 비공개 테스트 기간이라 스토어에서 일반 설치가 제한됩니다. iOS 버전은 출시 준비 중이며, 출시되면 이 자리에 App Store 버튼이 추가됩니다.",
+      privacy: "회원가입·로그인이 없고 실명·이메일·전화번호·위치·주소록·사진을 수집하지 않습니다. 게임 진행 데이터는 기기 안에만 저장되며 개발자 서버로 보내지 않습니다. 결제는 Google Play·App Store가 처리하고, 보상형 광고는 Google AdMob이 제공하되 맞춤형 광고는 요청하지 않습니다.",
+      anchor: "damgeumjil",
+      meta: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["패키지", "com.dxstudio.damgeumjil"], ["Android", "비공개 테스트 v0.4.4"], ["iOS", "출시 준비 중"], ["인앱결제", "광고 제거 5,500원 · 장인 월정액 4,400원(30일) · 패키지 · 불씨정수"]]
+    },
+
     /* ================= 온누리 ================= */
     onnuri: {
       name: "온누리",
@@ -1564,6 +1650,9 @@
       out += '<a class="store" href="' + l.u + '" target="_blank" rel="noopener"><span class="si">' + esc(l.i) + "</span><span><b>" + esc(l.t) + "</b><span>" + esc(l.s) + '</span></span><span class="go">↗</span></a>';
     });
     out += "</div>";
+    if(app.storeNote){
+      out += '<div class="note">' + esc(app.storeNote) + "</div>";
+    }
     if(app.anchor === "dugout" || app.anchor === "starlight"){
       out += '<div class="note">출시 전이라 스토어 링크가 아직 없습니다. 출시되면 이 자리에 스토어 버튼이 추가됩니다.</div>';
     }
@@ -1615,6 +1704,8 @@
       cover.className = "l-cover plain";
       var grad = app.anchor === "starlight"
         ? "radial-gradient(560px 320px at 80% 30%, rgba(169,150,255,.3), transparent 65%),linear-gradient(120deg,#080a17,#15142f 60%,#232052)"
+        : app.anchor === "damgeumjil"
+        ? "radial-gradient(560px 320px at 80% 30%, rgba(255,176,74,.32), transparent 65%),linear-gradient(120deg,#0b0604,#1d0f07 60%,#3a1c0c)"
         : app.anchor === "toss"
         ? "radial-gradient(560px 320px at 80% 30%, rgba(111,155,255,.3), transparent 65%),linear-gradient(120deg,#070b16,#0d1830 60%,#1a2f57)"
         : "radial-gradient(560px 320px at 80% 30%, rgba(99,201,255,.22), transparent 65%),radial-gradient(700px 400px at 95% 90%, rgba(240,198,116,.12), transparent 60%),linear-gradient(120deg,#060d1a,#0a1830 60%,#12304f)";
