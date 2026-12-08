@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DX STUDIO — 앱 · 웹 프로덕트 스튜디오</title>
-<meta name="description" content="DX STUDIO는 iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로덕트를 직접 기획하고 개발해 출시·운영하는 1인 개발 스튜디오입니다.">
+<meta name="description" content="DX STUDIO는 iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로덕트를 직접 기획하고 개발해 출시·운영하는 독립 소프트웨어 스튜디오입니다.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="author" content="DX STUDIO">
@@ -25,7 +25,7 @@
   "alternateName": "디엑스스튜디오",
   "url": "https://dxstudio.dev/",
   "email": "dxstudio.biz@gmail.com",
-  "description": "iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로덕트를 기획·개발·출시·운영하는 1인 개발 스튜디오",
+  "description": "iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로덕트를 기획·개발·출시·운영하는 독립 소프트웨어 스튜디오",
   "foundingDate": "2025-12",
   "areaServed": "KR",
   "sameAs": [
@@ -93,11 +93,15 @@
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:64px;align-items:start}
   .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:9px}
   .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+  html[data-lang="ko"] .hero .eyebrow,html[data-lang="ko"] .section .eyebrow{letter-spacing:.05em}
+  html[data-lang="ko"] .log-h b,html[data-lang="ko"] .fcol b{letter-spacing:.05em}
+  html[data-lang="ko"] .brand-t span{letter-spacing:.08em}
   .hero h1{margin-top:20px;font-size:clamp(32px,4.4vw,50px);letter-spacing:-.045em}
   .hero h1 em{font-style:normal;color:var(--accent)}
+  html[data-lang="en"] .hero h1{font-size:clamp(29px,3.6vw,43px);letter-spacing:-.035em}
   .lede{margin-top:20px;font-size:16.5px;line-height:1.75;color:var(--ink-2);max-width:52ch}
   .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;max-width:600px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;max-width:600px}
   .fact b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .fact span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
 
@@ -195,6 +199,9 @@
     .contact{grid-template-columns:1fr;padding:40px 32px}
     .foot{grid-template-columns:1fr 1fr}
   }
+  @media (max-width:820px){
+    .nav-links{display:none}
+  }
   @media (max-width:720px){
     body{font-size:15.5px}
     .wrap{width:calc(100% - 36px)}
@@ -211,7 +218,8 @@
     .hero h1{margin-top:16px}
     .lede{font-size:15px;margin-top:16px}
     .hero-cta{margin-top:24px}
-    .facts{grid-template-columns:1fr 1fr;gap:16px 0;margin-top:32px}
+    .facts{grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px}
+    .fact span{font-size:11.5px}
     .fact b{font-size:19px}
     .sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px}
     .grid-p{grid-template-columns:1fr;gap:16px}
@@ -237,7 +245,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="DX STUDIO 홈">
       <span class="mark">DX</span>
-      <span class="brand-t"><b>DX STUDIO</b><span>APP &amp; WEB</span></span>
+      <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#studio" data-en="Studio">스튜디오</a>
@@ -262,28 +270,27 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow" data-en="DX STUDIO — Independent app &amp; web studio">DX STUDIO — INDEPENDENT APP &amp; WEB STUDIO</p>
-        <h1 data-en="We plan it, build it, ship it and keep it running.">앱을 기획하고, 만들고,<br>출시하고, 운영합니다.</h1>
-        <p class="lede" data-en="DX STUDIO is a one-person studio in Korea building iOS and Android apps, Toss mini apps, and AI/web automation products. Planning, store review and operations stay with the same person — not handed off to an agency.">DX STUDIO는 iOS·Android 앱과 토스 미니앱, AI·웹 자동화 프로덕트를 직접 만드는 1인 개발 스튜디오입니다. 기획부터 스토어 심사, 출시 후 운영까지 한 사람이 끝까지 맡습니다.</p>
+        <p class="eyebrow" data-en="INDEPENDENT SOFTWARE STUDIO">독립 소프트웨어 스튜디오</p>
+        <h1 data-en="We Build Digital Experiences<br>That Matter.">가치 있는 디지털 경험을<br>만듭니다.</h1>
+        <p class="lede" data-en="From mobile games and Toss mini apps to AI and web products — we turn ideas into shipping software.">게임부터 AI, 모바일 앱, 웹 서비스까지. 아이디어를 실제 서비스로 구현합니다.</p>
         <div class="hero-cta">
-          <a class="btn btn-dark" href="#products" data-en="See the products">프로덕트 보기</a>
-          <a class="btn btn-line" href="/games/" data-en="Game &amp; app lounge">게임 · 앱 라운지</a>
+          <a class="btn btn-dark" href="#products" data-en="Explore Projects">프로젝트 살펴보기</a>
+          <a class="btn btn-line" href="#contact" data-en="Contact">개발 문의</a>
         </div>
         <div class="facts">
-          <div class="fact"><b>6</b><span data-en="apps on stores">스토어 앱·게임</span></div>
-          <div class="fact"><b>3</b><span data-en="Toss mini apps">토스 미니앱</span></div>
-          <div class="fact"><b>3</b><span data-en="web products">웹 프로덕트</span></div>
-          <div class="fact"><b>2025.12</b><span data-en="founded">설립</span></div>
+          <div class="fact"><b>6</b><span data-en="Mobile Projects">모바일 프로젝트</span></div>
+          <div class="fact"><b>3</b><span data-en="Toss Mini Apps">토스 미니앱</span></div>
+          <div class="fact"><b>3</b><span data-en="Web Products">웹 프로덕트</span></div>
         </div>
       </div>
       <aside class="log" aria-label="릴리스 기록">
-        <div class="log-h"><b>RELEASE LOG</b><span>2025 – 2026</span></div>
+        <div class="log-h"><b data-en="RELEASE LOG">릴리스 기록</b><span>2025 – 2026</span></div>
         <ul>
           <li><i>2025.12</i><span data-en="DX STUDIO founded">DX STUDIO 설립</span></li>
           <li><i>2026.10</i><span data-en="3 Toss mini apps shipped">토스 미니앱 3종 출시</span></li>
           <li><i>2026.11</i><span data-en="Cat Tower, Sky Post, SECOND LIFE live on stores">탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</span></li>
           <li><i>2026.12</i><span data-en="SSUMDAY on iOS, Hidden Dugout in review">썸데이 iOS 출시 · 히든 더그아웃 심사 준비</span></li>
-          <li class="now"><i>NOW</i><span data-en="ProofWage on Solana Devnet, LaunchDesk in operation">ProofWage Solana Devnet 운영 · LaunchDesk 서비스 중</span></li>
+          <li class="now"><i data-en="NOW">현재</i><span data-en="ProofWage on Solana Devnet, LaunchDesk in operation">ProofWage Solana Devnet 운영 · LaunchDesk 서비스 중</span></li>
         </ul>
         <div class="log-f" data-en="Updates are announced in the game &amp; app lounge.">업데이트 소식은 게임 · 앱 라운지에 올립니다.</div>
       </aside>
@@ -295,8 +302,8 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-en="Studio">STUDIO</p>
-          <h2 data-en="A small studio that makes games and apps.">게임과 앱을 만드는 작은 스튜디오입니다.</h2>
+          <p class="eyebrow" data-en="STUDIO">스튜디오</p>
+          <h2 data-en="An independent software studio building games and apps.">게임과 앱을 만드는 독립 소프트웨어 스튜디오입니다.</h2>
         </div>
         <span class="sec-num">01 / 04</span>
       </div>
@@ -307,8 +314,8 @@
           <p data-en="We keep the scope small and finish what we start. Every title on this page is something we still update.">만드는 범위는 작게 잡고, 시작한 것은 끝까지 갑니다. 이 페이지에 있는 작품은 모두 지금도 업데이트하고 있습니다.</p>
           <div class="spec">
             <div><span class="k" data-en="Founded">설립</span><span class="v">2025. 12</span></div>
-            <div><span class="k" data-en="Form">형태</span><span class="v" data-en="One-person studio · Incheon, Korea">1인 개발 스튜디오 · 대한민국 인천</span></div>
-            <div><span class="k" data-en="Platforms">플랫폼</span><span class="v">iOS · Android · Toss 미니앱 · Web</span></div>
+            <div><span class="k" data-en="Form">형태</span><span class="v" data-en="Independent software studio · Incheon, Korea">독립 소프트웨어 스튜디오 · 대한민국 인천</span></div>
+            <div><span class="k" data-en="Platforms">플랫폼</span><span class="v" data-en="iOS · Android · Toss mini apps · Web">iOS · Android · 토스 미니앱 · Web</span></div>
             <div><span class="k" data-en="Lineup">라인업</span><span class="v" data-en="6 games &amp; apps · 3 Toss mini apps · 3 web">게임·앱 6종 · 토스 미니앱 3종 · 웹 3종</span></div>
           </div>
         </div>
@@ -329,7 +336,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-en="Products">PRODUCTS</p>
+          <p class="eyebrow" data-en="PRODUCTS">프로덕트</p>
           <h2 data-en="What we run right now.">지금 운영하는 서비스와 프로덕트.</h2>
           <p data-en="Each card opens the actual product page. Status is what it says on the page today.">카드를 누르면 실제 서비스 페이지로 이동합니다. 표시된 상태는 오늘 기준입니다.</p>
         </div>
@@ -386,7 +393,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-en="Process">PROCESS</p>
+          <p class="eyebrow" data-en="PROCESS">작업 방식</p>
           <h2 data-en="How a project runs.">일하는 방식.</h2>
         </div>
         <span class="sec-num">03 / 04</span>
@@ -405,7 +412,7 @@
     <div class="wrap">
       <div class="contact">
         <div>
-          <p class="eyebrow" data-en="Contact">CONTACT</p>
+          <p class="eyebrow" data-en="CONTACT">문의</p>
           <h2 data-en="App development, outsourcing, partnerships.">앱 개발·외주·제휴 문의를 받습니다.</h2>
           <p data-en="Game and app development, web product work, partnership offers and bug reports all go to the same inbox. We read everything and reply within a few business days.">게임·앱 개발, 웹 프로덕트 제작, 제휴 제안, 버그 제보 모두 같은 메일로 받습니다. 확인하는 대로 답변드립니다.</p>
         </div>
@@ -426,26 +433,26 @@
       <div class="foot-brand">
         <a class="brand" href="/" aria-label="DX STUDIO 홈">
           <span class="mark">DX</span>
-          <span class="brand-t"><b>DX STUDIO</b><span>APP &amp; WEB</span></span>
+          <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
         </a>
         <p data-en="Apps, mini apps and web products, built and run in Korea.">앱과 미니앱, 웹 프로덕트를 만들고 운영합니다. 대한민국.</p>
       </div>
       <div class="fcol">
-        <b>PRODUCTS</b>
+        <b data-en="PRODUCTS">프로덕트</b>
         <a href="/launchdesk/">LaunchDesk</a>
         <a href="/agentwage/">ProofWage</a>
         <a href="/hanbando-sky/" data-en="ONNURI">온누리</a>
         <a href="/games/" data-en="Games &amp; apps lounge">게임 · 앱 라운지</a>
       </div>
       <div class="fcol">
-        <b>STUDIO</b>
+        <b data-en="STUDIO">스튜디오</b>
         <a href="#studio" data-en="About">소개</a>
         <a href="#process" data-en="Process">작업 방식</a>
         <a href="#contact" data-en="Contact">문의</a>
-        <a href="mailto:dxstudio.biz@gmail.com">Email</a>
+        <a href="mailto:dxstudio.biz@gmail.com" data-en="Email">이메일</a>
       </div>
       <div class="fcol">
-        <b>ELSEWHERE</b>
+        <b data-en="ELSEWHERE">채널</b>
         <a href="https://github.com/dxstudiobiz-oss" target="_blank" rel="noopener">GitHub</a>
         <a href="https://x.com/kivo_ix" target="_blank" rel="noopener">X @kivo_ix</a>
         <a href="https://www.threads.com/@kivo_dxstudio" target="_blank" rel="noopener">Threads</a>
@@ -454,7 +461,7 @@
       </div>
     </div>
     <div class="copyright">
-      <span>© 2026 DX STUDIO. All rights reserved.</span>
+      <span data-en="© 2026 DX STUDIO. All rights reserved.">© 2026 DX STUDIO. 모든 권리 보유.</span>
       <span data-en="Every title here is planned, built and shipped in-house.">모든 작품은 자체 기획·개발·출시합니다.</span>
     </div>
     <!--email_off-->
@@ -469,9 +476,11 @@
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   nodes.forEach(function(n){ if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; } });
   var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var TITLE = {ko:'DX STUDIO — 앱 · 웹 프로덕트 스튜디오', en:'DX STUDIO — App & Web Product Studio'};
   function set(lang, save){
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
+    document.title = TITLE[lang] || TITLE.ko;
     nodes.forEach(function(n){ n.innerHTML = (lang === 'en') ? n.dataset.en : n.dataset.ko; });
     btns.forEach(function(b){
       var on = b.dataset.lang === lang;
