@@ -86,7 +86,7 @@
   .brand-text{display:flex;flex-direction:column;line-height:1.1;font-weight:800;font-size:15px;letter-spacing:.02em}
   .brand-text small{font-size:9px;font-weight:600;letter-spacing:.22em;color:var(--dim);margin-top:3px}
   .nav-links{display:flex;gap:24px;margin-left:10px;font-size:14px;color:var(--muted)}
-  .nav-links a{position:relative;padding:6px 0;transition:color .2s}
+  .nav-links a{position:relative;padding:6px 0;transition:color .2s;white-space:nowrap}
   .nav-links a:hover{color:var(--text)}
   .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .25s}
   .nav-links a:hover::after{right:0}
@@ -117,12 +117,25 @@
   .hero-side b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
   .hero-side span{font-size:11.5px;color:var(--dim)}
 
+  /* ---------- quick lounge / board bar ---------- */
+  .quickbar{margin:16px 0 4px}
+  .qb-inner{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+  .qb-label{flex:0 0 auto;padding:0 8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+  .qb-scroll{display:flex;gap:6px;overflow-x:auto;min-width:0;padding:1px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .qb-scroll::-webkit-scrollbar{display:none}
+  .qb{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(8,13,24,.55);font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+  .qb:hover,.qb:focus-visible{border-color:rgba(240,198,116,.5);color:var(--gold);background:rgba(240,198,116,.08)}
+  .qb .d{width:5px;height:5px;border-radius:50%;background:var(--emerald);flex:0 0 auto}
+  .qb .d.soon{background:var(--gold)}
+  .qb .d.web{background:#6fb8ff}
+
   .carousel{position:relative}
   .car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 8px;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:auto}
   .car-track::-webkit-scrollbar{display:none}
   .car-track.dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
   .slide{position:relative;flex:0 0 100%;scroll-snap-align:center;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a1020;isolation:isolate;box-shadow:0 24px 60px rgba(0,0,0,.45)}
   .slide-media{position:absolute;inset:0;background-size:cover;background-position:right center;background-repeat:no-repeat;z-index:0;transition:transform 8s linear}
+  .slide[data-app="ssumday"] .slide-media{background-position:right 8%}
   .slide.on .slide-media{transform:scale(1.04)}
   .slide::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(5,9,18,.97) 0%,rgba(5,9,18,.86) 34%,rgba(5,9,18,.28) 62%,rgba(5,9,18,.05) 100%)}
   .slide-copy{position:relative;z-index:2;max-width:56%;padding:46px 48px;height:100%;display:flex;flex-direction:column;justify-content:center;min-height:392px}
@@ -207,6 +220,13 @@
   .card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--gold)}
   .card-foot .arrow{transition:transform .25s}
   .card:hover .card-foot .arrow{transform:translateX(4px)}
+  .card-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit}
+  .card-link{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;color:inherit}
+  .card-link:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:12px}
+  .store-row{display:flex;flex-wrap:wrap;gap:6px}
+  .store{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+  a.store:hover,a.store:focus-visible{color:var(--text);border-color:rgba(240,198,116,.5);background:rgba(240,198,116,.08)}
+  .store.soon{color:var(--dim);border-style:dashed;background:none}
 
   /* ---------- lounge explainer ---------- */
   .lounge-intro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -397,6 +417,9 @@
     .feat-grid{grid-template-columns:1fr}
     .l-stats{grid-template-columns:1fr 1fr}
   }
+  @media (max-width:900px){
+    .nav-links{display:none}
+  }
   @media (max-width:720px){
     .wrap{width:calc(100% - 32px)}
     .nav-links{display:none}
@@ -415,6 +438,10 @@
     .section{padding:48px 0}
     .hero{padding-top:22px}
     .hero h1{font-size:24px}
+    .quickbar{margin:12px 0 2px}
+    .qb-inner{padding:6px;border-radius:14px;gap:2px}
+    .qb-label{display:none}
+    .qb{height:30px;padding:0 11px;font-size:12px}
     .hero-lede{font-size:13px}
     .slide{border-radius:20px}
     .slide-media{position:relative;inset:auto;height:172px;background-position:right 30%}
@@ -489,7 +516,7 @@
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#lineup">라인업</a>
-      <a href="#lounges">라운지</a>
+      <a href="#quickbar">게시판</a>
       <a href="#studio">스튜디오</a>
       <a href="#contact">문의</a>
     </nav>
@@ -505,6 +532,22 @@
   <!-- HERO CAROUSEL -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap">
+      <!-- QUICK LOUNGE / BOARD BAR -->
+      <nav class="quickbar" id="quickbar" aria-label="작품별 라운지·게시판 바로가기">
+        <div class="qb-inner">
+          <span class="qb-label">게시판</span>
+          <div class="qb-scroll">
+            <a class="qb" href="#app-dugout" data-app="dugout"><span class="d soon"></span>히든 더그아웃</a>
+            <a class="qb" href="#app-ssumday" data-app="ssumday"><span class="d"></span>썸데이</a>
+            <a class="qb" href="#app-cattower" data-app="cattower"><span class="d"></span>탑 쌓는 고양이</a>
+            <a class="qb" href="#app-skypost" data-app="skypost"><span class="d"></span>하늘우체국</a>
+            <a class="qb" href="#app-secondlife" data-app="secondlife"><span class="d"></span>SECOND LIFE</a>
+            <a class="qb" href="#app-starlight" data-app="starlight"><span class="d soon"></span>별빛 마법사</a>
+            <a class="qb" href="#app-toss" data-app="toss"><span class="d"></span>토스 미니앱</a>
+            <a class="qb" href="#app-onnuri" data-app="onnuri"><span class="d web"></span>온누리</a>
+          </div>
+        </div>
+      </nav>
       <div class="hero-top">
         <div>
           <p class="eyebrow"><span class="dot"></span>DX STUDIO OFFICIAL LOUNGE</p>
@@ -661,93 +704,137 @@
       </div>
 
       <div class="grid" id="grid">
-        <a class="card reveal" href="#app-cattower" data-app="cattower" data-cat="game">
-          <div class="card-top">
-            <span class="icon"><img src="assets/cattower.png" alt="" width="58" height="58" loading="lazy"></span>
-            <span class="titles"><h3>탑 쌓는 고양이</h3><span class="en">Cat Tower</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-cattower" data-app="cattower" aria-label="탑 쌓는 고양이 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/cattower.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>탑 쌓는 고양이</h3><span class="en">Cat Tower</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
+            <p class="tagline">버튼 두 개로 끝없는 계단을 오르는 한 손 픽셀 아케이드. 12종 고양이와 50가지 꾸미기.</p>
+            <div class="chips"><span class="chip">픽셀 아케이드</span><span class="chip">한 손 조작</span><span class="chip">주간 랭킹</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.cattower" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
+            <a class="store" href="https://apps.apple.com/kr/app/id6831832085" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
-          <p class="tagline">버튼 두 개로 끝없는 계단을 오르는 한 손 픽셀 아케이드. 12종 고양이와 50가지 꾸미기.</p>
-          <div class="chips"><span class="chip">픽셀 아케이드</span><span class="chip">한 손 조작</span><span class="chip">주간 랭킹</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-cattower" data-app="cattower">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-ssumday" data-app="ssumday" data-cat="game">
-          <div class="card-top">
-            <span class="icon"><img src="assets/ssumday.png" alt="" width="58" height="58" loading="lazy"></span>
-            <span class="titles"><h3>썸데이 SSUMDAY</h3><span class="en">Ssumday</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-ssumday" data-app="ssumday" aria-label="썸데이 SSUMDAY 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/ssumday.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>썸데이 SSUMDAY</h3><span class="en">Ssumday</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
+            <p class="tagline">낯선 바닷가 마을, 오늘부터 그녀와 한 집에 살게 됐다. 하루가 흐르는 동거 연애 시뮬레이션.</p>
+            <div class="chips"><span class="chip">연애 시뮬레이션</span><span class="chip">15세이용가</span><span class="chip">스토리</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
+            <a class="store" href="https://apps.apple.com/kr/app/id6826975241" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
-          <p class="tagline">낯선 바닷가 마을, 오늘부터 그녀와 한 집에 살게 됐다. 하루가 흐르는 동거 연애 시뮬레이션.</p>
-          <div class="chips"><span class="chip">연애 시뮬레이션</span><span class="chip">15세이용가</span><span class="chip">스토리</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-ssumday" data-app="ssumday">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-skypost" data-app="skypost" data-cat="game">
-          <div class="card-top">
-            <span class="icon"><img src="assets/skypost.png" alt="" width="58" height="58" loading="lazy"></span>
-            <span class="titles"><h3>하늘우체국</h3><span class="en">Sky Post</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-skypost" data-app="skypost" aria-label="하늘우체국 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/skypost.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>하늘우체국</h3><span class="en">Sky Post</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>출시 · Android</span>
+            <p class="tagline">종이비행기에 마음을 담아 모르는 누군가에게. 익명으로 한 통, 답장도 한 통.</p>
+            <div class="chips"><span class="chip">익명 편지</span><span class="chip">12세 이상</span><span class="chip">감성</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.paperplane" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
+            <span class="store soon">iOS 준비중</span>
           </div>
-          <span class="badge live"><span class="bd"></span>출시 · Android</span>
-          <p class="tagline">종이비행기에 마음을 담아 모르는 누군가에게. 익명으로 한 통, 답장도 한 통.</p>
-          <div class="chips"><span class="chip">익명 편지</span><span class="chip">12세 이상</span><span class="chip">감성</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-skypost" data-app="skypost">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-secondlife" data-app="secondlife" data-cat="game">
-          <div class="card-top">
-            <span class="icon"><img src="assets/secondlife.png" alt="" width="58" height="58" loading="lazy"></span>
-            <span class="titles"><h3>SECOND LIFE</h3><span class="en">Second Life</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-secondlife" data-app="secondlife" aria-label="SECOND LIFE 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/secondlife.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>SECOND LIFE</h3><span class="en">Second Life</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>출시 · Android</span>
+            <p class="tagline">20세, 종잣돈 100만 원. 일하고 투자하며 순자산을 키우는 인생·자본 시뮬레이션.</p>
+            <div class="chips"><span class="chip">라이프 시뮬</span><span class="chip">싱글 플레이</span><span class="chip">전체이용가</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.secondlife.capital" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
+            <span class="store soon">iOS 준비중</span>
           </div>
-          <span class="badge live"><span class="bd"></span>출시 · Android</span>
-          <p class="tagline">20세, 종잣돈 100만 원. 일하고 투자하며 순자산을 키우는 인생·자본 시뮬레이션.</p>
-          <div class="chips"><span class="chip">라이프 시뮬</span><span class="chip">싱글 플레이</span><span class="chip">전체이용가</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-secondlife" data-app="secondlife">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-dugout" data-app="dugout" data-cat="game">
-          <div class="card-top">
-            <span class="icon"><img src="assets/dugout.png" alt="" width="58" height="58" loading="lazy"></span>
-            <span class="titles"><h3>히든 더그아웃</h3><span class="en">Hidden Dugout</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-dugout" data-app="dugout" aria-label="히든 더그아웃 라운지 열기">
+            <div class="card-top">
+              <span class="icon"><img src="assets/dugout.png" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="titles"><h3>히든 더그아웃</h3><span class="en">Hidden Dugout</span></span>
+            </div>
+            <span class="badge soon"><span class="bd"></span>사전 공개 · 출시 준비</span>
+            <p class="tagline">만년 꼴찌 구단을 우승으로. 선수 속마음이 보이는 투시 감독의 야구 시뮬레이션.</p>
+            <div class="chips"><span class="chip">야구 경영</span><span class="chip">11개 구단</span><span class="chip">한국시리즈</span></div>
+          </a>
+          <div class="store-row">
+            <span class="store soon">출시 준비중</span>
           </div>
-          <span class="badge soon"><span class="bd"></span>사전 공개 · 출시 준비</span>
-          <p class="tagline">만년 꼴찌 구단을 우승으로. 선수 속마음이 보이는 투시 감독의 야구 시뮬레이션.</p>
-          <div class="chips"><span class="chip">야구 경영</span><span class="chip">11개 구단</span><span class="chip">한국시리즈</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-dugout" data-app="dugout">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-starlight" data-app="starlight" data-cat="game">
-          <div class="card-top">
-            <span class="icon ph" style="--c1:#c9b6ff;--c2:#5f7bff">★</span>
-            <span class="titles"><h3>별빛 마법사 키우기</h3><span class="en">Starlight Wizard</span></span>
+        <article class="card reveal" data-cat="game">
+          <a class="card-link" href="#app-starlight" data-app="starlight" aria-label="별빛 마법사 키우기 라운지 열기">
+            <div class="card-top">
+              <span class="icon ph" style="--c1:#c9b6ff;--c2:#5f7bff">★</span>
+              <span class="titles"><h3>별빛 마법사 키우기</h3><span class="en">Starlight Wizard</span></span>
+            </div>
+            <span class="badge beta"><span class="bd"></span>사전 공개 · TestFlight</span>
+            <p class="tagline">앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG, 지금 테스트 중.</p>
+            <div class="chips"><span class="chip">방치형 RPG</span><span class="chip">iOS</span></div>
+          </a>
+          <div class="store-row">
+            <span class="store soon">출시 준비중</span>
           </div>
-          <span class="badge beta"><span class="bd"></span>사전 공개 · TestFlight</span>
-          <p class="tagline">앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG, 지금 테스트 중.</p>
-          <div class="chips"><span class="chip">방치형 RPG</span><span class="chip">iOS</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-starlight" data-app="starlight">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-toss" data-app="toss" data-cat="mini">
-          <div class="card-top">
-            <span class="icon ph" style="--c1:#d9e4ff;--c2:#6f9bff">토</span>
-            <span class="titles"><h3>토스 미니앱 3종</h3><span class="en">Toss Mini Apps</span></span>
+        <article class="card reveal" data-cat="mini">
+          <a class="card-link" href="#app-toss" data-app="toss" aria-label="토스 미니앱 3종 라운지 열기">
+            <div class="card-top">
+              <span class="icon ph" style="--c1:#d9e4ff;--c2:#6f9bff">토</span>
+              <span class="titles"><h3>토스 미니앱 3종</h3><span class="en">Toss Mini Apps</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>토스 앱에서 실행</span>
+            <p class="tagline">설치 없이 토스 앱 안에서 바로. 식비 수비대 · 순례길 · 다락방 카페.</p>
+            <div class="chips"><span class="chip">식비 수비대</span><span class="chip">순례길</span><span class="chip">다락방 카페</span></div>
+          </a>
+          <div class="store-row">
+            <span class="store soon">토스 앱에서 실행</span>
           </div>
-          <span class="badge live"><span class="bd"></span>토스 앱에서 실행</span>
-          <p class="tagline">설치 없이 토스 앱 안에서 바로. 식비 수비대 · 순례길 · 다락방 카페.</p>
-          <div class="chips"><span class="chip">식비 수비대</span><span class="chip">순례길</span><span class="chip">다락방 카페</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-toss" data-app="toss">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
 
-        <a class="card reveal" href="#app-onnuri" data-app="onnuri" data-cat="web">
-          <div class="card-top">
-            <span class="icon ph" style="--c1:#a8e6ff;--c2:#2f7fd6">◍</span>
-            <span class="titles"><h3>온누리</h3><span class="en">Onnuri</span></span>
+        <article class="card reveal" data-cat="web">
+          <a class="card-link" href="#app-onnuri" data-app="onnuri" aria-label="온누리 라운지 열기">
+            <div class="card-top">
+              <span class="icon ph" style="--c1:#a8e6ff;--c2:#2f7fd6">◍</span>
+              <span class="titles"><h3>온누리</h3><span class="en">Onnuri</span></span>
+            </div>
+            <span class="badge live"><span class="bd"></span>웹 라이브</span>
+            <p class="tagline">적설과 노을, 도시의 밤. 한반도의 오늘을 공중에서 내려다보는 3D 웹 지도.</p>
+            <div class="chips"><span class="chip">3D 지도</span><span class="chip">실시간 시각</span><span class="chip">항로 비행</span></div>
+          </a>
+          <div class="store-row">
+            <a class="store" href="https://dxstudio.dev/hanbando-sky/" target="_blank" rel="noopener" onclick="event.stopPropagation()">웹에서 열기</a>
           </div>
-          <span class="badge live"><span class="bd"></span>웹 라이브</span>
-          <p class="tagline">적설과 노을, 도시의 밤. 한반도의 오늘을 공중에서 내려다보는 3D 웹 지도.</p>
-          <div class="chips"><span class="chip">3D 지도</span><span class="chip">실시간 시각</span><span class="chip">항로 비행</span></div>
-          <div class="card-foot"><span>라운지 입장</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
+          <div class="card-foot"><a href="#app-onnuri" data-app="onnuri">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
       </div>
 
       <noscript>
@@ -929,8 +1016,7 @@
       status: { cls: "live", label: "출시 · iOS / Android" },
       art: "assets/banner-cattower.jpg",
       cover: "assets/cover-cattower.jpg",
-      coverPos: "right 34%",
-      stats: [["장르", "픽셀 아케이드"], ["플랫폼", "iOS · Android"], ["이용 등급", "전체이용가"], ["출시", "2026.11.17"]],
+      coverPos: "center 50%",      stats: [["장르", "픽셀 아케이드"], ["플랫폼", "iOS · Android"], ["이용 등급", "전체이용가"], ["출시", "2026.11.17"]],
       lead: "별이 쏟아지는 밤하늘 아래, 고양이가 계단탑을 오릅니다. 조작은 버튼 두 개뿐이지만 시간이 갈수록 손이 바빠지는 한 손 아케이드입니다.",
       intro: [
         "다음 칸이 지금 방향과 같으면 [오르기], 반대쪽이면 [방향전환]. 규칙은 이게 전부입니다. 대신 시간 게이지가 점점 빨리 줄어들어, 한 칸 한 칸을 리듬으로 넘겨야 합니다.",
@@ -989,8 +1075,7 @@
       status: { cls: "live", label: "출시 · iOS / Android" },
       art: "assets/banner-ssumday.jpg",
       cover: "assets/cover-ssumday.jpg",
-      coverPos: "right 55%",
-      stats: [["장르", "동거 연애 시뮬레이션"], ["플랫폼", "iOS · Android"], ["이용 등급", "15세이용가"], ["수록 루트", "서하린 · 윤채아"]],
+      coverPos: "center 25%",      stats: [["장르", "동거 연애 시뮬레이션"], ["플랫폼", "iOS · Android"], ["이용 등급", "15세이용가"], ["수록 루트", "서하린 · 윤채아"]],
       lead: "아침에 가볍게, 밤에는 더 가까이. 함께 사는 그녀와 하루하루를 보내며 조금씩 가까워지는 연애 시뮬레이션입니다.",
       intro: [
         "낯선 바닷가 마을의 한 집에서 시작합니다. 집에서 그녀를 불러 대화하고, 시간대마다 달라지는 반응을 지켜보세요.",
@@ -1199,8 +1284,7 @@
       status: { cls: "soon", label: "사전 공개 · 출시 준비" },
       art: "assets/banner-dugout.jpg",
       cover: "assets/cover-dugout.jpg",
-      coverPos: "right 20%",
-      stats: [["장르", "야구 경영 시뮬레이션"], ["플랫폼", "iOS · Android 준비"], ["구단", "11개"], ["선수", "29명"]],
+      coverPos: "center 50%",      stats: [["장르", "야구 경영 시뮬레이션"], ["플랫폼", "iOS · Android 준비"], ["구단", "11개"], ["선수", "29명"]],
       lead: "만년 꼴찌 프로 구단에 부임한 감독이, 선수의 속마음과 숨은 능력이 보이는 능력으로 팀을 우승까지 끌어올리는 야구 경영 시뮬레이션입니다.",
       intro: [
         "11개 꼴찌 구단 중 하나를 골라 부임합니다. 초능력 투시로 선수의 소문과 실제 등급을 가려내 거품 선수를 방출하고, 무명 원석을 영입해 팀 OVR과 라인업을 다시 짭니다.",
@@ -1514,7 +1598,7 @@
     if(app.cover){
       cover.className = "l-cover wide";
       mCoverImg.style.backgroundImage = "url('" + app.cover + "')";
-      mCoverImg.style.backgroundPosition = "center 50%";
+      mCoverImg.style.backgroundPosition = app.coverPos || "center 50%";
     } else {
       cover.className = "l-cover plain";
       var grad = app.anchor === "starlight"
@@ -1573,6 +1657,7 @@
   }
 
   document.addEventListener("click", function(e){
+    if(e.target.closest(".store-row a")) return;
     var opener = e.target.closest("[data-app]");
     if(opener && !e.target.closest(".m-close")){
       e.preventDefault();
