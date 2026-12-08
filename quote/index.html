@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개발 견적 신청 — DX STUDIO</title>
+<meta name="description" content="앱·게임·토스 미니앱·웹/AI 서비스 외주 개발 견적을 온라인으로 신청하세요. 프로젝트 유형과 예산, 희망 납기를 고르고 요구사항을 적으면 영업일 기준 2~3일 안에 회신드립니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dxstudio.dev/quote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="개발 견적 신청 — DX STUDIO">
+<meta property="og:description" content="앱·게임·토스 미니앱·웹/AI 서비스 외주 개발 견적 신청. 3분이면 접수되고, 영업일 기준 2~3일 안에 회신드립니다.">
+<meta property="og:url" content="https://dxstudio.dev/quote/">
+<meta property="og:image" content="https://dxstudio.dev/assets/studio/proofwage.jpg">
+<meta property="og:image:alt" content="DX STUDIO — app and web product studio">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="개발 견적 신청 — DX STUDIO">
+<meta name="twitter:description" content="앱·게임·토스 미니앱·웹/AI 서비스 외주 개발 견적 신청. 영업일 기준 2~3일 안에 회신드립니다.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/studio/proofwage.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "개발 견적 신청 — DX STUDIO",
+  "url": "https://dxstudio.dev/quote/",
+  "inLanguage": ["ko", "en"],
+  "isPartOf": { "@type": "WebSite", "name": "DX STUDIO", "url": "https://dxstudio.dev/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "email": "dxstudio.biz@gmail.com"
+  }
+}
+</script>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f7f8f9;
+    --ink:#0d1117;
+    --ink-2:#2b333f;
+    --muted:#5f6b7a;
+    --dim:#8b95a3;
+    --line:#e6e8ec;
+    --line-2:#d6dae1;
+    --accent:#1f4fd8;
+    --accent-soft:#eef2ff;
+    --gold:#c69b45;
+    --ok:#0f9d58;
+    --bad:#c8352a;
+    --radius:14px;
+    --maxw:1120px;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.66;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
+  p{margin:0;word-break:keep-all}
+  ul{margin:0;padding:0;list-style:none}
+  ::selection{background:#dfe6ff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(var(--maxw),calc(100% - 48px));margin-inline:auto}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:28px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;flex:none}
+  .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:#f0c674;font-weight:900;font-size:12.5px;letter-spacing:.02em}
+  .brand-t{display:flex;flex-direction:column;line-height:1.1}
+  .brand-t b{font-size:15px;font-weight:800;letter-spacing:.01em}
+  .brand-t span{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--dim);margin-top:3px}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--muted);margin-left:6px}
+  .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+  .nav-links a:hover{color:var(--ink);border-color:var(--ink)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:#fff}
+  .lang button{font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--dim);background:none;border:0;padding:0 9px;height:29px;cursor:pointer}
+  .lang button.on{background:var(--ink);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:700;letter-spacing:-.01em;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#1d2530}
+  .btn-line{border-color:var(--line-2);background:#fff;color:var(--ink-2)}
+  .btn-line:hover{border-color:var(--ink-2);color:var(--ink)}
+  .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:8px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px;border-bottom:1px solid var(--line);background:
+    radial-gradient(900px 420px at 82% -10%,#f2f5ff 0,rgba(255,255,255,0) 70%),#fff}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+  html[data-lang="ko"] .eyebrow{letter-spacing:.05em}
+  .hero h1{margin-top:18px;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.045em;max-width:20ch}
+  .lede{margin-top:16px;font-size:16px;line-height:1.75;color:var(--ink-2);max-width:56ch}
+  .crumbs{margin-top:22px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dim)}
+  .crumbs a:hover{color:var(--ink)}
+
+  /* ---------- layout ---------- */
+  .section{padding:48px 0 88px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:48px;align-items:start}
+
+  /* ---------- form ---------- */
+  .form-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 1px 2px rgba(13,17,23,.04),0 24px 48px -40px rgba(13,17,23,.35);padding:32px 32px 30px}
+  .field + .field{margin-top:24px}
+  .field > label,.flabel{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+  .flabel .req{color:var(--accent);margin-left:3px}
+  .flabel .opt{color:var(--dim);font-weight:600;font-size:12px;margin-left:6px}
+  .hint{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{position:relative}
+  .chip input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .chip span{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;font-weight:650;color:var(--ink-2);background:#fff;transition:border-color .16s,background .16s,color .16s}
+  .chip input:hover + span{border-color:var(--ink-2)}
+  .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .row2 .field + .field{margin-top:0}
+  select,input[type=text],input[type=email],textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:0 13px;height:46px;transition:border-color .16s,box-shadow .16s;appearance:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6b7a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+  textarea{height:auto;min-height:150px;padding:12px 13px;line-height:1.7;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,79,216,.12)}
+  .field.invalid select,.field.invalid input,.field.invalid textarea{border-color:var(--bad);box-shadow:0 0 0 3px rgba(200,53,42,.10)}
+  .counter{margin-top:6px;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:right}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:24px;font-size:13px;line-height:1.65;color:var(--muted)}
+  .consent input{margin:3px 0 0;width:16px;height:16px;flex:none;accent-color:var(--ink)}
+  .consent a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+  .actions .btn-dark{height:46px;padding:0 24px;font-size:14.5px}
+  .actions .btn-line{height:46px;padding:0 18px;font-size:14px}
+  .actions .btn[disabled]{opacity:.55;cursor:progress}
+  .err{margin-top:14px;font-size:13px;font-weight:650;color:var(--bad);display:none}
+  .err.show{display:block}
+
+  /* ---------- result ---------- */
+  .result{display:none;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:34px 32px;box-shadow:0 1px 2px rgba(13,17,23,.04),0 24px 48px -40px rgba(13,17,23,.35)}
+  .result.show{display:block}
+  .result.bad{border-color:#f0cdc9;background:#fffafa}
+  .result .rk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--ok);text-transform:uppercase}
+  .result.bad .rk{color:var(--bad)}
+  .result .rk i{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .result h2{margin-top:12px;font-size:23px;letter-spacing:-.03em}
+  .result p{margin-top:12px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+  .refbox{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+  .refbox span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .refbox b{font-family:var(--mono);font-size:16px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .result .actions{margin-top:22px}
+
+  /* ---------- aside ---------- */
+  .aside{position:sticky;top:92px}
+  .aside-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:24px}
+  .aside-card h2{font-size:15px;letter-spacing:-.02em}
+  .steps{margin-top:14px}
+  .steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .steps li:first-child{border-top:0;padding-top:4px}
+  .steps .n{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:3px}
+  .aside-note{margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .direct{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .direct b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim);margin-bottom:6px}
+  .direct a{font-size:14px;font-weight:700;color:var(--accent);word-break:break-all}
+  .direct a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:40px 0 40px;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot-links a:hover{color:var(--ink)}
+  .copyright{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  .biz{margin-top:10px;font-size:11.4px;line-height:1.8;color:var(--dim);max-width:860px}
+  .biz b{color:var(--muted);font-weight:700}
+
+  @media (max-width:1000px){
+    .cols{grid-template-columns:1fr;gap:32px}
+    .aside{position:static}
+  }
+  @media (max-width:820px){
+    .nav-links{display:none}
+  }
+  @media (max-width:720px){
+    body{font-size:15.5px}
+    .wrap{width:calc(100% - 36px)}
+    .nav-in{height:60px;gap:12px}
+    .mark{width:31px;height:31px;border-radius:8px;font-size:11.5px}
+    .brand-t b{font-size:13.5px}
+    .brand-t span{font-size:8.5px;letter-spacing:.13em}
+    .btn-sm{height:32px;padding:0 11px;font-size:12.5px}
+    .lang button{height:27px;padding:0 7px;font-size:11px}
+    .hero{padding:40px 0 30px}
+    .hero h1{font-size:clamp(24px,6.4vw,30px)}
+    .lede{font-size:14.5px}
+    .section{padding:32px 0 64px}
+    .form-card{padding:22px 18px 20px;border-radius:12px}
+    .row2{grid-template-columns:1fr;gap:0}
+    .row2 .field + .field{margin-top:24px}
+    .chip span{height:36px;padding:0 13px;font-size:13px}
+    .result{padding:26px 18px}
+    .refbox b{font-size:15px}
+    .actions .btn-dark,.actions .btn-line{width:100%}
+    footer{margin-top:0}
+  }
+  @media (max-width:380px){
+    .brand-t span{display:none}
+    .nav-in{gap:8px}
+    .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="DX STUDIO 홈">
+      <span class="mark">DX</span>
+      <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#studio" data-en="Studio">스튜디오</a>
+      <a href="/#products" data-en="Products">프로덕트</a>
+      <a href="/games/" data-en="Games">게임</a>
+      <a href="/#process" data-en="Process">작업 방식</a>
+      <a href="/quote/" aria-current="page" data-en="Quote">견적 신청</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-dark btn-sm" href="/games/" data-en="Game lounge →">게임 라운지 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-en="PROJECT QUOTE">외주 개발 견적</p>
+      <h1 data-en="Tell us what you want to build.">만들고 싶은 것을<br>적어 보내주세요.</h1>
+      <p class="lede" data-en="Pick a project type, a budget range and a timeline, then describe what you need. We read every request and reply within two to three business days.">프로젝트 유형과 예산, 희망 납기를 고르고 요구사항을 적으면 접수됩니다. 모든 요청을 확인하고 영업일 기준 2~3일 안에 회신드립니다.</p>
+      <div class="crumbs"><a href="/" data-en="Home">홈</a><span>/</span><span data-en="Quote">견적 신청</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cols">
+
+      <div>
+        <!-- FORM -->
+        <form class="form-card" id="quoteForm" novalidate>
+          <div class="field" id="f-type">
+            <span class="flabel" id="l-type"><span data-en="Project type">프로젝트 유형</span><span class="req">*</span></span>
+            <div class="chips" role="radiogroup" aria-labelledby="l-type">
+              <label class="chip"><input type="radio" name="ptype" value="mobile_app" checked><span data-en="Mobile app">모바일 앱</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="game"><span data-en="Game">게임</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="toss_mini"><span data-en="Toss mini app">토스 미니앱</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="web_ai"><span data-en="Web / AI service">웹 · AI 서비스</span></label>
+              <label class="chip"><input type="radio" name="ptype" value="other"><span data-en="Other">기타</span></label>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="f-budget">
+              <label class="flabel" for="budget" id="l-budget"><span data-en="Budget range">예산 범위</span><span class="req">*</span></label>
+              <select id="budget" name="budget" required>
+                <option value="under_5m" data-ko="500만 원 미만" data-en="Under ₩5M">500만 원 미만</option>
+                <option value="5m_10m" data-ko="500만 ~ 1,000만 원" data-en="₩5M – ₩10M">500만 ~ 1,000만 원</option>
+                <option value="10m_30m" selected data-ko="1,000만 ~ 3,000만 원" data-en="₩10M – ₩30M">1,000만 ~ 3,000만 원</option>
+                <option value="30m_plus" data-ko="3,000만 원 이상" data-en="₩30M and up">3,000만 원 이상</option>
+                <option value="undecided" data-ko="미정 · 협의" data-en="Not decided yet">미정 · 협의</option>
+              </select>
+            </div>
+            <div class="field" id="f-timeline">
+              <label class="flabel" for="timeline" id="l-timeline"><span data-en="Desired timeline">희망 납기</span><span class="req">*</span></label>
+              <select id="timeline" name="timeline" required>
+                <option value="within_1m" data-ko="1개월 이내" data-en="Within 1 month">1개월 이내</option>
+                <option value="2_3m" selected data-ko="2 ~ 3개월" data-en="2 – 3 months">2 ~ 3개월</option>
+                <option value="3_6m" data-ko="3 ~ 6개월" data-en="3 – 6 months">3 ~ 6개월</option>
+                <option value="flexible" data-ko="일정 유연" data-en="Flexible">일정 유연</option>
+                <option value="undecided" data-ko="미정 · 협의" data-en="Not decided yet">미정 · 협의</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="f-email">
+            <label class="flabel" for="email"><span data-en="Reply email">회신 이메일</span><span class="req">*</span></label>
+            <input type="email" id="email" name="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+            <p class="hint" data-en="Only used to answer this request.">이 요청에 대한 회신 용도로만 사용합니다.</p>
+          </div>
+
+          <div class="field" id="f-name">
+            <label class="flabel" for="name"><span data-en="Name or company">이름 · 회사</span><span class="opt" data-en="optional">선택</span></label>
+            <input type="text" id="name" name="name" autocomplete="organization" maxlength="80" placeholder="홍길동 / 회사명">
+          </div>
+
+          <div class="field" id="f-message">
+            <label class="flabel" for="message"><span data-en="What you need">상세 요구사항</span><span class="req">*</span></label>
+            <textarea id="message" name="message" maxlength="5000" required data-en-ph="What is the product, who uses it, what must it do, and is anything already built? Screens, references or a store link help." placeholder="무엇을 만드는지, 누가 쓰는지, 꼭 있어야 하는 기능이 무엇인지 적어 주세요. 이미 만든 화면이나 참고 서비스, 스토어 링크가 있으면 함께 적어 주시면 좋습니다."></textarea>
+            <div class="counter"><span id="count">0</span> / 5000</div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="agree" required>
+            <span data-en="I agree that my email and the details above are stored to answer this request.">회신을 위해 이메일과 위 내용을 저장하는 데 동의합니다. <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></span>
+          </label>
+
+          <div class="actions">
+            <button class="btn btn-dark" type="submit" id="submitBtn" data-en="Send request →">견적 신청 보내기 →</button>
+            <a class="btn btn-line" href="mailto:dxstudio.biz@gmail.com" data-en="Email instead">메일로 보내기</a>
+          </div>
+          <p class="err" id="formErr" role="alert"></p>
+        </form>
+
+        <!-- RESULT -->
+        <div class="result" id="result" aria-live="polite">
+          <span class="rk" id="resultKicker"><i></i><span data-en="Request received">접수 완료</span></span>
+          <h2 id="resultTitle" data-en="Thank you. Your request is in.">접수되었습니다.</h2>
+          <p id="resultBody" data-en="We have your request. We reply to the email you gave within two to three business days — usually with a couple of questions before a quote.">요청을 받았습니다. 적어 주신 이메일로 영업일 기준 2~3일 안에 회신드립니다. 보통 견적 전에 몇 가지를 먼저 확인합니다.</p>
+          <div class="refbox" id="refbox">
+            <span data-en="Reference no.">접수번호</span>
+            <b id="refNo">DXQ-00000000-0000</b>
+          </div>
+          <div class="actions">
+            <a class="btn btn-line" id="mailCopy" href="mailto:dxstudio.biz@gmail.com" data-en="Send a copy by email">메일로 사본 보내기</a>
+            <a class="btn btn-line" href="/" data-en="Back to home">홈으로</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASIDE -->
+      <aside class="aside">
+        <div class="aside-card">
+          <h2 data-en="What happens next">접수 후 진행</h2>
+          <ul class="steps">
+            <li><span class="n">01</span><span data-en="You send this form — one request, no account needed.">이 신청서를 보냅니다. 계정 가입 없이 한 번에 접수됩니다.</span></li>
+            <li><span class="n">02</span><span data-en="We read it and ask what is still unclear.">내용을 확인하고, 범위를 정하는 데 필요한 것만 다시 여쭙습니다.</span></li>
+            <li><span class="n">03</span><span data-en="You get scope, schedule and price in writing.">범위와 일정, 견적을 문서로 회신합니다.</span></li>
+            <li><span class="n">04</span><span data-en="Work starts only after you agree.">합의한 뒤에 착수합니다. 그 전에는 비용이 없습니다.</span></li>
+          </ul>
+          <p class="aside-note" data-en="Budget and timeline can be left as “not decided”. We narrow the scope together first.">예산과 일정이 정해지지 않았어도 됩니다. '미정'으로 두고 적어 주시면 범위를 좁히는 것부터 같이 합니다.</p>
+          <div class="direct">
+            <b data-en="OR EMAIL US">또는 메일로</b>
+            <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <span class="mark">DX</span>
+          <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
+        </a>
+      </div>
+      <div class="foot-links">
+        <a href="/" data-en="Home">홈</a>
+        <a href="/games/" data-en="Games &amp; apps lounge">게임 · 앱 라운지</a>
+        <a href="/launchdesk/" data-en="LaunchDesk">LaunchDesk</a>
+        <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a>
+        <a href="/terms.html" data-en="Terms of service">이용약관</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span data-en="© 2026 DX STUDIO. All rights reserved.">© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span data-en="Scope and schedule are confirmed before anything starts.">범위와 일정을 먼저 확인한 뒤 진행합니다.</span>
+    </div>
+    <!--email_off-->
+    <p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:dxstudio.biz@gmail.com'>dxstudio.biz@gmail.com</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p>
+    <!--/email_off-->
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- language ---------- */
+  var KEY = 'dxstudio.lang';
+  var lang = 'ko';
+  var TITLES = {
+    ko: '개발 견적 신청 — DX STUDIO',
+    en: 'Project quote — DX STUDIO'
+  };
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  var opts = Array.prototype.slice.call(document.querySelectorAll('option[data-en]'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+
+  function setLang(l, save){
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dataset.lang = l;
+    document.title = TITLES[l] || TITLES.ko;
+    nodes.forEach(function(n){
+      if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; }
+      n.innerHTML = (l === 'en') ? n.dataset.en : n.dataset.ko;
+    });
+    opts.forEach(function(o){ o.textContent = (l === 'en') ? o.dataset.en : o.dataset.ko; });
+    btns.forEach(function(b){
+      var on = b.dataset.lang === l;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ko', false);
+
+  /* ---------- messages ---------- */
+  var MSG = {
+    ko: {
+      email: '이메일 주소를 확인해 주세요.',
+      message: '요구사항을 조금 더 적어 주세요. (10자 이상)',
+      consent: '회신을 위해 개인정보 저장에 동의해 주세요.',
+      sending: '보내는 중…',
+      send: '견적 신청 보내기 →',
+      server: '접수에 실패했습니다. 잠시 후 다시 시도하시거나, 옆의 메일 링크로 같은 내용을 보내 주세요.',
+      duplicate: '같은 이메일로 방금 접수된 요청이 있습니다. 확인 후 회신드리겠습니다.',
+      fallbackTitle: '메일로 보내 주세요.',
+      fallbackKicker: '접수 실패',
+      fallbackBody: '자동 접수가 되지 않았습니다. 아래 버튼을 누르면 방금 적은 내용이 메일에 그대로 담깁니다.'
+    },
+    en: {
+      email: 'Please check your email address.',
+      message: 'Please describe the project a little more. (10+ characters)',
+      consent: 'Please agree to storing your details so we can reply.',
+      sending: 'Sending…',
+      send: 'Send request →',
+      server: 'Could not send. Try again in a moment, or use the email link to send the same details.',
+      duplicate: 'A request from this email just came in. We will reply to it.',
+      fallbackTitle: 'Please send it by email.',
+      fallbackKicker: 'Not received',
+      fallbackBody: 'Automatic delivery failed. The button below opens a mail with what you just wrote.'
+    }
+  };
+
+  /* ---------- element refs ---------- */
+  var form = document.getElementById('quoteForm');
+  var errEl = document.getElementById('formErr');
+  var submitBtn = document.getElementById('submitBtn');
+  var result = document.getElementById('result');
+  var refNo = document.getElementById('refNo');
+  var resultTitle = document.getElementById('resultTitle');
+  var resultBody = document.getElementById('resultBody');
+  var resultKicker = document.getElementById('resultKicker');
+  var mailCopy = document.getElementById('mailCopy');
+  var msg = document.getElementById('message');
+  var count = document.getElementById('count');
+  var emailEl = document.getElementById('email');
+
+  msg.addEventListener('input', function(){ count.textContent = msg.value.length; });
+
+  function clearInvalid(){
+    ['f-email','f-message','f-type','f-budget','f-timeline'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.remove('invalid');
+    });
+    errEl.classList.remove('show');
+  }
+  function fail(text, fieldId){
+    errEl.textContent = text;
+    errEl.classList.add('show');
+    if(fieldId){
+      var el = document.getElementById(fieldId);
+      if(el) el.classList.add('invalid');
+    }
+    var target = fieldId ? document.getElementById(fieldId) : form;
+    if(target && target.scrollIntoView){ target.scrollIntoView({behavior:'smooth', block:'center'}); }
+    var input = fieldId ? document.getElementById(fieldId).querySelector('input,select,textarea') : null;
+    if(input && input.focus){ input.focus({preventScroll:true}); }
+  }
+
+  function ptype(){
+    var picked = form.querySelector('input[name="ptype"]:checked');
+    return picked ? picked.value : 'other';
+  }
+
+  function buildMailto(ref){
+    var t = {
+      ko: {
+        subject: '개발 견적 신청' + (ref ? ' (' + ref + ')' : ''),
+        rows: [
+          '프로젝트 유형: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,
+          '예산 범위: ' + document.getElementById('budget').selectedOptions[0].textContent,
+          '희망 납기: ' + document.getElementById('timeline').selectedOptions[0].textContent,
+          '회신 이메일: ' + emailEl.value.trim(),
+          '이름·회사: ' + (document.getElementById('name').value.trim() || '-'),
+          '접수번호: ' + (ref || '-'),
+          '',
+          '요구사항:',
+          msg.value.trim()
+        ]
+      },
+      en: {
+        subject: 'Project quote request' + (ref ? ' (' + ref + ')' : ''),
+        rows: [
+          'Project type: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,
+          'Budget: ' + document.getElementById('budget').selectedOptions[0].textContent,
+          'Timeline: ' + document.getElementById('timeline').selectedOptions[0].textContent,
+          'Reply email: ' + emailEl.value.trim(),
+          'Name/company: ' + (document.getElementById('name').value.trim() || '-'),
+          'Reference no.: ' + (ref || '-'),
+          '',
+          'Details:',
+          msg.value.trim()
+        ]
+      }
+    }[lang];
+    return 'mailto:dxstudio.biz@gmail.com?subject=' + encodeURIComponent(t.subject) +
+           '&body=' + encodeURIComponent(t.rows.join('\n'));
+  }
+
+  /* ---------- supabase ---------- */
+  var SUPABASE_URL = 'https://czloroteotthrhzhgzuj.supabase.co';
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
+
+  function createQuote(payload){
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/create_quote', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = {};
+        try{ data = JSON.parse(text); }catch(e){}
+        if(!res.ok){
+          var e = new Error((data && data.message) || ('create_quote ' + res.status));
+          e.code = (data && data.message) || String(res.status);
+          throw e;
+        }
+        var row = Array.isArray(data) ? data[0] : data;
+        if(!row || !row.ref_no) throw new Error('create_quote returned no reference');
+        return row;
+      });
+    });
+  }
+
+  function showOk(row){
+    form.style.display = 'none';
+    result.classList.remove('bad');
+    result.classList.add('show');
+    resultKicker.querySelector('span').textContent = lang === 'en' ? 'Request received' : '접수 완료';
+    resultTitle.textContent = lang === 'en' ? 'Thank you. Your request is in.' : '접수되었습니다.';
+    resultBody.textContent = lang === 'en'
+      ? 'We have your request. We reply to the email you gave within two to three business days — usually with a couple of questions before a quote.'
+      : '요청을 받았습니다. 적어 주신 이메일로 영업일 기준 2~3일 안에 회신드립니다. 보통 견적 전에 몇 가지를 먼저 확인합니다.';
+    refNo.textContent = row.ref_no;
+    mailCopy.href = buildMailto(row.ref_no);
+    try{ localStorage.setItem('dxstudio.quote.ref', row.ref_no); }catch(e){}
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function showBad(){
+    form.style.display = 'none';
+    result.classList.add('show', 'bad');
+    resultKicker.querySelector('span').textContent = MSG[lang].fallbackKicker;
+    resultTitle.textContent = MSG[lang].fallbackTitle;
+    resultBody.textContent = MSG[lang].fallbackBody;
+    document.getElementById('refbox').style.display = 'none';
+    mailCopy.href = buildMailto('');
+    mailCopy.textContent = lang === 'en' ? 'Open email with my request' : '내용이 채워진 메일 열기';
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearInvalid();
+
+    var email = emailEl.value.trim();
+    var body = msg.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      fail(MSG[lang].email, 'f-email');
+      return;
+    }
+    if(body.length < 10){
+      fail(MSG[lang].message, 'f-message');
+      return;
+    }
+    if(!document.getElementById('agree').checked){
+      fail(MSG[lang].consent, null);
+      document.getElementById('agree').focus();
+      return;
+    }
+
+    mailCopy.href = buildMailto('');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = MSG[lang].sending;
+
+    createQuote({
+      p_email: email,
+      p_project_type: ptype(),
+      p_budget_range: document.getElementById('budget').value,
+      p_timeline: document.getElementById('timeline').value,
+      p_message: body,
+      p_name: document.getElementById('name').value.trim() || null,
+      p_locale: lang
+    }).then(function(row){
+      showOk(row);
+    }).catch(function(errp){
+      submitBtn.disabled = false;
+      submitBtn.textContent = MSG[lang].send;
+      if(errp && errp.code === 'duplicate_recent'){
+        fail(MSG[lang].duplicate, null);
+      }else if(errp && /invalid|too_short|too_long/.test(errp.code || '')){
+        fail(MSG[lang].message, 'f-message');
+      }else{
+        showBad();
+      }
+    });
+  });
+
+  /* 언어를 바꾼 뒤 이미 보낸 결과 화면 문구도 현재 언어로 */
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if(!result.classList.contains('show')) return;
+      if(result.classList.contains('bad')){
+        resultKicker.querySelector('span').textContent = MSG[lang].fallbackKicker;
+        resultTitle.textContent = MSG[lang].fallbackTitle;
+        resultBody.textContent = MSG[lang].fallbackBody;
+        mailCopy.textContent = lang === 'en' ? 'Open email with my request' : '내용이 채워진 메일 열기';
+      }else{
+        resultKicker.querySelector('span').textContent = lang === 'en' ? 'Request received' : '접수 완료';
+        resultTitle.textContent = lang === 'en' ? 'Thank you. Your request is in.' : '접수되었습니다.';
+        resultBody.textContent = lang === 'en'
+          ? 'We have your request. We reply to the email you gave within two to three business days — usually with a couple of questions before a quote.'
+          : '요청을 받았습니다. 적어 주신 이메일로 영업일 기준 2~3일 안에 회신드립니다. 보통 견적 전에 몇 가지를 먼저 확인합니다.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

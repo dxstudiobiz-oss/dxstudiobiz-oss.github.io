@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 비공개 주문 조회 페이지 (토큰으로만 접근)
+Disallow: /launchdesk/mypage.html
+
+Sitemap: https://dxstudio.dev/sitemap.xml
