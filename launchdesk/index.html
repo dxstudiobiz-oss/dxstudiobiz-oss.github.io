@@ -141,7 +141,7 @@ html[lang="ko"] .hero h1{line-height:1.16}
 
 /* pricing */
 .pricing-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;align-items:stretch}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px;align-items:stretch}
 .tier{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;display:flex;flex-direction:column;position:relative}
 .tier.pop{border:2px solid var(--ink);box-shadow:0 28px 60px -34px rgba(11,18,32,.55)}
 .tier .pop-tag{position:absolute;top:-12px;left:24px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
@@ -256,6 +256,9 @@ footer .biz b{color:#c9d8f2;font-weight:700}
 .case .go{font-size:12px;color:#64748b;word-break:break-all;margin-top:6px}
 .case .go:after{content:" ↗"}
 
+@media (max-width:1080px){
+  .pricing-grid{grid-template-columns:1fr 1fr;gap:16px}
+}
 @media (max-width:900px){
   .section{padding:58px 0}
   .nav nav{display:none}
@@ -486,7 +489,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
         <div>
           <div class="eyebrow" data-t="pr.kicker">Pricing</div>
           <h2 data-t="pr.title">Pay once. No subscription.</h2>
-          <p class="lead" data-t="pr.sub">Three packages, same promise: our curated free directories, with the form filled, the account verified, the submission made and the proof kept for every one — and a report of every live link.</p>
+          <p class="lead" data-t="pr.sub">Four packages, same promise: our curated free directories, with the form filled, the account verified, the submission made and the proof kept for every one — and a report of every live link.</p>
         </div>
       </div>
       <div class="pricing-grid">
@@ -530,10 +533,24 @@ footer .biz b{color:#c9d8f2;font-weight:700}
           </ul>
           <button class="btn light pick" data-pkg="full" data-t="pr.cta3" type="button">Order Everything</button>
         </div>
+        <div class="tier drip">
+          <h3>Monthly Drip</h3>
+          <div class="price"><b>$249</b><span data-t="pr.oneM">4 weekly runs</span></div>
+          <div class="cnt" data-t="pr.c4">102 directories · 4 weeks</div>
+          <p class="desc" data-t="pr.d4">The whole 102 spread over four weeks — about 25–26 a week, one run at a time — so the launch doesn’t land all at once and something new keeps going up. A report after every run: what went live, with links.</p>
+          <ul>
+            <li data-t="pr.f13">102 directories over 4 weekly runs</li>
+            <li data-t="pr.f14">About 25–26 directories each week</li>
+            <li data-t="pr.f15">Weekly live-link report × 4</li>
+            <li data-t="pr.f16">Same free paths, same copy per directory</li>
+          </ul>
+          <button class="btn light pick" data-pkg="monthly" data-t="pr.cta4" type="button">Order Monthly Drip</button>
+        </div>
       </div>
       <div class="price-note">
         <span><b data-t="pr.n1">No paid directories.</b> <span data-t="pr.n2">Every listing in every package is a free submission path.</span></span>
         <span data-t="pr.n3">Prices in USD. We confirm fit before you pay.</span>
+        <span data-t="pr.n4">Monthly Drip is one payment for four weekly runs — not a subscription.</span>
       </div>
     </div>
   </section>
@@ -574,6 +591,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
                 <option value="starter" data-t="pr.o1">Starter — 30 directories · $79</option>
                 <option value="growth" selected data-t="pr.o2">Growth — 60 directories · $129</option>
                 <option value="full" data-t="pr.o3">Everything — 102 directories · $189</option>
+                <option value="monthly" data-t="pr.o4">Monthly Drip — 102 directories · 4 weeks · $249</option>
               </select>
             </div>
           </div>
@@ -717,7 +735,7 @@ const KO = {
   'i.quote': '전체 목록은 공개하지 않습니다. 규모와 카테고리 구성은 결제 전에 보여드리고, 대표 9곳은 이 페이지에, 102곳 전체는 이름과 라이브 링크까지 리포트로 받으십니다.',
   'pr.kicker': '가격',
   'pr.title': '한 번 결제. 구독 없음.',
-  'pr.sub': '세 패키지 모두 같은 약속입니다. 검증한 무료 디렉터리에 디렉터리별 규정에 맞춰 폼 작성·계정 인증·제출 및 증빙까지 대행하고, 라이브 링크 리포트를 드립니다.',
+  'pr.sub': '네 패키지 모두 같은 약속입니다. 검증한 무료 디렉터리에 디렉터리별 규정에 맞춰 폼 작성·계정 인증·제출 및 증빙까지 대행하고, 라이브 링크 리포트를 드립니다.',
   'pr.one': '1회',
   'pr.c1': '30곳',
   'pr.c2': '60곳',
@@ -725,6 +743,16 @@ const KO = {
   'pr.o1': 'Starter — 30곳 · $79',
   'pr.o2': 'Growth — 60곳 · $129',
   'pr.o3': 'Everything — 102곳 · $189',
+  'pr.o4': 'Monthly Drip — 102곳 · 4주 · $249',
+  'pr.oneM': '4주 진행',
+  'pr.c4': '102곳 · 4주',
+  'pr.d4': '102곳 전체를 4주에 걸쳐 주 1회, 약 25~26곳씩 나눠 등록합니다. 한 번에 몰아 올리지 않아 4주 내내 새 등록이 계속 올라갑니다. 회차마다 라이브 링크 리포트를 드립니다.',
+  'pr.f13': '102곳을 주 1회 × 4주로 분산 등록',
+  'pr.f14': '주당 약 25~26곳',
+  'pr.f15': '주간 라이브 링크 리포트 4회',
+  'pr.f16': '무료 경로·디렉터리별 문구 동일',
+  'pr.cta4': 'Monthly Drip 신청',
+  'pr.n4': 'Monthly Drip은 4주 분산 등록 1회 결제입니다 — 구독이 아닙니다.',
   'pr.d1': '첫 런치에 꼭 필요한 30곳. 런치보드, 프로덕트 커뮤니티, 개발자 플랫폼 — 첫 사용자가 실제로 모이는 자리들입니다.',
   'pr.d2': 'Starter 전체에 AI·SaaS·스타트업 디렉터리를 더합니다. 새 툴을 직접 리뷰하고, 런치 주간이 지나도 계속 유입이 남는 채널입니다.',
   'pr.d3': '목록의 102곳 전체. 심사가 긴 보드는 포함하되, 고객 홈페이지에 배지·백링크를 요구하는 곳은 전부 뺐습니다. 고객 사이트를 고칠 일이 없습니다.',
@@ -881,7 +909,7 @@ function renderResult(kind){
 
 /* Pay for the package that was just ordered: paypal.me amount is fixed per tier. */
 const PAYPAL_ME = 'https://paypal.me/dxstudiobiz';
-const PAYPAL_AMOUNT = {starter: 79, growth: 129, full: 189};
+const PAYPAL_AMOUNT = {starter: 79, growth: 129, full: 189, monthly: 249};
 let paidPkg = 'growth';
 
 function paypalUrl(pkg){ return PAYPAL_ME + '/' + (PAYPAL_AMOUNT[pkg] || PAYPAL_AMOUNT.growth); }
@@ -969,7 +997,8 @@ function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' |
 const PKG_INFO = {
   starter: {label: 'Starter', ko: 'Starter · 30곳', count: 30, price: 79},
   growth: {label: 'Growth', ko: 'Growth · 60곳', count: 60, price: 129},
-  full: {label: 'Everything', ko: 'Everything · 102곳', count: 102, price: 189}
+  full: {label: 'Everything', ko: 'Everything · 102곳', count: 102, price: 189},
+  monthly: {label: 'Monthly Drip', ko: 'Monthly Drip · 102곳 / 4주', count: 102, price: 249}
 };
 
 $('#orderForm').addEventListener('submit', async (e) => {
