@@ -112,8 +112,9 @@
   .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald)}
   .hero h1{font-size:clamp(26px,3.2vw,38px);margin-top:12px;letter-spacing:-.04em}
   .hero-lede{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:44em;word-break:keep-all}
-  .hero-side{display:flex;gap:26px;align-items:flex-end;padding-bottom:4px}
-  .hero-side li{list-style:none;text-align:right}
+  .hero-side{display:flex;gap:0;align-items:flex-end;margin:0;padding:0 0 2px;flex-shrink:0}
+  .hero-side li{list-style:none;text-align:center;width:88px;padding:0 4px;position:relative}
+  .hero-side li+li::before{content:"";position:absolute;left:0;top:4px;bottom:2px;width:1px;background:linear-gradient(180deg,rgba(148,170,205,0),rgba(148,170,205,.35),rgba(148,170,205,0))}
   .hero-side b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
   .hero-side span{font-size:11.5px;color:var(--dim)}
 
