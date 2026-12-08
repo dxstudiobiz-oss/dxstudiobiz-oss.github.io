@@ -390,7 +390,8 @@
   .post.pin .post-main b::before{content:"📌 ";font-size:11px}
   .link-row{display:grid;gap:9px}
   .store{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.2s}
-  .store:hover{border-color:rgba(240,198,116,.45);background:rgba(255,255,255,.06);transform:translateX(3px)}
+  a.store:hover{border-color:rgba(240,198,116,.45);background:rgba(255,255,255,.06);transform:translateX(3px)}
+  .store.soon{cursor:default;border-style:dashed}
   .store .si{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:14px;flex-shrink:0}
   .store b{display:block;font-size:13.5px}
   .store span{font-size:11.5px;color:var(--dim)}
@@ -843,7 +844,7 @@
             <div class="chips"><span class="chip">방치형 대장간</span><span class="chip">재련·각성</span><span class="chip">Android · iOS</span></div>
           </a>
           <div class="store-row">
-            <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play · 비공개 테스트</a>
+            <span class="store soon">비공개 테스트 중</span>
             <span class="store soon">iOS 준비중</span>
           </div>
           <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
@@ -1481,7 +1482,7 @@
           body: ["유료 상품은 광고 제거 5,500원, 장인 월정액 4,400원(30일, 자동 갱신 아님), 패키지, 불씨정수입니다.", "결제는 Google Play 또는 App Store가 처리하며, 개발자는 카드 번호 등 결제 정보를 받지 않습니다."] }
       ],
       links: [
-        { t: "Google Play", s: "Android · 비공개 테스트", u: "https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil", i: "▶" },
+        { t: "Google Play", s: "Android · 비공개 테스트", i: "▶" },
         { t: "고객지원", s: "문의 · 버그 제보", u: "https://damgeumjil-dx.web.app/support/", i: "✉" }
       ],
       storeNote: "Google Play 비공개 테스트 기간이라 스토어에서 일반 설치가 제한됩니다. iOS 버전은 출시 준비 중이며, 출시되면 이 자리에 App Store 버튼이 추가됩니다.",
@@ -1647,6 +1648,10 @@
     var out = '<div class="panel active" role="tabpanel" id="panel-store" aria-labelledby="tab-store">';
     out += "<h4>스토어 · 바로가기</h4><div class=\"link-row\">";
     app.links.forEach(function(l){
+      if(!l.u){
+        out += '<span class="store soon"><span class="si">' + esc(l.i) + "</span><span><b>" + esc(l.t) + "</b><span>" + esc(l.s) + "</span></span></span>";
+        return;
+      }
       out += '<a class="store" href="' + l.u + '" target="_blank" rel="noopener"><span class="si">' + esc(l.i) + "</span><span><b>" + esc(l.t) + "</b><span>" + esc(l.s) + '</span></span><span class="go">↗</span></a>';
     });
     out += "</div>";
@@ -1717,13 +1722,15 @@
     else { mIcon.style.cssText = ""; }
     mIcon.innerHTML = app.icon.img ? '<img src="' + app.icon.img + '" alt="">' : app.icon.txt;
 
-    var primary = app.links[0];
+    var primary = null;
+    for(var pi = 0; pi < app.links.length; pi++){ if(app.links[pi].u){ primary = app.links[pi]; break; } }
     var plabel = "바로가기";
     if(primary){
       if(primary.u.indexOf("play.google.com") > -1 || primary.u.indexOf("apps.apple.com") > -1) plabel = "스토어에서 받기";
       else if(primary.u.indexOf("toss.im") > -1) plabel = "토스에서 열기";
       else if(primary.u.indexOf("hanbando-sky") > -1) plabel = "온누리 열기";
       else if(primary.u.indexOf("x.com") > -1 || primary.u.indexOf("threads") > -1) plabel = "소식 받기";
+      else if(primary.u.indexOf("support") > -1) plabel = "고객지원";
     }
     mActions.innerHTML = (primary ? '<a class="btn btn-primary btn-sm" href="' + primary.u + '"' + (primary.u.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + plabel + "</a>" : "") +
       '<button type="button" class="btn btn-ghost btn-sm" id="mShare">링크 복사</button>';
