@@ -290,3 +290,91 @@ footer{padding-bottom:26px}
 .test-edit-status:empty{display:none}
 .diagnosis-evidence{display:flex;flex-wrap:wrap;gap:.15rem .45rem;font-size:.83rem;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
 .diagnosis-evidence strong{color:var(--teal)}
+
+/* Compose guidance for the AI diagnosis and owner editing of an introduction. */
+.body-count{margin:-.15rem 0 0;font-size:.76rem;text-align:right;font-variant-numeric:tabular-nums}
+.writing-guide{margin:.15rem 0 .55rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:10px;word-break:keep-all;overflow-wrap:anywhere}
+.writing-guide[open]{background:#182536}
+.writing-guide summary{color:var(--ink);font-weight:740;min-height:32px}
+.writing-guide p{margin:.35rem 0;font-size:.85rem;line-height:1.6;color:var(--muted)}
+.writing-guide ul{margin:.45rem 0;padding-left:1.15rem;font-size:.86rem;line-height:1.62}
+.writing-guide li+li{margin-top:.3rem}
+.writing-guide b{color:var(--ink)}
+.writing-guide-example{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.55rem}
+.writing-guide-example p{color:var(--ink)}
+.writing-guide-example button,.post-owner-actions button,.post-edit-actions button{min-height:44px;font-size:.85rem}
+.post-owner-actions{padding-top:.6rem;border-top:1px solid var(--line);align-items:center}
+.post-edit-form{margin:.85rem 0}
+.post-edit-form :is(input,textarea){font-size:16px}
+.post-edit-form textarea{min-height:120px;line-height:1.5}
+.post-edit-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.post-edit-status:empty,.post-edit-notice:empty{display:none}
+.post-edit-status{font-size:.76rem}
+.post-edit-notice{display:block;margin:.1rem 0 .55rem;padding:.5rem .62rem;border:1px solid var(--line);border-radius:8px;font-size:.8rem;line-height:1.5;color:var(--ink);background:#20303f}
+
+/* Closed-test recruitment: each recruitment is its own block, and the tester
+   sign-up and daily check-in sit at the bottom of that block. */
+.exchange-theme #test-board{background:#141e2c;border-color:#33425a}
+.test-points-note{
+  margin:.45rem 0 .9rem;padding:.6rem .8rem;border:1px solid #445a71;border-radius:10px;
+  background:#182536;font-size:.86rem;line-height:1.6;color:var(--muted);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.test-points-note strong{color:var(--teal);font-weight:800}
+.test-list{display:grid;gap:16px;margin-top:.85rem}
+#test-board .test-card{
+  margin:0;padding:clamp(15px,3.6vw,21px);
+  border:1px solid #47596e;border-top:3px solid var(--teal);
+  border-radius:14px;background:linear-gradient(180deg,#223247 0%,#1d2a3b 100%);
+  box-shadow:0 14px 26px -22px #000,0 1px 0 #0d1521;
+}
+#test-board .test-card.is-closed{border-top-color:#5c7089;background:#1b2634}
+#test-board .test-card h3{margin:0;font-size:1.07rem;line-height:1.35;font-weight:800}
+#test-board .test-card>.meta{margin-top:.42rem}
+#test-board .test-card>p{margin:.72rem 0 .2rem;line-height:1.62}
+.test-tester,.test-checkins{margin:0;padding:0;background:transparent;border:0;border-radius:0}
+.test-tester{margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.test-checkins{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.test-tester-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem .8rem;flex-wrap:wrap}
+.test-tester-head h4{margin:0;font-size:.95rem;line-height:1.4;font-weight:800;color:var(--teal);word-break:keep-all}
+.test-tester-count{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.test-progress{height:6px;margin:.5rem 0 .2rem;border-radius:100px;background:#2c3d51;overflow:hidden}
+.test-progress-fill{display:block;height:100%;min-width:3px;border-radius:inherit;background:var(--teal);transition:width .25s ease}
+.test-privacy{margin:.45rem 0 .1rem!important;font-size:.76rem;line-height:1.55}
+.test-tester-status{margin:.45rem 0 0;font-size:.79rem;line-height:1.55}
+.test-tester-status:empty{display:none}
+.test-apply,.test-checkin-form{display:grid;gap:.5rem;margin:.65rem 0 .1rem}
+.test-apply label,.test-checkin-form label{display:grid;gap:.28rem;font-size:.85rem;font-weight:750}
+.test-apply :is(input,textarea),.test-checkin-form textarea{font-size:16px}
+.test-apply .stores,.test-checkin-form .stores{margin:0}
+.test-apply button,.test-checkin-form button{justify-self:start;min-height:42px}
+.test-list-details{margin:.7rem 0 .1rem}
+.test-list-details summary{font-size:.82rem;color:var(--ink);font-weight:740;min-height:34px}
+.test-applicant-list,.test-checkin-list{display:grid;gap:.5rem;margin:.5rem 0 0;padding:0;list-style:none}
+.test-applicant,.test-checkin{border:1px solid #3d5067;border-radius:10px;padding:.62rem .72rem;background:#1a2637}
+.test-applicant-meta,.test-checkin-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .6rem;font-size:.78rem;color:var(--muted)}
+.test-applicant-meta time,.test-checkin-meta time{font-variant-numeric:tabular-nums}
+.test-applicant .chip,.test-checkin .chip{font-size:.72rem}
+.test-applicant-memo,.test-checkin p{margin:.38rem 0 0;font-size:.88rem;line-height:1.55;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.test-applicant-email{margin:.38rem 0 0;font-size:.82rem;line-height:1.5;color:var(--ink);word-break:break-all}
+.test-applicant-email strong{margin-right:.4rem;font-size:.74rem;color:var(--teal)}
+.test-applicant-actions,.test-checkin-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.test-applicant-actions button,.test-checkin-actions button{min-height:38px;font-size:.79rem}
+.test-applicant .test-remove{color:#ffb3b3}
+.test-approved{color:#0f2f28;background:var(--teal)}
+#test-board #test-composer{border:1px solid #4b6076;background:#1a2739}
+#test-board #test-composer summary{font-size:.98rem;color:var(--teal);font-weight:800;line-height:1.5}
+.test-footer-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap;
+  margin:1.1rem 0 0;padding:clamp(14px,3.6vw,20px);border:1px dashed #587292;border-radius:14px;
+  background:#182536;
+}
+.test-footer-cta p{margin:0;font-size:.9rem;line-height:1.6;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.test-footer-copy{flex:1 1 240px;min-width:0;display:grid;gap:.2rem}
+.test-footer-copy strong{font-size:.98rem}
+.test-footer-cta strong{color:var(--ink)}
+.test-footer-cta .button{min-height:46px}
+@media(max-width:520px){
+  .test-list{gap:13px}
+  .test-footer-cta .button{width:100%}
+}

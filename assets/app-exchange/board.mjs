@@ -262,6 +262,66 @@ function card(p){
   }
   else if(p.ai_failed)body.append(el('p','AI 진단을 표시할 수 없습니다.','muted diagnosis-wait'));
   body.append(thread);
+  if(p.mine){
+    const owner=el('div',null,'stores post-owner-actions');
+    const ownerStatus=el('span',null,'muted post-edit-status');
+    ownerStatus.setAttribute('role','status');
+    const edit=el('button','소개 수정'), again=el('button','AI 재진단');
+    edit.type=again.type='button';
+    owner.append(edit,again,ownerStatus);
+    // Re-render the whole card from the server response so points, likes, the
+    // diagnosis state and the edit controls all stay consistent.
+    const applyResult=(result,fallback)=>{
+      if(!result?.ok||!result.post)throw Error('수정 결과를 확인하지 못했어요. 게시판을 새로 고친 뒤 다시 확인해 주세요.');
+      const next=card(result.post);
+      const detail=next.querySelector('.post-detail');
+      if(result.message){
+        const notice=el('p',result.message,'muted post-edit-notice');
+        notice.setAttribute('role','status');
+        detail.prepend(notice);
+      }
+      a.replaceWith(next);
+      next.open=true;
+      next.querySelector('.post-row').focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest'});
+      $('board-status').textContent=fallback;
+    };
+    edit.addEventListener('click',()=>{
+      const form=el('form',null,'box post-edit-form');
+      form.setAttribute('aria-label','내 앱 소개 수정');
+      const titleLabel=el('label','앱 이름'), titleInput=el('input');
+      titleInput.name='title';titleInput.required=true;titleInput.minLength=2;titleInput.maxLength=70;titleInput.value=p.title;
+      titleLabel.append(titleInput);
+      const bodyLabel=el('label','앱 소개와 부탁할 내용'), area=el('textarea');
+      area.name='body';area.rows=5;area.required=true;area.minLength=10;area.maxLength=800;area.value=p.body;
+      bodyLabel.append(area);
+      const hint=el('p','수정한 소개는 AI가 다시 진단해요. 재진단은 글마다 10분에 한 번, 하루 3번까지 할 수 있어요.','muted');
+      const actions=el('div',null,'stores post-edit-actions');
+      const save=el('button','수정 저장','primary');save.type='submit';
+      const cancel=el('button','취소');cancel.type='button';
+      const status=el('p',null,'muted post-edit-status');status.setAttribute('role','status');
+      actions.append(save,cancel);form.append(titleLabel,bodyLabel,hint,actions,status);
+      owner.hidden=true;
+      body.insertBefore(form,thread);
+      titleInput.focus();
+      cancel.addEventListener('click',()=>{form.remove();owner.hidden=false;edit.focus({preventScroll:true});});
+      form.addEventListener('submit',async e=>{
+        e.preventDefault();
+        save.disabled=cancel.disabled=true;status.textContent='저장하는 중이에요.';
+        try{
+          const data=formData(form);
+          applyResult(await request('post-edit',{id:p.id,title:data.title.trim(),body:data.body.trim()}),'내 앱 소개를 수정했어요.');
+        }catch(err){status.textContent=err.message;save.disabled=cancel.disabled=false;}
+      });
+    });
+    again.addEventListener('click',async()=>{
+      edit.disabled=again.disabled=true;ownerStatus.textContent='AI 재진단을 요청하고 있어요.';
+      try{
+        applyResult(await request('post-diagnose',{id:p.id}),'AI 재진단을 요청했어요.');
+      }catch(e){ownerStatus.textContent=e.message;edit.disabled=again.disabled=false;}
+    });
+    body.append(owner);
+  }
   if(p.mine)body.append(postBumpControl(el,p,request,async()=>{
     page=1;
     await load();
@@ -333,10 +393,237 @@ function testEditor(post){
   actions.append(submit,cancel);form.append(actions,status);
   return {form,cancel,status,submit};
 }
+function testApplicantRow(post, application, status, reload){
+  const item=el('li',null,'test-applicant');
+  const meta=el('div',null,'test-applicant-meta');
+  meta.append(memberIdentity(application.name,application.avatar));
+  if(Number.isFinite(application.created)){
+    const stamp=el('time',date.format(application.created*1000));
+    stamp.dateTime=new Date(application.created*1000).toISOString();meta.append(stamp);
+  }
+  meta.append(el('span',application.status==='approved'?'테스터 확인':'확인 대기',
+    application.status==='approved'?'chip test-approved':'chip'));
+  item.append(meta);
+  if(application.body)item.append(el('p',application.body,'test-applicant-memo'));
+  // Only the recruitment owner and the applicant herself ever receive this address.
+  if(application.email){
+    const line=el('p',null,'test-applicant-email');
+    line.append(el('strong','Google 이메일'),document.createTextNode(application.email));
+    item.append(line);
+  }
+  const actions=el('div',null,'test-applicant-actions');
+  if(post.mine&&!post.closed&&application.status!=='approved'){
+    const confirm=el('button','테스터 등록 확인','primary');confirm.type='button';
+    confirm.addEventListener('click',async()=>{
+      confirm.disabled=true;status.textContent='';
+      try{
+        const result=await request('test-approve',{id:application.id});
+        await reload();
+        status.textContent=result.points?'테스터로 확인했어요. 신청자에게 활동 1점을 줬어요.':'테스터로 확인했어요.';
+        window.dispatchEvent(new Event('exchange-ranking-change'));
+      }catch(e){status.textContent=e.message;confirm.disabled=false;}
+    });
+    actions.append(confirm);
+  }
+  if(post.mine&&application.email){
+    const copy=el('button','이메일 복사');copy.type='button';
+    copy.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(application.email);status.textContent='이메일을 복사했어요.';}
+      catch{status.textContent='복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.';}
+    });
+    actions.append(copy);
+  }
+  if(post.mine||application.mine){
+    const remove=el('button',post.mine?'신청 삭제':'신청 취소','test-remove');remove.type='button';
+    remove.addEventListener('click',async()=>{
+      remove.disabled=true;status.textContent='';
+      try{
+        await request('test-application-delete',{id:application.id});
+        await reload();
+        status.textContent=post.mine?'신청을 삭제했어요.':'신청을 취소했어요.';
+      }catch(e){status.textContent=e.message;remove.disabled=false;}
+    });
+    actions.append(remove);
+  }
+  if(actions.childElementCount)item.append(actions);
+  return item;
+}
+function testTesterPanel(post){
+  const box=el('section',null,'test-tester');
+  box.setAttribute('aria-label','테스터 참여 신청');
+  let applicants=Number(post.applicants)||0, approved=Number(post.approved)||0;
+  const head=el('div',null,'test-tester-head'), count=el('span',null,'test-tester-count');
+  const bar=el('div',null,'test-progress'), fill=el('span',null,'test-progress-fill');
+  bar.append(fill);
+  bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');
+  bar.setAttribute('aria-valuemax',String(post.goal));
+  const paint=()=>{
+    count.textContent='신청 '+applicants+'명 · 확인 '+approved+'명 / 목표 '+post.goal+'명';
+    bar.setAttribute('aria-valuenow',String(Math.min(approved,post.goal)));
+    bar.setAttribute('aria-label','목표 '+post.goal+'명 가운데 '+approved+'명 확인');
+    fill.style.width=Math.min(100,Math.round(approved/Math.max(1,post.goal)*100))+'%';
+  };
+  head.append(el('h4','테스터 참여 신청'),count);
+  box.append(head,bar);
+  paint();
+  const status=el('p',null,'muted test-tester-status');status.setAttribute('role','status');
+  const details=el('details',null,'test-list-details'), summary=el('summary');
+  const list=el('ol',null,'test-applicant-list');
+  list.setAttribute('aria-label','참여 신청 목록');
+  const paintSummary=()=>summary.textContent='신청한 테스터 보기 ('+applicants+'명)';
+  paintSummary();
+  details.append(summary,list);
+  let loaded=false,loading=false;
+  const reload=refresh=>{
+    loaded=false;
+    return loadApplicants(!!refresh);
+  };
+  async function loadApplicants(refresh=false){
+    if(!refresh&&(loaded||loading))return;
+    loading=true;status.textContent='신청 목록을 불러오는 중이에요.';
+    try{
+      const result=await request('test-applications?post='+encodeURIComponent(post.id));
+      applicants=Number(result.applicants)||result.applications.length;
+      approved=Number(result.approved)||result.applications.filter(a=>a.status==='approved').length;
+      paint();paintSummary();
+      list.replaceChildren(...result.applications.map(a=>testApplicantRow(post,a,status,reload)));
+      status.textContent=result.applications.length?'':'아직 참여 신청이 없어요. 첫 테스터로 이메일을 남겨 보세요.';
+      loaded=true;
+    }catch(e){status.textContent=e.message;loaded=false;}
+    finally{loading=false;}
+  }
+  details.addEventListener('toggle',()=>{if(details.open)loadApplicants();});
+  const form=()=>{
+    const panel=el('form',null,'test-apply');
+    const emailLabel=el('label','Google Play 계정 이메일'), email=el('input');
+    email.type='email';email.name='email';email.maxLength=254;email.required=true;email.autocomplete='email';
+    email.placeholder='tester@gmail.com';
+    if(post.my_application_email)email.value=post.my_application_email;
+    emailLabel.append(email);
+    const memoLabel=el('label','참여 메모 (선택)'), memo=el('textarea');
+    memo.name='body';memo.rows=2;memo.maxLength=300;memo.placeholder='어떤 기능을 써보고 싶은지 적어 주세요.';
+    memoLabel.append(memo);
+    const actions=el('div',null,'stores'), submit=el('button',post.my_application?'신청 내용 저장':'참여 신청','primary');
+    submit.type='submit';actions.append(submit);
+    panel.append(emailLabel,memoLabel,actions,
+      el('p',post.my_application?'이미 신청했어요. 이메일을 고쳐 다시 저장할 수 있어요.':'이메일은 모집 글 주인에게만 보여요. 주인이 확인하면 활동 1점을 받아요.','muted test-privacy'));
+    panel.addEventListener('submit',async e=>{
+      e.preventDefault();
+      submit.disabled=true;status.textContent='신청을 저장하고 있어요.';
+      try{
+        const result=await request('test-apply',{post:post.id,email:email.value.trim(),body:memo.value.trim()});
+        post.my_application=result.status;post.my_application_email=email.value.trim().toLowerCase();
+        submit.textContent='신청 내용 저장';
+        await reload(true);
+        status.textContent=result.status==='approved'
+          ?'이미 확인된 테스터예요. 이메일을 저장했어요.'
+          :'참여 신청을 저장했어요. 모집 글 주인이 확인하면 활동 1점을 받아요.';
+      }catch(err){status.textContent=err.message;}
+      finally{submit.disabled=false;}
+    });
+    return panel;
+  };
+  if(post.mine)box.append(el('p','신청자 이메일은 나에게만 보여요. Play Console 테스터 목록에 추가한 뒤 ‘테스터 등록 확인’을 눌러 주세요.','muted test-privacy'));
+  else if(!account){
+    const login=el('a','로그인하고 참여 신청하기','button');
+    login.href='?view=tests#sign-in';
+    box.append(login,el('p','이메일 주소는 모집 글 주인에게만 보여요.','muted test-privacy'));
+  }
+  else if(post.closed)box.append(el('p','모집이 마감된 글이라 새 신청을 받지 않아요.','muted test-privacy'));
+  else box.append(form());
+  box.append(details,status);
+  return box;
+}
+function testCheckinPanel(post){
+  let total=Number(post.checkins)||0;
+  if(!post.mine&&post.my_application!=='approved'&&!total)return null;
+  const box=el('section',null,'test-checkins');
+  box.setAttribute('aria-label','테스트 일일 체크인');
+  const head=el('div',null,'test-tester-head'), tally=el('span',null,'test-tester-count');
+  head.append(el('h4','테스트 일일 체크인'),tally);
+  const status=el('p',null,'muted test-tester-status');status.setAttribute('role','status');
+  box.append(head);
+  const details=el('details',null,'test-list-details'), summary=el('summary');
+  const list=el('ol',null,'test-checkin-list');
+  list.setAttribute('aria-label','체크인 기록');
+  const paint=()=>{tally.textContent='체크인 '+total+'개';summary.textContent='체크인 기록 보기 ('+total+'개)';};
+  paint();
+  details.append(summary,list);
+  let loaded=false,loading=false;
+  const reload=refresh=>{loaded=false;return loadCheckins(!!refresh);};
+  const row=checkin=>{
+    const item=el('li',null,'test-checkin'), meta=el('div',null,'test-checkin-meta');
+    meta.append(memberIdentity(checkin.name,checkin.avatar));
+    if(Number.isFinite(checkin.created)){
+      const stamp=el('time',date.format(checkin.created*1000));
+      stamp.dateTime=new Date(checkin.created*1000).toISOString();meta.append(stamp);
+    }
+    if(checkin.helpful)meta.append(el('span','성실 확인','chip test-approved'));
+    item.append(meta,el('p',checkin.body));
+    if(post.mine&&!post.closed&&!checkin.helpful){
+      const actions=el('div',null,'test-checkin-actions'), confirm=el('button','성실 확인','primary');
+      confirm.type='button';
+      confirm.addEventListener('click',async()=>{
+        confirm.disabled=true;status.textContent='';
+        try{
+          const result=await request('test-checkin-confirm',{id:checkin.id});
+          await reload(true);
+          status.textContent=result.points
+            ?'성실 참여로 확인했어요. 테스터에게 그날 1점을 줬어요.'
+            :'성실 확인으로 표시했어요. 오늘 이미 점수를 받은 테스터라 추가 점수는 없어요.';
+          window.dispatchEvent(new Event('exchange-ranking-change'));
+        }catch(e){status.textContent=e.message;confirm.disabled=false;}
+      });
+      actions.append(confirm);item.append(actions);
+    }
+    return item;
+  };
+  async function loadCheckins(refresh=false){
+    if(!refresh&&(loaded||loading))return;
+    loading=true;status.textContent='체크인을 불러오는 중이에요.';
+    try{
+      const result=await request('test-checkins?post='+encodeURIComponent(post.id));
+      total=Number.isFinite(result.count)?result.count:result.checkins.length;paint();
+      list.replaceChildren(...result.checkins.map(row));
+      status.textContent=result.checkins.length?'':'아직 체크인이 없어요.';
+      loaded=true;
+    }catch(e){status.textContent=e.message;loaded=false;}
+    finally{loading=false;}
+  }
+  details.addEventListener('toggle',()=>{if(details.open)loadCheckins();});
+  if(post.my_application==='approved'&&!post.closed){
+    const form=el('form',null,'test-checkin-form');
+    const label=el('label','오늘의 테스트 체크인 (15자 이상)'), area=el('textarea');
+    area.name='body';area.rows=3;area.minLength=15;area.maxLength=300;area.required=true;
+    area.placeholder='오늘 써 본 화면, 발견한 버그, 달라졌으면 하는 점을 적어 주세요.';
+    label.append(area);
+    const actions=el('div',null,'stores'), submit=el('button','오늘 체크인 남기기','primary');
+    submit.type='submit';actions.append(submit);
+    form.append(label,actions,
+      el('p','하루 한 번(KST), 테스터 등록일부터 14일 동안 점수가 쌓여요. 모집을 마감하면 멈춰요.','muted test-privacy'));
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      submit.disabled=true;status.textContent='체크인을 저장하고 있어요.';
+      try{
+        await request('test-checkin',{post:post.id,body:area.value.trim()});
+        area.value='';
+        await reload(true);
+        status.textContent='오늘 체크인을 남겼어요. 모집 글 주인이 성실 확인을 누르면 오늘 1점이 쌓여요.';
+      }catch(err){status.textContent=err.message;}
+      finally{submit.disabled=false;}
+    });
+    box.append(form);
+  }else if(post.mine&&!post.closed){
+    box.append(el('p','테스터의 체크인을 읽고 ‘성실 확인’을 누르면 그 테스터에게 그날 1점이 쌓여요.','muted test-privacy'));
+  }
+  box.append(details,status);
+  return box;
+}
 function testCard(post){
   const card=el('li',null,'card test-card'), meta=el('div',null,'meta');
   card.id='test-'+post.id;
   const closed=!!post.closed;
+  if(closed)card.classList.add('is-closed');
   meta.append(el('span',closed?'모집 종료':'모집 중',closed?'chip test-closed':'chip test-open'));
   meta.append(el('span','목표 '+post.goal+'명'),el('span',post.name));
   if(Number.isFinite(post.created)){
@@ -415,12 +702,20 @@ function testCard(post){
     });
     controls.append(button,edit,remove,status);card.append(controls);
   }
+  card.append(testTesterPanel(post));
+  const checkins=testCheckinPanel(post);
+  if(checkins)card.append(checkins);
   return card;
 }
 async function loadTests(){
   const rev=++testRev;
   $('test-composer').hidden=!account;
   $('test-login').hidden=!!account;
+  $('test-footer-write').hidden=!account;
+  $('test-footer-login').hidden=!!account;
+  $('test-footer-note').textContent=account
+    ?'모집 글을 올리고 신청한 테스터의 Google 이메일을 확인해 Play Console에 추가하세요.'
+    :'로그인하면 누구나 내 앱 테스트 모집 글을 올릴 수 있어요. 마이페이지에서 이메일 확인을 마치면 바로 올릴 수 있어요.';
   $('test-retry').hidden=true;
   $('test-prev').disabled=$('test-next').disabled=true;
   $('test-posts').setAttribute('aria-busy','true');
@@ -439,6 +734,15 @@ async function loadTests(){
   finally{if(rev===testRev){$('test-posts').removeAttribute('aria-busy');$('test-prev').disabled=$('test-next').disabled=false;}}
 }
 $('test-retry').addEventListener('click',()=>loadTests());
+$('test-footer-write').addEventListener('click',()=>{
+  const composer=$('test-composer');
+  composer.hidden=false;
+  composer.open=true;
+  composer.scrollIntoView({block:'start'});
+  const title=composer.querySelector('input[name=title]');
+  if(title)title.focus({preventScroll:true});
+  $('test-write-status').textContent='모집 글 내용을 적어 주세요.';
+});
 $('test-prev').addEventListener('click',()=>{if(testPage>1){testPage--;loadTests();}});
 $('test-next').addEventListener('click',()=>{testPage++;loadTests();});
 bind($('test-publish'),$('test-write-status'),async form=>{
@@ -509,6 +813,19 @@ async function checkLinks(){
   publishButton.disabled=false;
 }
 checkButton.addEventListener('click',checkLinks);
+const bodyField=fields.body, bodyCount=$('publish-body-count'), guideExample=$('use-guide-example');
+const exampleIntroduction='아이 숙제를 부모가 한눈에 확인하는 앱이에요. 첫 화면의 ‘시작하기’ 버튼을 누르면 숙제 확인이 바로 시작돼요. 30초면 오늘 할 일이 정리돼요.';
+function paintBodyCount(){bodyCount.textContent=bodyField.value.length+'/800자';}
+bodyField.addEventListener('input',paintBodyCount);
+$('publish').addEventListener('reset',()=>requestAnimationFrame(paintBodyCount));
+paintBodyCount();
+guideExample.addEventListener('click',()=>{
+  const rest=bodyField.value.trim();
+  bodyField.value=(rest?rest+'\n\n'+exampleIntroduction:exampleIntroduction).slice(0,800);
+  paintBodyCount();
+  bodyField.focus();
+  $('form-status').textContent='예시 문구를 넣었어요. 내 앱에 맞게 고쳐 주세요.';
+});
 for(const f of [fields.ios,fields.play]) f.addEventListener('input',invalidateCheck);
 async function myApps(){
   savedApps=[];
