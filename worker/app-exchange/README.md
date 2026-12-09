@@ -49,3 +49,10 @@ Cloudflare 계정에서 Workers 무료 플랜과 D1 사용 가능 여부를 확�
 ### AI냥이
 운영 DB에 `ai-note-schema.sql`을 적용하고 Workers AI를 `AI`로 바인딩합니다. 기존 일일 정리 스케줄은 그대로 두고 `*/5 * * * *` 복구 스케줄을 추가합니다. 새로 게시된 앱만 대기열에 들어가며, 스토어 앱 ID별 중복을 막습니다. 게시할 때 백그라운드로 먼저 요청하고 한도나 일시 오류는 스케줄에서 재시도합니다. 논평은 실제 사용 후기나 스토어 평가가 아니며 댓글 수, 초대 점수, 활동왕 순위와 무관합니다. 앱 소개와 스토어 공개 자료만 사용합니다. 앱 등록은 AI 성공 여부와 무관합니다.
 For an existing D1 database, apply `post-bump-schema.sql` before deploying a Worker with latest-list bump support. Bump timestamps are in milliseconds and only affect public post listing order; original creation dates, ranks, usage limits, referrals and other activities are unchanged.
+
+### Monthly app ranking and likes
+
+Apply `likes-schema.sql` to an existing D1 database before deploying this version. The migration creates empty tables and does not grant any points.
+Each live app is ranked independently by the developer's KST-month earned activity points plus that app's cumulative likes, with separately recorded KST-month launch credits included only when present. App age and ID break ties deterministically. Likes do not accrue activity or referral points.
+The ranking API returns `score`, `member_score` (including owner launch credit), `member_earned`, `member_launch_bonus`, `app_launch_bonus`, and `likes`. The account points endpoint keeps its earned-only values and reports current owner launch credit separately as `launchBonus`.
+An authenticated member with a verified email can set or remove a single like for another member's live app. `POST likes` accepts `{post, liked}` and returns the canonical count and viewer state. Adding is idempotent and cannot target one's own post. The public post feed shows only aggregate counts plus the viewer's own state, never a list of voters.

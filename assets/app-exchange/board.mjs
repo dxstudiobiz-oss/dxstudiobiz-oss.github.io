@@ -183,6 +183,38 @@ function card(p){
   }
   body.append(el('p',p.body,'post-intro'));
   if(stores.childElementCount)body.append(stores);
+  if(Number.isFinite(p.likes)){
+    const likeCount=el('span',null,'post-likes-count');
+    const likeStatus=el('p',null,'muted post-like-status');
+    likeStatus.setAttribute('role','status');
+    const paintCount=likes=>{likeCount.textContent='좋아요 '+likes;};
+    paintCount(p.likes);meta.append(likeCount);
+    const actions=el('div',null,'stores post-reactions');
+    if(!p.mine&&!account){
+      const link=el('a','로그인하고 좋아요','button');link.href='#sign-in';actions.append(link);
+    }else if(!p.mine){
+      const button=el('button',null,'like-button');
+      button.type='button';
+      let liked=!!p.liked || p.liked===1, likes=p.likes;
+      const paint=()=>{
+        button.textContent=(liked?'♥':'♡')+' 좋아요 '+likes;
+        button.setAttribute('aria-pressed',String(liked));
+      };
+      paint();
+      button.addEventListener('click',async()=>{
+        button.disabled=true;likeStatus.textContent='';
+        try{
+          const updated=await request('likes',{post:p.id,liked:!liked});
+          liked=!!updated.liked;likes=updated.likes;
+          paint();paintCount(likes);
+          window.dispatchEvent(new Event('exchange-ranking-change'));
+        }catch(e){likeStatus.textContent=e.message;}
+        finally{button.disabled=false;}
+      });
+      actions.append(button,likeStatus);
+    }
+    if(actions.childElementCount)body.append(actions);
+  }
   if(p.ai_strength&&p.ai_suggestion){
     const note=el('div',null,'ai-cat-note');
     const avatar=el('img');avatar.src='/assets/app-exchange/ai-cat.svg';avatar.alt='';avatar.width=34;avatar.height=34;avatar.loading='lazy';
@@ -303,6 +335,9 @@ async function points(){
   try{
     const data=await request('points');
     $('points-total').textContent='이번 달 '+data.current+'점 · 누적 '+data.cumulative+'점';
+    const bonus=$('ranking-bonus');
+    bonus.hidden=!(data.launchBonus>0);
+    bonus.textContent=bonus.hidden?'':'이번 달 순위 반영 '+(data.current+data.launchBonus)+'점 · 오픈 보너스 '+data.launchBonus+'점 포함';
     $('points-history').replaceChildren(...data.months.map(x=>el('li',x.month+' · '+x.points+'점')));
     $('my-points').hidden=false;
   }catch{}

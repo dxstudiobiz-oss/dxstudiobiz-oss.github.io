@@ -17,22 +17,14 @@ function safeStore(entry){
   }
   return '';
 }
-function renderRankList(entries,example,month){
-  const heading=area.querySelector('#spotlight-title');
+function renderRankList(entries,month){
   const period=area.querySelector('#exchange-rank-period');
-  const note=area.querySelector('.exchange-sub');
-  if(example){
-    heading.textContent='오픈 예시 순위';
-    note.textContent='오픈 기념 예시입니다. 실제 활동 점수에는 반영되지 않습니다.';
-    track.setAttribute('aria-label','오픈 예시 앱 순위');
-  }
   period.textContent=Number(month.slice(5))+'월 · TOP 3';
   for(const [i, entry] of entries.entries()){
     const item=text('li','','rank-list-item');
-    const href=example?'#app-'+entry.id:safeStore(entry);
+    const href=safeStore(entry);
     const row=text(href?'a':'div','','rank-list-row');
-    if(href)row.href=href;
-    if(href&&!example){row.target='_blank';row.rel='noopener noreferrer ugc';}
+    if(href){row.href=href;row.target='_blank';row.rel='noopener noreferrer ugc';}
     const number=text('span',String(i+1),'rank-list-number');
     number.setAttribute('aria-label',(i+1)+'위');
     const iconBox=text('span','','rank-list-icon');
@@ -41,11 +33,18 @@ function renderRankList(entries,example,month){
     const icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),28);
     if(icon)iconBox.append(icon);
     const score=text('span',Number.isFinite(entry.score)?entry.score+'점':'','rank-list-score');
-    if(example)score.setAttribute('aria-label','예시 '+score.textContent);
-    row.append(number,iconBox,text('span',entry.title,'rank-list-title'),score);
+    const label=text('span','','rank-list-label');
+    label.append(text('span',entry.title,'rank-list-title'));
+    if(Number.isFinite(entry.member_score)){
+      const bits=['활동 '+(entry.member_earned??entry.member_score),'좋아요 '+(entry.likes||0)];
+      if(entry.member_launch_bonus)bits.push('회원 오픈 +'+entry.member_launch_bonus);
+      if(entry.app_launch_bonus)bits.push('앱 오픈 +'+entry.app_launch_bonus);
+      label.append(text('span',bits.join(' · '),'rank-list-breakdown'));
+    }
+    row.append(number,iconBox,label,score);
     item.append(row);track.append(item);
   }
-  if(!entries.length)track.append(text('li','아직 집계된 활동 점수가 없습니다.','rank-list-empty'));
+  if(!entries.length)track.append(text('li','아직 이번 달 순위가 없습니다. 활동 점수나 앱 좋아요가 쌓이면 여기에 표시됩니다.','rank-list-empty'));
 }
 function localText(ko,en){
   const e=text('span',ko);
@@ -89,35 +88,18 @@ async function showRecent(){
     return true;
   } catch { return false; }
 }
-const launchPicks=[
-  {id:'fe03b213-2709-49e3-beaa-070f663beecd',icon:'/assets/cattower_ios.jpg',score:12},
-  {id:'abcf23d0-080b-490a-961d-b052729b439a',icon:'/assets/ssumday_ios.jpg',score:11},
-  {id:'c9e7a888-2201-4ba1-98f9-174d984ed0ec',icon:'/assets/secondlife.png',score:10}
-];
-export function rankingCards(actual,posts,preview=false){
-  if(Array.isArray(actual)&&actual.length)return {entries:actual.slice(0,3),example:false};
-  if(!preview||!Array.isArray(posts))return {entries:[],example:false};
-  const byId=new Map(posts.map(p=>[p.id,p]));
-  const entries=launchPicks.flatMap(x=>byId.has(x.id)?[{...byId.get(x.id),icon:x.icon,score:x.score}]:[]);
-  return {entries,example:entries.length>0};
-}
+let rankingRevision=0;
 async function showRanking(){
+  const revision=++rankingRevision;
   try{
     const result=await getJSON('ranking');
     if(!result || !/^\d{4}-\d{2}$/.test(result.month)||!Array.isArray(result.entries))return false;
-    const preview=area.hasAttribute('data-launch-preview');
-    const feed=preview&&!result.entries.length ? await getJSON('posts?page=1') : null;
-    const {entries,example}=rankingCards(result.entries,feed?.posts,preview);
+    if(revision!==rankingRevision)return false;
+    const entries=result.entries.slice(0,3);
+    track.replaceChildren();
     if(area.hasAttribute('data-rank-list')){
-      renderRankList(entries,example,result.month);
+      renderRankList(entries,result.month);
       return true;
-    }
-    if(example){
-      area.classList.add('has-example-ranking');
-      area.querySelector('#spotlight-title').textContent='오픈 예시 순위';
-      area.querySelector('.exchange-tag').textContent='DX STUDIO · 오픈 기념';
-      area.querySelector('.exchange-sub').textContent='DX STUDIO 앱을 소개하는 예시예요. 실제 활동왕 점수에는 반영되지 않아요.';
-      track.setAttribute('aria-label','오픈 예시 순위 앱 세 개');
     }
     entries.slice(0,3).forEach((entry,i)=>{
       const rank=i+1;
@@ -125,7 +107,7 @@ async function showRanking(){
       const top=text('div','','exchange-card-top');
       const badge=localText(rank+'위','#'+rank);badge.className='exchange-rank';top.append(badge);
       if(Number.isFinite(entry.score)){
-        const score=localText((example?'예시 ':'')+entry.score+'점',(example?'Sample ':'')+entry.score+' pts');score.className='exchange-score';top.append(score);
+        const score=localText(entry.score+'점',entry.score+' pts');score.className='exchange-score';top.append(score);
       }
       card.append(top);
       const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),56),info=text('div','');
@@ -145,10 +127,8 @@ async function showRanking(){
           const a=text('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';links.append(a);
         }catch{}
       }
-      if(example){
-        const boardLink=text('a','게시글 보기');
-        boardLink.href='#app-'+entry.id;
-        links.append(boardLink);
+      if(entry.member_launch_bonus||entry.app_launch_bonus){
+        info.append(localText('오픈 보너스 포함','Includes launch bonus'));
       }
       card.append(links);track.append(card);
     });
@@ -246,6 +226,7 @@ async function render(){
   if(!ranking&&!recent)return;
   area.hidden=false;
   document.querySelectorAll('[data-exchange-nav]').forEach(a=>{a.hidden=false;});
-  if(!area.hasAttribute('data-launch-preview')&&location.hash==='#app-exchange-spotlight')area.scrollIntoView();
+  if(!area.hasAttribute('data-rank-list')&&location.hash==='#app-exchange-spotlight')area.scrollIntoView();
 }
 render();
+if(area?.hasAttribute('data-rank-list'))window.addEventListener('exchange-ranking-change',showRanking);
