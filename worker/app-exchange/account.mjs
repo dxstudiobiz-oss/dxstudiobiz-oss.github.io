@@ -9,7 +9,7 @@ export function address(x){
   const email=x.trim().toLowerCase();
   return /^[^\s@<>]{1,64}@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(email)&&email.length<=254?email:null;
 }
-export const mailReady=env=>typeof env.RESEND_API_KEY==='string'&&env.RESEND_API_KEY.startsWith('re_')&&!!address(env.MAIL_FROM);
+export const mailReady=env=>typeof env.RESEND_API_KEY==='string'&&/^re_[A-Za-z0-9_-]+$/.test(env.RESEND_API_KEY.trim())&&!!address(env.MAIL_FROM);
 const usedCap=60*20;
 export async function issueMail(env,kind,person,email){
   const token=randomBytes(32).toString('hex'), expires=epoch()+usedCap, digest=hash(token);
@@ -22,15 +22,17 @@ export async function issueMail(env,kind,person,email){
   link.hash=(verify?'email-verify=':'password-reset=')+token;
   try{
     const response=await fetch('https://api.resend.com/emails',{
-      method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},
+      method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'content-type':'application/json'},
       body:JSON.stringify({
         from:'DX STUDIO <'+env.MAIL_FROM+'>',to:[email],
         subject:verify?'[DX STUDIO 앱 품앗이] 이메일 확인':'[DX STUDIO 앱 품앗이] 비밀번호 재설정',
         text:(verify?'복구 이메일을 확인하려면':'새 비밀번호를 설정하려면')+' 아래 링크를 열어주세요.\n\n'+link.href+'\n\n링크는 20분 동안 한 번만 쓸 수 있어요. 요청한 적 없다면 이 메일을 무시해 주세요.'
-      }),signal:AbortSignal.timeout(6500),redirect:'error'
+      }),signal:AbortSignal.timeout(6500),redirect:'manual'
     });
     if(response.ok)return true;
-  }catch{}
+    const code=(await response.json().catch(()=>null))?.name;
+    console.warn('dx_recovery_mail_error',response.status,typeof code==='string' && /^[a-z_]{1,55}$/.test(code)?code:'non_json');
+  }catch(e){console.warn('dx_recovery_mail_error','transport',(/header|byte.?string/i.test(e?.message||'')?'header':/redirect/i.test(e?.message||'')?'redirect':/abort|timeout/i.test(e?.message||'')?'timeout':/connect|network|fetch|socket|tls|internal/i.test(e?.message||'')?'network':e?.name==='TypeError'?'type':'other'));}
   await db.prepare('UPDATE account_tokens SET used=1 WHERE digest=?').bind(digest).run();
   return false;
 }
