@@ -125,24 +125,32 @@ async fetch(req, env, ctx){
           JOIN posts p ON p.id=c.post WHERE p.status='live' AND c.status='live' AND f.helpful_at>=? AND f.helpful_at<?
         ), member_scores AS (
           SELECT person,COUNT(*) AS member_earned FROM earned GROUP BY person
+        ), invite_events AS (
+          SELECT inviter AS person,1 AS points FROM referrals WHERE earned_at>=? AND earned_at<?
+          UNION ALL
+          SELECT person,points FROM invite_join_awards WHERE granted_at>=? AND granted_at<?
+        ), invite_scores AS (
+          SELECT person,SUM(points) AS invite_score FROM invite_events GROUP BY person
         ), app_scores AS (
           SELECT a.id,a.title,a.ios,a.play,a.icon,n.name,a.created,
             COALESCE(m.member_earned,0) AS member_earned,
+            COALESCE(i.invite_score,0) AS invite_score,
             COALESCE(mb.points,0) AS member_launch_bonus,
             COALESCE(ab.points,0) AS app_launch_bonus,
             (SELECT COUNT(*) FROM app_likes l WHERE l.post=a.id) AS likes
           FROM posts a JOIN people n ON n.id=a.person
           LEFT JOIN member_scores m ON m.person=a.person
+          LEFT JOIN invite_scores i ON i.person=a.person
           LEFT JOIN ranking_member_launch_bonus mb ON mb.person=a.person AND mb.month=?
           LEFT JOIN ranking_app_launch_bonus ab ON ab.post=a.id AND ab.month=?
           WHERE a.status='live'
         ), totals AS (
-          SELECT *, member_earned+member_launch_bonus AS member_score,
-            member_earned+member_launch_bonus+likes+app_launch_bonus AS score FROM app_scores
+          SELECT *, member_earned+invite_score+member_launch_bonus AS member_score,
+            member_earned+invite_score+member_launch_bonus+likes+app_launch_bonus AS score FROM app_scores
         )
-        SELECT id,title,ios,play,icon,name,member_score,member_earned,likes,member_launch_bonus,app_launch_bonus,score
+        SELECT id,title,ios,play,icon,name,member_score,member_earned,invite_score,likes,member_launch_bonus,app_launch_bonus,score
         FROM totals WHERE score>0 ORDER BY score DESC,created DESC,id DESC LIMIT 3
-      `).bind(month.start,month.end,month.label,month.label).all();
+      `).bind(month.start,month.end,month.start,month.end,month.start,month.end,month.label,month.label).all();
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
@@ -220,10 +228,16 @@ async fetch(req, env, ctx){
       const total=await db.prepare('SELECT COUNT(*) AS points '+useful).bind(account.id).first();
       const {results}=await db.prepare(`SELECT strftime('%Y-%m',datetime(f.helpful_at,'unixepoch','+9 hours')) AS month,
         COUNT(*) AS points ${useful} GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id).all();
-      const month=monthBounds().label;
-      const launch=await db.prepare('SELECT points FROM ranking_member_launch_bonus WHERE month=? AND person=?').bind(month,account.id).first();
-      return json({month,current:results.find(x=>x.month===month)?.points||0,
-        cumulative:total?.points||0,months:results,launchBonus:launch?.points||0});
+      const month=monthBounds();
+      const extra=await db.prepare(`SELECT
+        (SELECT COUNT(*) FROM referrals WHERE inviter=? AND earned_at>=? AND earned_at<?) AS invite,
+        (SELECT points FROM invite_join_awards WHERE person=? AND granted_at>=? AND granted_at<?) AS welcome,
+        (SELECT points FROM ranking_member_launch_bonus WHERE person=? AND month=?) AS launch`)
+        .bind(account.id,month.start,month.end,account.id,month.start,month.end,account.id,month.label).first();
+      const currentPoints=results.find(x=>x.month===month.label)?.points||0;
+      const monthInvite=extra?.invite||0,monthWelcome=extra?.welcome||0,launchBonus=extra?.launch||0;
+      return json({month:month.label,current:currentPoints,cumulative:total?.points||0,months:results,
+        monthInvite,monthWelcome,launchBonus,rankingPoints:currentPoints+monthInvite+monthWelcome+launchBonus});
     }
     if(req.method==='GET' && route==='my-apps'){
       const account=await current(req,db);
