@@ -484,6 +484,12 @@ async function openLinkedPost(scroll=false){
 window.addEventListener('hashchange',()=>{
   composerVisibility();openAuth(true);openLinkedPost(true);
 });
+$('exchange-track').addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#app-"]');
+  if(link&&link.getAttribute('href')===boardHash()&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();openLinkedPost(true);
+  }
+});
 bind($('join'),$('form-status'),async data=>{
   const result=await request('join',referral?{...data,ref:referral}:data);
   if(referral){
