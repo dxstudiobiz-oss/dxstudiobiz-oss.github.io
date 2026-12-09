@@ -145,6 +145,7 @@ CREATE TABLE IF NOT EXISTS ai_app_notes (
   strength TEXT,
   suggestion TEXT,
   basis TEXT CHECK(basis IN ('listing','screenshot','post')),
+  diagnosis TEXT,
   CHECK(ios_key IS NOT NULL OR play_key IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS ai_app_notes_due ON ai_app_notes(status,due,attempts);
