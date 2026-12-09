@@ -63,6 +63,37 @@ async function screenshot(material,fetcher){
   return null;
 }
 const criteria=['core','description','impression'];
+const evidenceLimit=80;
+const actionPattern=/(?:[가-힣A-Za-z0-9 "'‘’“”·_-]{1,32}(?:버튼|메뉴|탭|아이콘|캐릭터|모드)(?:을|를)?[ ]*(?:누르|눌러|클릭|선택|탭하|터치)[가-힣 ]{0,17}(?:시작|진입|실행|플레이)|(?:설치|실행|가입|로그인)[가-힣 ]{0,10}(?:후|다음|뒤)[가-힣 A-Za-z0-9"'‘’“”·_-]{0,32}(?:버튼|메뉴|탭|아이콘|캐릭터|모드)(?:을|를)?[ ]*(?:누르|눌러|클릭|선택|탭하|터치)[가-힣]{0,9}|(?:tap|click|select|choose|press)\s+[a-z0-9 "'-]{1,45}\s+(?:to|and)\s+(?:start|begin|enter|open|play)\b)/i;
+const forbiddenQuote=/(?:https?:|www\.|\S+@\S+\.|\b01[016789][ -]?\d{3,4}[ -]?\d{4}\b|<\/?[a-z]|(?:지시|명령).{0,12}무시|(?:ignore|override).{0,20}(?:instructions?|prompts?)|(?:별점|평점)\s*[1-5])/i;
+function exactEvidence(candidate,sources){
+  if(typeof candidate!=='string')return null;
+  const value=candidate.trim();
+  if(value.length<2||value.length>evidenceLimit||forbiddenQuote.test(value)||
+    tidy(value,evidenceLimit)!==value||!sources.some(source=>source.includes(value)))return null;
+  return value;
+}
+function verifiedDiagnosis(note,source){
+  if(!note)return null;
+  const descriptions=[source.introduction,...source.storeDescriptions].filter(Boolean);
+  const titleAndDescriptions=[source.title,...descriptions].filter(Boolean);
+  const start=descriptions.flatMap(text=>text.split(/(?<=[.!?。]) +/u))
+    .filter(line=>!/(?:하지 마|않[아-힣]|금지|수 없|안 됩|\b(?:not|never|don['’]t)\b)/i.test(line))
+    .map(line=>line.match(actionPattern)?.[0]).find(value=>exactEvidence(value,descriptions));
+  const coreEvidence=exactEvidence(note.core.evidence,descriptions);
+  const impressionEvidence=exactEvidence(note.impression.evidence,titleAndDescriptions);
+  const row=(score,comment,evidence)=>evidence?{score,comment,evidence}:{score,comment};
+  // An extractive quote alone cannot prove free-form model claims or user experience.
+  // Only these server-owned comments are ever persisted, and each states its limits.
+  return {
+    v:2,
+    kind:note.kind==='game'&&[...descriptions,...source.storeCategories].some(value=>/게임|플레이|퍼즐|시뮬레이션|\bgames?\b|\bgameplay\b|\bpuzzles?\b/i.test(value))?'game':'app',
+    core:row(Math.min(note.core.score,coreEvidence?5:2),coreEvidence?'공개 소개에서 확인한 문구예요. 실제 기능이나 이용 경험은 확인하지 않았어요.':'공개 소개에서 핵심 기능이나 진행 방식을 뒷받침할 문구를 확인하지 못했어요.',coreEvidence),
+    description:row(Math.min(note.description.score,start?5:2),start?'공개 소개에 시작할 때 할 동작이 적혀 있어요. 실제 실행은 확인하지 않았어요.':'공개 소개에서 첫 화면에서 무엇을 눌러 시작하는지 확인할 수 없어요.',start),
+    impression:row(Math.min(note.impression.score,impressionEvidence?(impressionEvidence===source.title?3:5):2),impressionEvidence?'공개 제목이나 소개에서 확인한 문구예요. 실제 화면이나 사용감은 확인하지 않았어요.':'공개 제목이나 소개에서 첫인상을 뒷받침할 구체적인 문구를 확인하지 못했어요.',impressionEvidence)
+  };
+}
+
 export function parseDiagnosis(answer){
   let raw=answer?.response??answer?.choices?.[0]?.message?.content??answer;
   if(typeof raw==='string'){
@@ -78,6 +109,7 @@ export function parseDiagnosis(answer){
     const comment=tidy(row.comment,105);
     if(comment.length<8||!/[가-힣]/.test(comment))return null;
     clean[key]={score:row.score,comment};
+    if(typeof row.evidence==='string'&&row.evidence.length<=evidenceLimit)clean[key].evidence=row.evidence;
   }
   return clean;
 }
@@ -86,11 +118,12 @@ const system=[
   '앱을 실행하지 않았습니다. 사용 경험, 재미, 성능, 실제 기능, 인기도를 단정하거나 플랫폼 후기·별점을 요청하지 마세요. 링크나 개인정보도 출력하지 마세요.',
   '게임임이 설명이나 스토어 카테고리로 확인될 때만 kind를 game으로, 그 외는 app으로 선택하세요.',
   'core: 게임은 소개에 드러나는 플레이 목표와 진행 방식, 일반 앱은 소개에 드러나는 핵심 기능과 쓰임새가 얼마나 구체적인지 평가하세요.',
-  'description: 대상 사용자와 시작 방법 등 소개 문구의 명확성을 평가하세요.',
+  'description: 실제 첫 단계를 보여 주는 공개 문구가 있는지 평가하세요. 목적이나 장르, “시작하세요” 같은 홍보 문구만 있으면 1~2점이고 시작 방법이 안내됐다고 하지 마세요.',
   'impression: 제목·소개·확인 가능한 이미지가 어떤 앱인지 첫눈에 전달하는지 평가하세요. 이미지가 없으면 제목과 소개만 보고, 이미지 내용을 추측하지 마세요.',
   '각 항목 1~5 정수. 1=공개 근거가 거의 없음, 2=단서가 적음, 3=기본 내용이 보임, 4=명확하고 구체적, 5=목표와 내용이 매우 분명함. 자료가 적으면 필요한 정보를 적고 확신하지 마세요.',
+  '각 evidence는 점수의 근거가 되는 공개 텍스트에서 80자 이하 그대로 인용하고, 정확히 일치하는 원문이 없으면 null로 두세요. core와 description에는 제목만 인용하지 마세요. 이미지를 근거로 인용문을 만들지 마세요.',
   '각 의견은 쉬운 한국어 한 문장(약 35~65자)으로, 자료에서 실제 확인한 구체적인 점이나 보완점 하나만 적으세요.',
-  '오직 다음 형식의 JSON을 출력하세요: {"kind":"game 또는 app","core":{"score":3,"comment":"한국어 의견"},"description":{"score":3,"comment":"한국어 의견"},"impression":{"score":3,"comment":"한국어 의견"}}'
+  '오직 다음 형식의 JSON을 출력하세요: {"kind":"game 또는 app","core":{"score":3,"comment":"한국어 의견","evidence":null},"description":{"score":3,"comment":"한국어 의견","evidence":null},"impression":{"score":3,"comment":"한국어 의견","evidence":null}}'
 ].join('\n');
 export function queueAiNote(db,id,ios,play){
   return db.prepare(`INSERT OR IGNORE INTO ai_app_notes(post,ios_key,play_key)
@@ -116,14 +149,16 @@ export async function runAiNote(env,postId=null,fetcher=fetch){
       return false;
     }
     const materials=(await Promise.allSettled([iosMaterial(item.ios_key,fetcher),playMaterial(item.play_key,fetcher)])).flatMap(x=>x.status==='fulfilled'&&x.value?[x.value]:[]);
-    const text=JSON.stringify({title:tidy(item.title,80),introduction:tidy(item.body,500),storeDescriptions:materials.map(x=>x.text).filter(Boolean),storeCategories:materials.map(x=>x.category).filter(Boolean)});
+    const source={title:tidy(item.title,80),introduction:tidy(item.body,500),storeDescriptions:materials.map(x=>x.text).filter(Boolean),storeCategories:materials.map(x=>x.category).filter(Boolean)};
+    const text=JSON.stringify(source);
     const image=await screenshot(materials,fetcher);
     const messages=vision=>[{role:'system',content:system},{role:'user',content:vision?[{type:'text',text},{type:'image_url',image_url:{url:image}}]:text}];
-    const infer=async vision=>parseDiagnosis(await env.AI.run(MODEL,{messages:messages(vision),max_tokens:340,temperature:0.2,...(!vision&&item.attempts===0?{response_format:{type:'json_object'}}:{})}));
+    const infer=async vision=>parseDiagnosis(await env.AI.run(MODEL,{messages:messages(vision),max_tokens:460,temperature:0.2,...(!vision&&item.attempts===0?{response_format:{type:'json_object'}}:{})}));
     let note=null,usedImage=false;
     if(image){try{note=await infer(true);usedImage=!!note;}catch{}}
     if(!note)note=await infer(false);
     if(!note) throw Error('invalid AI response');
+    note=verifiedDiagnosis(note,source);
     const basis=usedImage?'screenshot':materials.some(x=>x.text)?'listing':'post';
     const save=await db.prepare(`UPDATE ai_app_notes SET status='ready',strength=?,suggestion=?,basis=?,diagnosis=?
       WHERE post=? AND status='running' AND attempts=? AND EXISTS(SELECT 1 FROM posts WHERE id=? AND status='live')`).bind(note.core.comment,note.description.comment,basis,JSON.stringify(note),item.post,item.attempts+1,item.post).run();

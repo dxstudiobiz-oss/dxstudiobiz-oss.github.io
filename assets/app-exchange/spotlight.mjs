@@ -26,15 +26,11 @@ function renderRankList(entries,month){
     iconBox.append(text('span',Array.from(entry.title||'앱')[0]));
     const icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),28);
     if(icon)iconBox.append(icon);
-    const score=text('span',Number.isFinite(entry.score)?entry.score+'점':'','rank-list-score');
+    const score=totalLabel(entry.score,'rank-list-score');
     const label=text('span','','rank-list-label');
     label.append(text('span',entry.title,'rank-list-title'));
-    if(Number.isFinite(entry.member_score)){
-      const bits=['활동 '+(entry.member_earned??entry.member_score),'좋아요 '+(entry.likes||0)];
-      if(entry.member_launch_bonus)bits.push('회원 오픈 +'+entry.member_launch_bonus);
-      if(entry.app_launch_bonus)bits.push('앱 오픈 +'+entry.app_launch_bonus);
-      label.append(text('span',bits.join(' · '),'rank-list-breakdown'));
-    }
+    const breakdown=rankingBreakdown(entry);
+    if(breakdown)label.append(breakdown);
     row.append(number,iconBox,label,score);
     item.append(row);track.append(item);
   }
@@ -45,6 +41,29 @@ function localText(ko,en){
   e.dataset.ko=ko;e.dataset.en=en;
   e.textContent=document.documentElement.dataset.lang==='en'?en:ko;
   return e;
+}
+// Use the earned field, not member_score (which includes owner launch credit).
+export function rankingComponents(entry){
+  const {member_earned:earned,likes,member_launch_bonus:memberBonus,app_launch_bonus:appBonus}=entry;
+  if(![earned,likes,memberBonus,appBonus].every(Number.isFinite))return null;
+  return {earned,likes,bonus:memberBonus+appBonus};
+}
+function totalLabel(score,cls){
+  const label=Number.isFinite(score)?localText('총 '+score+'점','Total '+score+' pts'):text('span','');
+  label.className=cls;
+  return label;
+}
+function rankingBreakdown(entry){
+  const values=rankingComponents(entry);
+  if(!values)return null;
+  const box=text('span','','exchange-breakdown');
+  const actual=localText('실제 활동 '+values.earned+' · 좋아요 '+values.likes,'Activity '+values.earned+' · Likes '+values.likes);
+  actual.className='exchange-earned';
+  const bonus=localText('오픈 보너스 +'+values.bonus,'Launch bonus +'+values.bonus);
+  bonus.className='exchange-launch-bonus';
+  bonus.dataset.positive=String(values.bonus>0);
+  box.append(actual,bonus);
+  return box;
 }
 async function getJSON(resource,fetcher=fetch){
   const r=await fetcher('/api/app-exchange/'+resource,{signal:AbortSignal.timeout(4500)});
@@ -70,7 +89,7 @@ async function showRecent(){
       const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon||catIcon(p.ios,p.play),45);
       if(icon)item.append(icon);
       item.append(body);
-      const chip=p.kind==='review'?localText('후기·별점 요청','Store review request'):localText('사용 피드백','Feedback wanted');
+      const chip=p.kind==='review'?localText('자율 스토어 후기 (무보상)','Optional store review (no reward)'):localText('사용 피드백','Feedback wanted');
       chip.className='exchange-kind';link.append(item,chip);row.append(link);list.append(row);
     }
     if(!list.children.length) {
@@ -103,7 +122,7 @@ async function showRanking(){
       const top=text('div','','exchange-card-top');
       const badge=localText(rank+'위','#'+rank);badge.className='exchange-rank';top.append(badge);
       if(Number.isFinite(entry.score)){
-        const score=localText(entry.score+'점',entry.score+' pts');score.className='exchange-score';top.append(score);
+        top.append(totalLabel(entry.score,'exchange-score'));
       }
       card.append(top);
       const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),56),info=text('div','');
@@ -116,14 +135,13 @@ async function showRanking(){
       heading.append(info);card.append(heading);
       const links=text('div','','exchange-card-stores');
       if(href)links.append(localText('게시글 보기 →','View post →'));
-      if(entry.member_launch_bonus||entry.app_launch_bonus){
-        info.append(localText('오픈 보너스 포함','Includes launch bonus'));
-      }
+      const breakdown=rankingBreakdown(entry);
+      if(breakdown)card.append(breakdown);
       card.append(links);track.append(card);
     });
     if(!track.children.length){
       const empty=text('p','','exchange-empty');
-      empty.append(localText('이번 달 활동왕을 기다리고 있어요.','This month’s standouts are on their way.'));
+      empty.append(localText('아직 이번 달 앱 순위가 없어요.','No apps have ranked this month yet.'));
       track.append(empty);
     } else configureAdvance(Array.from(track.children));
     return true;

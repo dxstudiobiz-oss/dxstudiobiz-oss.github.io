@@ -212,7 +212,36 @@ assert.equal((await req('test-close',{id:testId,closed:true},a.session)).status,
 assert.equal((await req('tests')).data.posts[0].closed,1);
 assert.equal((await req('test-close',{id:testId,closed:false},a.session)).status,200);
 assert.equal((await req('tests')).data.posts[0].closed,0);
+const edit={id:testId,title:'수정한 앱 테스트',body:'온보딩 화면을 이용한 뒤 가독성을 알려주세요.',url:'https://play.google.com/apps/testing/com.demo.b?tracking=ignore',goal:15};
+assert.equal((await req('test-edit',edit)).status,401);
+assert.equal((await req('test-edit',edit,b.session)).status,404);
+assert.equal((await req('test-edit',{...edit,url:'https://example.com'},a.session)).status,400);
+assert.equal((await req('test-edit',{...edit,goal:501},a.session)).status,400);
+assert.equal((await req('test-close',{id:testId,closed:true},a.session)).status,200);
+assert.equal((await req('test-edit',edit,a.session)).status,200);
+const edited=(await req('tests')).data.posts[0];
+assert.equal(edited.id,testId);
+assert.equal(edited.created,tests[0].created);
+assert.equal(edited.title,edit.title);
+assert.equal(edited.body,edit.body);
+assert.equal(edited.url,'https://play.google.com/apps/testing/com.demo.b');
+assert.equal(edited.goal,15);
+assert.equal(edited.closed,1);
+const other=(await req('tests',{...recruitment,url:'https://play.google.com/apps/testing/com.demo.c'},a.session));
+assert.equal(other.status,201);
+assert.equal((await req('test-edit',{...edit,url:'https://play.google.com/apps/testing/com.demo.c'},a.session)).status,409);
+assert.equal((await req('test-delete',{id:testId})).status,401);
+assert.equal((await req('test-delete',{id:testId},a.session,'https://different.example')).status,403);
+assert.equal((await req('test-delete',{id:testId},b.session)).status,404);
+assert.equal((await req('test-delete',{id:testId},a.session)).status,200);
+assert.equal((await req('test-delete',{id:testId},a.session)).status,404);
+assert.equal((await req('test-edit',edit,a.session)).status,404);
+assert.equal((await req('tests')).data.posts.some(p=>p.id===testId),false);
+assert.equal(db.prepare('SELECT 1 FROM closed_test_posts WHERE id=?').get(testId),undefined);
+assert.equal((await req('tests',edit,a.session)).status,201); // Same URL can be posted again.
+assert.equal((await req('tests',{...recruitment,url:'https://play.google.com/apps/testing/com.demo.limit'},a.session)).status,429);
 assert.equal((await req('points',undefined,a.session)).data.cumulative,1);
+console.log('PASS: recruitment owner-only edit, delete, duplicate link protection, public removal and rolling quota');
 // Likes persist per verified member/post, cannot impersonate store reviews or activity points.
 const aId=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
 const bId=db.prepare("SELECT id FROM people WHERE name_key='b 개발자'").get().id;

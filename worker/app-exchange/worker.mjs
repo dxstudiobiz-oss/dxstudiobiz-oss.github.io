@@ -52,6 +52,7 @@ async function current(request, db) {
 const expireProofs = db => db.prepare("UPDATE proofs SET image=NULL,status='expired' WHERE status='pending' AND created<=?").bind(now()-7*86400).run();
 // Scheduled runs remain preferred; ordinary visits can also wake one eligible job
 // without making the feed wait for the AI service. D1 claims and quota guard all runs.
+const pruneTestQuota = db => db.prepare('DELETE FROM closed_test_deleted_quota WHERE created<=?').bind(now()-86400).run();
 let nextAiWake=0, nextProofSweep=0;
 function wakeBoardJobs(env,ctx,hasPending) {
   if(!ctx?.waitUntil)return;
@@ -62,7 +63,7 @@ function wakeBoardJobs(env,ctx,hasPending) {
   }
   if(stamp>=nextProofSweep){
     nextProofSweep=stamp+3600;
-    ctx.waitUntil(expireProofs(env.DB).catch(()=>console.warn('dx_proof_retention_wake')));
+    ctx.waitUntil(Promise.all([expireProofs(env.DB),pruneTestQuota(env.DB)]).catch(()=>console.warn('dx_board_retention_wake')));
   }
 }
 function testLink(raw) {
@@ -92,7 +93,7 @@ export {storeLink,monthBounds,storeKey,validIcon};
 export default {
 async scheduled(event,env){
  if(event?.cron==='*/5 * * * *'){await runAiNote(env);return;}
- await expireProofs(env.DB);
+ await Promise.all([expireProofs(env.DB),pruneTestQuota(env.DB)]);
  await env.DB.prepare('DELETE FROM auth_attempts WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM account_tokens WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
@@ -353,20 +354,43 @@ async fetch(req, env, ctx){
       if(duplicate)return json({ok:true,id:duplicate.id,status:'live',duplicate:true});
       return error('하루에 3개까지만 등록할 수 있어요.',429);
     }
-    if (route==='tests') {
+    if (route==='tests' || route==='test-edit') {
+      const editing=route==='test-edit';
+      if(editing&&!isId(body.id))return error('모집 글을 확인해 주세요.');
       const title=str(body.title,2,70), description=str(body.body,10,800), url=testLink(body.url), goal=body.goal;
       if(!title||!description||!url||!Number.isInteger(goal)||goal<1||goal>500)
         return error('테스트 제목, 설명, 목표 인원과 Google Play 링크를 확인해 주세요.');
+      if(editing){
+        const saved=await db.prepare(`UPDATE closed_test_posts SET title=?,body=?,url=?,goal=?
+          WHERE id=? AND person=? AND NOT EXISTS (
+            SELECT 1 FROM closed_test_posts WHERE person=? AND url=? AND id<>?
+          )`).bind(title,description,url,goal,body.id,account.id,account.id,url,body.id).run();
+        if(saved.meta.changes)return json({ok:true});
+        const owned=await db.prepare('SELECT 1 FROM closed_test_posts WHERE id=? AND person=?').bind(body.id,account.id).first();
+        return owned?error('같은 링크의 모집 글이 이미 있어요.',409):error('내 모집 글만 수정할 수 있어요.',404);
+      }
       const verified=await db.prepare('SELECT 1 FROM account_emails WHERE person=? AND verified IS NOT NULL').bind(account.id).first();
       if(!verified)return error('마이페이지에서 이메일을 확인한 뒤 모집 글을 올려 주세요.',403);
       const id=crypto.randomUUID(), stamp=now();
       const result=await db.prepare(`INSERT OR IGNORE INTO closed_test_posts (id,person,title,body,url,goal,created)
-        SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM closed_test_posts WHERE person=? AND created>?)<3`)
-        .bind(id,account.id,title,description,url,goal,stamp,account.id,stamp-86400).run();
+        SELECT ?,?,?,?,?,?,? WHERE
+          (SELECT COUNT(*) FROM closed_test_posts WHERE person=? AND created>?)
+          +(SELECT COUNT(*) FROM closed_test_deleted_quota WHERE person=? AND created>?)<3`)
+        .bind(id,account.id,title,description,url,goal,stamp,account.id,stamp-86400,account.id,stamp-86400).run();
       if(result.meta.changes)return json({ok:true,id},201);
       const old=await db.prepare('SELECT id,closed FROM closed_test_posts WHERE person=? AND url=?').bind(account.id,url).first();
       if(old)return json({ok:true,id:old.id,duplicate:true,closed:!!old.closed});
       return error('하루에 3개까지만 모집 글을 올릴 수 있어요.',429);
+    }
+    if (route==='test-delete') {
+      if(!isId(body.id))return error('모집 글을 확인해 주세요.');
+      const [,removed]=await db.batch([
+        db.prepare(`INSERT OR IGNORE INTO closed_test_deleted_quota(id,person,created)
+          SELECT id,person,created FROM closed_test_posts WHERE id=? AND person=? AND created>?`)
+          .bind(body.id,account.id,now()-86400),
+        db.prepare('DELETE FROM closed_test_posts WHERE id=? AND person=?').bind(body.id,account.id)
+      ]);
+      return removed.meta.changes?json({ok:true}):error('내 모집 글만 삭제할 수 있어요.',404);
     }
     if (route==='test-close') {
       if(!isId(body.id)||typeof body.closed!=='boolean')return error('모집 글을 확인해 주세요.');
