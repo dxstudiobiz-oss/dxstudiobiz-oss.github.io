@@ -125,3 +125,10 @@ footer{padding-bottom:26px}
 .guide-scores dt{color:#08624e;font-weight:800}
 .guide-scores dd{margin:0;color:var(--muted);font-size:.91rem}
 @media(max-width:520px){.guide-scores{grid-template-columns:1fr}}
+
+/* Keep Korean words together; only break a token if it cannot fit on a line. */
+.guide-grid :is(h3,p), .guide-detail :is(h3,li,p,dt,dd), .guide-note {
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.proof-steps li {line-height:1.72}

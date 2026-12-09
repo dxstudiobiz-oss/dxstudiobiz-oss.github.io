@@ -110,7 +110,9 @@ async function image(session,id){
 }
 assert.equal((await image(null,item.id)).status,401);
 assert.equal((await image(x.session,item.id)).status,404);
-assert.equal((await image(a.session,item.id)).status,200);
+assert.equal((await image(a.session,item.id)).status,404); // Uploader can check status, not retrieve the original.
+assert.equal((await req('proofs?post='+byTitle('앱 B2'),undefined,a.session)).data.proofs.find(x=>x.id===item.id).status,'pending');
+assert.equal((await image(b.session,item.id)).status,200);
 assert.equal((await image(b.session,item.id)).headers.get('cache-control'),'no-store');
 assert.equal((await req('proof-decision',{id:item.id,decision:'confirmed'},x.session)).status,404);
 assert.deepEqual((await req('ranking')).data.entries,[]);
