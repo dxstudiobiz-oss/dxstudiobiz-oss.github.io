@@ -117,15 +117,21 @@ db.prepare("UPDATE posts SET status='live',created=? WHERE id=?").run(originalA.
 console.log('PASS: owner-only bump, atomic 24h cooldown, order, unchanged original, no rank/point changes.');
 const comment=(t,body='설정 화면을 보니 알림 스위치 설명이 필요해요.')=>({store:'play',post:byTitle(t),body});
 assert.equal((await req('comments',comment('앱 A'),a.session)).status,403);
-assert.equal((await req('comments',comment('앱 B'),a.session)).status,201);
+const newComment=await req('comments',comment('앱 B'),a.session);
+assert.equal(newComment.status,201);assert.equal(newComment.data.status,'live');
 assert.equal((await req('comments',comment('앱 B'),a.session)).status,409);
 assert.equal((await req('comments',comment('앱 B2'),a.session)).status,409);
 assert.equal((await req('comments',comment('앱 B2','홈에서 버튼이 작아 글자 크기를 키우면 좋겠어요.'),a.session)).status,201);
 assert.equal((await req('comments',comment('앱 C','시작 화면에서 계정없이 둘러볼 수 있었으면 해요.'),a.session)).status,201);
 assert.equal((await req('comments',comment('앱 A'),x.session)).status,201);
-assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,0);
-assert.deepEqual((await req('ranking')).data.entries,[]);
-db.exec("UPDATE comments SET status='live'");
+const publicComments=(await req('comments?post='+byTitle('앱 B'))).data.comments;
+assert.equal(publicComments.length,1);assert.equal(publicComments[0].body,comment('앱 B').body);
+assert.equal((await req('posts?id='+byTitle('앱 B'))).data.post.replies,1);
+const historical=crypto.randomUUID();
+db.prepare("INSERT INTO comments(id,person,post,body,created,status) SELECT ?,person,?,?,unixepoch(),'pending' FROM posts WHERE id=?")
+  .run(historical,byTitle('앱 B'),'기존 공개 대기 상태로 등록된 과거 댓글입니다.',byTitle('앱 C'));
+assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
+db.prepare("DELETE FROM comments WHERE id=?").run(historical);
 assert.deepEqual((await req('ranking')).data.entries,[]); // 댓글은 순위에 포함되지 않음.
 const sample=(n)=>Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(20,n),Buffer.from([255,217])]).toString('base64');
 assert.equal((await req('proofs',{store:'play',post:byTitle('앱 A'),image:sample(1)},a.session)).status,403);
