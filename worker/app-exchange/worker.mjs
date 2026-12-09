@@ -37,7 +37,16 @@ async function current(request, db) {
   if (!isToken(val)) return null;
   return db.prepare('SELECT p.id,p.name,s.secret session FROM sessions s JOIN people p ON p.id=s.person WHERE s.secret=? AND s.expires>?').bind(await hash(val),now()).first();
 }
-async function readJson(request) {
+const expireProofs = db => db.prepare("UPDATE proofs SET image=NULL,status='expired' WHERE status='pending' AND created<=?").bind(now()-7*86400).run();
+function jpeg(raw) {
+  if (typeof raw!=='string' || raw.length>350000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(raw))return null;
+  try {
+    const bin=atob(raw);
+    if(btoa(bin)!==raw || bin.length<16 || !bin.startsWith('\xff\xd8\xff') || !bin.endsWith('\xff\xd9'))return null;
+    return bin;
+  }catch{return null;}
+}
+async function readJson(request,limit=12000) {
   if (!/^application\/json(?:;|$)/i.test(request.headers.get('content-type') || '') || !request.body) return null;
   let length=0, chunks=[];
   const reader=request.body.getReader();
@@ -45,13 +54,15 @@ async function readJson(request) {
     const {done,value}=await reader.read();
     if(done) break;
     length+=value.byteLength;
-    if(length>12000) { await reader.cancel(); return null; }
+    if(length>limit) { await reader.cancel(); return null; }
     chunks.push(value);
   }
   try { const raw=JSON.parse(await new Blob(chunks).text()); return raw && typeof raw==='object' && !Array.isArray(raw) ? raw : null; } catch { return null; }
 }
 export {storeLink,monthBounds};
-export default {async fetch(req, env){
+export default {
+async scheduled(_event,env){await expireProofs(env.DB);},
+async fetch(req, env){
   try {
     const u=new URL(req.url);
     if (!u.pathname.startsWith(base)) return error('찾을 수 없습니다.',404);
@@ -61,8 +72,8 @@ export default {async fetch(req, env){
       const {results}=await db.prepare(`
         WITH scores AS (
           SELECT c.person,COUNT(DISTINCT p.person) AS score
-          FROM comments c JOIN posts p ON p.id=c.post
-          WHERE c.status='live' AND p.status='live' AND c.created>=? AND c.created<? AND p.person<>c.person
+          FROM proofs c JOIN posts p ON p.id=c.post
+          WHERE c.status='confirmed' AND p.status='live' AND c.decided>=? AND c.decided<? AND p.person<>c.person
           GROUP BY c.person
         )
         SELECT a.id,a.title,a.ios,a.play,n.name,s.score
@@ -80,7 +91,8 @@ export default {async fetch(req, env){
       if(page<1 || page>100) return error('페이지를 확인해 주세요.');
       const {results}=await db.prepare(`
         SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.created,n.name,
-        (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies
+        (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
+        (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed
         FROM posts p JOIN people n ON n.id=p.person
         WHERE p.status='live' AND (? IS NULL OR p.kind=?)
         ORDER BY p.created DESC,p.id DESC LIMIT 13 OFFSET ?
@@ -95,13 +107,46 @@ export default {async fetch(req, env){
         ORDER BY c.created DESC LIMIT 50`).bind(id).all();
       return json({comments:results});
     }
+    if(req.method==='GET' && ['proofs','proof-image'].includes(route)){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      if(route==='proof-image'){
+        const id=u.searchParams.get('id');
+        if(!isId(id))return error('찾을 수 없습니다.',404);
+        const found=await db.prepare(`SELECT f.image FROM proofs f JOIN posts p ON p.id=f.post
+          WHERE f.id=? AND f.status='pending' AND f.created>? AND p.status='live' AND (p.person=? OR f.person=?)`)
+          .bind(id,now()-7*86400,account.id,account.id).first();
+        if(!found?.image)return error('열 수 없는 첨부 파일이에요.',404);
+        return new Response(Uint8Array.from(atob(found.image), x=>x.charCodeAt(0)),{
+          headers:{'content-type':'image/jpeg','x-content-type-options':'nosniff','cache-control':'no-store','cross-origin-resource-policy':'same-origin','content-disposition':'inline; filename="review-proof.jpg"'}
+        });
+      }
+      const id=u.searchParams.get('post');
+      if(!isId(id))return error('게시글을 확인해 주세요.');
+      const p=await db.prepare("SELECT person,kind FROM posts WHERE id=? AND status='live'").bind(id).first();
+      if(!p || p.kind!=='review')return error('찾을 수 없습니다.',404);
+      const owner=p.person===account.id;
+      const {results}=await db.prepare(`SELECT f.id,n.name,CASE WHEN f.status='pending' AND f.created<=?
+        THEN 'expired' ELSE f.status END AS status
+        FROM proofs f JOIN people n ON n.id=f.person WHERE f.post=? AND (?=1 OR f.person=?)
+        ORDER BY (f.status='pending' AND f.created>?) DESC,f.created DESC LIMIT 100`)
+        .bind(now()-7*86400,id,owner?1:0,account.id,now()-7*86400).all();
+      return json({owner,proofs:results});
+    }
+    if(req.method==='GET' && route==='my-apps'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const {results}=await db.prepare(`SELECT title,ios,play FROM posts WHERE person=? AND status<>'hidden'
+        GROUP BY title,ios,play ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
+      return json({apps:results});
+    }
     if (req.method==='GET' && route==='me') {
       const account=await current(req,db);
       return json({account:account?{name:account.name}:null});
     }
     if (req.method!=='POST') return error('찾을 수 없습니다.',404);
     if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
-    const body=await readJson(req);
+    const body=await readJson(req,route==='proofs'?360000:12000);
     if (!body) return error('입력 내용을 확인해 주세요.');
     if (route==='join' || route==='login') {
       const access=token();
@@ -143,6 +188,28 @@ export default {async fetch(req, env){
         SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3`)
         .bind(crypto.randomUUID(),account.id,title,description,body.kind,ios,play,now(),account.id,now()-86400).run();
       return r.meta.changes ? json({ok:true},201) : error('하루에 3개까지만 등록할 수 있어요.',429);
+    }
+    if(route==='proofs'){
+      if(!isId(body.post)||!jpeg(body.image))return error('스크린샷을 다시 선택해 주세요.');
+      const post=await db.prepare("SELECT person FROM posts WHERE id=? AND kind='review' AND status='live'").bind(body.post).first();
+      if(!post || post.person===account.id)return error('다른 개발자의 후기 요청에만 제출할 수 있어요.',403);
+      const stamp=now(), id=crypto.randomUUID(), digest=await hash(body.image);
+      await expireProofs(db);
+      const r=await db.prepare(`INSERT OR IGNORE INTO proofs(id,person,post,image,digest,created)
+        SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM proofs WHERE person=? AND created>?)<5
+        ON CONFLICT(person,post) DO UPDATE SET image=excluded.image,digest=excluded.digest,created=excluded.created,status='pending',decided=NULL
+        WHERE proofs.status IN ('expired','rejected') AND proofs.created<=? AND NOT EXISTS (SELECT 1 FROM proofs WHERE digest=excluded.digest)`)
+        .bind(id,account.id,body.post,body.image,digest,stamp,account.id,stamp-86400,stamp-86400).run();
+      return r.meta.changes?json({ok:true},201):error('이미 제출했거나, 중복 이미지이거나, 다시 올리기까지 하루가 지나지 않았어요.',409);
+    }
+    if(route==='proof-decision'){
+      if(!isId(body.id)||!['confirmed','rejected'].includes(body.decision))return error('확인 정보를 확인해 주세요.');
+      const t=now();
+      const r=await db.prepare(`UPDATE proofs SET status=?,decided=?,image=NULL
+        WHERE id=? AND status='pending' AND created>? AND EXISTS(
+          SELECT 1 FROM posts p WHERE p.id=proofs.post AND p.person=? AND p.status='live')`)
+        .bind(body.decision,t,body.id,t-7*86400,account.id).run();
+      return r.meta.changes?json({ok:true}):error('처리할 수 없거나 이미 확인한 요청이에요.',404);
     }
     if (route==='comments') {
       const message=str(body.body,10,500);

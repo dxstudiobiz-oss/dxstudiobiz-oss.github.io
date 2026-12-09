@@ -3,7 +3,7 @@ const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textCo
 const $=id=>document.getElementById(id);
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
-let account=null, page=1, revision=0;
+let account=null, savedApps=[], page=1, revision=0;
 async function request(path,data) {
   const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   let payload;
@@ -32,11 +32,91 @@ function storeAnchor(type,url){
     a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';return a;
   }catch{return null;}
 }
+async function proofImage(file) {
+  if(!file || !['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>15_000_000)
+    throw Error('15MB 이하 JPG, PNG 또는 WebP를 선택해 주세요.');
+  let source;
+  try{source=await createImageBitmap(file);}catch{throw Error('이미지를 열 수 없어요.');}
+  try {
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(1,1500/Math.max(source.width,source.height));
+    canvas.width=Math.max(1,Math.round(source.width*scale));
+    canvas.height=Math.max(1,Math.round(source.height*scale));
+    const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    for(const quality of [.86,.73,.6,.48]){
+      const data=canvas.toDataURL('image/jpeg',quality).split(',')[1];
+      if(data?.length<=350000)return data;
+    }
+    throw Error('가릴 부분을 가리고 필요한 영역만 잘라서 다시 올려주세요.');
+  } finally {source.close();}
+}
+function proofPanel(p){
+  const panel=el('details',null,'proof-panel');
+  const content=el('div'), status=el('p',null,'muted');
+  status.setAttribute('role','status');
+  panel.append(el('summary','후기 스크린샷 제출·확인'),status,content);
+  async function render(){
+    content.replaceChildren();
+    try{
+      const result=await request('proofs?post='+encodeURIComponent(p.id));
+      const state={pending:'확인 대기',confirmed:'게시글 작성자 확인 완료',rejected:'반려',expired:'확인 기간 만료'};
+      if(result.owner){
+        if(!result.proofs.length)content.append(el('p','아직 제출된 스크린샷이 없어요.','muted'));
+        for(const row of result.proofs){
+          const item=el('div',null,'box');
+          item.append(el('strong',row.name+' · '+(state[row.status]||'')));
+          if(row.status==='pending'){
+            const view=el('a','스크린샷 열기','button');
+            view.href=api+'proof-image?id='+encodeURIComponent(row.id);view.target='_blank';view.rel='noopener noreferrer';
+            const yes=el('button','확인 완료','primary'), no=el('button','반려');
+            for(const [btn,decision] of [[yes,'confirmed'],[no,'rejected']]){
+              btn.type='button';
+              btn.addEventListener('click',async()=>{
+                yes.disabled=no.disabled=true;
+                status.textContent='';
+                try{
+                  await request('proof-decision',{id:row.id,decision});
+                  if(decision==='confirmed'){
+                    p.confirmed=(p.confirmed||0)+1;
+                    panel.closest('article').querySelector('.proof-count').textContent='확인 완료 '+p.confirmed+'건';
+                  }
+                  await render();
+                  status.textContent='처리했어요. 첨부 이미지는 삭제됐어요.';
+                }catch(e){status.textContent=e.message;yes.disabled=no.disabled=false;}
+              });
+            }
+            const actions=el('div',null,'stores');actions.append(view,yes,no);item.append(actions);
+          }
+          content.append(item);
+        }
+      } else {
+        const row=result.proofs[0];
+        if(row)content.append(el('p',state[row.status]||'','muted'));
+        if(row&&['pending','confirmed'].includes(row.status))return;
+        const f=el('form',null,'box'), label=el('label','스토어 후기와 별점이 보이는 스크린샷'), input=el('input'), button=el('button','확인 요청','primary');
+        input.type='file';input.name='image';input.accept='image/png,image/jpeg,image/webp';input.required=true;
+        label.append(input);
+        f.append(label,el('p','닉네임·프로필·알림 등 개인 정보는 가려주세요. 이미지는 글 작성자와 나만 볼 수 있고, 확인·반려되면 바로 삭제돼요.','muted'),button);
+        content.append(f);
+        bind(f,status,async data=>{
+          const image=await proofImage(data.image);
+          await request('proofs',{post:p.id,image});
+          await render();
+          status.textContent='스크린샷을 제출했어요. 글 작성자의 확인을 기다려요.';
+        });
+      }
+    }catch(e){status.textContent=e.message;}
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open){status.textContent='';render();}});
+  return panel;
+}
 function card(p){
   const a=el('article',null,'card');a.id='app-'+p.id;
   const meta=el('div',null,'meta');
   meta.append(el('span',kinds[p.kind],'chip'),el('span',p.name+' · '+date.format(p.created*1000)));
   const stores=el('div',null,'stores');[storeAnchor('play',p.play),storeAnchor('ios',p.ios)].filter(Boolean).forEach(x=>stores.append(x));
+  if(p.kind==='review')meta.append(el('span','확인 완료 '+(p.confirmed||0)+'건','proof-count'));
   const thread=el('details'), list=el('div'), message=el('p',null,'muted');
   message.setAttribute('role','status');
   thread.append(el('summary','품앗이 댓글 '+p.replies+'개'),list);
@@ -59,6 +139,12 @@ function card(p){
     bind(f,message,async data=>{await request('comments',{...data,post:p.id});message.textContent='댓글을 받았어요. 확인 후 공개합니다.';});
   }
   a.append(meta,el('h3',p.title),el('p',p.body),stores,thread);
+  if(p.kind==='review'){
+    if(account)a.append(proofPanel(p));
+    else {
+      const login=el('a','로그인하고 스크린샷 제출');login.href='#write';a.append(login);
+    }
+  }
   return a;
 }
 async function load(){
@@ -78,13 +164,29 @@ async function load(){
     if(highlighted?.classList.contains('card'))highlighted.scrollIntoView();
   }catch(e){if(build===revision)$('board-status').textContent=e.message;}
 }
+async function myApps(){
+  savedApps=[];
+  if(account){
+    try{({apps:savedApps}=await request('my-apps'));}catch{}
+  }
+  $('saved-app-select').replaceChildren(new Option('앱 선택',''),...savedApps.map((item,i)=>new Option(item.title,String(i))));
+  $('saved-apps').hidden=!savedApps.length;
+}
+$('apply-saved-app').addEventListener('click',()=>{
+  const value=$('saved-app-select').value, item=value!==''?savedApps[Number(value)]:null;
+  if(!item)return;
+  const fields=$('publish').elements;
+  fields.title.value=item.title;
+  fields.play.value=item.play||'';
+  fields.ios.value=item.ios||'';
+});
 async function session(){
   try{
     ({account}=await request('me'));
     $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await load();
+  await Promise.all([myApps(),load()]);
 }
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
@@ -98,6 +200,7 @@ bind($('login'),$('form-status'),async data=>{await request('login',data);await 
 bind($('publish'),$('form-status'),async data=>{
   await request('posts',data);
   $('form-status').textContent='게시글을 받았어요. 확인 후 공개합니다.';
+  await myApps();
 });
 $('logout').addEventListener('click',async()=>{
   try{

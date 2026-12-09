@@ -45,3 +45,5 @@ textarea{resize:vertical}
 .links-form{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 footer{padding-bottom:26px}
 @media(max-width:520px){.links-form{grid-template-columns:1fr}.section-row{align-items:flex-start;flex-direction:column}.hero{margin-top:14px}}
+
+.proof-panel{border-top:1px solid var(--line);padding-top:.55rem;margin-top:.55rem}

@@ -26,8 +26,8 @@
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
   </section>
   <aside aria-labelledby="rule-title"><h2 id="rule-title">이달의 활동왕</h2>
-    <p>이달에 댓글로 참여한 다른 개발자의 수로 순위를 매겨요. 같은 개발자의 여러 앱에 댓글을 써도 한 번만 세요.</p>
-    <p>상위 3명의 가장 최근 공개 앱을 DX STUDIO 메인에 소개해요. 스토어 후기·별점·설치 수는 순위에 반영하지 않아요.</p>
+    <p>이번 달 스크린샷을 확인해 준 다른 개발자의 수로 순위를 매겨요. 같은 개발자의 앱 여러 개에 참여해도 한 번만 세요.</p>
+    <p>상위 3명의 가장 최근 공개 앱을 DX STUDIO 메인에 소개해요. 게시판 댓글 수나 별점의 높낮이는 순위에 반영하지 않아요. 확인은 개발자 판단이며 스토어의 공식 인증은 아니에요.</p>
   </aside>
   <section id="write">
     <h2>앱 올리기</h2>
@@ -44,6 +44,7 @@
       </details>
     </div>
     <form id="publish" class="box" hidden>
+      <div id="saved-apps" class="stores" hidden><label>이전에 올린 내 앱<select id="saved-app-select"><option value="">앱 선택</option></select></label><button id="apply-saved-app" type="button">이름·링크 불러오기</button></div>
       <label>어떤 도움을 원하세요?<select name="kind"><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label>
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>

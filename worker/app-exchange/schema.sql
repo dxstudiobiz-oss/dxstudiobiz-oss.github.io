@@ -21,3 +21,11 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE INDEX IF NOT EXISTS posts_status_date ON posts(status,created DESC);
 CREATE INDEX IF NOT EXISTS comments_post_status ON comments(post,status);
 CREATE INDEX IF NOT EXISTS comments_status_date ON comments(status,created);
+CREATE TABLE IF NOT EXISTS proofs (
+  id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES people(id), post TEXT NOT NULL REFERENCES posts(id),
+  image TEXT, digest TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, decided INTEGER,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','confirmed','rejected','expired')),
+  UNIQUE(person,post)
+);
+CREATE INDEX IF NOT EXISTS proofs_post_status ON proofs(post,status);
+CREATE INDEX IF NOT EXISTS proofs_status_decided ON proofs(status,decided);
