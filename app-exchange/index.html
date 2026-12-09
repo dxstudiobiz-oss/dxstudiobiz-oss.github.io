@@ -8,7 +8,18 @@
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 사용 피드백을 나누고 비공개 테스트 참여자를 모집하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css?v=compact-account-header-1">
-<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=award-card-spacing-1">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=community-controls-1">
+<style id="award-card-spacing">
+/* Give the awards card breathing room below the ranking rules. */
+[data-rank-list] .launchdesk-awards{
+  margin:clamp(18px,5.5vw,26px) 0 0;
+  padding:clamp(14px,4.2vw,24px);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+[data-rank-list] .launchdesk-awards h3{margin:0 0 .65rem;line-height:1.3}
+[data-rank-list] .launchdesk-awards p{line-height:1.55}
+[data-rank-list] .launchdesk-awards .exchange-sub{padding-top:.7rem}
+</style>
 <script>
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
   (() => {
