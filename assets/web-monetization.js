@@ -19,18 +19,15 @@
     window.dataLayer = window.dataLayer || [];
     function tag() { window.dataLayer.push(arguments); }
     tag("js", new Date());
-    tag("config", id, {
+    var referrer = "";
+    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
+    var safePage = {page_location: window.location.origin + "/", page_referrer: referrer, page_title: "DX STUDIO"};
+    tag("config", id, Object.assign({
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
-    var referrer = "";
-    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
-    tag("event", "page_view", {
-      page_location: window.location.origin + "/",
-      page_referrer: referrer,
-      page_title: "DX STUDIO"
-    });
+    }, safePage));
+    tag("event", "page_view", safePage);
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
