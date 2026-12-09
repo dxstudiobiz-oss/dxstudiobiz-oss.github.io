@@ -10,8 +10,9 @@ export function nick(value){
   return {name,key:name.toLocaleLowerCase('en-US')};
 }
 export function validPassword(value){
-  return typeof value==='string'&&[...value].length>=15&&[...value].length<=128;
+  return typeof value==='string'&&[...value].length>=4&&[...value].length<=128;
 }
+export const validNewPassword=value=>validPassword(value)&&[...value].length<=20;
 function derive(pepper,password,salt){
   return new Promise((resolve,reject)=>scrypt(digest(pepper,'password:'+password),Buffer.from(salt,'hex'),32,options,(e,key)=>e?reject(e):resolve(key)));
 }
@@ -25,15 +26,16 @@ export async function correct(pepper,password,row){
   return timingSafeEqual(value,expected)&&!!row;
 }
 export async function admit(db,env,req,name,route,now){
-  const hour=Math.floor(now/(route==='join'?3600:900));
+  const emailFlow=route.startsWith('mail:');
+  const hour=Math.floor(now/(route==='join'||emailFlow?3600:900));
   const ip=req.headers.get('CF-Connecting-IP')||'missing';
   function permit(kind,key,limit){
     const fingerprint=digest(env.AUTH_PEPPER,'throttle:'+route+':'+kind+':'+key).toString('hex');
     return db.prepare(`INSERT INTO auth_attempts(key,tick,hits,expires) VALUES (?,?,1,?)
       ON CONFLICT(key,tick) DO UPDATE SET hits=hits+1 WHERE hits<?`).bind(fingerprint,hour,now+7200,limit);
   }
-  const ipOk=await permit('network',ip,route==='join'?6:35).run();
+  const ipOk=await permit('network',ip,emailFlow?12:route==='join'?6:25).run();
   if(!ipOk.meta.changes)return false;
-  const nickOk=await permit('nickname',name,route==='join'?4:12).run();
+  const nickOk=await permit('nickname',name,emailFlow?3:route==='join'?4:8).run();
   return !!nickOk.meta.changes;
 }

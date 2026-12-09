@@ -2,17 +2,20 @@ import {appIcon} from './icons.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
+const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 export function shouldOpenComposer(search,hash){
-  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write'].includes(hash);
+  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password'].includes(hash);
 }
 function composerVisibility(){
-  $('write').hidden=!shouldOpenComposer(location.search,location.hash);
+  const signed=!!account;
+  $('write').hidden=!(shouldOpenComposer(location.search,location.hash)||(wantsAccount&&!signed));
+  $('account-page').hidden=!(wantsAccount&&signed);
 }
-composerVisibility();
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
 const storeNames={ios:'App Store',play:'Google Play'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
-let account=null, savedApps=[], page=1, revision=0;
+let account=null, mailEnabled=false, savedApps=[], page=1, revision=0;
+composerVisibility();
 async function request(path,data) {
   const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   let payload;
@@ -243,21 +246,25 @@ $('apply-saved-app').addEventListener('click',()=>{
 });
 async function session(){
   try{
-    ({account}=await request('me'));
+    const result=await request('me');
+    ({account,mailEnabled}=result);
+    mailEnabled=!!mailEnabled;
     $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
     $('nav-join').hidden=$('nav-login').hidden=!!account;
     $('nav-account').hidden=!account;
+    composerVisibility();
+    setMailUI();
     openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await Promise.all([myApps(),points(),load()]);
+  await Promise.all([myApps(),points(),load(),showProfile()]);
 }
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth() {
   if(account)return;
-  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#sign-in'?'sign-in':null;
+  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
@@ -267,9 +274,9 @@ function openAuth() {
 }
 window.addEventListener('hashchange',()=>{composerVisibility();openAuth();});
 bind($('join'),$('form-status'),async data=>{
-  await request('join',data);
+  const result=await request('join',data);
   await session();
-  $('form-status').textContent='가입했어요. 이제 내 앱을 올릴 수 있어요.';
+  $('form-status').textContent=result.verifySent?'가입했어요. 받은 메일에서 복구 이메일을 확인해 주세요.':mailEnabled?'가입했어요. 확인 메일이 안 왔다면 마이페이지에서 다시 보낼 수 있어요.':'가입했어요. 이제 내 앱을 올릴 수 있어요.';
 });
 bind($('login'),$('form-status'),async data=>{
   await request('login',data);
@@ -283,11 +290,57 @@ bind($('publish'),$('form-status'),async data=>{
   $('form-status').textContent='게시글을 받았어요. 확인 후 공개합니다.';
   await myApps();
 });
-$('logout').addEventListener('click',async()=>{
+async function logout(){
   try{
     await request('logout',{});
     $('form-status').textContent='';
     await session();
-  }catch(e){$('form-status').textContent=e.message;}
+  }catch(e){$('form-status').textContent=e.message;$('profile-status').textContent=e.message;}
+}
+$('logout').addEventListener('click',logout);
+$('profile-logout').addEventListener('click',logout);
+function setMailUI(){
+  $('join-email-label').hidden=!mailEnabled;
+  $('join').elements.email.required=mailEnabled;
+  $('forgot-form').hidden=!mailEnabled;
+  $('forgot-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
+}
+async function showProfile(){
+  if(!account||!wantsAccount)return;
+  try{
+    const profile=await request('account');
+    $('account-name').textContent='로그인한 닉네임: '+profile.name;
+    $('nickname-form').elements.name.placeholder=profile.name;
+    $('email-form').hidden=!profile.mailEnabled;
+    $('email-form').elements.email.placeholder=profile.email||'name@example.com';
+    $('email-state').textContent=!profile.mailEnabled?'복구 메일 발송 연결 전입니다.':profile.pendingEmail?'확인 대기: '+profile.pendingEmail:profile.email?'확인된 이메일: '+profile.email:'등록된 복구 이메일이 없어요.';
+  }catch(e){$('profile-status').textContent=e.message;}
+}
+bind($('nickname-form'),$('profile-status'),async data=>{
+  await request('account/nickname',data);await session();$('profile-status').textContent='닉네임을 바꿨어요. 이제 새 닉네임으로 로그인하세요.';
 });
+bind($('email-form'),$('profile-status'),async data=>{
+  await request('account/email',data);await showProfile();$('profile-status').textContent='확인 메일을 보냈어요. 링크를 열어야 이메일이 바뀌어요.';
+});
+bind($('password-form'),$('profile-status'),async data=>{
+  await request('account/password',data);await session();
+  $('form-status').textContent='비밀번호를 바꿨어요. 새 비밀번호로 다시 로그인해 주세요.';
+});
+bind($('forgot-form'),$('forgot-status'),async data=>{
+  await request('account/reset-request',data);$('forgot-status').textContent='확인된 복구 이메일이면 재설정 링크가 전송돼요.';
+});
+const emailLink=location.hash.match(/^#(email-verify|password-reset)=([a-f0-9]{64})$/);
+if(emailLink){
+  history.replaceState(null,'',location.pathname+location.search);
+  $('account-link').hidden=false;
+  const resetting=emailLink[1]==='password-reset', type=resetting?'reset':'verify';
+  $('account-link-title').textContent=resetting?'비밀번호 재설정':'이메일 확인';
+  const activeForm=$(resetting?'reset-form':'verification-form');
+  activeForm.hidden=false;
+  bind(activeForm,$('account-link-status'),async data=>{
+    await request('account/'+type,{...data,token:emailLink[2]});
+    activeForm.hidden=true;
+    $('account-link-status').textContent=resetting?'비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.':'복구 이메일을 확인했어요.';
+  });
+}
 session();
