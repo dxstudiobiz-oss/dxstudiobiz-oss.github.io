@@ -5,9 +5,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
+<meta name="description" content="독립 개발자가 서로 앱을 소개하고 사용 피드백을 나누고 비공개 테스트 참여자를 모집하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=thread-layout-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=onsite-feedback-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=real-rank-1">
 <script>
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
@@ -27,7 +27,7 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=public-replies-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=onsite-feedback-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=open-post-1"></script>
 </head>
 <body>
@@ -155,7 +155,7 @@
     </section>
     <form id="publish" class="box" hidden>
       <div id="saved-apps" class="stores" hidden><label>이전에 올린 내 앱<select id="saved-app-select"><option value="">앱 선택</option></select></label><button id="apply-saved-app" type="button">이름·링크 불러오기</button></div>
-      <label>어떤 도움을 원하세요?<select name="kind"><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label>
+      <label>어떤 도움을 원하세요?<select name="kind"><option value="feedback">사용 피드백 요청</option><option value="review">자율 스토어 후기 요청 (무보상)</option></select></label>
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
       <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
@@ -169,7 +169,7 @@
     <div class="tag">DX STUDIO · INDIE APPS</div>
     <h1>앱 품앗이<span>.</span></h1>
     <p>내가 만든 앱을 소개하고, 다른 개발자의 앱을 직접 써보고 의견을 나누는 곳이에요.</p>
-    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시판 둘러보기</a></div>
+    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시판 둘러보기</a><a class="button secondary" href="?view=tests">비공개 테스트 모집</a></div>
   </div>
   <section id="app-exchange-spotlight" data-rank-list hidden aria-labelledby="spotlight-title">
     <div class="exchange-head">
@@ -184,12 +184,32 @@
     <div class="board-filters" id="filter" role="group" aria-label="게시글 분류">
       <button type="button" data-kind="" aria-pressed="true">전체</button>
       <button type="button" data-kind="feedback" aria-pressed="false">사용 피드백</button>
-      <button type="button" data-kind="review" aria-pressed="false">스토어 후기</button>
+      <button type="button" data-kind="review" aria-pressed="false">자율 스토어 후기</button>
     </div>
     <p class="feed-order">최신순</p>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
+  </section>
+  <section id="test-board" aria-labelledby="test-board-title">
+    <div class="section-row board-heading"><h2 id="test-board-title">비공개 테스트 모집</h2><a href="/app-exchange/#board">앱 목록</a></div>
+    <p class="muted">Google Play 비공개 테스트에 참여할 분을 모집해요.<br>모집 글은 누구나 볼 수 있지만, 테스트 참여는 Google Play에서 진행돼요.<br>링크를 누르거나 테스트에 가입하는 것만으로는 점수가 생기지 않아요.<br>이메일 주소나 계정 정보는 글에 쓰지 마세요.<br>모집 글을 올리려면 마이페이지에서 이메일을 확인해 주세요.</p>
+    <p class="muted"><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko" rel="noopener noreferrer" target="_blank">Google Play 비공개 테스트 요건 ↗</a></p>
+    <a id="test-login" class="button" href="?view=tests&amp;compose=1#sign-in">로그인하고 모집 글 올리기</a>
+    <details id="test-composer" class="box" hidden>
+      <summary>모집 글 올리기</summary>
+      <form id="test-publish">
+        <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
+        <label>모집 안내<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="써볼 기능이나 원하는 피드백을 알려주세요."></textarea></label>
+        <label>Google Play 테스트 링크<input name="url" type="url" maxlength="500" placeholder="https://play.google.com/apps/testing/…" required></label>
+        <label>모집 목표 (명)<input name="goal" type="number" min="1" max="500" step="1" value="12" required></label>
+        <button class="primary" type="submit">모집 글 등록</button>
+      </form>
+    </details>
+    <p id="test-write-status" role="status"></p>
+    <p id="test-status" class="muted" role="status">모집 글을 불러오는 중이에요.</p>
+    <ul id="test-posts" class="test-list" aria-label="테스트 모집 목록"></ul>
+    <nav class="pages" aria-label="테스트 모집 글 페이지"><button id="test-prev" type="button" hidden>이전</button><span id="test-page"></span><button id="test-next" type="button" hidden>다음</button></nav>
   </section>
   <section id="how-to" aria-labelledby="how-to-title">
     <p class="tag composer-tag">GET STARTED</p>
@@ -200,24 +220,17 @@
       <li><h3>친구 초대하기</h3><p><b>마이페이지 → 친구 초대 → 초대 링크 복사</b>에서 내 링크를 공유하세요.</p><p>일반 초대는 친구가 이메일을 확인하면 양쪽에 1점씩 쌓여요.<br>링크를 클릭하기만 하면 점수가 생기지 않아요.</p><a class="button" href="?account=1#my-invitation">내 초대 링크 보기</a></li>
     </ol>
     <div class="guide-detail">
-      <h3 id="proof-guide">스토어 후기 스크린샷은 이렇게 제출해요</h3>
-      <ol class="proof-steps">
-        <li><b>Google Play</b> 또는 <b>App Store</b> 링크를 여세요.<br>앱을 직접 써보세요.</li>
-        <li>후기를 남겼다면 후기와 별점을 캡처하세요.<br>캡처에 나온 이름과 프로필은 가려주세요.</li>
-        <li>원래 글에서 <b>후기 스크린샷 제출·확인</b>을 여세요.<br>해당 스토어에 이미지를 첨부하세요.<br><b>확인 요청</b>을 누르면 ‘확인 대기’가 돼요.</li>
-        <li><b>게시글 작성자만</b> 스크린샷을 열 수 있어요.<br>작성자가 <b>확인 완료</b>를 누르면 점수가 들어와요.</li>
-      </ol>
-      <p class="muted">스크린샷은 공개되지 않아요.<br>제출한 사람은 내 확인 상태만 볼 수 있어요.<br>앱 평가는 실제 사용 경험대로 남겨주세요.<br>특정 별점을 요구하지 마세요.</p>
+      <h3>스토어 후기는 자율이에요</h3>
+      <p>Google Play나 App Store에 후기를 부탁할 수는 있지만, 후기를 작성할 의무는 없어요.<br>스토어 후기에는 점수나 순위 혜택이 없고, 인증도 받지 않아요.<br>특정 별점을 요구하거나 후기 교환을 조건으로 걸지 마세요.</p>
     </div>
     <div class="guide-detail" id="points-guide">
       <h3>점수는 이렇게 쌓여요</h3>
       <dl class="guide-scores">
-        <div><dt>Google Play</dt><dd>앱 주인이 스크린샷을 확인하면 활동 1점</dd></div>
-        <div><dt>App Store</dt><dd>앱 주인이 스크린샷을 확인하면 활동 1점</dd></div>
-        <div><dt>같은 앱, 두 스토어 모두 확인</dt><dd>보너스 1점이 더해져 총 3점</dd></div>
+        <div><dt>게시판 댓글·앱 평가</dt><dd>이메일을 확인한 회원이 댓글을 남기고, 앱 주인이 ‘도움됨’을 누르면 작성자에게 활동 1점이 쌓여요.</dd></div>
+        <div><dt>이달의 앱</dt><dd>앱 주인의 이번 달 활동 점수와 앱의 좋아요가 순위에 반영돼요.</dd></div>
         <div><dt>일반 회원 초대</dt><dd>친구가 이메일을 확인하면, 초대한 사람 1점과 가입한 사람 웰컴 1점</dd></div>
       </dl>
-      <p class="guide-note">같은 앱의 같은 스토어에 여러 번 제출해도 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 활동왕 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
+      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 활동왕 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
     </div>
   </section>
 </main>
