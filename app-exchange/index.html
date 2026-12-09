@@ -7,10 +7,10 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=mobile-proof-1">
-<link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs?v=mobile-proof-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs?v=instant-1"></script>
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=community-1">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=community-1">
+<script type="module" src="/assets/app-exchange/board.mjs?v=community-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=community-1"></script>
 </head>
 <body>
 <header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
@@ -37,6 +37,15 @@
       <button id="copy-referral" type="button">초대 링크 복사</button>
       <p id="referral-status" class="muted" role="status"></p>
     </div>
+    <details id="edit-avatar"><summary>프로필 사진</summary>
+      <form id="member-avatar-form" class="box">
+        <div id="member-avatar-preview" aria-hidden="true"></div>
+        <label>사진 선택 <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <p class="muted">JPG·PNG·WebP, 최대 10MB. 사진의 가운데를 정사각형으로 잘라요.<br>저장하면 게시글과 댓글에서 닉네임과 함께 공개돼요.</p>
+        <div class="stores"><button id="member-avatar-save" type="submit">사진 저장</button><button id="member-avatar-remove" type="button" disabled>사진 지우기</button></div>
+        <p id="member-avatar-status" class="muted" role="status"></p>
+      </form>
+    </details>
     <details id="edit-nickname"><summary>닉네임 변경</summary>
       <form id="nickname-form" class="box">
         <label>새 닉네임<input name="name" minlength="2" maxlength="24" autocomplete="nickname" required></label>
@@ -120,7 +129,7 @@
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
       <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
       <div id="icon-preview" class="box" role="status" hidden></div>
-      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요.<br>먼저 링크와 앱 아이콘을 확인하고 게시하세요.</p>
+      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요.<br>먼저 링크와 앱 아이콘을 확인하고 게시하세요.<br>게시 후 AI냥이가 공개 소개와 스토어 자료를 보고 짧은 의견을 남겨요.</p>
       <div class="stores"><button id="check-store-links" type="button">링크·아이콘 확인</button><button id="publish-submit" class="primary" type="submit" disabled>게시하기</button></div>
     </form>
     <p id="form-status" role="status"></p>

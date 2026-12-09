@@ -1,7 +1,10 @@
 import {attribution,invitation,invitationPreview} from './referral.mjs';
+import {queueAiNote,runAiNote} from './ai-note.mjs';
 import {address,mailReady,pendingEmail,issueMail,profile,accountAction} from './account.mjs';
 import {nick,validPassword,secretReady,credentials,correct,admit,validNewPassword} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
+import {avatarAction,maxAvatar64,ownAvatar,serveAvatar} from './avatar.mjs';
+import {bumpPost} from './post-bump.mjs';
 const base = '/api/app-exchange/';
 const cookieName = '__Secure-dx_pilot';
 const ttl = 86400 * 30;
@@ -70,17 +73,20 @@ async function readJson(request,limit=12000) {
 }
 export {storeLink,monthBounds,storeKey,validIcon};
 export default {
-async scheduled(_event,env){
+async scheduled(event,env){
+ if(event?.cron==='*/5 * * * *'){await runAiNote(env);return;}
  await expireProofs(env.DB);
  await env.DB.prepare('DELETE FROM auth_attempts WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM account_tokens WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
+ await env.DB.prepare('DELETE FROM ai_app_day WHERE day<?').bind(Math.floor(now()/86400)-7).run();
 },
 async fetch(req, env, ctx){
   try {
     const u=new URL(req.url);
     if (!u.pathname.startsWith(base)) return error('찾을 수 없습니다.',404);
     const route=u.pathname.slice(base.length), db=env.DB;
+    if(req.method==='GET'&&route==='avatar-image')return await serveAvatar(db,u.searchParams.get('key'),error);
     if (req.method==='GET' && route==='ranking') {
       const month=monthBounds();
       const {results}=await db.prepare(`
@@ -101,20 +107,28 @@ async fetch(req, env, ctx){
       const pageText=u.searchParams.get('page')||'1';
       const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
       if(page<1 || page>100) return error('페이지를 확인해 주세요.');
+      const viewer=await current(req,db);
       const {results}=await db.prepare(`
         SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.icon,p.created,n.name,
+        pb.bumped_at,CASE WHEN p.person=? THEN 1 ELSE 0 END AS mine,
+        (SELECT public_key FROM member_avatars WHERE person=p.person) AS avatar,
         (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
-        (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed
-        FROM posts p JOIN people n ON n.id=p.person
+        (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed,
+        CASE WHEN ai.status='ready' THEN ai.strength END AS ai_strength,
+        CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
+        CASE WHEN ai.status='ready' THEN ai.basis END AS ai_basis,
+        CASE WHEN ai.status IN ('queued','running') AND ai.attempts<3 THEN 1 ELSE 0 END AS ai_pending
+        FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
         WHERE p.status='live' AND (? IS NULL OR p.kind=?)
-        ORDER BY p.created DESC,p.id DESC LIMIT 13 OFFSET ?
-      `).bind(kind,kind,(page-1)*12).all();
+        ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?
+      `).bind(viewer?.id||null,kind,kind,(page-1)*12).all();
       return json({posts:results.slice(0,12),more:results.length>12&&page<100});
     }
     if (req.method==='GET' && route==='comments') {
       const id=u.searchParams.get('post');
       if (!isId(id)) return error('게시글을 확인해 주세요.');
-      const {results}=await db.prepare(`SELECT c.body,c.created,n.name FROM comments c JOIN people n ON n.id=c.person
+      const {results}=await db.prepare(`SELECT c.body,c.created,n.name,
+        (SELECT public_key FROM member_avatars WHERE person=c.person) AS avatar FROM comments c JOIN people n ON n.id=c.person
         JOIN posts p ON p.id=c.post WHERE p.status='live' AND c.status='live' AND c.post=?
         ORDER BY c.created DESC LIMIT 50`).bind(id).all();
       return json({comments:results});
@@ -199,7 +213,7 @@ async fetch(req, env, ctx){
     if(req.method==='GET'&&route==='account'){
       const account=await current(req,db);
       if(!account)return error('로그인 후 이용해 주세요.',401);
-      return json({name:account.name,...await profile(env,account.id)});
+      return json({name:account.name,avatar:await ownAvatar(db,account.id),...await profile(env,account.id)});
     }
     if (req.method==='GET' && route==='me') {
       const account=await current(req,db);
@@ -207,7 +221,7 @@ async fetch(req, env, ctx){
     }
     if (req.method!=='POST') return error('찾을 수 없습니다.',404);
     if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
-    const body=await readJson(req,route==='proofs'?360000:12000);
+    const body=await readJson(req,route==='proofs'?360000:route==='account/avatar'?maxAvatar64+500:12000);
     if (!body) return error('입력 내용을 확인해 주세요.');
     if (route==='join' || route==='login') {
       if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
@@ -243,11 +257,22 @@ async fetch(req, env, ctx){
       return json({ok:true,verifySent},route==='join'?201:200,{'set-cookie':cookie(sess,ttl)});
     }
     const account=await current(req,db);
+    if(route==='account/avatar'){
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      if(body.image!==null&&!await admit(db,env,req,account.id,'avatar',now()))
+        return error('사진을 너무 자주 바꿨어요. 잠시 뒤 다시 시도해 주세요.',429);
+      return await avatarAction({db,person:account.id,body,key:token(),json,error});
+    }
     if(route.startsWith('account/'))return accountAction({req,env,ctx,route,body,user:account,json,error,expireSession:cookie('',0)});
     if (!account) return error('로그인 후 이용해 주세요.',401);
     if (route==='logout') {
       await db.prepare('DELETE FROM sessions WHERE secret=?').bind(account.session).run();
       return json({ok:true},200,{'set-cookie':cookie('',0)});
+    }
+    if (route==='post-bump') {
+      if (!isId(body.post)) return error('게시글을 확인해 주세요.');
+      const result=await bumpPost(db,body.post,account.id);
+      return json(result.data,result.status);
     }
     if (route==='posts') {
       const title=str(body.title,2,70), description=str(body.body,10,800);
@@ -267,9 +292,13 @@ async fetch(req, env, ctx){
           SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3
             AND NOT EXISTS (SELECT 1 FROM posts WHERE ${same})`)
           .bind(id,...identity,validIcon(cache?.icon),t,account.id,t-86400,...identity),
-        db.prepare("UPDATE posts SET status='live' WHERE id=? AND person=? AND status='pending'").bind(id,account.id)
+        db.prepare("UPDATE posts SET status='live' WHERE id=? AND person=? AND status='pending'").bind(id,account.id),
+        queueAiNote(db,id,storeKey(ios,'ios'),storeKey(play,'play'))
       ]);
-      if(inserted.meta.changes && published.meta.changes) return json({ok:true,id,status:'live'},201);
+      if(inserted.meta.changes && published.meta.changes){
+        if(ctx?.waitUntil&&env.AI?.run)ctx.waitUntil(runAiNote(env,id).catch(()=>console.warn('dx_ai_cat_note_background')));
+        return json({ok:true,id,status:'live'},201);
+      }
       const duplicate=await db.prepare(`SELECT id FROM posts WHERE ${same} ORDER BY created DESC,id DESC LIMIT 1`).bind(...identity).first();
       if(duplicate)return json({ok:true,id:duplicate.id,status:'live',duplicate:true});
       return error('하루에 3개까지만 등록할 수 있어요.',429);

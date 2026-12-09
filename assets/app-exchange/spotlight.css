@@ -79,3 +79,7 @@
 .exchange-home-auth{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;font-size:.85rem;font-weight:730;color:#08624e}
 .exchange-home-auth a:hover{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:540px){.exchange-home-auth{display:none}}
+
+#exchange-recent .member-identity{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;margin-top:.25rem;word-break:keep-all}
+#exchange-recent .member-avatar{width:22px;height:22px;flex:0 0 22px;position:relative;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:#e2f1eb;color:#19664f}
+#exchange-recent .member-avatar img{position:absolute;width:100%;height:100%;object-fit:cover}
