@@ -1,0 +1,289 @@
+import {nick,validPassword,secretReady,credentials,correct,admit} from './auth.mjs';
+import {fetchListing,validIcon} from './catalog.mjs';
+const base = '/api/app-exchange/';
+const cookieName = '__Secure-dx_pilot';
+const ttl = 86400 * 30;
+const token = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2, '0')).join('');
+const hash = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), x => x.toString(16).padStart(2, '0')).join('');
+const now = () => Math.floor(Date.now() / 1000);
+const isToken = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+const isId = x => typeof x === 'string' && /^[a-f0-9-]{36}$/.test(x);
+const str = (x, min, max) => typeof x === 'string' && x.trim().length >= min && x.trim().length <= max ? x.trim() : null;
+function json(data, status = 200, extra = {}) {
+  return Response.json(data, {status, headers: {'cache-control':'no-store','x-content-type-options':'nosniff',...extra}});
+}
+const error = (message, status = 400) => json({error:message}, status);
+const cookie = (value, age) => cookieName+'='+value+'; Path='+base+'; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
+function storeLink(raw, type) {
+  if (!raw) return null;
+  if (typeof raw !== 'string' || raw.length > 500) return false;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+    if (type === 'play' && u.hostname === 'play.google.com' && u.pathname === '/store/apps/details') {
+      const id = u.searchParams.get('id');
+      if (id && /^[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*)+$/.test(id)) return 'https://play.google.com/store/apps/details?id='+id;
+    }
+    if (type === 'ios' && u.hostname === 'apps.apple.com' && /^\/[a-z]{2}\/app(?:\/[^/]+)?\/id\d+\/?$/.test(u.pathname)) return 'https://apps.apple.com'+u.pathname;
+  } catch {}
+  return false;
+}
+function storeKey(url,kind) {
+  if(!url)return null;
+  const u=new URL(url);
+  return kind==='play'?'play:'+u.searchParams.get('id'):'ios:'+u.pathname.match(/id(\d+)\/?$/)?.[1];
+}
+function monthBounds(date = new Date()) {
+  const shift = 9*3600*1000;
+  const local = new Date(date.getTime()+shift);
+  const y = local.getUTCFullYear(), m = local.getUTCMonth();
+  return {label:y+'-'+String(m+1).padStart(2,'0'), start:(Date.UTC(y,m,1)-shift)/1000, end:(Date.UTC(y,m+1,1)-shift)/1000};
+}
+async function current(request, db) {
+  const val = request.headers.get('cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+  if (!isToken(val)) return null;
+  return db.prepare('SELECT p.id,p.name,s.secret session FROM sessions s JOIN people p ON p.id=s.person WHERE s.secret=? AND s.expires>?').bind(await hash(val),now()).first();
+}
+const expireProofs = db => db.prepare("UPDATE proofs SET image=NULL,status='expired' WHERE status='pending' AND created<=?").bind(now()-7*86400).run();
+function jpeg(raw) {
+  if (typeof raw!=='string' || raw.length>350000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(raw))return null;
+  try {
+    const bin=atob(raw);
+    if(btoa(bin)!==raw || bin.length<16 || !bin.startsWith('\xff\xd8\xff') || !bin.endsWith('\xff\xd9'))return null;
+    return bin;
+  }catch{return null;}
+}
+async function readJson(request,limit=12000) {
+  if (!/^application\/json(?:;|$)/i.test(request.headers.get('content-type') || '') || !request.body) return null;
+  let length=0, chunks=[];
+  const reader=request.body.getReader();
+  while(true) {
+    const {done,value}=await reader.read();
+    if(done) break;
+    length+=value.byteLength;
+    if(length>limit) { await reader.cancel(); return null; }
+    chunks.push(value);
+  }
+  try { const raw=JSON.parse(await new Blob(chunks).text()); return raw && typeof raw==='object' && !Array.isArray(raw) ? raw : null; } catch { return null; }
+}
+export {storeLink,monthBounds,storeKey,validIcon};
+export default {
+async scheduled(_event,env){
+ await expireProofs(env.DB);
+ await env.DB.prepare('DELETE FROM auth_attempts WHERE expires<=?').bind(now()).run();
+ await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
+},
+async fetch(req, env){
+  try {
+    const u=new URL(req.url);
+    if (!u.pathname.startsWith(base)) return error('찾을 수 없습니다.',404);
+    const route=u.pathname.slice(base.length), db=env.DB;
+    if (req.method==='GET' && route==='ranking') {
+      const month=monthBounds();
+      const {results}=await db.prepare(`
+        WITH earned AS (
+          SELECT person,decided AS at FROM proofs WHERE status='confirmed' AND decided>=? AND decided<?
+          UNION ALL SELECT person,earned AS at FROM proof_bonus WHERE earned>=? AND earned<?
+        ),scores AS (SELECT person,COUNT(*) AS score FROM earned GROUP BY person)
+        SELECT a.id,a.title,a.ios,a.play,a.icon,n.name,s.score
+        FROM scores s JOIN people n ON n.id=s.person
+        JOIN posts a ON a.id=(SELECT id FROM posts WHERE person=s.person AND status='live' ORDER BY created DESC,id DESC LIMIT 1)
+        ORDER BY s.score DESC,n.name COLLATE NOCASE,n.id LIMIT 3
+      `).bind(month.start,month.end,month.start,month.end).all();
+      return json({month:month.label,entries:results});
+    }
+    if (req.method==='GET' && route==='posts') {
+      const kind=u.searchParams.get('kind');
+      if (kind && !['review','feedback'].includes(kind)) return error('분류를 확인해 주세요.');
+      const pageText=u.searchParams.get('page')||'1';
+      const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
+      if(page<1 || page>100) return error('페이지를 확인해 주세요.');
+      const {results}=await db.prepare(`
+        SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.icon,p.created,n.name,
+        (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
+        (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed
+        FROM posts p JOIN people n ON n.id=p.person
+        WHERE p.status='live' AND (? IS NULL OR p.kind=?)
+        ORDER BY p.created DESC,p.id DESC LIMIT 13 OFFSET ?
+      `).bind(kind,kind,(page-1)*12).all();
+      return json({posts:results.slice(0,12),more:results.length>12&&page<100});
+    }
+    if (req.method==='GET' && route==='comments') {
+      const id=u.searchParams.get('post');
+      if (!isId(id)) return error('게시글을 확인해 주세요.');
+      const {results}=await db.prepare(`SELECT c.body,c.created,n.name FROM comments c JOIN people n ON n.id=c.person
+        JOIN posts p ON p.id=c.post WHERE p.status='live' AND c.status='live' AND c.post=?
+        ORDER BY c.created DESC LIMIT 50`).bind(id).all();
+      return json({comments:results});
+    }
+    if(req.method==='GET' && ['proofs','proof-image'].includes(route)){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      if(route==='proof-image'){
+        const id=u.searchParams.get('id');
+        if(!isId(id))return error('찾을 수 없습니다.',404);
+        const found=await db.prepare(`SELECT f.image FROM proofs f JOIN posts p ON p.id=f.post
+          WHERE f.id=? AND f.status='pending' AND f.created>? AND p.status='live' AND (p.person=? OR f.person=?)`)
+          .bind(id,now()-7*86400,account.id,account.id).first();
+        if(!found?.image)return error('열 수 없는 첨부 파일이에요.',404);
+        return new Response(Uint8Array.from(atob(found.image), x=>x.charCodeAt(0)),{
+          headers:{'content-type':'image/jpeg','x-content-type-options':'nosniff','cache-control':'no-store','cross-origin-resource-policy':'same-origin','content-disposition':'inline; filename="review-proof.jpg"'}
+        });
+      }
+      const id=u.searchParams.get('post');
+      if(!isId(id))return error('게시글을 확인해 주세요.');
+      const p=await db.prepare("SELECT person,kind,ios,play FROM posts WHERE id=? AND status='live'").bind(id).first();
+      if(!p || p.kind!=='review')return error('찾을 수 없습니다.',404);
+      const owner=p.person===account.id;
+      const {results}=await db.prepare(`SELECT f.id,n.name,f.store,CASE WHEN f.status='pending' AND f.created<=?
+        THEN 'expired' ELSE f.status END AS status
+        FROM proofs f JOIN people n ON n.id=f.person
+        WHERE ((?=1 AND f.post=?) OR (f.person=? AND f.store_key IN (?,?)))
+        ORDER BY (f.status='pending' AND f.created>?) DESC,f.created DESC LIMIT 100`)
+        .bind(now()-7*86400,owner?1:0,id,account.id,storeKey(p.ios,'ios'),storeKey(p.play,'play'),now()-7*86400).all();
+      return json({owner,proofs:results});
+    }
+    if(req.method==='GET'&&route==='catalog'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const input=u.searchParams.get('url'), ios=storeLink(input,'ios'),play=storeLink(input,'play');
+      if(!ios&&!play)return error('공식 스토어 앱 링크를 넣어 주세요.');
+      const kind=ios?'ios':'play',key=storeKey(ios||play,kind),stamp=now();
+      const hit=await db.prepare('SELECT title,icon FROM store_catalog WHERE store_key=? AND expires>?').bind(key,stamp).first();
+      if(hit)return json(hit);
+      const limit=await db.prepare(`INSERT INTO catalog_quota(person,hour,hits) VALUES(?,?,1)
+        ON CONFLICT(person,hour) DO UPDATE SET hits=hits+1 WHERE hits<30`).bind(account.id,Math.floor(stamp/3600)).run();
+      if(!limit.meta.changes)return error('링크 조회 횟수를 초과했어요. 조금 뒤 다시 시도해 주세요.',429);
+      const found=await fetchListing(kind,key);
+      const data=found||{title:null,icon:null};
+      await db.prepare(`INSERT INTO store_catalog(store_key,title,icon,expires) VALUES(?,?,?,?)
+        ON CONFLICT(store_key) DO UPDATE SET title=excluded.title,icon=excluded.icon,expires=excluded.expires`)
+        .bind(key,data.title,data.icon,stamp+(found?86400:600)).run();
+      return json(data);
+    }
+    if(req.method==='GET' && route==='points'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const totals=await db.prepare(`SELECT
+        (SELECT COUNT(*) FROM proofs WHERE person=? AND status='confirmed') AS storePoints,
+        (SELECT COUNT(*) FROM proof_bonus WHERE person=?) AS bonuses`).bind(account.id,account.id).first();
+      const {results}=await db.prepare(`WITH e AS (
+        SELECT decided AS at FROM proofs WHERE person=? AND status='confirmed'
+        UNION ALL SELECT earned AS at FROM proof_bonus WHERE person=?)
+        SELECT strftime('%Y-%m',datetime(at,'unixepoch','+9 hours')) AS month,COUNT(*) AS points
+        FROM e GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id,account.id).all();
+      const month=monthBounds().label;
+      return json({month,current:results.find(x=>x.month===month)?.points||0,
+        cumulative:(totals?.storePoints||0)+(totals?.bonuses||0),months:results});
+    }
+    if(req.method==='GET' && route==='my-apps'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const {results}=await db.prepare(`SELECT title,ios,play,icon FROM posts WHERE person=? AND status<>'hidden'
+        GROUP BY title,ios,play,icon ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
+      return json({apps:results});
+    }
+    if (req.method==='GET' && route==='me') {
+      const account=await current(req,db);
+      return json({account:account?{name:account.name}:null});
+    }
+    if (req.method!=='POST') return error('찾을 수 없습니다.',404);
+    if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
+    const body=await readJson(req,route==='proofs'?360000:12000);
+    if (!body) return error('입력 내용을 확인해 주세요.');
+    if (route==='join' || route==='login') {
+      if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
+      const n=nick(body.name);
+      if(!n||!validPassword(body.password))return route==='login'
+        ?error('닉네임이나 비밀번호를 확인해 주세요.',403)
+        :error('닉네임은 2–24자, 비밀번호는 15–128자로 입력해 주세요.');
+      if(!await admit(db,env,req,n.key,route,now()))return error('시도가 너무 많아요. 잠시 후 다시 시도해 주세요.',429);
+      let person;
+      if(route==='join'){
+        person=crypto.randomUUID();
+        const {salt,verifier}=await credentials(env.AUTH_PEPPER,body.password);
+        const add=await db.prepare('INSERT OR IGNORE INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)')
+          .bind(person,n.name,n.key,salt,verifier,now()).run();
+        if(!add.meta.changes)return error('이미 사용 중인 닉네임이에요.',409);
+      }else{
+        const member=await db.prepare('SELECT id,salt,verifier FROM people WHERE name_key=?').bind(n.key).first();
+        if(!await correct(env.AUTH_PEPPER,body.password,member))return error('닉네임이나 비밀번호를 확인해 주세요.',403);
+        person=member.id;
+      }
+      const sess=token();
+      await db.batch([
+        db.prepare('DELETE FROM sessions WHERE expires<=?').bind(now()),
+        db.prepare('INSERT INTO sessions VALUES (?,?,?)').bind(await hash(sess),person,now()+ttl)
+      ]);
+      return json({ok:true},route==='join'?201:200,{'set-cookie':cookie(sess,ttl)});
+    }
+    const account=await current(req,db);
+    if (!account) return error('로그인 후 이용해 주세요.',401);
+    if (route==='logout') {
+      await db.prepare('DELETE FROM sessions WHERE secret=?').bind(account.session).run();
+      return json({ok:true},200,{'set-cookie':cookie('',0)});
+    }
+    if (route==='posts') {
+      const title=str(body.title,2,70), description=str(body.body,10,800);
+      const ios=storeLink(body.ios,'ios'), play=storeLink(body.play,'play');
+      if (!title || !description || !['review','feedback'].includes(body.kind) || ios===false || play===false || !(ios||play)) return error('앱 이름, 소개, 분류와 공식 스토어 링크를 확인해 주세요.');
+      const cache=await db.prepare(`SELECT icon FROM store_catalog WHERE store_key IN (?,?) AND icon IS NOT NULL
+        ORDER BY (store_key LIKE 'ios:%') DESC LIMIT 1`).bind(storeKey(ios,'ios'),storeKey(play,'play')).first();
+      const r=await db.prepare(`INSERT INTO posts (id,person,title,body,kind,ios,play,icon,created)
+        SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3`)
+        .bind(crypto.randomUUID(),account.id,title,description,body.kind,ios,play,validIcon(cache?.icon),now(),account.id,now()-86400).run();
+      return r.meta.changes ? json({ok:true},201) : error('하루에 3개까지만 등록할 수 있어요.',429);
+    }
+    if(route==='proofs'){
+      const {post:id,store}=body;
+      if(!isId(id)||!jpeg(body.image)||!['ios','play'].includes(store))return error('스토어와 스크린샷을 확인해 주세요.');
+      const post=await db.prepare("SELECT person,ios,play FROM posts WHERE id=? AND kind='review' AND status='live'").bind(id).first();
+      if(!post || post.person===account.id || !post[store])return error('다른 개발자가 올린 스토어에만 제출할 수 있어요.',403);
+      const stamp=now(), digest=await hash(body.image), key=storeKey(post[store],store);
+      await expireProofs(db);
+      const r=await db.prepare(`INSERT OR IGNORE INTO proofs(id,person,post,store,store_key,image,digest,created)
+        SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM proofs WHERE person=? AND created>?)<5
+        ON CONFLICT(person,store_key) DO UPDATE SET post=excluded.post,image=excluded.image,digest=excluded.digest,created=excluded.created,status='pending',decided=NULL
+        WHERE proofs.status IN ('expired','rejected') AND proofs.created<=? AND NOT EXISTS (SELECT 1 FROM proofs WHERE digest=excluded.digest)`)
+        .bind(crypto.randomUUID(),account.id,id,store,key,body.image,digest,stamp,account.id,stamp-86400,stamp-86400).run();
+      return r.meta.changes?json({ok:true},201):error('이미 제출했거나, 중복 이미지이거나, 다시 올리기까지 하루가 지나지 않았어요.',409);
+    }
+    if(route==='proof-decision'){
+      if(!isId(body.id)||!['confirmed','rejected'].includes(body.decision))return error('확인 정보를 확인해 주세요.');
+      const t=now();
+      const candidate=await db.prepare(`SELECT p.ios,p.play,f.person FROM proofs f JOIN posts p ON p.id=f.post
+        WHERE f.id=? AND f.status='pending' AND f.created>? AND p.person=? AND p.status='live'`)
+        .bind(body.id,t-7*86400,account.id).first();
+      if(!candidate)return error('처리할 수 없거나 이미 확인한 요청이에요.',404);
+      const update=db.prepare(`UPDATE proofs SET status=?,decided=?,image=NULL
+        WHERE id=? AND status='pending' AND created>? AND EXISTS(
+          SELECT 1 FROM posts p WHERE p.id=proofs.post AND p.person=? AND p.status='live')`)
+        .bind(body.decision,t,body.id,t-7*86400,account.id);
+      const ios=storeKey(candidate.ios,'ios'),play=storeKey(candidate.play,'play');
+      if(body.decision==='confirmed'&&ios&&play){
+        const addBonus=db.prepare(`INSERT OR IGNORE INTO proof_bonus(person,ios_key,play_key,earned)
+          SELECT a.person,?,?,? FROM proofs a JOIN proofs g ON g.person=a.person
+          JOIN posts pa ON pa.id=a.post JOIN posts pg ON pg.id=g.post
+          WHERE a.person=? AND pa.person=? AND pg.person=?
+          AND a.store_key=? AND g.store_key=? AND a.status='confirmed' AND g.status='confirmed'
+          AND (a.id=? OR g.id=?)`).bind(ios,play,t,candidate.person,account.id,account.id,ios,play,body.id,body.id);
+        const [r]=await db.batch([update,addBonus]);
+        return r.meta.changes?json({ok:true}):error('이미 처리한 요청이에요.',404);
+      }
+      const r=await update.run();
+      return r.meta.changes?json({ok:true}):error('처리할 수 없거나 이미 확인한 요청이에요.',404);
+    }
+    if (route==='comments') {
+      const message=str(body.body,10,500);
+      if (!message || !isId(body.post)) return error('댓글을 10자 이상 입력해 주세요.');
+      const post=await db.prepare("SELECT person FROM posts WHERE id=? AND status='live'").bind(body.post).first();
+      if (!post || post.person===account.id) return error('다른 사람의 공개 글에만 참여할 수 있어요.',403);
+      const r=await db.prepare(`INSERT OR IGNORE INTO comments (id,person,post,body,created)
+        SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM comments WHERE person=? AND created>?)<10
+        AND NOT EXISTS(SELECT 1 FROM comments WHERE person=? AND body=?)`)
+        .bind(crypto.randomUUID(),account.id,body.post,message,now(),account.id,now()-86400,account.id,message).run();
+      return r.meta.changes ? json({ok:true},201) : error('같은 글에 이미 참여했거나, 같은 댓글을 썼거나, 일일 한도에 도달했어요.',409);
+    }
+    return error('찾을 수 없습니다.',404);
+  } catch { return error('게시판에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',503); }
+}};

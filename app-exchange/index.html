@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
+<title>앱 품앗이 | DX STUDIO</title>
+<link rel="stylesheet" href="/assets/app-exchange/board.css">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
+<script type="module" src="/assets/app-exchange/board.mjs"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?compose=1" id="nav-account" hidden>내 활동</a></span></nav></div></header>
+<main class="outer">
+  <section id="write" class="composer" hidden aria-labelledby="write-title">
+    <div class="composer-head">
+      <div><p class="tag composer-tag">APP EXCHANGE</p><h2 id="write-title">앱 올리기</h2></div>
+      <a href="/app-exchange/" class="button">게시판으로 돌아가기</a>
+    </div>
+    <p id="account-status" role="status"></p>
+    <div id="my-points" class="box" hidden>
+      <strong>내 활동 기록</strong>
+      <p id="points-total"></p>
+      <details><summary>월별 기록</summary><ul id="points-history"></ul></details>
+    </div>
+    <button id="logout" type="button" hidden>로그아웃</button>
+    <div id="auth" hidden>
+      <p class="muted">로그인하면 앱을 등록하고, 확인받은 참여를 내 계정에 쌓을 수 있어요.</p>
+      <details id="sign-up"><summary>회원가입</summary>
+        <form id="join" class="box">
+          <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
+          <label>비밀번호<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password"></label>
+          <p class="muted">비밀번호는 15자 이상으로 설정해 주세요. 이메일을 받지 않아 자동 재설정은 제공하지 않아요.</p>
+          <button class="primary">가입하기</button>
+        </form>
+      </details>
+      <details id="sign-in"><summary>로그인</summary>
+        <form id="login" class="box">
+          <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
+          <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
+          <button class="primary">로그인</button>
+        </form>
+      </details>
+    </div>
+    <form id="publish" class="box" hidden>
+      <div id="saved-apps" class="stores" hidden><label>이전에 올린 내 앱<select id="saved-app-select"><option value="">앱 선택</option></select></label><button id="apply-saved-app" type="button">이름·링크 불러오기</button></div>
+      <label>어떤 도움을 원하세요?<select name="kind"><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label>
+      <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
+      <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
+      <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
+      <div id="icon-preview" class="stores" hidden></div>
+      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요. 빈 칸은 링크 없음으로 표시돼요.</p>
+      <button class="primary">검토 요청하기</button>
+    </form>
+    <p id="form-status" role="status"></p>
+  </section>
+  <div class="hero">
+    <div class="tag">DX STUDIO · INDIE APPS</div>
+    <h1>앱 품앗이<span>.</span></h1>
+    <p>내 앱이 필요한 사람에게 닿도록, 서로의 앱을 소개해요.</p>
+    <p>스토어 후기나 별점을 부탁하거나, 써본 사람에게 솔직한 피드백을 받아보세요.</p>
+    <a class="button primary" href="?compose=1">앱 올리기 <span aria-hidden="true">↘</span></a>
+  </div>
+  <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
+    <div class="exchange-head">
+      <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
+      <div class="exchange-controls" hidden>
+        <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
+        <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
+        <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
+      </div>
+    </div>
+    <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
+    <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
+  </section>
+  <section id="board">
+    <div class="section-row"><h2>품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
+    <p id="board-status" role="status">글을 불러오는 중이에요.</p>
+    <div id="posts"></div>
+    <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
+  </section>
+</main>
+<footer class="outer"><a href="/">DX STUDIO</a><a href="/app-exchange/privacy.html">게시판 데이터 안내</a></footer>
+</body>
+</html>

@@ -1,0 +1,293 @@
+import {appIcon} from './icons.mjs';
+const api='/api/app-exchange/';
+const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
+const $=id=>document.getElementById(id);
+export function shouldOpenComposer(search,hash){
+  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write'].includes(hash);
+}
+function composerVisibility(){
+  $('write').hidden=!shouldOpenComposer(location.search,location.hash);
+}
+composerVisibility();
+const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
+const storeNames={ios:'App Store',play:'Google Play'};
+const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
+let account=null, savedApps=[], page=1, revision=0;
+async function request(path,data) {
+  const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+  let payload;
+  try{payload=await response.json();}catch{throw Error('게시판에 연결하지 못했어요.');}
+  if(!response.ok)throw Error(payload.error || '요청을 처리하지 못했어요.');
+  return payload;
+}
+const formData=f=>Object.fromEntries(new FormData(f));
+function bind(form, status, process) {
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const button=form.querySelector('button[type=submit],button:not([type])');
+    button.disabled=true;
+    status.textContent='';
+    try{await process(formData(form));form.reset();}
+    catch(e){status.textContent=e.message;}
+    finally{button.disabled=false;}
+  });
+}
+function storeAnchor(type,url){
+  if(!url)return null;
+  try{
+    const u=new URL(url);
+    if(u.protocol!=='https:'||u.hostname!==(type==='ios'?'apps.apple.com':'play.google.com'))return null;
+    const a=el('a',type==='ios'?'App Store ↗':'Google Play ↗','button');
+    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';return a;
+  }catch{return null;}
+}
+async function proofImage(file) {
+  if(!file || !['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>15_000_000)
+    throw Error('15MB 이하 JPG, PNG 또는 WebP를 선택해 주세요.');
+  let source;
+  try{source=await createImageBitmap(file);}catch{throw Error('이미지를 열 수 없어요.');}
+  try {
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(1,1500/Math.max(source.width,source.height));
+    canvas.width=Math.max(1,Math.round(source.width*scale));
+    canvas.height=Math.max(1,Math.round(source.height*scale));
+    const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    for(const quality of [.86,.73,.6,.48]){
+      const data=canvas.toDataURL('image/jpeg',quality).split(',')[1];
+      if(data?.length<=350000)return data;
+    }
+    throw Error('가릴 부분을 가리고 필요한 영역만 잘라서 다시 올려주세요.');
+  } finally {source.close();}
+}
+function proofPanel(p){
+  const panel=el('details',null,'proof-panel');
+  const content=el('div'), status=el('p',null,'muted');
+  status.setAttribute('role','status');
+  panel.append(el('summary','후기 스크린샷 제출·확인'),status,content);
+  async function render(){
+    content.replaceChildren();
+    try{
+      const result=await request('proofs?post='+encodeURIComponent(p.id));
+      const state={pending:'확인 대기',confirmed:'게시글 작성자 확인 완료',rejected:'반려',expired:'확인 기간 만료'};
+      if(result.owner){
+        if(!result.proofs.length)content.append(el('p','아직 제출된 스크린샷이 없어요.','muted'));
+        for(const row of result.proofs){
+          const item=el('div',null,'box');
+          item.append(el('strong',row.name+' · '+(storeNames[row.store]||'')+' · '+(state[row.status]||'')));
+          if(row.status==='pending'){
+            const view=el('a','스크린샷 열기','button');
+            view.href=api+'proof-image?id='+encodeURIComponent(row.id);view.target='_blank';view.rel='noopener noreferrer';
+            const yes=el('button','확인 완료','primary'), no=el('button','반려');
+            for(const [btn,decision] of [[yes,'confirmed'],[no,'rejected']]){
+              btn.type='button';
+              btn.addEventListener('click',async()=>{
+                yes.disabled=no.disabled=true;
+                status.textContent='';
+                try{
+                  await request('proof-decision',{id:row.id,decision});
+                  if(decision==='confirmed'){
+                    p.confirmed=(p.confirmed||0)+1;
+                    panel.closest('article').querySelector('.proof-count').textContent='확인 완료 '+p.confirmed+'건';
+                  }
+                  await render();
+                  status.textContent='처리했어요. 첨부 이미지는 삭제됐어요.';
+                }catch(e){status.textContent=e.message;yes.disabled=no.disabled=false;}
+              });
+            }
+            const actions=el('div',null,'stores');actions.append(view,yes,no);item.append(actions);
+          }
+          content.append(item);
+        }
+      } else {
+        for(const store of ['ios','play']){
+          if(!p[store])continue;
+          const row=result.proofs.find(x=>x.store===store);
+          const section=el('div',null,'box');
+          section.append(el('strong',storeNames[store]+' · 1점'));
+          if(row)section.append(el('p',state[row.status]||'','muted'));
+          content.append(section);
+          if(row&&['pending','confirmed'].includes(row.status))continue;
+          const f=el('form'),label=el('label','후기와 별점이 보이는 스크린샷'),input=el('input'),button=el('button','확인 요청','primary');
+          input.type='file';input.name='image';input.accept='image/png,image/jpeg,image/webp';input.required=true;
+          label.append(input);
+          f.append(label,el('p','개인 정보는 가려주세요. 이미지는 글 작성자와 나만 볼 수 있어요.','muted'),button);
+          section.append(f);
+          bind(f,status,async data=>{
+            const image=await proofImage(data.image);
+            await request('proofs',{post:p.id,store,image});
+            await render();
+            status.textContent='제출했어요. 글 작성자의 확인을 기다려요.';
+          });
+        }
+        if(p.ios&&p.play)content.append(el('p','두 스토어 모두 확인되면 보너스 1점이 더해져요.','muted'));
+      }
+    }catch(e){status.textContent=e.message;}
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open){status.textContent='';render();}});
+  return panel;
+}
+function card(p){
+  const a=el('article',null,'card');a.id='app-'+p.id;
+  const meta=el('div',null,'meta');
+  meta.append(el('span',kinds[p.kind],'chip'),el('span',p.name+' · '+date.format(p.created*1000)));
+  const stores=el('div',null,'stores');
+  for(const store of ['play','ios']){
+    const link=storeAnchor(store,p[store]);
+    stores.append(link||el('span',storeNames[store]+' 링크 없음','muted'));
+  }
+  if(p.kind==='review')meta.append(el('span','확인 완료 '+(p.confirmed||0)+'건','proof-count'));
+  const thread=el('details',null,'post-thread'), list=el('div'), message=el('p',null,'muted');
+  message.setAttribute('role','status');
+  thread.append(el('summary','품앗이 댓글 '+p.replies+'개'),list);
+  thread.addEventListener('toggle',async()=>{
+    if(!thread.open)return;
+    try{
+      const {comments}=await request('comments?post='+encodeURIComponent(p.id));
+      list.replaceChildren(...comments.map(c=>{
+        const item=el('div',null,'comment');
+        item.append(el('strong',c.name),el('p',c.body));
+        return item;
+      }));
+      if(!comments.length)list.replaceChildren(el('p','아직 공개된 댓글이 없어요.','muted'));
+    }catch(e){list.replaceChildren(el('p',e.message,'muted'));}
+  });
+  if(account){
+    const f=el('form',null,'box'), label=el('label','써본 소감이나 개선 제안'), input=el('textarea'), button=el('button','댓글 검토 요청','primary');
+    input.name='body';input.rows=3;input.minLength=10;input.maxLength=500;input.required=true;
+    label.append(input);f.append(label,button,message);thread.append(f);
+    bind(f,message,async data=>{await request('comments',{...data,post:p.id});message.textContent='댓글을 받았어요. 확인 후 공개합니다.';});
+  }
+  const header=el('div',null,'app-exchange-card-heading');
+  const icon=appIcon(p.icon), title=el('div');
+  if(icon)header.append(icon);
+  title.append(el('h3',p.title),meta);header.append(title);
+  a.append(header,el('p',p.body,'post-intro'),stores,thread);
+  if(p.kind==='review'){
+    if(account)a.append(proofPanel(p));
+    else {
+      const login=el('a','로그인하고 스크린샷 제출');login.href='#sign-in';a.append(login);
+    }
+  }
+  return a;
+}
+async function load(){
+  const build=++revision;
+  $('board-status').textContent='글을 불러오는 중이에요.';
+  $('prev').hidden=$('next').hidden=true;
+  $('page-label').textContent='';
+  $('posts').replaceChildren();
+  try{
+    const result=await request('posts?page='+page+'&kind='+encodeURIComponent($('filter').value));
+    if(build!==revision)return;
+    $('posts').replaceChildren(...result.posts.map(card));
+    $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
+    $('prev').hidden=page===1;$('next').hidden=!result.more;
+    $('page-label').textContent=page>1||result.more?page+'쪽':'';
+    const highlighted=location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
+    if(highlighted?.classList.contains('card'))highlighted.scrollIntoView();
+  }catch(e){if(build===revision)$('board-status').textContent=e.message;}
+}
+let lookupVersion=0, lookupTimer;
+const catalogBox=$('icon-preview'), fields=$('publish').elements;
+async function updateIcon(){
+  const revision=++lookupVersion;
+  const links=[fields.ios.value.trim(),fields.play.value.trim()].filter(x=>/^https:\/\/(?:apps\.apple\.com|play\.google\.com)\//.test(x));
+  catalogBox.replaceChildren();
+  catalogBox.hidden=!links.length;
+  if(!links.length)return;
+  catalogBox.append(el('p','스토어 아이콘을 불러오는 중이에요.','muted'));
+  try{
+    const results=await Promise.allSettled(links.map(url=>request('catalog?url='+encodeURIComponent(url))));
+    if(revision!==lookupVersion)return;
+    const item=results.find(x=>x.status==='fulfilled'&&x.value.icon)?.value;
+    const icon=appIcon(item?.icon);
+    catalogBox.replaceChildren();
+    if(icon){
+      catalogBox.append(icon,el('strong',item.title||'스토어 아이콘'));
+      if(item.title&&!fields.title.value.trim())fields.title.value=item.title;
+    }else catalogBox.append(el('p','아이콘을 불러오지 못했어요. 링크가 맞으면 아이콘 없이 등록할 수 있어요.','muted'));
+  }catch{if(revision===lookupVersion)catalogBox.replaceChildren(el('p','아이콘을 불러오지 못했어요.','muted'));}
+}
+function queueIcon(){
+  lookupVersion++;clearTimeout(lookupTimer);
+  lookupTimer=setTimeout(updateIcon,320);
+}
+for(const f of [fields.ios,fields.play]) f.addEventListener('input',queueIcon);
+async function points(){
+  $('my-points').hidden=true;
+  if(!account)return;
+  try{
+    const data=await request('points');
+    $('points-total').textContent='이번 달 '+data.current+'점 · 누적 '+data.cumulative+'점';
+    $('points-history').replaceChildren(...data.months.map(x=>el('li',x.month+' · '+x.points+'점')));
+    $('my-points').hidden=false;
+  }catch{}
+}
+async function myApps(){
+  savedApps=[];
+  if(account){
+    try{({apps:savedApps}=await request('my-apps'));}catch{}
+  }
+  $('saved-app-select').replaceChildren(new Option('앱 선택',''),...savedApps.map((item,i)=>new Option(item.title,String(i))));
+  $('saved-apps').hidden=!savedApps.length;
+}
+$('apply-saved-app').addEventListener('click',()=>{
+  const value=$('saved-app-select').value, item=value!==''?savedApps[Number(value)]:null;
+  if(!item)return;
+  const fields=$('publish').elements;
+  fields.title.value=item.title;
+  fields.play.value=item.play||'';
+  fields.ios.value=item.ios||'';
+  queueIcon();
+});
+async function session(){
+  try{
+    ({account}=await request('me'));
+    $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
+    $('nav-join').hidden=$('nav-login').hidden=!!account;
+    $('nav-account').hidden=!account;
+    openAuth();
+    $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
+  }catch(e){$('account-status').textContent=e.message;}
+  await Promise.all([myApps(),points(),load()]);
+}
+$('filter').addEventListener('change',()=>{page=1;load();});
+$('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
+$('next').addEventListener('click',()=>{page++;load();});
+function openAuth() {
+  if(account)return;
+  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#sign-in'?'sign-in':null;
+  if(!id)return;
+  const target=$(id);
+  if(target){
+    target.open=true;
+    target.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',()=>{composerVisibility();openAuth();});
+bind($('join'),$('form-status'),async data=>{
+  await request('join',data);
+  await session();
+  $('form-status').textContent='가입했어요. 이제 내 앱을 올릴 수 있어요.';
+});
+bind($('login'),$('form-status'),async data=>{
+  await request('login',data);
+  await session();
+});
+bind($('publish'),$('form-status'),async data=>{
+  clearTimeout(lookupTimer);
+  await updateIcon();
+  await request('posts',{...data,title:fields.title.value||data.title});
+  catalogBox.hidden=true;
+  $('form-status').textContent='게시글을 받았어요. 확인 후 공개합니다.';
+  await myApps();
+});
+$('logout').addEventListener('click',async()=>{
+  try{
+    await request('logout',{});
+    $('form-status').textContent='';
+    await session();
+  }catch(e){$('form-status').textContent=e.message;}
+});
+session();
