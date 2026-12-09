@@ -8,9 +8,9 @@
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css?v=community-1">
-<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=community-1">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=launch-picks-1">
 <script type="module" src="/assets/app-exchange/board.mjs?v=community-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs?v=community-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=launch-picks-1"></script>
 </head>
 <body>
 <header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
@@ -169,21 +169,21 @@
       <p class="guide-note">같은 앱의 같은 스토어에 여러 번 제출해도 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 활동왕 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
     </div>
   </section>
-  <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
-    <div class="exchange-head">
-      <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
-      <div class="exchange-controls" hidden>
-        <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
-        <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
-        <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
-      </div>
-    </div>
-    <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
-    <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
-  </section>
   <section id="board">
     <div class="section-row"><h2>앱 품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
     <p class="muted">앱을 골라 스토어에서 설치하거나, 글의 ‘품앗이 댓글’을 열어 의견을 남기세요.</p>
+    <section id="app-exchange-spotlight" data-launch-preview hidden aria-labelledby="spotlight-title">
+      <div class="exchange-head">
+        <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h3 id="spotlight-title">이달의 활동왕</h3></div>
+        <div class="exchange-controls" hidden>
+          <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
+          <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
+          <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
+        </div>
+      </div>
+      <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
+      <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
+    </section>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
