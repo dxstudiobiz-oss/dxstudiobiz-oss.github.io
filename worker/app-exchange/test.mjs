@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash,randomBytes} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
+import worker,{monthBounds,storeLink} from './worker.mjs';
+
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+const D1={prepare(sql){
+  const stmt=db.prepare(sql);
+  const bound=(args=[])=>({
+    bind(...params){return bound(params);},async first(){return stmt.get(...args)||null;},
+    async all(){return {results:stmt.all(...args)};},
+    async run(){return {meta:stmt.run(...args)};}
+  });return bound();
+},async batch(statements){
+  db.exec('BEGIN');try{
+    const result=[];for(const s of statements)result.push(await s.run());
+    db.exec('COMMIT');return result;
+  }catch(e){db.exec('ROLLBACK');throw e;}
+}};
+const origin='https://dxstudio.dev',root=origin+'/api/app-exchange/';
+const env={DB:D1,SITE_ORIGIN:origin};
+async function req(path,body,session,from=origin){
+  const headers=new Headers();
+  if(session)headers.set('Cookie',session);
+  if(body!==undefined){headers.set('Content-Type','application/json');headers.set('Origin',from);}
+  const r=await worker.fetch(new Request(root+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body)}),env);
+  const setCookie=r.headers.get('set-cookie');
+  return {status:r.status,data:await r.json(),session:setCookie?.split(';')[0],setCookie};
+}
+const invite=()=>{
+  const secret=randomBytes(32).toString('hex');
+  db.prepare('INSERT INTO invites VALUES (?,?)').run(createHash('sha256').update(secret).digest('hex'),Math.floor(Date.now()/1000)+10000);
+  return secret;
+};
+assert.deepEqual(monthBounds(new Date('2026-12-31T15:00:00Z')).label,'2027-01');
+assert.equal(monthBounds(new Date('2026-12-31T14:59:59Z')).label,'2026-12');
+assert.equal(storeLink('https://play.google.com/store/apps/details?id=com.demo.app&referrer=a','play'),'https://play.google.com/store/apps/details?id=com.demo.app');
+assert.equal(storeLink('https://apps.apple.com/kr/app/my-app/id12345?x=1','ios'),'https://apps.apple.com/kr/app/my-app/id12345');
+assert.equal(storeLink('https://play.google.com.evil.example/store/apps/details?id=com.demo.app','play'),false);
+assert.deepEqual((await req('ranking')).data.entries,[]);
+const aInvite=invite();
+const a=await req('join',{name:'A 개발자',invite:aInvite});
+assert.equal(a.status,200);
+assert.match(a.setCookie,/HttpOnly; Secure; SameSite=Strict/);
+assert.equal((await req('join',{name:'다른 회원',invite:aInvite})).status,403);
+const b=await req('join',{name:'B 개발자',invite:invite()});
+const x=await req('join',{name:'C 개발자',invite:invite()});
+assert.equal((await req('me',undefined,a.session)).data.account.name,'A 개발자');
+assert.equal((await req('login',{access:a.data.access})).status,200);
+const post=(title,kind='review')=>({title,body:'앱을 직접 써보신 뒤 솔직한 의견을 남겨주세요.',kind,play:'https://play.google.com/store/apps/details?id=com.demo.app'});
+assert.equal((await req('posts',post('앱 A'),a.session,'https://evil.example')).status,403);
+assert.equal((await req('posts',post('앱 A'))).status,401);
+assert.equal((await req('posts',post('앱 A'),a.session)).status,201);
+assert.equal((await req('posts',post('앱 B','feedback'),b.session)).status,201);
+assert.equal((await req('posts',post('앱 B2'),b.session)).status,201);
+assert.equal((await req('posts',post('앱 C'),x.session)).status,201);
+assert.equal((await req('posts')).data.posts.length,0);
+db.exec("UPDATE posts SET status='live'");
+assert.equal((await req('posts?page=1&kind=review')).data.posts.length,3);
+const {posts}= (await req('posts')).data;
+const byTitle=t=>posts.find(p=>p.title===t).id;
+const comment=(t,body='설정 화면을 보니 알림 스위치 설명이 필요해요.')=>({post:byTitle(t),body});
+assert.equal((await req('comments',comment('앱 A'),a.session)).status,403);
+assert.equal((await req('comments',comment('앱 B'),a.session)).status,201);
+assert.equal((await req('comments',comment('앱 B'),a.session)).status,409);
+assert.equal((await req('comments',comment('앱 B2'),a.session)).status,409);
+assert.equal((await req('comments',comment('앱 B2','홈에서 버튼이 작아 글자 크기를 키우면 좋겠어요.'),a.session)).status,201);
+assert.equal((await req('comments',comment('앱 C','시작 화면에서 계정없이 둘러볼 수 있었으면 해요.'),a.session)).status,201);
+assert.equal((await req('comments',comment('앱 A'),x.session)).status,201);
+assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,0);
+assert.deepEqual((await req('ranking')).data.entries,[]);
+db.exec("UPDATE comments SET status='live'");
+const entries=(await req('ranking')).data.entries;
+assert.deepEqual(entries.map(x=>[x.title,x.score]),[['앱 A',2],['앱 C',1]]);
+assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
+assert.equal((await req('logout',{},a.session)).status,200);
+assert.equal((await req('me',undefined,a.session)).data.account,null);
+console.log('PASS: Korea month, links, invite/session, authorization, moderation, duplicates, ranking, logout');

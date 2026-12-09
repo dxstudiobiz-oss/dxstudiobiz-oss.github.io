@@ -1,0 +1,7 @@
+#app-exchange-spotlight[hidden],#app-exchange-spotlight [hidden]{display:none!important}
+.exchange-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.exchange-sub{color:var(--muted);margin-top:.65rem}
+.exchange-controls{display:flex;gap:.4rem;justify-content:end;margin-top:.45rem}
+#exchange-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 14px}
+.exchange-card{flex:0 0 min(84%,350px);min-width:0;scroll-snap-align:start;background:#eef7f3;color:#112f27;border:1px solid #cee3da;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.exchange-card h3{margin:.38rem 0}.exchange-card p{font-size:.85rem}.exchange-card a{display:inline-block;margin:.65rem .8rem 0 0;text-decoration:underline;text-underline-offset:.2em}
