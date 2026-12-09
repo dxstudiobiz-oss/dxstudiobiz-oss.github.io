@@ -46,7 +46,8 @@ function localText(ko,en){
 export function rankingComponents(entry){
   const {member_earned:earned,likes,member_launch_bonus:memberBonus,app_launch_bonus:appBonus}=entry;
   if(![earned,likes,memberBonus,appBonus].every(Number.isFinite))return null;
-  return {earned,likes,bonus:memberBonus+appBonus};
+  const invite=Number.isFinite(entry.invite_score)?entry.invite_score:0;
+  return {earned,likes,invite,bonus:memberBonus+appBonus};
 }
 function totalLabel(score,cls){
   const label=Number.isFinite(score)?localText('총 '+score+'점','Total '+score+' pts'):text('span','');
@@ -62,7 +63,9 @@ function rankingBreakdown(entry){
   const bonus=localText('오픈 보너스 +'+values.bonus,'Launch bonus +'+values.bonus);
   bonus.className='exchange-launch-bonus';
   bonus.dataset.positive=String(values.bonus>0);
-  box.append(actual,bonus);
+  const invite=localText('초대·웰컴 '+values.invite,'Invite & welcome '+values.invite);
+  invite.className='exchange-earned';
+  box.append(actual,invite,bonus);
   return box;
 }
 async function getJSON(resource,fetcher=fetch){

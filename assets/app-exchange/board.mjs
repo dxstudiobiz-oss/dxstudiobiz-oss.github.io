@@ -87,7 +87,7 @@ function diagnosisPanel(raw,basis){
   }
   block.append(list);
   const material={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'공개 게시글 소개'};
-  block.append(el('p',(material[basis]||material.post)+' 기준입니다. 직접 사용한 후기나 스토어 평점이 아닙니다.','muted diagnosis-basis'));
+  block.append(el('p',(material[basis]||material.post)+' 기준입니다. 직접 사용한 후기나 스토어 평점이 아니며 순위에 반영되지 않습니다.','muted diagnosis-basis'));
   return block;
 }
 function card(p){
@@ -518,10 +518,13 @@ async function points(){
   if(!account)return;
   try{
     const data=await request('points');
-    $('points-total').textContent='이번 달 '+data.current+'점 · 누적 '+data.cumulative+'점';
+    $('points-total').textContent='이번 달 활동 '+data.current+'점 · 누적 활동 '+data.cumulative+'점';
     const bonus=$('ranking-bonus');
-    bonus.hidden=!(data.launchBonus>0);
-    bonus.textContent=bonus.hidden?'':'이번 달 순위 반영 '+(data.current+data.launchBonus)+'점 · 오픈 보너스 '+data.launchBonus+'점 포함';
+    const invite=data.monthInvite??0,welcome=data.monthWelcome??0,launch=data.launchBonus??0;
+    bonus.hidden=false;
+    bonus.replaceChildren(el('strong','이번 달 내 순위 점수 '+(data.rankingPoints??(data.current+launch))+'점'),
+      document.createElement('br'),document.createTextNode('활동 '+data.current+' · 초대 '+invite+' · 웰컴 '+welcome+' · 오픈 보너스 '+launch),
+      document.createElement('br'),document.createTextNode('앱별 좋아요와 앱 오픈 보너스는 해당 앱의 순위 점수에 더해져요.'));
     $('points-history').replaceChildren(...data.months.map(x=>el('li',x.month+' · '+x.points+'점')));
     $('my-points').hidden=false;
   }catch{}
@@ -731,11 +734,11 @@ async function showReferral(){
   try{
     const data=await request('referral');
     $('referral-url').value=data.url;
-    $('referral-points').textContent='초대 점수 '+data.points+'점';
-    $('welcome-points').textContent='웰컴 점수 '+(data.welcomePoints??0)+'점';
+    $('referral-points').textContent='누적 초대 점수 '+data.points+'점';
+    $('welcome-points').textContent='받은 웰컴 점수 '+(data.welcomePoints??0)+'점';
     $('welcome-pending').hidden=!data.welcomePending;
     $('welcome-pending').textContent=data.welcomePending?'이메일 확인 후 웰컴 '+data.welcomePending+'점이 들어와요.':'';
-    $('invitation-terms').textContent='친구가 내 링크로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
+    $('invitation-terms').textContent='친구가 내 링크를 통해 새로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
   }catch{

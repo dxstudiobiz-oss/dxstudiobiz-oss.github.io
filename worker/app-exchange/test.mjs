@@ -395,6 +395,8 @@ try{
   async function verifyInvite(t){
     assert.equal((await req('account/verify',{token:t})).status,200);
   }
+  const refApp=await req('posts',{title:'초대한 개발자의 앱',body:'이용 방법을 의견으로 제안해 주세요.',kind:'feedback',play:'https://play.google.com/store/apps/details?id=com.demo.invite'},owner.session);
+  assert.equal(refApp.status,201);
   const refRanking=await req('ranking');
   const refActivity=await req('points',undefined,owner.session);
   const guest1=await joinInvite(1);
@@ -405,6 +407,8 @@ try{
   assert.equal(await ownerPoints(),0);
   assert.equal((await req('posts',invitedPost,guest1.session)).status,201);
   assert.equal(await ownerPoints(),0); // Public, but no verified email.
+  assert.deepEqual((await req('ranking')).data,refRanking.data);
+  assert.equal((await req('points',undefined,guest1.session)).data.monthWelcome,0);
   await verifyInvite(guest1.token);
   for(let i=0;i<6;i++)assert.deepEqual((await nicknameRequest('never'+i+'@example.com','198.51.100.24')).data,{ok:true});
   const ipLimited=messages.length;
@@ -442,16 +446,52 @@ try{
   const unknown=await joinInvite(4,'f'.repeat(64));
   await verifyInvite(unknown.token);
   assert.equal((await score(unknown.session)).welcomePoints,0);
+  const direct=await joinInvite(7,'');
+  await verifyInvite(direct.token);
+  assert.equal((await score(direct.session)).welcomePoints,0);
   const ownSession=await joinInvite(5,ref,owner.session);
   await verifyInvite(ownSession.token);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM referrals').get().n,4);
   db.exec(readFileSync(new URL('./referral-tier-backfill.sql',import.meta.url),'utf8'));
   assert.equal((await score(ordinary.session)).welcomePoints,1);
   assert.equal((await score(guest1.session)).welcomePoints,10);
-  assert.deepEqual((await req('ranking')).data,refRanking.data);
-  assert.deepEqual((await req('points',undefined,owner.session)).data,refActivity.data);
+  const afterRank=(await req('ranking')).data.entries;
+  const findScore=title=>afterRank.find(p=>p.title===title);
+  assert.equal(findScore('초대 앱 1').score,10);
+  assert.equal(findScore('초대 앱 1').invite_score,10);
+  assert.equal(findScore('초대 앱 1').member_earned,0);
+  assert.equal(findScore('초대한 개발자의 앱').score,3);
+  assert.equal(findScore('초대한 개발자의 앱').invite_score,3);
+  assert.equal('inviter' in findScore('초대 앱 1'),false);
+  assert.equal('email' in findScore('초대 앱 1'),false);
+  const studioMonth=(await req('points',undefined,owner.session)).data;
+  assert.equal(studioMonth.current,refActivity.data.current);
+  assert.equal(studioMonth.cumulative,refActivity.data.cumulative);
+  assert.equal(studioMonth.monthInvite,3);
+  assert.equal(studioMonth.monthWelcome,0);
+  assert.equal(studioMonth.rankingPoints,3);
+  assert.equal((await req('points',undefined,guest1.session)).data.monthWelcome,10);
+  assert.equal((await req('points',undefined,ordinary.session)).data.monthWelcome,1);
+  assert.equal((await req('points',undefined,unknown.session)).data.monthWelcome,0);
+  assert.equal((await req('points',undefined,ownSession.session)).data.monthWelcome,0);
+  const limits=monthBounds();
+  const user1=db.prepare("SELECT id FROM people WHERE name='새 참가자 1'").get().id;
+  const old=db.prepare('SELECT earned_at FROM referrals WHERE invitee=?').get(user1).earned_at;
+  const awardTime=db.prepare('SELECT granted_at FROM invite_join_awards WHERE person=?').get(user1).granted_at;
+  const moved=db.prepare('UPDATE referrals SET earned_at=? WHERE invitee=?');
+  const movedWelcome=db.prepare('UPDATE invite_join_awards SET granted_at=? WHERE person=?');
+  for(const stamp of [limits.start-1,limits.end]){
+    moved.run(stamp,user1);movedWelcome.run(stamp,user1);
+    assert.equal((await req('points',undefined,owner.session)).data.monthInvite,2);
+    assert.equal((await req('points',undefined,guest1.session)).data.monthWelcome,0);
+    assert.equal((await req('ranking')).data.entries.some(p=>p.title==='초대 앱 1'),false);
+  }
+  moved.run(limits.start,user1);movedWelcome.run(limits.start,user1);
+  assert.equal((await req('points',undefined,owner.session)).data.monthInvite,3);
+  assert.equal((await req('points',undefined,guest1.session)).data.monthWelcome,10);
+  moved.run(old,user1);movedWelcome.run(awardTime,user1);
 } finally {globalThis.fetch=realFetch;}
-console.log('PASS: private invite links, representative +10 / regular +1 with verified email, no raw-click/store-proof/duplicate awards, separate rankings');
+console.log('PASS: private invite links, representative +10 / regular +1 with verified email, no raw-click/store-proof/duplicate awards, public points reflect verified signup dates in Korea month');
 console.log('PASS: verified-only nickname recovery, generic response, both network and address limits, credentials untouched');
 console.log('PASS: Korean nickname change, password change/session invalidation, verified-email-only recovery, single-use reset');
 console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, retired proof routes, helpful feedback, closed test recruitment, ranking, logout');
