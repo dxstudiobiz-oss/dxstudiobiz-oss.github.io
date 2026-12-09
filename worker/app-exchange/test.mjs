@@ -22,12 +22,12 @@ const D1={prepare(sql){
 }};
 const origin='https://dxstudio.dev',root=origin+'/api/app-exchange/';
 const env={DB:D1,SITE_ORIGIN:origin,AUTH_PEPPER:'3a'.repeat(32)};
-async function req(path,body,session,from=origin,ip){
+async function req(path,body,session,from=origin,ip,ctx){
   const headers=new Headers();
   if(ip)headers.set('CF-Connecting-IP',ip);
   if(session)headers.set('Cookie',session);
   if(body!==undefined){headers.set('Content-Type','application/json');headers.set('Origin',from);}
-  const r=await worker.fetch(new Request(root+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body)}),env);
+  const r=await worker.fetch(new Request(root+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body)}),env,ctx);
   const setCookie=r.headers.get('set-cookie');
   return {status:r.status,data:await r.json(),session:setCookie?.split(';')[0],setCookie};
 }
@@ -79,6 +79,12 @@ assert.deepEqual((await req('my-apps',undefined,b.session)).data.apps.map(x=>x.t
 assert.equal((await req('posts?page=1&kind=review')).data.posts.length,3);
 const {posts}= (await req('posts')).data;
 const byTitle=t=>posts.find(p=>p.title===t).id;
+const directA=await req('posts?id='+byTitle('앱 A')+'&page=100&kind=feedback',undefined,a.session);
+assert.equal(directA.status,200);assert.equal(directA.data.post.title,'앱 A');assert.equal(directA.data.post.mine,1);
+assert.equal((await req('posts?id='+byTitle('앱 A'))).data.post.mine,0);
+assert.equal((await req('posts?id=bad')).status,400);
+assert.equal((await req('posts?id='+crypto.randomUUID())).status,404);
+
 // Owner-only bump sorts public lists but does not modify the post or points.
 const bump={post:byTitle('앱 A')};
 const originalA=db.prepare('SELECT * FROM posts WHERE id=?').get(bump.post);
@@ -106,6 +112,7 @@ assert.equal((await req('post-bump',bump,a.session)).status,200);
 db.prepare("UPDATE posts SET status='hidden' WHERE id=?").run(bump.post);
 assert.equal((await req('post-bump',bump,a.session)).status,404);
 assert.equal((await req('posts')).data.posts.some(p=>p.id===bump.post),false);
+assert.equal((await req('posts?id='+bump.post,undefined,a.session)).status,404);
 db.prepare("UPDATE posts SET status='live',created=? WHERE id=?").run(originalA.created,bump.post);
 console.log('PASS: owner-only bump, atomic 24h cooldown, order, unchanged original, no rank/point changes.');
 const comment=(t,body='설정 화면을 보니 알림 스위치 설명이 필요해요.')=>({store:'play',post:byTitle(t),body});
@@ -257,6 +264,7 @@ assert.equal(validNewPassword('x'.repeat(21)),false);
 assert.equal(validNewPassword('1234'),true);
 assert.equal((await req('account')).status,401);
 assert.equal((await req('account/reset-request',{email:'test@example.com'})).status,503);
+assert.equal((await req('account/nickname-request',{email:'test@example.com'})).status,503);
 assert.equal((await req('account/nickname',{name:'한글집사'},b.session)).status,200);
 assert.equal((await req('me',undefined,b.session)).data.account.name,'한글집사');
 assert.deepEqual((await req('my-apps',undefined,b.session)).data.apps.map(x=>x.title).sort(),['앱 B','앱 B2']);
@@ -279,6 +287,12 @@ try{
   assert.equal((await req('account',undefined,updated.session)).data.pendingEmail,'cat@example.com');
   assert.equal((await req('account/reset-request',{email:'cat@example.com'})).status,200);
   assert.equal(messages.length,1); // pending email is not used for recovery.
+  const nicknameRequest=(email,ip='198.51.100.21',ctx,from=origin)=>req('account/nickname-request',{email},undefined,from,ip,ctx);
+  assert.deepEqual((await nicknameRequest('cat@example.com')).data,{ok:true});
+  assert.deepEqual((await nicknameRequest('unregistered@example.com')).data,{ok:true});
+  assert.equal(messages.length,1);
+  assert.equal((await nicknameRequest('invalid-address')).status,400);
+  assert.equal((await nicknameRequest('cat@example.com','198.51.100.21',undefined,'https://evil.example')).status,403);
   const verify=messages[0].text.match(/#email-verify=([a-f0-9]{64})/)[1];
   assert.equal((await req('account/verify',{token:verify})).status,200);
   assert.equal((await req('account/verify',{token:verify})).status,400);
@@ -291,6 +305,24 @@ try{
   assert.equal((await req('me',undefined,updated.session)).data.account,null);
   assert.equal((await req('login',{name:'한글집사',password:'6248'})).status,200);
   const owner=await req('login',{name:'한글집사',password:'6248'});
+  const pending=[];
+  const credentialsBefore=db.prepare('SELECT salt,verifier FROM people WHERE name=?').get('한글집사');
+  const tokensBefore=db.prepare('SELECT count(*) AS total FROM account_tokens').get().total;
+  const recovered=await nicknameRequest(' Cat@Example.com ','198.51.100.22',{waitUntil(p){pending.push(p);}});
+  assert.equal(recovered.status,200);
+  assert.deepEqual(recovered.data,{ok:true});
+  assert.equal(pending.length,1);
+  await Promise.all(pending);
+  assert.deepEqual(messages.at(-1).to,['cat@example.com']);
+  assert.match(messages.at(-1).text,/한글집사/);
+  assert.match(messages.at(-1).text,/https:\/\/dxstudio\.dev\/app-exchange\/#sign-in/);
+  const sentBefore=messages.length;
+  // Address limit persists across source IPs, and cannot be used to confirm existence.
+  assert.deepEqual((await nicknameRequest('cat@example.com','198.51.100.23')).data,{ok:true});
+  assert.equal(messages.length,sentBefore);
+  assert.deepEqual(db.prepare('SELECT salt,verifier FROM people WHERE name=?').get('한글집사'),credentialsBefore);
+  assert.equal(db.prepare('SELECT count(*) AS total FROM account_tokens').get().total,tokensBefore);
+  assert.equal((await req('me',undefined,owner.session)).data.account.name,'한글집사');
   assert.equal((await req('referral')).status,401);
   db.prepare("INSERT INTO studio_invite_sponsor(slot,person) SELECT 1,id FROM people WHERE name='한글집사'").run();
   const invitation=(await req('referral',undefined,owner.session)).data;
@@ -329,6 +361,10 @@ try{
   assert.equal((await req('posts',invitedPost,guest1.session)).status,201);
   assert.equal(await ownerPoints(),0); // Public, but no verified email.
   await verifyInvite(guest1.token);
+  for(let i=0;i<6;i++)assert.deepEqual((await nicknameRequest('never'+i+'@example.com','198.51.100.24')).data,{ok:true});
+  const ipLimited=messages.length;
+  assert.deepEqual((await nicknameRequest('guest1@example.com','198.51.100.24')).data,{ok:true});
+  assert.equal(messages.length,ipLimited);
   assert.equal((await score(guest1.session)).welcomePoints,10);
   assert.equal((await req('account/verify',{token:guest1.token})).status,400);
   assert.equal(await ownerPoints(),1);
@@ -374,5 +410,6 @@ try{
   assert.deepEqual((await req('points',undefined,owner.session)).data,refActivity.data);
 } finally {globalThis.fetch=realFetch;}
 console.log('PASS: private invite links, representative +10 / regular +1 with verified email, no raw-click/store-proof/duplicate awards, separate rankings');
+console.log('PASS: verified-only nickname recovery, generic response, both network and address limits, credentials untouched');
 console.log('PASS: Korean nickname change, password change/session invalidation, verified-email-only recovery, single-use reset');
 console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, restricted proof access, confirmation, image deletion, expiry, ranking, logout');

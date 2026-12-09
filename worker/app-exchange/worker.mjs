@@ -116,9 +116,11 @@ async fetch(req, env, ctx){
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
-      const kind=u.searchParams.get('kind')||null;
+      const post=u.searchParams.get('id');
+      if (post!==null && !isId(post)) return error('게시글을 확인해 주세요.');
+      const kind=post===null?u.searchParams.get('kind')||null:null;
       if (kind && !['review','feedback'].includes(kind)) return error('분류를 확인해 주세요.');
-      const pageText=u.searchParams.get('page')||'1';
+      const pageText=post===null?(u.searchParams.get('page')||'1'):'1';
       const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
       if(page<1 || page>100) return error('페이지를 확인해 주세요.');
       const viewer=await current(req,db);
@@ -137,9 +139,13 @@ async fetch(req, env, ctx){
         CASE WHEN ai.status='skipped' THEN 1 ELSE 0 END AS ai_failed,
         CASE WHEN ai.status IN ('queued','running') AND ai.attempts<3 THEN 1 ELSE 0 END AS ai_pending
         FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
-        WHERE p.status='live' AND (? IS NULL OR p.kind=?)
-        ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?
-      `).bind(viewer?.id||null,viewer?.id||null,kind,kind,(page-1)*12).all();
+        WHERE p.status='live' AND ${post===null?'(? IS NULL OR p.kind=?)':'p.id=?'}
+        ${post===null?'ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?':'LIMIT 1'}
+      `).bind(viewer?.id||null,viewer?.id||null,...(post===null?[kind,kind,(page-1)*12]:[post])).all();
+      if(post!==null){
+        const found=results[0];
+        return found?json({post:{...found,liked:!!found.liked}}):error('공개된 게시글을 찾지 못했어요.',404);
+      }
       return json({posts:results.slice(0,12).map(post=>({...post,liked:!!post.liked})),more:results.length>12&&page<100});
     }
     if (req.method==='GET' && route==='comments') {

@@ -108,3 +108,7 @@ a.rank-list-row:focus-visible{outline-color:#80e2de;outline-offset:-1px;border-r
 
 .rank-list-label,.rank-list-breakdown{display:block;min-width:0}
 .rank-list-breakdown{color:#bac7d8;font-size:.68rem;line-height:1.35;margin-top:.18rem;word-break:keep-all;overflow-wrap:anywhere}
+
+a.exchange-card{color:var(--exchange-ink);text-decoration:none}
+a.exchange-card:hover .exchange-card-stores span{text-decoration:underline;text-underline-offset:.2em}
+a.exchange-card .exchange-card-stores span{color:var(--exchange-accent);font-size:.87rem;font-weight:750}

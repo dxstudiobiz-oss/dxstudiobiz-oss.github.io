@@ -1,5 +1,6 @@
 import {createHash,randomBytes} from 'node:crypto';
 import {admit,credentials,correct,nick,validNewPassword,validPassword,secretReady} from './auth.mjs';
+import {recoverNickname} from './nickname-recovery.mjs';
 
 const epoch=()=>Math.floor(Date.now()/1000);
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -50,6 +51,16 @@ export async function profile(env,person){
 export async function accountAction({req,env,ctx,route,body,user,json,error,expireSession}){
   if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
   const db=env.DB, time=epoch();
+  if(route==='account/nickname-request'){
+    if(!mailReady(env))return error('복구 메일 발송을 아직 열지 않았어요.',503);
+    const email=address(body.email);
+    if(!email)return error('이메일 주소를 확인해 주세요.');
+    // Lookup, throttling and mail delivery all happen off the HTTP response path.
+    const send=recoverNickname(env,req,email,time).catch(()=>{});
+    if(ctx?.waitUntil)ctx.waitUntil(send);
+    else await send;
+    return json({ok:true});
+  }
   if(route==='account/reset-request'){
     if(!mailReady(env))return error('복구 메일 발송을 아직 열지 않았어요.',503);
     const email=address(body.email);

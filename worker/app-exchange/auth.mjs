@@ -27,6 +27,7 @@ export async function correct(pepper,password,row){
 }
 export async function admit(db,env,req,name,route,now){
   const emailFlow=route.startsWith('mail:');
+  const nicknameRecovery=route==='mail:nickname-recovery';
   const hour=Math.floor(now/(route==='join'||emailFlow?3600:900));
   const ip=req.headers.get('CF-Connecting-IP')||'missing';
   function permit(kind,key,limit){
@@ -34,8 +35,8 @@ export async function admit(db,env,req,name,route,now){
     return db.prepare(`INSERT INTO auth_attempts(key,tick,hits,expires) VALUES (?,?,1,?)
       ON CONFLICT(key,tick) DO UPDATE SET hits=hits+1 WHERE hits<?`).bind(fingerprint,hour,now+7200,limit);
   }
-  const ipOk=await permit('network',ip,emailFlow?12:route==='join'?6:25).run();
+  const ipOk=await permit('network',ip,nicknameRecovery?6:emailFlow?12:route==='join'?6:25).run();
   if(!ipOk.meta.changes)return false;
-  const nickOk=await permit('nickname',name,emailFlow?3:route==='join'?4:8).run();
+  const nickOk=await permit('nickname',name,nicknameRecovery?2:emailFlow?3:route==='join'?4:8).run();
   return !!nickOk.meta.changes;
 }

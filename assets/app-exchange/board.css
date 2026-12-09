@@ -221,3 +221,9 @@ footer{padding-bottom:26px}
 .diagnosis-score{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .app-diagnosis .diagnosis-opinion{margin:.24rem 0 0;line-height:1.52;font-size:.83rem;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
 .app-diagnosis .diagnosis-basis{margin:.58rem 0 0;font-size:.72rem;line-height:1.48;white-space:normal}
+
+#linked-post-panel{margin-top:15px}
+#linked-post .post-card{margin:0;border:1px solid var(--line);border-radius:12px;padding:0}
+#linked-post .post-thread{border-top:1px solid var(--line);padding:.65rem 0 0}
+#linked-post .post-intro{word-break:keep-all;line-height:1.7}
+#linked-post-status:empty{display:none}

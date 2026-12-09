@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=diagnosis-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=open-post-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=real-rank-1">
 <script>
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
@@ -27,12 +27,17 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=diagnosis-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs?v=real-rank-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=open-post-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=open-post-1"></script>
 </head>
 <body>
 <header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
 <main class="outer">
+  <section id="linked-post-panel" hidden aria-labelledby="linked-post-title">
+    <div class="section-row board-heading"><h2 id="linked-post-title">품앗이 게시글</h2><a href="/app-exchange/">목록 보기</a></div>
+    <p id="linked-post-status" class="muted" role="status"></p>
+    <div id="linked-post"></div>
+  </section>
   <section id="account-page" class="composer" hidden aria-labelledby="mypage-title">
     <div class="composer-head">
       <div><p class="tag composer-tag">MY PAGE</p><h2 id="mypage-title">마이페이지</h2></div>
@@ -116,7 +121,7 @@
           <label id="join-email-label" hidden>이메일 <small class="email-hint">패스워드 분실시 필요</small><input name="email" type="email" maxlength="254" autocomplete="email"></label>
           <label>비밀번호<input name="password" type="password" required minlength="4" maxlength="20" autocomplete="new-password"></label>
           <p class="muted">비밀번호는 4~20자예요. 비밀번호는 원문을 저장하지 않아 운영자도 확인할 수 없어요.</p>
-          <p id="join-recovery-hint" class="muted" hidden>가입하면 먼저 주소 확인 메일이 와요.<br>이메일 확인을 마치면 나중에 비밀번호를 잊었을 때 재설정할 수 있어요.</p>
+          <p id="join-recovery-hint" class="muted" hidden>가입하면 먼저 주소 확인 메일이 와요.<br>이메일 확인을 마치면 나중에 닉네임을 찾거나 비밀번호를 재설정할 수 있어요.</p>
           <button class="primary">가입하기</button>
         </form>
       </details>
@@ -126,6 +131,13 @@
           <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
           <button class="primary">로그인</button>
         </form>
+      </details>
+      <details id="forgot-nickname"><summary>닉네임 찾기</summary>
+        <form id="forgot-nickname-form" class="box">
+          <label>확인한 이메일<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+          <button class="primary">닉네임 안내 메일 보내기</button>
+        </form>
+        <p id="forgot-nickname-status" class="muted" role="status"></p>
       </details>
       <details id="forgot-password"><summary>비밀번호 찾기</summary>
         <form id="forgot-form" class="box">
