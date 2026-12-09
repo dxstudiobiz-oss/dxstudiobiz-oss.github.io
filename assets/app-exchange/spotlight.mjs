@@ -49,18 +49,39 @@ async function showRecent(){
     return true;
   } catch { return false; }
 }
+const launchPicks=[
+  {id:'fe03b213-2709-49e3-beaa-070f663beecd',icon:'/assets/cattower_ios.jpg',score:12},
+  {id:'abcf23d0-080b-490a-961d-b052729b439a',icon:'/assets/ssumday_ios.jpg',score:11},
+  {id:'c9e7a888-2201-4ba1-98f9-174d984ed0ec',icon:'/assets/secondlife.png',score:10}
+];
+export function rankingCards(actual,posts,preview=false){
+  if(Array.isArray(actual)&&actual.length)return {entries:actual.slice(0,3),example:false};
+  if(!preview||!Array.isArray(posts))return {entries:[],example:false};
+  const byId=new Map(posts.map(p=>[p.id,p]));
+  const entries=launchPicks.flatMap(x=>byId.has(x.id)?[{...byId.get(x.id),icon:x.icon,score:x.score}]:[]);
+  return {entries,example:entries.length>0};
+}
 async function showRanking(){
   try{
     const result=await getJSON('ranking');
     if(!result || !/^\d{4}-\d{2}$/.test(result.month)||!Array.isArray(result.entries))return false;
-    const {entries}=result;
+    const preview=area.hasAttribute('data-launch-preview');
+    const feed=preview&&!result.entries.length ? await getJSON('posts?page=1') : null;
+    const {entries,example}=rankingCards(result.entries,feed?.posts,preview);
+    if(example){
+      area.classList.add('has-example-ranking');
+      area.querySelector('#spotlight-title').textContent='오픈 예시 순위';
+      area.querySelector('.exchange-tag').textContent='DX STUDIO · 오픈 기념';
+      area.querySelector('.exchange-sub').textContent='DX STUDIO 앱을 소개하는 예시예요. 실제 활동왕 점수에는 반영되지 않아요.';
+      track.setAttribute('aria-label','오픈 예시 순위 앱 세 개');
+    }
     entries.slice(0,3).forEach((entry,i)=>{
       const rank=i+1;
       const card=text('article','','exchange-card');card.dataset.rank=String(rank);
       const top=text('div','','exchange-card-top');
       const badge=localText(rank+'위','#'+rank);badge.className='exchange-rank';top.append(badge);
       if(Number.isFinite(entry.score)){
-        const score=localText(entry.score+'점',entry.score+' pts');score.className='exchange-score';top.append(score);
+        const score=localText((example?'예시 ':'')+entry.score+'점',(example?'Sample ':'')+entry.score+' pts');score.className='exchange-score';top.append(score);
       }
       card.append(top);
       const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),56),info=text('div','');
@@ -79,6 +100,11 @@ async function showRanking(){
           if(u.protocol!=='https:'||u.hostname!==host)continue;
           const a=text('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';links.append(a);
         }catch{}
+      }
+      if(example){
+        const boardLink=text('a','게시글 보기');
+        boardLink.href='/app-exchange/#app-'+entry.id;
+        links.append(boardLink);
       }
       card.append(links);track.append(card);
     });
