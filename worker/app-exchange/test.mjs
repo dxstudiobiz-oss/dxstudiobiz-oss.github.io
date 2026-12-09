@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {fetchListing} from './catalog.mjs';
+import {validPassword,validNewPassword} from './auth.mjs';
 import worker,{monthBounds,storeLink,storeKey} from './worker.mjs';
 
 const db=new DatabaseSync(':memory:');
@@ -29,7 +30,7 @@ async function req(path,body,session,from=origin){
   const setCookie=r.headers.get('set-cookie');
   return {status:r.status,data:await r.json(),session:setCookie?.split(';')[0],setCookie};
 }
-const password='correct testing passphrase';
+const password='correct test phrase';
 assert.deepEqual(monthBounds(new Date('2026-12-31T15:00:00Z')).label,'2027-01');
 assert.equal(monthBounds(new Date('2026-12-31T14:59:59Z')).label,'2026-12');
 assert.equal(storeLink('https://play.google.com/store/apps/details?id=com.demo.app&referrer=a','play'),'https://play.google.com/store/apps/details?id=com.demo.app');
@@ -40,7 +41,7 @@ const a=await req('join',{name:'A 개발자',password});
 assert.equal(a.status,201);
 assert.match(a.setCookie,/HttpOnly; Secure; SameSite=Strict/);
 assert.equal((await req('join',{name:'a 개발자',password})).status,409);
-assert.equal((await req('join',{name:'짧음',password:'short'})).status,400);
+assert.equal((await req('join',{name:'짧음',password:'abc'})).status,400);
 const b=await req('join',{name:'B 개발자',password});
 const x=await req('join',{name:'C 개발자',password});
 assert.equal((await req('me',undefined,a.session)).data.account.name,'A 개발자');
@@ -142,4 +143,44 @@ assert.equal(ios.title,'진짜 앱');
 db.prepare('INSERT INTO store_catalog VALUES (?,?,?,?)').run('play:com.demo.a','앱 A',icon,Math.floor(Date.now()/1000)+100);
 assert.equal((await req('catalog?url='+encodeURIComponent(post('앱 A').play),undefined,b.session)).data.icon,icon);
 assert.equal((await req('catalog?url='+encodeURIComponent('https://example.invalid/store/apps/details?id=a.b'),undefined,b.session)).status,400);
+assert.equal(validPassword('x'.repeat(100)),true);  // legacy login compatibility
+assert.equal(validNewPassword('x'.repeat(21)),false);
+assert.equal(validNewPassword('1234'),true);
+assert.equal((await req('account')).status,401);
+assert.equal((await req('account/reset-request',{email:'test@example.com'})).status,503);
+assert.equal((await req('account/nickname',{name:'한글집사'},b.session)).status,200);
+assert.equal((await req('me',undefined,b.session)).data.account.name,'한글집사');
+assert.deepEqual((await req('my-apps',undefined,b.session)).data.apps.map(x=>x.title).sort(),['앱 B','앱 B2']);
+assert.equal((await req('account/password',{currentPassword:'wrong',password:'5678'},b.session)).status,403);
+assert.equal((await req('account/password',{currentPassword:password,password:'5678'},b.session)).status,200);
+assert.equal((await req('me',undefined,b.session)).data.account,null);
+const updated=await req('login',{name:'한글집사',password:'5678'});
+assert.equal(updated.status,200);
+const messages=[];
+const realFetch=globalThis.fetch;
+globalThis.fetch=async(url,options)=>{
+  assert.equal(url,'https://api.resend.com/emails');
+  messages.push(JSON.parse(options.body));
+  return Response.json({id:'mock-message'});
+};
+try{
+  env.RESEND_API_KEY='re_test_placeholder';
+  env.MAIL_FROM='notice@notify.example.com';
+  assert.equal((await req('account/email',{email:'Cat@Example.com',currentPassword:'5678'},updated.session)).status,200);
+  assert.equal((await req('account',undefined,updated.session)).data.pendingEmail,'cat@example.com');
+  assert.equal((await req('account/reset-request',{email:'cat@example.com'})).status,200);
+  assert.equal(messages.length,1); // pending email is not used for recovery.
+  const verify=messages[0].text.match(/#email-verify=([a-f0-9]{64})/)[1];
+  assert.equal((await req('account/verify',{token:verify})).status,200);
+  assert.equal((await req('account/verify',{token:verify})).status,400);
+  assert.equal((await req('account',undefined,updated.session)).data.email,'cat@example.com');
+  assert.equal((await req('account/reset-request',{email:'cat@example.com'})).status,200);
+  assert.equal(messages.length,2);
+  const reset=messages[1].text.match(/#password-reset=([a-f0-9]{64})/)[1];
+  assert.equal((await req('account/reset',{token:reset,password:'6248'})).status,200);
+  assert.equal((await req('account/reset',{token:reset,password:'5678'})).status,400);
+  assert.equal((await req('me',undefined,updated.session)).data.account,null);
+  assert.equal((await req('login',{name:'한글집사',password:'6248'})).status,200);
+} finally {globalThis.fetch=realFetch;}
+console.log('PASS: Korean nickname change, password change/session invalidation, verified-email-only recovery, single-use reset');
 console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, restricted proof access, confirmation, image deletion, expiry, ranking, logout');
