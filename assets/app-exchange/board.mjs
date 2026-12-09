@@ -173,7 +173,8 @@ function card(p){
   const type=el('span',p.kind==='review'?'스토어 후기':'사용 피드백','chip');
   const stamp=el('time',date.format(p.created*1000),'post-date');
   stamp.dateTime=new Date(p.created*1000).toISOString();
-  const count=el('span','댓글 '+(p.replies||0),'post-replies'), arrow=el('span',null,'post-chevron');
+  let publicReplies=p.replies||0;
+  const count=el('span','댓글 '+publicReplies,'post-replies'), arrow=el('span',null,'post-chevron');
   meta.append(memberIdentity(p.name,p.avatar),stamp,count);
   label.append(type,el('span',p.title,'post-title'),meta);
   arrow.setAttribute('aria-hidden','true');
@@ -191,15 +192,18 @@ function card(p){
   const state=el('p',null,'muted thread-status'), message=el('p',null,'muted thread-status');
   const heading=el('h4','댓글','thread-title');
   state.setAttribute('role','status');message.setAttribute('role','status');
-  header.append(heading,el('span',String(p.replies||0),'thread-count'));
+  const threadCount=el('span',String(publicReplies),'thread-count');
+  header.append(heading,threadCount);
   list.setAttribute('aria-label','공개 댓글');
   thread.append(header,state,list);
-  let loaded=false, loading=false;
-  async function loadComments(){
-    if(!a.open||loaded||loading)return;
+  let loaded=false,loading=false,commentLoad=0;
+  async function loadComments(refresh=false){
+    if(!a.open||(!refresh&&(loaded||loading)))return;
+    const rev=++commentLoad;
     loading=true;state.textContent='댓글을 불러오는 중입니다.';
     try{
       const {comments}=await request('comments?post='+encodeURIComponent(p.id));
+      if(rev!==commentLoad)return;
       list.replaceChildren(...comments.map(c=>{
         const item=el('li',null,'comment'), meta=el('div',null,'thread-byline');
         meta.append(memberIdentity(c.name,c.avatar));
@@ -211,21 +215,28 @@ function card(p){
       }));
       state.textContent=comments.length?'':'아직 댓글이 없습니다.';
       loaded=true;
-    }catch(e){state.textContent=e.message;}
-    finally{loading=false;}
+    }catch(e){if(rev===commentLoad){loaded=false;state.textContent=e.message;}}
+    finally{if(rev===commentLoad)loading=false;}
   }
-  a.addEventListener('toggle',loadComments);
+  a.addEventListener('toggle',()=>loadComments());
   if(account){
     const f=el('form',null,'thread-form'), label=el('label','댓글 쓰기');
     const input=el('textarea'), actions=el('div',null,'thread-actions'), button=el('button','댓글 등록','primary');
-    const hint=el('span','10~500자 · 확인 후 공개','muted');
+    const hint=el('span','10~500자 · 등록 즉시 공개','muted');
     input.name='body';input.rows=3;input.minLength=10;input.maxLength=500;input.required=true;
     input.placeholder='써본 소감이나 개선 제안을 남겨주세요.';
     button.type='submit';
     actions.append(hint,button);label.append(input);f.append(label,actions,message);thread.append(f);
     bind(f,message,async data=>{
-      await request('comments',{...data,post:p.id});
-      message.textContent='댓글을 등록했습니다. 확인 후 게시판에 공개됩니다.';
+      const result=await request('comments',{...data,post:p.id});
+      if(result.status!=='live'){
+        message.textContent='댓글은 저장됐지만 공개 여부를 확인할 수 없습니다.';
+        return;
+      }
+      publicReplies++;
+      count.textContent='댓글 '+publicReplies;threadCount.textContent=String(publicReplies);
+      loaded=false;await loadComments(true);
+      message.textContent='댓글이 공개되었습니다.';
     });
   }else{
     const login=el('a','로그인하고 댓글 쓰기','thread-login');
