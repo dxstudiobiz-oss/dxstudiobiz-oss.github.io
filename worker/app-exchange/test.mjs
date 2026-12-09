@@ -134,14 +134,6 @@ assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length
 db.prepare("DELETE FROM comments WHERE id=?").run(historical);
 assert.deepEqual((await req('ranking')).data.entries,[]); // 댓글은 순위에 포함되지 않음.
 const sample=(n)=>Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(20,n),Buffer.from([255,217])]).toString('base64');
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 A'),image:sample(1)},a.session)).status,403);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B'),image:sample(1)},a.session)).status,403);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:'not-jpeg'},a.session)).status,400);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(1)},a.session)).status,201);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 C'),image:sample(1)},a.session)).status,409);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 C'),image:sample(2)},a.session)).status,201);
-assert.equal((await req('proofs',{store:'ios',post:byTitle('앱 B2'),image:sample(5)},a.session)).status,201);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 A'),image:sample(3)},x.session)).status,201);
 const avatarFixture='/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBtFFFeoAUUUUAFFFFABRRRQB//2Q==';
 assert.equal((await req('account/avatar',{image:avatarFixture})).status,401);
 assert.equal((await req('account/avatar',{image:avatarFixture},b.session,'https://other.example')).status,403);
@@ -165,44 +157,62 @@ const changed=await req('account/avatar',{image:avatarFixture},b.session);
 assert.notEqual(changed.data.avatar,avatar.data.avatar);assert.equal((await req(avatarLink)).status,404);
 assert.equal((await req('account/avatar',{image:null},b.session)).status,200);
 assert.equal((await req('avatar-image?key='+changed.data.avatar)).status,404);
-assert.equal((await req('proofs?post='+byTitle('앱 B2'))).status,401);
-assert.deepEqual((await req('proofs?post='+byTitle('앱 B2'),undefined,x.session)).data.proofs,[]);
-const item=(await req('proofs?post='+byTitle('앱 B2'),undefined,b.session)).data.proofs.find(p=>p.store==='play');
-assert.equal(item.status,'pending');
-assert.equal('image' in item,false);
-async function image(session,id){
-  return worker.fetch(new Request(root+'proof-image?id='+id,{headers:session?{Cookie:session}:{}}),env);
-}
-assert.equal((await image(null,item.id)).status,401);
-assert.equal((await image(x.session,item.id)).status,404);
-assert.equal((await image(a.session,item.id)).status,404); // Uploader can check status, not retrieve the original.
-assert.equal((await req('proofs?post='+byTitle('앱 B2'),undefined,a.session)).data.proofs.find(x=>x.id===item.id).status,'pending');
-assert.equal((await image(b.session,item.id)).status,200);
-assert.equal((await image(b.session,item.id)).headers.get('cache-control'),'no-store');
-assert.equal((await req('proof-decision',{id:item.id,decision:'confirmed'},x.session)).status,404);
+// A legacy store proof never contributes to activity/ranking and is inaccessible.
+const legacy=crypto.randomUUID();
+const stamp=Math.floor(Date.now()/1000);
+const userA=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
+const setVerified=db.prepare('INSERT INTO account_emails(person,verified,verified_at) VALUES(?,?,?)');
+db.prepare(`INSERT INTO proofs (id,person,post,store,store_key,image,digest,created,decided,status)
+  VALUES(?,?,?,?,?,NULL,?,?,?,'confirmed')`).run(legacy,userA,byTitle('앱 B2'),'play','play:com.demo.b2','synthetic-confirmed',stamp,stamp);
+db.prepare('INSERT INTO proof_bonus VALUES(?,?,?,?)').run(userA,'ios:12345','play:com.demo.b2',stamp);
+assert.equal((await req('proofs?post='+byTitle('앱 B2'),undefined,b.session)).status,410);
+assert.equal((await req('proof-image?id='+legacy,undefined,b.session)).status,410);
+assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(1)},a.session)).status,410);
+assert.equal((await req('proof-decision',{id:legacy,decision:'confirmed'},b.session)).status,410);
 assert.deepEqual((await req('ranking')).data.entries,[]);
-assert.equal((await req('proof-decision',{id:item.id,decision:'confirmed'},b.session)).status,200);
-assert.equal((await req('proof-decision',{id:item.id,decision:'confirmed'},b.session)).status,404);
-assert.equal((await image(b.session,item.id)).status,404);
-assert.equal(db.prepare('SELECT image FROM proofs WHERE id=?').get(item.id).image,null);
-assert.deepEqual((await req('points',undefined,a.session)).data.cumulative,1);
-const apple=(await req('proofs?post='+byTitle('앱 B2'),undefined,b.session)).data.proofs.find(p=>p.store==='ios');
-assert.equal((await req('proof-decision',{id:apple.id,decision:'confirmed'},b.session)).status,200);
-assert.equal((await req('proof-decision',{id:apple.id,decision:'confirmed'},b.session)).status,404);
-assert.equal((await req('points',undefined,a.session)).data.cumulative,3);
+assert.equal((await req('points',undefined,a.session)).data.cumulative,0);
 assert.equal((await req('points')).status,401);
-const proofC=(await req('proofs?post='+byTitle('앱 C'),undefined,x.session)).data.proofs[0];
-await req('proof-decision',{id:proofC.id,decision:'confirmed'},x.session);
-const proofA=(await req('proofs?post='+byTitle('앱 A'),undefined,a.session)).data.proofs[0];
-await req('proof-decision',{id:proofA.id,decision:'confirmed'},a.session);
-assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(4)},x.session)).status,201);
-const expire=(await req('proofs?post='+byTitle('앱 B2'),undefined,b.session)).data.proofs.find(p=>p.status==='pending');
-db.prepare('UPDATE proofs SET created=0 WHERE id=?').run(expire.id);
-await worker.scheduled(null,env);
-assert.equal(db.prepare('SELECT status FROM proofs WHERE id=?').get(expire.id).status,'expired');
-assert.equal((await image(b.session,expire.id)).status,404);
-const entries=(await req('ranking')).data.entries;
-assert.deepEqual(entries.map(x=>[x.title,x.score]),[['앱 A',4],['앱 C',1]]);
+const commentId=publicComments[0].id;
+const helpful=(id,session)=>req('comment-helpful',{id},session);
+assert.equal((await helpful(commentId,b.session)).status,404); // Author has not verified recovery email.
+setVerified.run(userA,'feedback-a@example.com',stamp);
+assert.equal((await helpful(commentId)).status,401);
+assert.equal((await helpful(commentId,a.session)).status,404);
+assert.equal((await helpful(commentId,x.session)).status,404);
+assert.equal((await helpful(commentId,b.session)).status,200);
+assert.equal((await helpful(commentId,b.session)).status,200);
+assert.equal((await req('points',undefined,a.session)).data.cumulative,1);
+assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments[0].helpful,1);
+const evaluation={...comment('앱 A','화면 스크롤은 부드럽지만 정렬 기준이 잘 안 보여요.'),rating:2};
+assert.equal((await req('comments',{...evaluation,rating:6},b.session)).status,400);
+assert.equal((await req('comments',evaluation,b.session)).status,201);
+const cmt=(await req('comments?post='+byTitle('앱 A'),undefined,a.session)).data.comments.find(it=>it.rating===2);
+assert.equal(cmt.body,evaluation.body);
+assert.equal(cmt.canConfirm,0);
+assert.equal((await req('comments?post='+byTitle('앱 A'))).data.comments.find(it=>it.rating===2).canConfirm,0);
+assert.equal((await req('points',undefined,b.session)).data.cumulative,0);
+const recruitment={title:'앱 모집 테스트',body:'장바구니 항목을 추가해 보시고 오류를 알려주세요.',url:'https://play.google.com/apps/testing/com.demo.a?tracking=abc',goal:12};
+assert.equal((await req('tests')).data.posts.length,0);
+assert.equal((await req('tests',recruitment)).status,401);
+assert.equal((await req('tests',recruitment,b.session)).status,403);
+assert.equal((await req('tests',{...recruitment,url:'https://example.com/test'},a.session)).status,400);
+assert.equal((await req('tests',{...recruitment,goal:0},a.session)).status,400);
+const recruitmentPost=await req('tests',recruitment,a.session);
+assert.equal(recruitmentPost.status,201);
+const testId=recruitmentPost.data.id;
+assert.equal((await req('tests',recruitment,a.session)).data.id,testId);
+const tests=(await req('tests')).data.posts;
+assert.equal(tests.length,1);
+assert.equal(tests[0].url,'https://play.google.com/apps/testing/com.demo.a');
+assert.deepEqual(Object.keys(tests[0]).sort(),['body','closed','created','goal','id','mine','name','title','url']);
+assert.equal(tests[0].mine,0);
+assert.equal((await req('tests',undefined,a.session)).data.posts[0].mine,1);
+assert.equal((await req('test-close',{id:testId,closed:true},b.session)).status,404);
+assert.equal((await req('test-close',{id:testId,closed:true},a.session)).status,200);
+assert.equal((await req('tests')).data.posts[0].closed,1);
+assert.equal((await req('test-close',{id:testId,closed:false},a.session)).status,200);
+assert.equal((await req('tests')).data.posts[0].closed,0);
+assert.equal((await req('points',undefined,a.session)).data.cumulative,1);
 // Likes persist per verified member/post, cannot impersonate store reviews or activity points.
 const aId=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
 const bId=db.prepare("SELECT id FROM people WHERE name_key='b 개발자'").get().id;
@@ -227,7 +237,7 @@ assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false})
 assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false});
 assert.equal((await vote(postA,true,b.session)).status,200);
 assert.equal((await req('points',undefined,b.session)).data.current,0);
-assert.equal((await req('ranking')).data.entries.find(a=>a.id===postA).score,5);
+assert.equal((await req('ranking')).data.entries.find(a=>a.id===postA).score,2);
 const rankMonth=monthBounds().label;
 const insertApp=db.prepare('INSERT INTO posts(id,person,title,body,kind,play,created,status) VALUES(?,?,?,?,?,?,?,?)');
 const second=crypto.randomUUID(), third=crypto.randomUUID(), hidden=crypto.randomUUID();
@@ -244,14 +254,14 @@ appBonus.run(rankMonth,hidden,99);
 appBonus.run('2000-01',third,99);
 assert.equal((await vote(hidden,true,b.session)).status,404);
 assert.deepEqual((await req('ranking')).data.entries.map(r=>[r.id,r.score,r.member_score,r.member_earned,r.likes,r.member_launch_bonus,r.app_launch_bonus]),[
-  [postA,17,14,4,1,10,2],[second,15,14,4,0,10,1],[third,14,14,4,0,10,0]
+  [postA,14,11,1,1,10,2],[second,12,11,1,0,10,1],[third,11,11,1,0,10,0]
 ]);
 assert.equal((await req('points',undefined,a.session)).data.launchBonus,10);
-assert.equal((await req('points',undefined,a.session)).data.current,4);
+assert.equal((await req('points',undefined,a.session)).data.current,1);
 db.exec('DELETE FROM ranking_app_launch_bonus; DELETE FROM ranking_member_launch_bonus; DELETE FROM app_likes;');
 db.prepare('DELETE FROM account_emails WHERE person=?').run(bId);
 db.prepare('DELETE FROM posts WHERE id IN (?,?,?)').run(second,third,hidden);
-assert.equal((await req('posts')).data.posts.find(x=>x.title==='앱 B2').confirmed,2);
+assert.equal('confirmed' in (await req('posts')).data.posts.find(x=>x.title==='앱 B2'),false);
 assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
 assert.equal((await req('logout',{},a.session)).status,200);
 assert.equal((await req('me',undefined,a.session)).data.account,null);
@@ -386,10 +396,7 @@ try{
   assert.equal(await ownerPoints(),2);
   const guest3=await joinInvite(3);
   await verifyInvite(guest3.token);
-  assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B'),image:sample(6)},guest3.session)).status,403);
-  assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(6)},guest3.session)).status,201);
-  const guest3Proof=(await req('proofs?post='+byTitle('앱 B2'),undefined,owner.session)).data.proofs.find(p=>p.status==='pending');
-  assert.equal((await req('proof-decision',{id:guest3Proof.id,decision:'confirmed'},owner.session)).status,200);
+  assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(6)},guest3.session)).status,410);
   assert.equal(await ownerPoints(),3); // Store proof never changes invite points.
   assert.equal((await req('login',{name:'새 참가자 3',password,ref:'f'.repeat(64)})).status,200);
   const otherInvite=(await req('referral',undefined,x.session)).data;
@@ -418,4 +425,4 @@ try{
 console.log('PASS: private invite links, representative +10 / regular +1 with verified email, no raw-click/store-proof/duplicate awards, separate rankings');
 console.log('PASS: verified-only nickname recovery, generic response, both network and address limits, credentials untouched');
 console.log('PASS: Korean nickname change, password change/session invalidation, verified-email-only recovery, single-use reset');
-console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, restricted proof access, confirmation, image deletion, expiry, ranking, logout');
+console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, retired proof routes, helpful feedback, closed test recruitment, ranking, logout');
