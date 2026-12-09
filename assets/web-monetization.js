@@ -9,6 +9,7 @@
   var allow = document.getElementById("web-analytics-allow");
   var deny = document.getElementById("web-analytics-deny");
   var started = false;
+  var settingsOpened = false;
   var choice;
   try { choice = window.localStorage.getItem(key); } catch (e) {}
 
@@ -38,7 +39,15 @@
     choice = next;
     try { window.localStorage.setItem(key, next); } catch (e) {}
     panel.hidden = true;
-    settings.focus();
+    if (settingsOpened) settings.focus({preventScroll:true});
+    else {
+      var main = document.querySelector("main");
+      if (main) {
+        main.tabIndex = -1;
+        main.focus({preventScroll:true});
+      }
+    }
+    settingsOpened = false;
   }
   function removeAnalyticsCookies() {
     document.cookie.split(";").forEach(function (part) {
@@ -53,7 +62,8 @@
   settings.hidden = false;
   settings.addEventListener("click", function () {
     panel.hidden = !panel.hidden;
-    if (!panel.hidden) deny.focus();
+    settingsOpened = !panel.hidden;
+    if (settingsOpened) deny.focus({preventScroll:true});
   });
   allow.addEventListener("click", function () { save("allow"); enable(); });
   deny.addEventListener("click", function () {
