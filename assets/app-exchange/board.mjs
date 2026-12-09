@@ -1,4 +1,4 @@
-import {appIcon} from './icons.mjs';
+import {appIcon,catIcon} from './icons.mjs?v=instant-1';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
@@ -165,7 +165,7 @@ function card(p){
     bind(f,message,async data=>{await request('comments',{...data,post:p.id});message.textContent='댓글을 받았어요. 확인 후 공개합니다.';});
   }
   const header=el('div',null,'app-exchange-card-heading');
-  const icon=appIcon(p.icon), title=el('div');
+  const icon=appIcon(p.icon||catIcon(p.ios,p.play)), title=el('div');
   if(icon)header.append(icon);
   title.append(el('h3',p.title),meta);header.append(title);
   a.append(header,el('p',p.body,'post-intro'),stores,thread);
@@ -184,7 +184,7 @@ async function load(){
   $('page-label').textContent='';
   $('posts').replaceChildren();
   try{
-    const result=await request('posts?page='+page+'&kind='+encodeURIComponent($('filter').value));
+    const result=await request('posts?page='+page+($('filter').value?'&kind='+encodeURIComponent($('filter').value):''));
     if(build!==revision)return;
     $('posts').replaceChildren(...result.posts.map(card));
     $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
@@ -194,32 +194,69 @@ async function load(){
     if(highlighted?.classList.contains('card'))highlighted.scrollIntoView();
   }catch(e){if(build===revision)$('board-status').textContent=e.message;}
 }
-let lookupVersion=0, lookupTimer;
+let lookupVersion=0, checkedLinks=null;
 const catalogBox=$('icon-preview'), fields=$('publish').elements;
-async function updateIcon(){
-  const revision=++lookupVersion;
-  const links=[fields.ios.value.trim(),fields.play.value.trim()].filter(x=>/^https:\/\/(?:apps\.apple\.com|play\.google\.com)\//.test(x));
+const checkButton=$('check-store-links'), publishButton=$('publish-submit');
+const readStoreLinks=()=>[fields.play.value.trim(),fields.ios.value.trim()];
+const URLset=()=>JSON.stringify(readStoreLinks());
+function invalidateCheck(){
+  lookupVersion++;
+  checkedLinks=null;
+  checkButton.disabled=false;
+  publishButton.disabled=true;
   catalogBox.replaceChildren();
-  catalogBox.hidden=!links.length;
-  if(!links.length)return;
-  catalogBox.append(el('p','스토어 아이콘을 불러오는 중이에요.','muted'));
-  try{
-    const results=await Promise.allSettled(links.map(url=>request('catalog?url='+encodeURIComponent(url))));
-    if(revision!==lookupVersion)return;
-    const item=results.find(x=>x.status==='fulfilled'&&x.value.icon)?.value;
-    const icon=appIcon(item?.icon);
-    catalogBox.replaceChildren();
-    if(icon){
-      catalogBox.append(icon,el('strong',item.title||'스토어 아이콘'));
-      if(item.title&&!fields.title.value.trim())fields.title.value=item.title;
-    }else catalogBox.append(el('p','아이콘을 불러오지 못했어요. 링크가 맞으면 아이콘 없이 등록할 수 있어요.','muted'));
-  }catch{if(revision===lookupVersion)catalogBox.replaceChildren(el('p','아이콘을 불러오지 못했어요.','muted'));}
+  catalogBox.hidden=true;
+  $('form-status').textContent='';
 }
-function queueIcon(){
-  lookupVersion++;clearTimeout(lookupTimer);
-  lookupTimer=setTimeout(updateIcon,320);
+function canShowIcon(url){
+  return new Promise(resolve=>{
+    const probe=new Image(), timer=setTimeout(()=>resolve(false),5000);
+    const stop=ok=>{clearTimeout(timer);resolve(ok);};
+    probe.referrerPolicy='no-referrer';
+    probe.onload=()=>stop(probe.naturalWidth>0);
+    probe.onerror=()=>stop(false);
+    probe.src=url;
+  });
 }
-for(const f of [fields.ios,fields.play]) f.addEventListener('input',queueIcon);
+async function checkLinks(){
+  invalidateCheck();
+  const revision=lookupVersion, signature=URLset(), urls=readStoreLinks();
+  const entries=urls.map((url,i)=>({url,name:i?'App Store':'Google Play',
+      host:i?'apps.apple.com':'play.google.com'})).filter(x=>x.url);
+  catalogBox.hidden=false;
+  if(!entries.length){catalogBox.append(el('p','스토어 링크를 한 개 이상 넣어 주세요.'));return;}
+  checkButton.disabled=true;
+  catalogBox.append(el('p','스토어에서 앱 정보와 아이콘을 확인하고 있어요.'));
+  const result=await Promise.all(entries.map(async({url,name,host})=>{
+    try{
+      const u=new URL(url);
+      if(u.protocol!=='https:'||u.hostname!==host||u.port||u.username||u.password)
+        return {name,error:'이 스토어의 공식 앱 링크를 넣어 주세요.'};
+      const item=await request('catalog?url='+encodeURIComponent(url));
+      if(!item.title||!appIcon(item.icon))return {name,error:'스토어에서 앱과 아이콘을 확인하지 못했어요.'};
+      const loaded=await canShowIcon(item.icon);
+      const backup=catIcon(url,url);
+      const chosen=loaded?item.icon:backup&&await canShowIcon(backup)?backup:null;
+      if(!chosen)return {name,error:'앱 링크는 열리지만 아이콘을 표시하지 못했어요. 잠시 뒤 다시 확인해 주세요.'};
+      return {name,title:item.title,icon:appIcon(chosen)};
+    }catch(e){return {name,error:e.message==='Invalid URL'?'올바른 스토어 링크를 입력해 주세요.':e.message};}
+  }));
+  if(revision!==lookupVersion||signature!==URLset())return;
+  checkButton.disabled=false;
+  catalogBox.replaceChildren();
+  for(const r of result){
+    const row=el('div',null,'app-exchange-card-heading');
+    if(r.icon)row.append(r.icon);
+    row.append(el('p',r.name+' · '+(r.error||r.title+' · 확인 완료')));
+    catalogBox.append(row);
+  }
+  if(result.some(r=>r.error))return;
+  if(!fields.title.value.trim())fields.title.value=result.find(r=>r.name==='App Store')?.title||result[0].title;
+  checkedLinks=signature;
+  publishButton.disabled=false;
+}
+checkButton.addEventListener('click',checkLinks);
+for(const f of [fields.ios,fields.play]) f.addEventListener('input',invalidateCheck);
 async function points(){
   $('my-points').hidden=true;
   if(!account)return;
@@ -245,7 +282,7 @@ $('apply-saved-app').addEventListener('click',()=>{
   fields.title.value=item.title;
   fields.play.value=item.play||'';
   fields.ios.value=item.ios||'';
-  queueIcon();
+  invalidateCheck();
 });
 async function session(){
   try{
@@ -281,7 +318,11 @@ function openAuth() {
     target.scrollIntoView({block:'start'});
   }
 }
-window.addEventListener('hashchange',()=>{composerVisibility();openAuth();});
+window.addEventListener('hashchange',()=>{
+  composerVisibility();openAuth();
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.classList.contains('card'))target.scrollIntoView({block:'start'});
+});
 bind($('join'),$('form-status'),async data=>{
   const result=await request('join',referral?{...data,ref:referral}:data);
   if(referral){
@@ -298,19 +339,31 @@ bind($('login'),$('form-status'),async data=>{
   await request('login',data);
   await session();
 });
-bind($('publish'),$('form-status'),async data=>{
-  clearTimeout(lookupTimer);
-  await updateIcon();
-  const title=(fields.title.value||data.title).trim();
-  const result=await request('posts',{...data,title});
-  if(result?.ok!==true)throw Error('접수 결과를 확인할 수 없어요. 다시 올리기 전에 작성 화면의 내 앱 목록을 확인해 주세요.');
-  catalogBox.replaceChildren();
-  catalogBox.hidden=true;
-  $('publish-receipt-app').textContent=title;
-  $('publish-receipt').hidden=false;
-  $('publish').hidden=true;
-  $('publish-receipt-title').focus();
-  await myApps();
+$('publish').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(checkedLinks!==URLset()||publishButton.disabled)return;
+  publishButton.disabled=true;checkButton.disabled=true;
+  const data=formData($('publish'));
+  const title=data.title.trim();
+  $('form-status').textContent='게시하는 중이에요.';
+  try{
+    const result=await request('posts',{...data,title});
+    if(!result?.ok||result.status!=='live'||!/^[a-f0-9-]{36}$/.test(result.id))throw Error('공개 상태를 확인하지 못했어요. 같은 글을 다시 쓰기 전에 게시판을 확인해 주세요.');
+    $('publish').reset();
+    invalidateCheck();
+    $('publish-receipt-app').textContent=title;
+    $('publish-view').href='/app-exchange/#app-'+result.id;
+    $('publish-receipt').hidden=false;
+    $('publish').hidden=true;
+    $('publish-receipt-title').focus();
+    page=1;
+    $('filter').value='';
+    await Promise.all([myApps(),load()]);
+  }catch(err){
+    $('form-status').textContent=err.message;
+    checkButton.disabled=false;
+    publishButton.disabled=checkedLinks!==URLset();
+  }
 });
 $('publish-again').addEventListener('click',()=>{
   $('publish-receipt').hidden=true;
@@ -321,7 +374,8 @@ $('publish-again').addEventListener('click',()=>{
 async function logout(){
   try{
     await request('logout',{});
-    $('form-status').textContent='';
+    invalidateCheck();
+    $('publish').reset();
     await session();
   }catch(e){$('form-status').textContent=e.message;$('profile-status').textContent=e.message;}
 }
