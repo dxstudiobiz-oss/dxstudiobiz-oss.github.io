@@ -1,4 +1,6 @@
 import {appIcon,catIcon} from './icons.mjs?v=instant-1';
+import {avatarEditor,memberIdentity} from './member-avatar.mjs?v=avatar-1';
+import {postBumpControl} from './post-bump.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
@@ -136,7 +138,7 @@ function proofPanel(p){
 function card(p){
   const a=el('article',null,'card');a.id='app-'+p.id;
   const meta=el('div',null,'meta');
-  meta.append(el('span',kinds[p.kind],'chip'),el('span',p.name+' · '+date.format(p.created*1000)));
+  meta.append(el('span',kinds[p.kind],'chip'),memberIdentity(p.name,p.avatar),el('span',date.format(p.created*1000)));
   const stores=el('div',null,'stores');
   for(const store of ['play','ios']){
     const link=storeAnchor(store,p[store]);
@@ -152,7 +154,7 @@ function card(p){
       const {comments}=await request('comments?post='+encodeURIComponent(p.id));
       list.replaceChildren(...comments.map(c=>{
         const item=el('div',null,'comment');
-        item.append(el('strong',c.name),el('p',c.body));
+        item.append(memberIdentity(c.name,c.avatar),el('p',c.body));
         return item;
       }));
       if(!comments.length)list.replaceChildren(el('p','아직 공개된 댓글이 없어요.','muted'));
@@ -168,13 +170,39 @@ function card(p){
   const icon=appIcon(p.icon||catIcon(p.ios,p.play)), title=el('div');
   if(icon)header.append(icon);
   title.append(el('h3',p.title),meta);header.append(title);
-  a.append(header,el('p',p.body,'post-intro'),stores,thread);
+  a.append(header,el('p',p.body,'post-intro'),stores);
+  if(p.ai_strength&&p.ai_suggestion){
+    const note=el('div',null,'ai-cat-note');
+    const avatar=el('img');avatar.src='/assets/app-exchange/ai-cat.svg';avatar.alt='';avatar.width=34;avatar.height=34;avatar.loading='lazy';
+    const name=el('div',null,'ai-cat-heading');
+    name.append(avatar,el('strong','AI냥이'),el('span','AI 의견','ai-cat-label'));
+    note.append(name);
+    const add=(label,value)=>{
+      const line=el('p',null,'ai-cat-line');
+      line.append(el('b',label),document.createTextNode(' '+value));note.append(line);
+    };
+    add('좋은 점',p.ai_strength);add('개선 제안',p.ai_suggestion);
+    const basis={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'게시글의 공개 소개'};
+    note.append(el('p',(basis[p.ai_basis]||basis.post)+' 기준이에요. 앱을 직접 사용한 후기는 아니에요.','muted'));
+    a.append(note);
+  }else if(p.ai_pending)a.append(el('p','🐾 AI냥이가 공개 앱 자료를 살펴보고 있어요. 잠시 뒤 다시 확인해 주세요.','muted ai-cat-wait'));
+  a.append(thread);
   if(p.kind==='review'){
     if(account)a.append(proofPanel(p));
     else {
       const login=el('a','로그인하고 스크린샷 제출');login.href='#sign-in';a.append(login);
     }
   }
+  if(p.mine)a.append(postBumpControl(el,p,request,async()=>{
+    page=1;
+    await load();
+    const target=$('app-'+p.id);
+    if(target){
+      target.tabIndex=-1;target.focus({preventScroll:true});
+      target.scrollIntoView({block:'nearest'});
+      $('board-status').textContent='게시글을 최신 목록 맨 위로 올렸어요.';
+    }
+  }));
   return a;
 }
 async function load(){
@@ -190,6 +218,7 @@ async function load(){
     $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
     $('prev').hidden=page===1;$('next').hidden=!result.more;
     $('page-label').textContent=page>1||result.more?page+'쪽':'';
+
     const highlighted=location.hash.length>1?document.getElementById(location.hash.slice(1)):null;
     if(highlighted?.classList.contains('card'))highlighted.scrollIntoView();
   }catch(e){if(build===revision)$('board-status').textContent=e.message;}
@@ -388,11 +417,13 @@ function setMailUI(){
   $('forgot-form').hidden=!mailEnabled;
   $('forgot-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
 }
+const updateAvatarEditor=avatarEditor(request);
 async function showProfile(){
   if(!account||!wantsAccount)return;
   try{
     const profile=await request('account');
     $('account-name').textContent='로그인한 닉네임: '+profile.name;
+    updateAvatarEditor(profile);
     $('nickname-form').elements.name.placeholder=profile.name;
     $('email-form').hidden=!profile.mailEnabled;
     $('email-form').elements.email.placeholder=profile.email||'name@example.com';

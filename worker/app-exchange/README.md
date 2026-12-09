@@ -45,3 +45,7 @@ Cloudflare 계정에서 Workers 무료 플랜과 D1 사용 가능 여부를 확�
 - 초대한 사람은 링크와 전체 초대 점수만 확인합니다. 초대받은 사람의 주소나 계정 목록은 제공하지 않습니다.
 
 기존 운영 DB에는 `referral-tier-schema.sql`을 적용한 다음 대표 계정 한 명을 `studio_invite_sponsor`에 지정하고, `referral-tier-backfill.sql`을 적용하세요. UUID와 개인정보는 저장소에 넣지 않습니다.
+
+### AI냥이
+운영 DB에 `ai-note-schema.sql`을 적용하고 Workers AI를 `AI`로 바인딩합니다. 기존 일일 정리 스케줄은 그대로 두고 `*/5 * * * *` 복구 스케줄을 추가합니다. 새로 게시된 앱만 대기열에 들어가며, 스토어 앱 ID별 중복을 막습니다. 게시할 때 백그라운드로 먼저 요청하고 한도나 일시 오류는 스케줄에서 재시도합니다. 논평은 실제 사용 후기나 스토어 평가가 아니며 댓글 수, 초대 점수, 활동왕 순위와 무관합니다. 앱 소개와 스토어 공개 자료만 사용합니다. 앱 등록은 AI 성공 여부와 무관합니다.
+For an existing D1 database, apply `post-bump-schema.sql` before deploying a Worker with latest-list bump support. Bump timestamps are in milliseconds and only affect public post listing order; original creation dates, ranks, usage limits, referrals and other activities are unchanged.

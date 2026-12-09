@@ -134,3 +134,28 @@ BEGIN
   UPDATE invite_join_awards SET granted_at=unixepoch() WHERE person=NEW.person AND granted_at IS NULL;
   UPDATE referrals SET earned_at=unixepoch() WHERE invitee=NEW.person AND earned_at IS NULL;
 END;
+
+CREATE TABLE IF NOT EXISTS ai_app_notes (
+  post TEXT PRIMARY KEY REFERENCES posts(id) ON DELETE CASCADE,
+  ios_key TEXT UNIQUE,
+  play_key TEXT UNIQUE,
+  status TEXT NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','running','ready','skipped')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  due INTEGER NOT NULL DEFAULT (unixepoch()),
+  strength TEXT,
+  suggestion TEXT,
+  basis TEXT CHECK(basis IN ('listing','screenshot','post')),
+  CHECK(ios_key IS NOT NULL OR play_key IS NOT NULL)
+);
+CREATE INDEX IF NOT EXISTS ai_app_notes_due ON ai_app_notes(status,due,attempts);
+CREATE TABLE IF NOT EXISTS ai_app_day (day INTEGER PRIMARY KEY, used INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS member_avatars (
+  person TEXT PRIMARY KEY REFERENCES people(id) ON DELETE CASCADE,
+  public_key TEXT NOT NULL UNIQUE CHECK(length(public_key)=64),
+  jpeg TEXT NOT NULL CHECK(length(jpeg)<=64000)
+);
+-- Optional sort time, kept separate to preserve the original post timestamp.
+CREATE TABLE IF NOT EXISTS post_bumps (
+  post TEXT PRIMARY KEY REFERENCES posts(id) ON DELETE CASCADE,
+  bumped_at INTEGER NOT NULL CHECK(bumped_at>0)
+);
