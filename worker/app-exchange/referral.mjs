@@ -15,6 +15,17 @@ export async function invitation(db,person,generate){
     row=await db.prepare('SELECT slug FROM referral_links WHERE person=?').bind(person).first();
   }
   if(!row)throw Error('Could not create an invitation');
-  const score=await db.prepare('SELECT COUNT(*) AS points FROM referrals WHERE inviter=? AND earned_at IS NOT NULL').bind(person).first();
-  return {slug:row.slug,points:score.points};
+  const result=await db.prepare(`SELECT
+    (SELECT COUNT(*) FROM referrals WHERE inviter=? AND earned_at IS NOT NULL) AS points,
+    (SELECT points FROM invite_join_awards WHERE person=? AND granted_at IS NOT NULL) AS welcomePoints,
+    (SELECT points FROM invite_join_awards WHERE person=? AND granted_at IS NULL) AS welcomePending,
+    EXISTS(SELECT 1 FROM studio_invite_sponsor WHERE person=?) AS studio`).bind(person,person,person,person).first();
+  return {slug:row.slug,points:result.points,welcomePoints:result.welcomePoints||0,
+    welcomePending:result.welcomePending||0,inviteeReward:result.studio?10:1};
+}
+export async function invitationPreview(db,ref){
+  if(!isSlug(ref))return {points:0};
+  const row=await db.prepare(`SELECT CASE WHEN s.person IS NULL THEN 1 ELSE 10 END AS points
+    FROM referral_links l LEFT JOIN studio_invite_sponsor s ON s.person=l.person WHERE slug=?`).bind(ref).first();
+  return {points:row?.points||0};
 }

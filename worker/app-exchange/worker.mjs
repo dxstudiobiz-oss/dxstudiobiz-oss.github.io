@@ -1,4 +1,4 @@
-import {attribution,invitation} from './referral.mjs';
+import {attribution,invitation,invitationPreview} from './referral.mjs';
 import {address,mailReady,pendingEmail,issueMail,profile,accountAction} from './account.mjs';
 import {nick,validPassword,secretReady,credentials,correct,admit,validNewPassword} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
@@ -187,11 +187,14 @@ async fetch(req, env, ctx){
         GROUP BY title,ios,play,icon ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
       return json({apps:results});
     }
+    if(req.method==='GET'&&route==='referral-preview'){
+      return json(await invitationPreview(db,u.searchParams.get('ref')));
+    }
     if(req.method==='GET'&&route==='referral'){
       const account=await current(req,db);
       if(!account)return error('로그인 후 이용해 주세요.',401);
-      const {slug,points}=await invitation(db,account.id,token);
-      return json({url:`${env.SITE_ORIGIN}/app-exchange/?ref=${slug}#sign-up`,points},200,{'cache-control':'no-store'});
+      const {slug,...reward}=await invitation(db,account.id,token);
+      return json({url:`${env.SITE_ORIGIN}/app-exchange/?ref=${slug}#sign-up`,...reward},200,{'cache-control':'no-store'});
     }
     if(req.method==='GET'&&route==='account'){
       const account=await current(req,db);

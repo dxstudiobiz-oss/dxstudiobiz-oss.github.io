@@ -9,7 +9,7 @@
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css?v=unified-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs?v=instant-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=invite-tier-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=instant-1"></script>
 </head>
 <body>
@@ -28,9 +28,11 @@
     </div>
     <div id="my-invitation" class="box" hidden>
       <strong>친구 초대</strong>
+      <p id="welcome-points">웰컴 점수 0점</p>
+      <p id="welcome-pending" class="muted" hidden></p>
       <p id="referral-points">초대 점수 0점</p>
-      <p class="muted">친구가 이 링크로 가입한 뒤 이메일을 확인하고, 첫 앱 글을 공개하거나 첫 댓글이 승인되면 초대한 사람에게 1점이 쌓여요.</p>
-      <p class="muted">초대 점수는 활동왕 순위에 반영되지 않아요.</p>
+      <p class="muted" id="invitation-terms">친구가 내 링크로 가입하고 이메일을 확인하면 초대 점수 1점이 쌓여요.</p>
+      <p class="muted">웰컴 점수와 초대 점수는 활동왕 순위에 반영되지 않아요.</p>
       <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
       <button id="copy-referral" type="button">초대 링크 복사</button>
       <p id="referral-status" class="muted" role="status"></p>
