@@ -103,7 +103,7 @@ async function showRanking(){
       }
       if(example){
         const boardLink=text('a','게시글 보기');
-        boardLink.href='/app-exchange/#app-'+entry.id;
+        boardLink.href='#app-'+entry.id;
         links.append(boardLink);
       }
       card.append(links);track.append(card);
@@ -202,6 +202,6 @@ async function render(){
   if(!ranking&&!recent)return;
   area.hidden=false;
   document.querySelectorAll('[data-exchange-nav]').forEach(a=>{a.hidden=false;});
-  if(location.hash==='#app-exchange-spotlight')area.scrollIntoView();
+  if(!area.hasAttribute('data-launch-preview')&&location.hash==='#app-exchange-spotlight')area.scrollIntoView();
 }
 render();

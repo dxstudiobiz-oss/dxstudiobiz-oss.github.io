@@ -347,25 +347,25 @@ async function session(){
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
-function openAuth() {
+function openAuth(scroll=false) {
   if(account)return;
   const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
     target.open=true;
-    target.scrollIntoView({block:'start'});
+    if(scroll)target.scrollIntoView({block:'start'});
   }
 }
-function openLinkedPost(){
+function openLinkedPost(scroll=false){
   const target=document.getElementById(location.hash.slice(1));
   if(target?.classList.contains('post-card')){
     target.open=true;
-    target.scrollIntoView({block:'start'});
+    if(scroll)target.scrollIntoView({block:'start'});
   }
 }
 window.addEventListener('hashchange',()=>{
-  composerVisibility();openAuth();openLinkedPost();
+  composerVisibility();openAuth(true);openLinkedPost(true);
 });
 bind($('join'),$('form-status'),async data=>{
   const result=await request('join',referral?{...data,ref:referral}:data);
@@ -396,7 +396,7 @@ $('publish').addEventListener('submit',async e=>{
     $('publish').reset();
     invalidateCheck();
     $('publish-receipt-app').textContent=title;
-    $('publish-view').href='/app-exchange/#app-'+result.id;
+    $('publish-view').href='#app-'+result.id;
     $('publish-receipt').hidden=false;
     $('publish').hidden=true;
     $('publish-receipt-title').focus();
@@ -458,7 +458,6 @@ async function showReferral(){
     $('invitation-terms').textContent='친구가 내 링크로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
-    if(location.hash==='#my-invitation')$('my-invitation').scrollIntoView({block:'start'});
   }catch{
     // The board and account settings stay usable while the referral API is unavailable.
   }
