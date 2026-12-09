@@ -9,7 +9,7 @@
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=referrals-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
 </head>
 <body>
@@ -25,6 +25,15 @@
       <strong>내 활동 기록</strong>
       <p id="points-total"></p>
       <details><summary>월별 기록</summary><ul id="points-history"></ul></details>
+    </div>
+    <div id="my-invitation" class="box" hidden>
+      <strong>친구 초대</strong>
+      <p id="referral-points">초대 점수 0점</p>
+      <p class="muted">친구가 이 링크로 가입한 뒤 이메일을 확인하고, 첫 앱 글이나 댓글이 승인되면 초대한 사람에게 1점이 쌓여요.</p>
+      <p class="muted">초대 점수는 활동왕 순위에 반영되지 않아요.</p>
+      <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
+      <button id="copy-referral" type="button">초대 링크 복사</button>
+      <p id="referral-status" class="muted" role="status"></p>
     </div>
     <details id="edit-nickname"><summary>닉네임 변경</summary>
       <form id="nickname-form" class="box">
@@ -72,10 +81,12 @@
       <p class="muted">로그인하면 앱을 등록하고, 확인받은 참여를 내 계정에 쌓을 수 있어요.</p>
       <details id="sign-up"><summary>회원가입</summary>
         <form id="join" class="box">
+          <p id="join-referral" class="muted" hidden>초대 링크로 가입하고 있어요.</p>
           <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
           <label id="join-email-label" hidden>이메일 <small class="email-hint">패스워드 분실시 필요</small><input name="email" type="email" maxlength="254" autocomplete="email"></label>
           <label>비밀번호<input name="password" type="password" required minlength="4" maxlength="20" autocomplete="new-password"></label>
           <p class="muted">비밀번호는 4~20자예요. 비밀번호는 원문을 저장하지 않아 운영자도 확인할 수 없어요.</p>
+          <p id="join-recovery-hint" class="muted" hidden>잊으셨다면 이메일로 재설정할 수 있어요.</p>
           <button class="primary">가입하기</button>
         </form>
       </details>

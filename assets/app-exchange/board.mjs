@@ -3,6 +3,9 @@ const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
+let referral=new URLSearchParams(location.search).get('ref')||'';
+if(!/^[a-f0-9]{64}$/.test(referral))referral='';
+$('join-referral').hidden=!referral;
 export function shouldOpenComposer(search,hash){
   return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password'].includes(hash);
 }
@@ -257,7 +260,7 @@ async function session(){
     openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await Promise.all([myApps(),points(),load(),showProfile()]);
+  await Promise.all([myApps(),points(),load(),showProfile(),showReferral()]);
 }
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
@@ -274,7 +277,14 @@ function openAuth() {
 }
 window.addEventListener('hashchange',()=>{composerVisibility();openAuth();});
 bind($('join'),$('form-status'),async data=>{
-  const result=await request('join',data);
+  const result=await request('join',referral?{...data,ref:referral}:data);
+  if(referral){
+    referral='';
+    $('join-referral').hidden=true;
+    const url=new URL(location.href);
+    url.searchParams.delete('ref');
+    history.replaceState(null,'',url);
+  }
   await session();
   $('form-status').textContent=result.verifySent?'가입했어요. 받은 메일에서 복구 이메일을 확인해 주세요.':mailEnabled?'가입했어요. 확인 메일이 안 왔다면 마이페이지에서 다시 보낼 수 있어요.':'가입했어요. 이제 내 앱을 올릴 수 있어요.';
 });
@@ -301,6 +311,7 @@ $('logout').addEventListener('click',logout);
 $('profile-logout').addEventListener('click',logout);
 function setMailUI(){
   $('join-email-label').hidden=!mailEnabled;
+  $('join-recovery-hint').hidden=!mailEnabled;
   $('join').elements.email.required=mailEnabled;
   $('forgot-form').hidden=!mailEnabled;
   $('forgot-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
@@ -316,6 +327,31 @@ async function showProfile(){
     $('email-state').textContent=!profile.mailEnabled?'복구 메일 발송 연결 전입니다.':profile.pendingEmail?'확인 대기: '+profile.pendingEmail:profile.email?'확인된 이메일: '+profile.email:'등록된 복구 이메일이 없어요.';
   }catch(e){$('profile-status').textContent=e.message;}
 }
+async function showReferral(){
+  $('my-invitation').hidden=true;
+  if(!account||!wantsAccount)return;
+  try{
+    const data=await request('referral');
+    $('referral-url').value=data.url;
+    $('referral-points').textContent='초대 점수 '+data.points+'점';
+    $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
+    $('my-invitation').hidden=false;
+  }catch{
+    // The board and account settings stay usable while the referral API is unavailable.
+  }
+}
+$('copy-referral').addEventListener('click',async ()=>{
+  const link=$('referral-url');
+  if(!link.value)return;
+  try{
+    await navigator.clipboard.writeText(link.value);
+    $('referral-status').textContent='초대 링크를 복사했어요.';
+  }catch{
+    link.focus();
+    link.select();
+    $('referral-status').textContent='선택된 링크를 복사해 주세요.';
+  }
+});
 bind($('nickname-form'),$('profile-status'),async data=>{
   await request('account/nickname',data);await session();$('profile-status').textContent='닉네임을 바꿨어요. 이제 새 닉네임으로 로그인하세요.';
 });

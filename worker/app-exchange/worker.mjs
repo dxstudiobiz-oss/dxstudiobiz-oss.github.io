@@ -1,3 +1,4 @@
+import {attribution,invitation} from './referral.mjs';
 import {address,mailReady,pendingEmail,issueMail,profile,accountAction} from './account.mjs';
 import {nick,validPassword,secretReady,credentials,correct,admit,validNewPassword} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
@@ -185,6 +186,12 @@ async fetch(req, env, ctx){
         GROUP BY title,ios,play,icon ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
       return json({apps:results});
     }
+    if(req.method==='GET'&&route==='referral'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const {slug,points}=await invitation(db,account.id,token);
+      return json({url:`${env.SITE_ORIGIN}/app-exchange/?ref=${slug}#sign-up`,points},200,{'cache-control':'no-store'});
+    }
     if(req.method==='GET'&&route==='account'){
       const account=await current(req,db);
       if(!account)return error('로그인 후 이용해 주세요.',401);
@@ -211,9 +218,11 @@ async fetch(req, env, ctx){
       if(route==='join'){
         person=crypto.randomUUID();
         const {salt,verifier}=await credentials(env.AUTH_PEPPER,body.password);
-        const add=await db.prepare('INSERT OR IGNORE INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)')
-          .bind(person,n.name,n.key,salt,verifier,now()).run();
-        if(!add.meta.changes)return error('이미 사용 중인 닉네임이에요.',409);
+        const add=db.prepare('INSERT OR IGNORE INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)')
+          .bind(person,n.name,n.key,salt,verifier,now());
+        const ref=body.ref&&!await current(req,db)?attribution(db,person,body.ref):null;
+        const result=ref?(await db.batch([add,ref]))[0]:await add.run();
+        if(!result.meta.changes)return error('이미 사용 중인 닉네임이에요.',409);
         if(email&&mailReady(env)&&await admit(db,env,req,email,'mail:verify',now())&&await pendingEmail(db,person,email)){
           verifySent=await issueMail(env,'verify',person,email);
         }
