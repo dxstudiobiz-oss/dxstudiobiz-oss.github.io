@@ -58,21 +58,41 @@ footer{padding-bottom:26px}
 .hero p+p{margin-top:.45rem}
 .hero .button{margin-top:1.4rem}
 #app-exchange-spotlight{background:linear-gradient(150deg,#f7fbf8 0%,#fff 42%)}
-#posts{display:grid;gap:16px}
-#posts .card{margin:0;padding:clamp(16px,3.5vw,28px);border-radius:16px;background:#fff;box-shadow:0 4px 15px #1d443407}
-#posts .card:target{outline:2px solid #85b7a5;outline-offset:2px;border-width:1px;scroll-margin-top:18px}
-#posts .card h3{font-size:clamp(1.2rem,3.2vw,1.44rem);line-height:1.26}
-#posts .card .meta{margin-top:.55rem;gap:.4rem .6rem;line-height:1.65}
-#posts .card .post-intro{margin:1.16rem 0 1.1rem;line-height:1.83;max-width:75ch}
-#posts .card .stores{margin:0 0 .92rem;gap:.58rem .68rem}
-#posts .card .stores .button{min-height:40px;border-color:#abcfc0}
-#posts .card .post-thread,#posts .card .proof-panel{border-top:1px solid var(--line);padding-top:.68rem;margin-top:.75rem}
-#posts .card summary{min-height:34px;line-height:1.65}
-#posts .card .proof-panel summary{font-weight:800}
-@media(max-width:460px){
-  #posts .card .app-exchange-icon{width:46px;height:46px}
-  #posts .card .meta{font-size:.83rem}
-  #posts .card .post-intro{margin:.96rem 0;line-height:1.75}
+/* Compact board rows; the original actions and content live inside each post. */
+#posts{display:grid;gap:0;border-block-start:1px solid var(--line)}
+#posts:empty{border:0}
+#posts .post-card{min-width:0;margin:0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--white)}
+#posts .post-card:target{outline:2px solid #85b7a5;outline-offset:1px;scroll-margin-top:18px}
+.post-row{display:grid;grid-template-columns:40px minmax(0,1fr) max-content 10px;align-items:center;gap:10px;min-height:68px;padding:9px 8px;list-style:none;color:var(--ink);font-weight:400}
+.post-row::-webkit-details-marker{display:none}
+.post-row:focus-visible{outline-offset:-3px}
+.post-card[open] .post-row,.post-row:hover{background:var(--paper)}
+.post-icon{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;overflow:hidden;background:var(--pale);color:var(--teal);font-weight:800}
+.post-icon .app-exchange-icon{position:absolute;inset:0;width:40px;height:40px;object-fit:cover;border-radius:inherit}
+.post-label,.post-title{display:block;min-width:0}
+.post-title{font-size:1rem;font-weight:800;line-height:1.34;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post-card[open] .post-title{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.post-meta{display:flex;align-items:center;gap:.42rem;margin-top:3px;color:var(--muted);font-size:.74rem;line-height:1.35;white-space:nowrap}
+.post-meta .chip{flex:none;padding:.08em .44em}
+.post-meta .member-identity{gap:.3rem}
+.post-meta .member-identity strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.post-meta .member-avatar{--avatar-size:17px!important}
+.post-date{flex:none}
+.post-replies{font-size:.74rem;color:var(--teal);font-weight:720;white-space:nowrap}
+.post-chevron{width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+.post-card[open] .post-chevron{transform:rotate(225deg) translate(-1px,-1px)}
+.post-detail{padding:0 clamp(10px,3.4vw,26px) 15px;overflow-wrap:anywhere}
+#posts .post-intro{margin:1rem 0 .8rem;max-width:75ch;line-height:1.72;word-break:keep-all}
+#posts .post-detail .stores{margin:0 0 .75rem;gap:.5rem .65rem}
+#posts .post-detail .stores .button{min-height:40px;border-color:#abcfc0}
+#posts .post-thread,#posts .proof-panel{border-top:1px solid var(--line);padding-top:.55rem;margin-top:.65rem}
+#posts .post-detail summary{min-height:34px;line-height:1.65}
+@media(max-width:540px){
+  .post-row{grid-template-columns:36px minmax(0,1fr) max-content 8px;gap:7px;padding-inline:3px;min-height:62px}
+  .post-icon,.post-icon .app-exchange-icon{width:36px;height:36px}
+  .post-date{display:none}
+  .post-card[open] .post-meta{flex-wrap:wrap}
+  .post-card[open] .post-date{display:inline}
   .board-nav{font-size:.85rem}
 }
 .board-auth-nav{display:inline-flex;align-items:center;gap:.65rem;padding-left:.7rem;border-left:1px solid var(--line);white-space:nowrap;font-weight:750}
