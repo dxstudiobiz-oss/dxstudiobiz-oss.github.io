@@ -20,7 +20,7 @@ function composerVisibility(){
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
 const storeNames={ios:'App Store',play:'Google Play'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
-let account=null, mailEnabled=false, savedApps=[], page=1, revision=0;
+let account=null, mailEnabled=false, savedApps=[], page=1, revision=0, filterKind='';
 composerVisibility();
 async function request(path,data) {
   const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
@@ -147,11 +147,11 @@ function card(p){
   const type=el('span',p.kind==='review'?'스토어 후기':'사용 피드백','chip');
   const stamp=el('time',date.format(p.created*1000),'post-date');
   stamp.dateTime=new Date(p.created*1000).toISOString();
-  meta.append(type,memberIdentity(p.name,p.avatar),stamp);
-  label.append(el('span',p.title,'post-title'),meta);
   const count=el('span','댓글 '+(p.replies||0),'post-replies'), arrow=el('span',null,'post-chevron');
+  meta.append(memberIdentity(p.name,p.avatar),stamp,count);
+  label.append(type,el('span',p.title,'post-title'),meta);
   arrow.setAttribute('aria-hidden','true');
-  row.append(iconBox,label,count,arrow);
+  row.append(label,iconBox,arrow);
   const body=el('div',null,'post-detail');
   a.append(row,body);
   const stores=el('div',null,'stores');
@@ -224,7 +224,7 @@ async function load(){
   $('page-label').textContent='';
   $('posts').replaceChildren();
   try{
-    const result=await request('posts?page='+page+($('filter').value?'&kind='+encodeURIComponent($('filter').value):''));
+    const result=await request('posts?page='+page+(filterKind?'&kind='+encodeURIComponent(filterKind):''));
     if(build!==revision)return;
     $('posts').replaceChildren(...result.posts.map(card));
     $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
@@ -345,7 +345,19 @@ async function session(){
   }catch(e){$('account-status').textContent=e.message;}
   await Promise.all([myApps(),points(),load(),showProfile(),showReferral()]);
 }
-$('filter').addEventListener('change',()=>{page=1;load();});
+const filters=$('filter');
+function setFilter(kind){
+  filterKind=kind;
+  for(const button of filters.querySelectorAll('button[data-kind]')){
+    button.setAttribute('aria-pressed',String(button.dataset.kind===kind));
+  }
+}
+filters.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-kind]');
+  if(!button||button.dataset.kind===filterKind)return;
+  setFilter(button.dataset.kind);
+  page=1;load();
+});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth(scroll=false) {
@@ -358,8 +370,16 @@ function openAuth(scroll=false) {
     if(scroll)target.scrollIntoView({block:'start'});
   }
 }
-function openLinkedPost(scroll=false){
-  const target=document.getElementById(boardHash().slice(1));
+async function openLinkedPost(scroll=false){
+  const id=boardHash().slice(1);
+  if(!/^app-[a-f0-9-]{36}$/.test(id))return;
+  let target=$(id);
+  if(scroll&&!target&&(filterKind||page>1)){
+    setFilter('');page=1;
+    await load();
+    if(boardHash()!=='#'+id)return;
+    target=$(id);
+  }
   if(target?.classList.contains('post-card')){
     target.open=true;
     if(scroll)target.scrollIntoView({block:'start'});
@@ -402,7 +422,7 @@ $('publish').addEventListener('submit',async e=>{
     $('publish').hidden=true;
     $('publish-receipt-title').focus();
     page=1;
-    $('filter').value='';
+    setFilter('');
     await Promise.all([myApps(),load()]);
   }catch(err){
     $('form-status').textContent=err.message;

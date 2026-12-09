@@ -7,6 +7,46 @@ function text(tag,value,cls){
   if(cls)item.className=cls;
   return item;
 }
+function safeStore(entry){
+  for(const [key,host] of [['play','play.google.com'],['ios','apps.apple.com']]){
+    if(!entry[key])continue;
+    try{
+      const url=new URL(entry[key]);
+      if(url.protocol==='https:'&&url.hostname===host)return url.href;
+    }catch{}
+  }
+  return '';
+}
+function renderRankList(entries,example,month){
+  const heading=area.querySelector('#spotlight-title');
+  const period=area.querySelector('#exchange-rank-period');
+  const note=area.querySelector('.exchange-sub');
+  if(example){
+    heading.textContent='오픈 예시 순위';
+    note.textContent='오픈 기념 예시입니다. 실제 활동 점수에는 반영되지 않습니다.';
+    track.setAttribute('aria-label','오픈 예시 앱 순위');
+  }
+  period.textContent=Number(month.slice(5))+'월 · TOP 3';
+  for(const [i, entry] of entries.entries()){
+    const item=text('li','','rank-list-item');
+    const href=example?'#app-'+entry.id:safeStore(entry);
+    const row=text(href?'a':'div','','rank-list-row');
+    if(href)row.href=href;
+    if(href&&!example){row.target='_blank';row.rel='noopener noreferrer ugc';}
+    const number=text('span',String(i+1),'rank-list-number');
+    number.setAttribute('aria-label',(i+1)+'위');
+    const iconBox=text('span','','rank-list-icon');
+    iconBox.setAttribute('aria-hidden','true');
+    iconBox.append(text('span',Array.from(entry.title||'앱')[0]));
+    const icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),28);
+    if(icon)iconBox.append(icon);
+    const score=text('span',Number.isFinite(entry.score)?entry.score+'점':'','rank-list-score');
+    if(example)score.setAttribute('aria-label','예시 '+score.textContent);
+    row.append(number,iconBox,text('span',entry.title,'rank-list-title'),score);
+    item.append(row);track.append(item);
+  }
+  if(!entries.length)track.append(text('li','아직 집계된 활동 점수가 없습니다.','rank-list-empty'));
+}
 function localText(ko,en){
   const e=text('span',ko);
   e.dataset.ko=ko;e.dataset.en=en;
@@ -68,6 +108,10 @@ async function showRanking(){
     const preview=area.hasAttribute('data-launch-preview');
     const feed=preview&&!result.entries.length ? await getJSON('posts?page=1') : null;
     const {entries,example}=rankingCards(result.entries,feed?.posts,preview);
+    if(area.hasAttribute('data-rank-list')){
+      renderRankList(entries,example,result.month);
+      return true;
+    }
     if(example){
       area.classList.add('has-example-ranking');
       area.querySelector('#spotlight-title').textContent='오픈 예시 순위';
