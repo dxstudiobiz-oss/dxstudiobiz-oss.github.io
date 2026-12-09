@@ -186,26 +186,50 @@ function card(p){
     if(link)stores.append(link);
   }
   if(p.kind==='review')stores.append(el('span','확인 완료 '+(p.confirmed||0)+'건','muted'));
-  const thread=el('details',null,'post-thread'), list=el('div'), message=el('p',null,'muted');
-  message.setAttribute('role','status');
-  thread.append(el('summary','품앗이 댓글 '+p.replies+'개'),list);
-  thread.addEventListener('toggle',async()=>{
-    if(!thread.open)return;
+  const thread=el('div',null,'post-thread');
+  const header=el('div',null,'thread-heading'), list=el('ol',null,'thread-list');
+  const state=el('p',null,'muted thread-status'), message=el('p',null,'muted thread-status');
+  const heading=el('h4','댓글','thread-title');
+  state.setAttribute('role','status');message.setAttribute('role','status');
+  header.append(heading,el('span',String(p.replies||0),'thread-count'));
+  list.setAttribute('aria-label','공개 댓글');
+  thread.append(header,state,list);
+  let loaded=false, loading=false;
+  async function loadComments(){
+    if(!a.open||loaded||loading)return;
+    loading=true;state.textContent='댓글을 불러오는 중입니다.';
     try{
       const {comments}=await request('comments?post='+encodeURIComponent(p.id));
       list.replaceChildren(...comments.map(c=>{
-        const item=el('div',null,'comment');
-        item.append(memberIdentity(c.name,c.avatar),el('p',c.body));
-        return item;
+        const item=el('li',null,'comment'), meta=el('div',null,'thread-byline');
+        meta.append(memberIdentity(c.name,c.avatar));
+        if(Number.isFinite(c.created)){
+          const stamp=el('time',date.format(c.created*1000));
+          stamp.dateTime=new Date(c.created*1000).toISOString();meta.append(stamp);
+        }
+        item.append(meta,el('p',c.body));return item;
       }));
-      if(!comments.length)list.replaceChildren(el('p','아직 공개된 댓글이 없어요.','muted'));
-    }catch(e){list.replaceChildren(el('p',e.message,'muted'));}
-  });
+      state.textContent=comments.length?'':'아직 댓글이 없습니다.';
+      loaded=true;
+    }catch(e){state.textContent=e.message;}
+    finally{loading=false;}
+  }
+  a.addEventListener('toggle',loadComments);
   if(account){
-    const f=el('form',null,'box'), label=el('label','써본 소감이나 개선 제안'), input=el('textarea'), button=el('button','댓글 검토 요청','primary');
+    const f=el('form',null,'thread-form'), label=el('label','댓글 쓰기');
+    const input=el('textarea'), actions=el('div',null,'thread-actions'), button=el('button','댓글 등록','primary');
+    const hint=el('span','10~500자 · 확인 후 공개','muted');
     input.name='body';input.rows=3;input.minLength=10;input.maxLength=500;input.required=true;
-    label.append(input);f.append(label,button,message);thread.append(f);
-    bind(f,message,async data=>{await request('comments',{...data,post:p.id});message.textContent='댓글을 받았어요. 확인 후 공개합니다.';});
+    input.placeholder='써본 소감이나 개선 제안을 남겨주세요.';
+    button.type='submit';
+    actions.append(hint,button);label.append(input);f.append(label,actions,message);thread.append(f);
+    bind(f,message,async data=>{
+      await request('comments',{...data,post:p.id});
+      message.textContent='댓글을 등록했습니다. 확인 후 게시판에 공개됩니다.';
+    });
+  }else{
+    const login=el('a','로그인하고 댓글 쓰기','thread-login');
+    login.href='#sign-in';thread.append(login);
   }
   body.append(el('p',p.body,'post-intro'));
   if(stores.childElementCount)body.append(stores);
@@ -459,6 +483,12 @@ async function openLinkedPost(scroll=false){
 }
 window.addEventListener('hashchange',()=>{
   composerVisibility();openAuth(true);openLinkedPost(true);
+});
+$('exchange-track').addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#app-"]');
+  if(link&&link.getAttribute('href')===boardHash()&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();openLinkedPost(true);
+  }
 });
 bind($('join'),$('form-status'),async data=>{
   const result=await request('join',referral?{...data,ref:referral}:data);
