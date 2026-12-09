@@ -13,6 +13,11 @@
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
   (() => {
     const hash = location.hash;
+    if (new URLSearchParams(location.search).get('account') === '1') {
+      const anchor = ['#my-points', '#my-invitation'].includes(hash) ? hash : '';
+      location.replace('/app-exchange/mypage/' + anchor);
+      return;
+    }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (hash) {
       document.documentElement.dataset.entryHash = hash;
@@ -27,7 +32,7 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=invite-ranking-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=standalone-mypage-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=invite-ranking-1"></script>
 </head>
 <body>
@@ -37,69 +42,11 @@
     <nav class="board-auth-nav" aria-label="계정">
       <a href="#sign-in" id="nav-login">로그인</a>
       <a href="#sign-up" id="nav-join">회원가입</a>
-      <a href="?account=1" id="nav-account" hidden>마이페이지</a>
+      <a href="/app-exchange/mypage/" id="nav-account" hidden>마이페이지</a>
     </nav>
   </div>
 </header>
 <main class="outer">
-  <section id="account-page" class="composer" hidden aria-labelledby="mypage-title">
-    <div class="composer-head">
-      <div><p class="tag composer-tag">MY PAGE</p><h2 id="mypage-title">마이페이지</h2></div>
-      <a href="/app-exchange/" class="button">게시판</a>
-    </div>
-    <p id="account-name" class="muted"></p>
-    <div id="my-points" class="box" hidden>
-      <strong>내 활동 기록</strong>
-      <p id="points-total"></p>
-      <p id="ranking-bonus" class="muted" hidden></p>
-      <details><summary>월별 기록</summary><ul id="points-history"></ul></details>
-    </div>
-    <div id="my-invitation" class="box" hidden>
-      <strong>친구 초대</strong>
-      <p id="welcome-points">웰컴 점수 0점</p>
-      <p id="welcome-pending" class="muted" hidden></p>
-      <p id="referral-points">초대 점수 0점</p>
-      <p class="muted" id="invitation-terms">친구가 내 링크를 통해 새로 가입하고 이메일을 확인하면 초대 점수 1점이 쌓여요.</p>
-      <p class="muted">이번 달 이메일 확인으로 적립된 점수는 이달의 앱 순위에 반영돼요. 링크 클릭이나 기존 회원 로그인만으로는 점수가 생기지 않아요.</p>
-      <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
-      <button id="copy-referral" type="button">초대 링크 복사</button>
-      <p id="referral-status" class="muted" role="status"></p>
-    </div>
-    <details id="edit-avatar"><summary>프로필 사진</summary>
-      <form id="member-avatar-form" class="box">
-        <div id="member-avatar-preview" aria-hidden="true"></div>
-        <label>사진 선택 <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
-        <p class="muted">JPG·PNG·WebP, 최대 10MB. 사진의 가운데를 정사각형으로 잘라요.<br>저장하면 게시글과 댓글에서 닉네임과 함께 공개돼요.</p>
-        <div class="stores"><button id="member-avatar-save" type="submit">사진 저장</button><button id="member-avatar-remove" type="button" disabled>사진 지우기</button></div>
-        <p id="member-avatar-status" class="muted" role="status"></p>
-      </form>
-    </details>
-    <details id="edit-nickname"><summary>닉네임 변경</summary>
-      <form id="nickname-form" class="box">
-        <label>새 닉네임<input name="name" minlength="2" maxlength="24" autocomplete="nickname" required></label>
-        <p class="muted">닉네임만 바뀌고, 올린 앱과 점수 기록은 그대로예요. 이후 새 닉네임으로 로그인하세요.</p>
-        <button class="primary">닉네임 저장</button>
-      </form>
-    </details>
-    <details id="edit-email"><summary>이메일 변경</summary>
-      <form id="email-form" class="box">
-        <label>이메일 <small class="email-hint">패스워드 분실시 필요</small><input name="email" type="email" maxlength="254" autocomplete="email" required></label>
-        <label>현재 비밀번호<input name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
-        <button class="primary">확인 메일 보내기</button>
-      </form>
-      <p id="email-state" class="muted"></p>
-    </details>
-    <details id="edit-password"><summary>비밀번호 변경</summary>
-      <form id="password-form" class="box">
-        <label>현재 비밀번호<input name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required></label>
-        <label>새 비밀번호<input name="password" type="password" minlength="4" maxlength="20" autocomplete="new-password" required></label>
-        <p class="muted">비밀번호는 원문을 저장하지 않아 운영자도 확인할 수 없어요.</p>
-        <button class="primary">비밀번호 변경</button>
-      </form>
-    </details>
-    <p id="profile-status" role="status"></p>
-    <button id="profile-logout" type="button">로그아웃</button>
-  </section>
   <section id="account-link" class="composer" hidden aria-labelledby="account-link-title">
     <h2 id="account-link-title">이메일 확인</h2>
     <form id="verification-form" class="box" hidden><p>복구용 이메일을 확인할게요.</p><button class="primary">이메일 확인</button></form>
@@ -242,7 +189,7 @@
     <ol class="guide-grid">
       <li><h3>내 앱 올리기</h3><p>로그인하고 앱 소개와 스토어 링크를 넣으세요.<br>한 곳에만 출시했어도 올릴 수 있어요.</p><p><b>링크·아이콘 확인</b>이 끝나면 <b>게시하기</b>를 누르세요.<br>게시판에 바로 공개돼요.</p><a class="button" href="?compose=1">등록 화면 열기</a></li>
       <li><h3>다른 앱에 피드백 남기기</h3><p>게시판에서 앱을 골라 직접 써보세요.<br>좋았던 점이나 불편했던 점을 글을 열고 아래 <b>댓글 쓰기</b>에 남기면 돼요.</p><p>예: “첫 화면에서 게임 시작 버튼을 찾기 어려웠어요.”</p><a class="button" href="#board">앱 목록 보기</a></li>
-      <li><h3>친구 초대하기</h3><p><b>마이페이지 → 친구 초대 → 초대 링크 복사</b>에서 내 링크를 공유하세요.</p><p>일반 초대는 친구가 링크를 통해 새로 가입하고 이메일을 확인하면 양쪽에 1점씩 쌓여요.<br>클릭이나 기존 회원 로그인만으로는 점수가 생기지 않아요.</p><a class="button" href="?account=1#my-invitation">내 초대 링크 보기</a></li>
+      <li><h3>친구 초대하기</h3><p><b>마이페이지 → 친구 초대 → 초대 링크 복사</b>에서 내 링크를 공유하세요.</p><p>일반 초대는 친구가 링크를 통해 새로 가입하고 이메일을 확인하면 양쪽에 1점씩 쌓여요.<br>클릭이나 기존 회원 로그인만으로는 점수가 생기지 않아요.</p><a class="button" href="/app-exchange/mypage/#my-invitation">내 초대 링크 보기</a></li>
     </ol>
     <div class="guide-detail">
       <h3>스토어 후기는 자율이에요</h3>
@@ -255,7 +202,7 @@
         <div><dt>이달의 앱</dt><dd>이번 달 활동·초대·웰컴 점수와 앱 좋아요, 오픈 보너스가 순위에 반영돼요.</dd></div>
         <div><dt>일반 회원 초대</dt><dd>친구가 초대 링크로 새로 가입하고 이메일을 확인하면 초대한 사람 1점, 가입한 사람 웰컴 1점</dd></div>
       </dl>
-      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>초대·웰컴 점수는 이메일 확인을 완료한 달의 순위에 반영돼요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
+      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>초대·웰컴 점수는 이메일 확인을 완료한 달의 순위에 반영돼요.<br><a href="/app-exchange/mypage/#my-points">마이페이지에서 내 점수 보기</a></p>
     </div>
   </section>
 </main>

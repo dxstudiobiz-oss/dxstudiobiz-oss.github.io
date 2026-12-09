@@ -1,0 +1,12 @@
+.mypage{max-width:700px;padding-top:clamp(1rem,5vw,2.25rem)}
+.mypage-heading{margin-bottom:1rem}
+.mypage-heading h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.2;letter-spacing:-.055em}
+.mypage :is(h1,h2,p,summary){word-break:keep-all}
+.mypage :is(#mypage-status,#mypage-data-status,#profile-status):empty{display:none}
+.mypage #mypage-status:not(:empty){margin:.7rem 0;color:var(--muted)}
+.mypage #mypage-login h2{margin-bottom:.4rem}
+.mypage-recovery{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-top:1rem}
+.mypage .box h2{font-size:1.13rem}
+.mypage [tabindex="-1"]{scroll-margin-top:1rem}
+.mypage #profile-logout{margin-top:1rem}
+.mypage #mypage-data-retry{margin:.45rem .45rem 0 0}
