@@ -124,7 +124,11 @@ function card(p){
   const a=el('article',null,'card');a.id='app-'+p.id;
   const meta=el('div',null,'meta');
   meta.append(el('span',kinds[p.kind],'chip'),el('span',p.name+' · '+date.format(p.created*1000)));
-  const stores=el('div',null,'stores');[storeAnchor('play',p.play),storeAnchor('ios',p.ios)].filter(Boolean).forEach(x=>stores.append(x));
+  const stores=el('div',null,'stores');
+  for(const store of ['play','ios']){
+    const link=storeAnchor(store,p[store]);
+    stores.append(link||el('span',storeNames[store]+' 링크 없음','muted'));
+  }
   if(p.kind==='review')meta.append(el('span','확인 완료 '+(p.confirmed||0)+'건','proof-count'));
   const thread=el('details'), list=el('div'), message=el('p',null,'muted');
   message.setAttribute('role','status');

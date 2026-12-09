@@ -54,7 +54,10 @@ const identifier={'앱 A':'a','앱 B':'b','앱 B2':'b2','앱 C':'c'};
 const post=(title,kind='review')=>({title,body:'앱을 직접 써보신 뒤 솔직한 의견을 남겨주세요.',kind,play:'https://play.google.com/store/apps/details?id=com.demo.'+identifier[title],ios:title==='앱 B2'?'https://apps.apple.com/kr/app/id12345':null});
 assert.equal((await req('posts',post('앱 A'),a.session,'https://evil.example')).status,403);
 assert.equal((await req('posts',post('앱 A'))).status,401);
-assert.equal((await req('posts',post('앱 A'),a.session)).status,201);
+assert.equal((await req('posts',{...post('앱 A'),play:null},a.session)).status,400);
+assert.equal((await req('posts',post('앱 A'),a.session)).status,201); // Play만 있어도 등록.
+assert.equal((await req('posts',{...post('앱 A'),title:'iOS 전용 예시',ios:'https://apps.apple.com/kr/app/id98765',play:null},x.session)).status,201);
+db.prepare('DELETE FROM posts WHERE title=?').run('iOS 전용 예시');
 assert.equal((await req('posts',post('앱 B','feedback'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 B2'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 C'),x.session)).status,201);

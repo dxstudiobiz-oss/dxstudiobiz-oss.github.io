@@ -62,9 +62,9 @@
       <label>어떤 도움을 원하세요?<select name="kind"><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label>
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
-      <div class="links-form"><label>Google Play 링크<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
+      <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
       <div id="icon-preview" class="stores" hidden></div>
-      <p class="muted">공식 링크는 하나 이상 넣어주세요. 별점이나 후기 내용은 써본 사람이 자유롭게 정해요.</p>
+      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요. 빈 칸은 링크 없음으로 표시돼요.</p>
       <button class="primary">검토 요청하기</button>
     </form>
     <p id="form-status" role="status"></p>
