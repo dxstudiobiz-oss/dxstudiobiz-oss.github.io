@@ -227,3 +227,22 @@ footer{padding-bottom:26px}
 #linked-post .post-thread{border-top:1px solid var(--line);padding:.65rem 0 0}
 #linked-post .post-intro{word-break:keep-all;line-height:1.7}
 #linked-post-status:empty{display:none}
+
+/* Comments are part of the opened post, not a second disclosure. */
+.thread-heading{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.thread-title{font-size:1rem;margin:.1rem 0;font-weight:800}
+.thread-count{color:var(--teal);font-size:.82rem;font-weight:750}
+.thread-list{padding:0;margin:0;list-style:none}
+.thread-list .comment{border-top:0;border-bottom:1px solid var(--line);padding:.6rem 0}
+.thread-byline{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;font-size:.8rem}
+.thread-byline time{color:var(--muted)}
+.thread-list .comment p{margin:.3rem 0 0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;font-size:.89rem}
+.thread-status{margin:.3rem 0 .55rem!important;font-size:.8rem}
+.thread-status:empty{display:none}
+.thread-form{display:grid;gap:.45rem;margin-top:.85rem}
+.thread-form label{display:grid;gap:.3rem;font-size:.86rem;font-weight:750}
+.thread-form textarea{font-size:16px;line-height:1.45;min-height:72px}
+.thread-actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.thread-actions .muted{font-size:.73rem}
+.thread-actions button{font-size:.83rem;min-height:38px}
+.thread-login{display:inline-flex;align-items:center;min-height:38px;font-size:.85rem}
