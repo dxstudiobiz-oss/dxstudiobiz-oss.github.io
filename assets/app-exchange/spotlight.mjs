@@ -1,4 +1,5 @@
 import {appIcon,catIcon} from './icons.mjs?v=instant-1';
+import {memberIdentity} from './member-avatar.mjs?v=avatar-1';
 const area=document.getElementById('app-exchange-spotlight'),track=document.getElementById('exchange-track');
 function text(tag,value,cls){
   const item=document.createElement(tag);
@@ -20,7 +21,7 @@ async function getJSON(resource,fetcher=fetch){
 export function recentData(posts){
   return (Array.isArray(posts)?posts:[]).filter(p=>p&&typeof p.title==='string'
     &&typeof p.id==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(p.id))
-    .slice(0,3).map(p=>({id:p.id,title:p.title,body:typeof p.body==='string'?p.body:'',kind:p.kind,icon:p.icon}));
+    .slice(0,3).map(p=>({id:p.id,title:p.title,body:typeof p.body==='string'?p.body:'',kind:p.kind,icon:p.icon,ios:p.ios,play:p.play,name:typeof p.name==='string'?p.name:'',avatar:p.avatar}));
 }
 async function showRecent(){
   const block=document.getElementById('exchange-home-board'), list=document.getElementById('exchange-recent');
@@ -32,6 +33,7 @@ async function showRecent(){
       const row=text('li','','exchange-recent-card'), link=text('a',''), body=text('div','');
       link.href='/app-exchange/#app-'+p.id;
       body.append(text('strong',p.title),text('p',p.body));
+      if(p.name)body.append(memberIdentity(p.name,p.avatar));
       const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon||catIcon(p.ios,p.play),45);
       if(icon)item.append(icon);
       item.append(body);
