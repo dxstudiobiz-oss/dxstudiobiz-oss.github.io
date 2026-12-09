@@ -296,6 +296,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/web-monetization.css">
 </head>
 <body>
 
@@ -566,6 +567,11 @@
     </div>
   </section>
 
+  <aside id="homepage-ad" class="wrap" aria-label="광고 / Advertisement" hidden>
+    <p data-en="Advertisement">광고</p>
+    <div class="web-ad-slot"></div>
+  </aside>
+
   <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="wrap">
@@ -617,6 +623,7 @@
         <a href="https://www.threads.com/@kivo_dxstudio" target="_blank" rel="noopener">Threads</a>
         <a href="/terms.html" data-en="Terms of service">이용약관</a>
         <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a>
+        <button id="web-privacy-settings" type="button" aria-controls="web-privacy" data-en="Privacy choices" hidden>개인정보 설정</button>
       </div>
     </div>
     <div class="copyright">
@@ -628,6 +635,16 @@
     <!--/email_off-->
   </div>
 </footer>
+
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-en="Website analytics">웹 방문 통계</h2>
+  <p data-en="Allow Google Analytics to help us improve this homepage? You can use every feature without it.">홈페이지 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-en="Website privacy policy">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button" data-en="Decline">거부</button>
+    <button id="web-analytics-allow" type="button" data-en="Allow">허용</button>
+  </div>
+</section>
 
 <script>
 (function(){
@@ -654,5 +671,7 @@
   if(saved === 'en'){ set('en', false); }
 })();
 </script>
+<script defer src="/assets/web-monetization-config.js"></script>
+<script defer src="/assets/web-monetization.js"></script>
 </body>
 </html>
