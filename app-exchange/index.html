@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 사용 피드백을 나누고 비공개 테스트 참여자를 모집하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=community-controls-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=compact-account-header-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=community-controls-1">
 <script>
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
@@ -31,7 +31,16 @@
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=community-controls-1"></script>
 </head>
 <body>
-<header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
+<header class="top">
+  <div class="outer bar">
+    <a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark" aria-hidden="true">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a>
+    <nav class="board-auth-nav" aria-label="계정">
+      <a href="#sign-in" id="nav-login">로그인</a>
+      <a href="#sign-up" id="nav-join">회원가입</a>
+      <a href="?account=1" id="nav-account" hidden>마이페이지</a>
+    </nav>
+  </div>
+</header>
 <main class="outer">
   <section id="account-page" class="composer" hidden aria-labelledby="mypage-title">
     <div class="composer-head">
