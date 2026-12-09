@@ -1,0 +1,13 @@
+/* Inactive sections use hidden so the original layout never reserves blank ad space. */
+#web-privacy[hidden], #web-privacy-settings[hidden], #homepage-ad[hidden]{display:none!important}
+#web-privacy-settings{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:start;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+#web-privacy{position:fixed;z-index:60;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;width:min(calc(100% - 24px),360px);max-height:calc(100vh - 24px);overflow:auto;padding:16px;background:#fff;border:1px solid #d6dae1;border-radius:12px;color:#0d1117;box-shadow:0 8px 30px #11182720;font-size:14px}
+#web-privacy h2{font-size:16px;margin-bottom:6px}
+#web-privacy p{line-height:1.5;word-break:normal}
+#web-privacy a{text-decoration:underline;text-underline-offset:.2em}
+.web-privacy-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.web-privacy-actions button{flex:1;min-height:40px;padding:6px 12px;border:1px solid #d6dae1;border-radius:8px;background:#fff;color:#0d1117;font:inherit;font-weight:650;cursor:pointer}
+#homepage-ad{margin:0 auto 56px;padding:16px 0;max-width:728px}
+#homepage-ad p{font-size:12px;color:#5f6b7a;margin-bottom:6px}
+#homepage-ad .web-ad-slot{min-height:90px}
+@media (max-width:600px){#homepage-ad .web-ad-slot{min-height:100px}}
