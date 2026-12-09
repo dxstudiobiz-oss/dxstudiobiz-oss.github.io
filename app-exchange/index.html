@@ -7,13 +7,13 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=unified-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs?v=receipt-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=instant-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=instant-1"></script>
 </head>
 <body>
-<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
+<header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
 <main class="outer">
   <section id="account-page" class="composer" hidden aria-labelledby="mypage-title">
     <div class="composer-head">
@@ -29,7 +29,7 @@
     <div id="my-invitation" class="box" hidden>
       <strong>친구 초대</strong>
       <p id="referral-points">초대 점수 0점</p>
-      <p class="muted">친구가 이 링크로 가입한 뒤 이메일을 확인하고, 첫 앱 글이나 댓글이 승인되면 초대한 사람에게 1점이 쌓여요.</p>
+      <p class="muted">친구가 이 링크로 가입한 뒤 이메일을 확인하고, 첫 앱 글을 공개하거나 첫 댓글이 승인되면 초대한 사람에게 1점이 쌓여요.</p>
       <p class="muted">초대 점수는 활동왕 순위에 반영되지 않아요.</p>
       <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
       <button id="copy-referral" type="button">초대 링크 복사</button>
@@ -106,10 +106,10 @@
       </details>
     </div>
     <section id="publish-receipt" class="box" aria-labelledby="publish-receipt-title" hidden>
-      <h3 id="publish-receipt-title" tabindex="-1">등록 요청 접수 완료</h3>
-      <p><strong id="publish-receipt-app"></strong> <span>· 첫 상태: 검토 대기</span></p>
-      <p>글이 저장됐어요.<br>운영자가 승인하면 공개 게시판에 표시돼요.<br>같은 글을 다시 제출할 필요는 없어요.</p>
-      <div class="stores"><button id="publish-again" type="button">다른 앱 올리기</button><a class="button" href="/app-exchange/">게시판으로 돌아가기</a></div>
+      <h3 id="publish-receipt-title" tabindex="-1">게시 완료</h3>
+      <p><strong id="publish-receipt-app"></strong></p>
+      <p>게시한 글은 공개 게시판에서 바로 볼 수 있어요.</p>
+      <div class="stores"><button id="publish-again" type="button">다른 앱 올리기</button><a class="button" id="publish-view" href="/app-exchange/#board">게시글 보기</a></div>
     </section>
     <form id="publish" class="box" hidden>
       <div id="saved-apps" class="stores" hidden><label>이전에 올린 내 앱<select id="saved-app-select"><option value="">앱 선택</option></select></label><button id="apply-saved-app" type="button">이름·링크 불러오기</button></div>
@@ -117,9 +117,9 @@
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
       <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
-      <div id="icon-preview" class="stores" hidden></div>
-      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요.<br>등록을 요청한 글은 운영자 승인 후 공개돼요.</p>
-      <button class="primary">앱 등록 요청</button>
+      <div id="icon-preview" class="box" role="status" hidden></div>
+      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요.<br>먼저 링크와 앱 아이콘을 확인하고 게시하세요.</p>
+      <div class="stores"><button id="check-store-links" type="button">링크·아이콘 확인</button><button id="publish-submit" class="primary" type="submit" disabled>게시하기</button></div>
     </form>
     <p id="form-status" role="status"></p>
   </section>
@@ -143,7 +143,7 @@
     <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
   </section>
   <section id="board">
-    <div class="section-row"><h2>품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
+    <div class="section-row"><h2>앱 품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>

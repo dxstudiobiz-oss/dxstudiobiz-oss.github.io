@@ -59,17 +59,23 @@ const post=(title,kind='review')=>({title,body:'앱을 직접 써보신 뒤 솔�
 assert.equal((await req('posts',post('앱 A'),a.session,'https://evil.example')).status,403);
 assert.equal((await req('posts',post('앱 A'))).status,401);
 assert.equal((await req('posts',{...post('앱 A'),play:null},a.session)).status,400);
-assert.equal((await req('posts',post('앱 A'),a.session)).status,201); // Play만 있어도 등록.
+assert.equal((await req('posts',post('앱 A'),a.session)).status,422);
+const cacheApp=(key)=>db.prepare('INSERT OR REPLACE INTO store_catalog VALUES (?,?,?,?)').run(key,'실제 조회를 모사한 앱','https://play-lh.googleusercontent.com/qa-icon',Math.floor(Date.now()/1000)+3600);
+for(const key of ['play:com.demo.a','play:com.demo.b','play:com.demo.b2','play:com.demo.c','ios:12345','ios:98765','play:com.demo.invite'])cacheApp(key);
+const firstPost=await req('posts',post('앱 A'),a.session);
+assert.equal(firstPost.status,201); assert.equal(firstPost.data.status,'live');
+const repeatPost=await req('posts',post('앱 A'),a.session);
+assert.equal(repeatPost.status,200);assert.equal(repeatPost.data.duplicate,true);assert.equal(repeatPost.data.id,firstPost.data.id);
 assert.equal((await req('posts',{...post('앱 A'),title:'iOS 전용 예시',ios:'https://apps.apple.com/kr/app/id98765',play:null},x.session)).status,201);
 db.prepare('DELETE FROM posts WHERE title=?').run('iOS 전용 예시');
 assert.equal((await req('posts',post('앱 B','feedback'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 B2'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 C'),x.session)).status,201);
-assert.equal((await req('posts')).data.posts.length,0);
+assert.equal((await req('posts')).data.posts.length,4);
+assert.equal((await req('posts?page=1&kind=')).data.posts.length,4);
 assert.equal((await req('my-apps')).status,401);
 assert.deepEqual((await req('my-apps',undefined,a.session)).data.apps.map(x=>x.title),['앱 A']);
 assert.deepEqual((await req('my-apps',undefined,b.session)).data.apps.map(x=>x.title).sort(),['앱 B','앱 B2']);
-db.exec("UPDATE posts SET status='live'");
 assert.equal((await req('posts?page=1&kind=review')).data.posts.length,3);
 const {posts}= (await req('posts')).data;
 const byTitle=t=>posts.find(p=>p.title===t).id;
@@ -141,7 +147,7 @@ assert.deepEqual(play,{title:'진짜 앱',icon});
 assert.equal(await fetchListing('play','play:faked',async()=>{throw Error('invalid request');}),null);
 const ios=await fetchListing('ios','ios:12345',async()=>Response.json({results:[{trackId:12345,trackName:'진짜 앱',artworkUrl100:'https://is1-ssl.mzstatic.com/image/demo.jpg'}]}));
 assert.equal(ios.title,'진짜 앱');
-db.prepare('INSERT INTO store_catalog VALUES (?,?,?,?)').run('play:com.demo.a','앱 A',icon,Math.floor(Date.now()/1000)+100);
+db.prepare('INSERT OR REPLACE INTO store_catalog VALUES (?,?,?,?)').run('play:com.demo.a','앱 A',icon,Math.floor(Date.now()/1000)+100);
 assert.equal((await req('catalog?url='+encodeURIComponent(post('앱 A').play),undefined,b.session)).data.icon,icon);
 assert.equal((await req('catalog?url='+encodeURIComponent('https://example.invalid/store/apps/details?id=a.b'),undefined,b.session)).status,400);
 assert.equal(validPassword('x'.repeat(100)),true);  // legacy login compatibility
@@ -213,9 +219,7 @@ try{
   const invitedPost={title:'초대 앱 1',body:'첫 화면과 검색 접근성을 확인해 주세요.',kind:'feedback',play:'https://play.google.com/store/apps/details?id=com.demo.invite'};
   assert.equal(await ownerPoints(),0);
   assert.equal((await req('posts',invitedPost,guest1.session)).status,201);
-  assert.equal(await ownerPoints(),0); // Pending post is not participation.
-  db.prepare("UPDATE posts SET status='live' WHERE title=?").run(invitedPost.title);
-  assert.equal(await ownerPoints(),0); // Approved, but no verified email.
+  assert.equal(await ownerPoints(),0); // Public, but no verified email.
   await verifyInvite(guest1.token);
   assert.equal(await ownerPoints(),1);
   db.prepare("UPDATE posts SET status='hidden' WHERE title=?").run(invitedPost.title);

@@ -12,7 +12,7 @@ const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*
 function getMeta(html,name){
   for(const m of html.matchAll(/<meta\b[^>]{0,2000}>/gi)){
     const a=attrs(m[0]);
-    if(a.property===name&&a.content)return a.content.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+    if((a.property===name||a.name===name)&&a.content)return a.content.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
   }
   return null;
 }
@@ -22,8 +22,8 @@ export async function fetchListing(kind,key,fetcher=fetch){
   if(kind==='play'&&!/^[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*)+$/.test(safe))return null;
   try{
     const url=kind==='ios'?'https://itunes.apple.com/lookup?country=kr&entity=software&id='+safe
-      :'https://play.google.com/store/apps/details?hl=ko&id='+safe;
-    const r=await fetcher(url,{redirect:'error',signal:AbortSignal.timeout(4200)});
+      :'https://play.google.com/store/apps/details?id='+safe;
+    const r=await fetcher(url,{redirect:'manual',signal:AbortSignal.timeout(4200)});
     if(!r.ok||!r.body)return null;
     const reader=r.body.getReader(), decoder=new TextDecoder();
     let data='', bytes=0, title=null, icon=null;
@@ -36,7 +36,7 @@ export async function fetchListing(kind,key,fetcher=fetch){
       data=(kind==='ios'?data:data.slice(-2200))+decoder.decode(bounded,{stream:true});
       if(kind==='play'){
         icon ||= validIcon(getMeta(data,'og:image'));
-        title ||= getMeta(data,'og:title')?.replace(/\s*-\s*Google Play 앱\s*$/,'');
+        title ||= getMeta(data,'og:title')?.replace(/\s*-\s*(?:Google Play 앱|Apps on Google Play)\s*$/,'');
         if(icon&&title)break;
         if(/<\/head>/i.test(data))break;
       }

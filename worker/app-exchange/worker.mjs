@@ -96,7 +96,7 @@ async fetch(req, env, ctx){
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
-      const kind=u.searchParams.get('kind');
+      const kind=u.searchParams.get('kind')||null;
       if (kind && !['review','feedback'].includes(kind)) return error('분류를 확인해 주세요.');
       const pageText=u.searchParams.get('page')||'1';
       const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
@@ -153,12 +153,13 @@ async fetch(req, env, ctx){
       if(!ios&&!play)return error('공식 스토어 앱 링크를 넣어 주세요.');
       const kind=ios?'ios':'play',key=storeKey(ios||play,kind),stamp=now();
       const hit=await db.prepare('SELECT title,icon FROM store_catalog WHERE store_key=? AND expires>?').bind(key,stamp).first();
-      if(hit)return json(hit);
+      if(hit?.title&&validIcon(hit.icon))return json(hit);
       const limit=await db.prepare(`INSERT INTO catalog_quota(person,hour,hits) VALUES(?,?,1)
         ON CONFLICT(person,hour) DO UPDATE SET hits=hits+1 WHERE hits<30`).bind(account.id,Math.floor(stamp/3600)).run();
       if(!limit.meta.changes)return error('링크 조회 횟수를 초과했어요. 조금 뒤 다시 시도해 주세요.',429);
       const found=await fetchListing(kind,key);
-      const data=found||{title:null,icon:null};
+      if(!found?.title||!validIcon(found.icon))return error('스토어에서 앱과 아이콘을 확인하지 못했어요. 공개된 앱 링크인지 확인하고 다시 시도해 주세요.',422);
+      const data=found;
       await db.prepare(`INSERT INTO store_catalog(store_key,title,icon,expires) VALUES(?,?,?,?)
         ON CONFLICT(store_key) DO UPDATE SET title=excluded.title,icon=excluded.icon,expires=excluded.expires`)
         .bind(key,data.title,data.icon,stamp+(found?86400:600)).run();
@@ -249,12 +250,26 @@ async fetch(req, env, ctx){
       const title=str(body.title,2,70), description=str(body.body,10,800);
       const ios=storeLink(body.ios,'ios'), play=storeLink(body.play,'play');
       if (!title || !description || !['review','feedback'].includes(body.kind) || ios===false || play===false || !(ios||play)) return error('앱 이름, 소개, 분류와 공식 스토어 링크를 확인해 주세요.');
-      const cache=await db.prepare(`SELECT icon FROM store_catalog WHERE store_key IN (?,?) AND icon IS NOT NULL
-        ORDER BY (store_key LIKE 'ios:%') DESC LIMIT 1`).bind(storeKey(ios,'ios'),storeKey(play,'play')).first();
-      const r=await db.prepare(`INSERT INTO posts (id,person,title,body,kind,ios,play,icon,created)
-        SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3`)
-        .bind(crypto.randomUUID(),account.id,title,description,body.kind,ios,play,validIcon(cache?.icon),now(),account.id,now()-86400).run();
-      return r.meta.changes ? json({ok:true},201) : error('하루에 3개까지만 등록할 수 있어요.',429);
+      const {results:verified}=await db.prepare(`SELECT store_key,title,icon FROM store_catalog WHERE store_key IN (?,?) AND expires>?
+        ORDER BY (store_key LIKE 'ios:%') DESC`).bind(storeKey(ios,'ios'),storeKey(play,'play'),now()).all();
+      if(verified.filter(v=>v.title&&validIcon(v.icon)).length!==Number(!!ios)+Number(!!play))
+        return error('게시하기 전에 링크·아이콘 확인을 완료해 주세요.',422);
+      const cache=verified.find(v=>v.title&&validIcon(v.icon));
+      const id=crypto.randomUUID(), t=now();
+      const same=`person=? AND status='live' AND title=? AND body=? AND kind=? AND ios IS ? AND play IS ?`;
+      const identity=[account.id,title,description,body.kind,ios,play];
+      // Keep the live transition in the same transaction so the referral trigger still runs.
+      const [inserted,published]=await db.batch([
+        db.prepare(`INSERT INTO posts (id,person,title,body,kind,ios,play,icon,created)
+          SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3
+            AND NOT EXISTS (SELECT 1 FROM posts WHERE ${same})`)
+          .bind(id,...identity,validIcon(cache?.icon),t,account.id,t-86400,...identity),
+        db.prepare("UPDATE posts SET status='live' WHERE id=? AND person=? AND status='pending'").bind(id,account.id)
+      ]);
+      if(inserted.meta.changes && published.meta.changes) return json({ok:true,id,status:'live'},201);
+      const duplicate=await db.prepare(`SELECT id FROM posts WHERE ${same} ORDER BY created DESC,id DESC LIMIT 1`).bind(...identity).first();
+      if(duplicate)return json({ok:true,id:duplicate.id,status:'live',duplicate:true});
+      return error('하루에 3개까지만 등록할 수 있어요.',429);
     }
     if(route==='proofs'){
       const {post:id,store}=body;

@@ -1,4 +1,4 @@
-import {appIcon} from './icons.mjs';
+import {appIcon,catIcon} from './icons.mjs?v=instant-1';
 const area=document.getElementById('app-exchange-spotlight'),track=document.getElementById('exchange-track');
 function text(tag,value,cls){
   const item=document.createElement(tag);
@@ -32,7 +32,7 @@ async function showRecent(){
       const row=text('li','','exchange-recent-card'), link=text('a',''), body=text('div','');
       link.href='/app-exchange/#app-'+p.id;
       body.append(text('strong',p.title),text('p',p.body));
-      const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon,45);
+      const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon||catIcon(p.ios,p.play),45);
       if(icon)item.append(icon);
       item.append(body);
       const chip=p.kind==='review'?localText('후기·별점 요청','Store review request'):localText('사용 피드백','Feedback wanted');
@@ -61,7 +61,7 @@ async function showRanking(){
         const score=localText(entry.score+'점',entry.score+' pts');score.className='exchange-score';top.append(score);
       }
       card.append(top);
-      const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon,56),info=text('div','');
+      const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon||catIcon(entry.ios,entry.play),56),info=text('div','');
       if(icon)heading.append(icon);
       else {
         const fallback=text('span',Array.from(entry.title?.trim()||'?')[0],'app-exchange-initial');
