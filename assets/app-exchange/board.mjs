@@ -130,7 +130,7 @@ function card(p){
     stores.append(link||el('span',storeNames[store]+' 링크 없음','muted'));
   }
   if(p.kind==='review')meta.append(el('span','확인 완료 '+(p.confirmed||0)+'건','proof-count'));
-  const thread=el('details'), list=el('div'), message=el('p',null,'muted');
+  const thread=el('details',null,'post-thread'), list=el('div'), message=el('p',null,'muted');
   message.setAttribute('role','status');
   thread.append(el('summary','품앗이 댓글 '+p.replies+'개'),list);
   thread.addEventListener('toggle',async()=>{
@@ -154,8 +154,8 @@ function card(p){
   const header=el('div',null,'app-exchange-card-heading');
   const icon=appIcon(p.icon), title=el('div');
   if(icon)header.append(icon);
-  title.append(meta,el('h3',p.title));header.append(title);
-  a.append(header,el('p',p.body),stores,thread);
+  title.append(el('h3',p.title),meta);header.append(title);
+  a.append(header,el('p',p.body,'post-intro'),stores,thread);
   if(p.kind==='review'){
     if(account)a.append(proofPanel(p));
     else {
@@ -238,6 +238,8 @@ async function session(){
   try{
     ({account}=await request('me'));
     $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
+    $('nav-join').hidden=$('nav-login').hidden=!!account;
+    openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
   await Promise.all([myApps(),points(),load()]);
@@ -245,12 +247,26 @@ async function session(){
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
+function openAuth() {
+  if(account)return;
+  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#sign-in'?'sign-in':null;
+  if(!id)return;
+  const target=$(id);
+  if(target){
+    target.open=true;
+    target.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',openAuth);
 bind($('join'),$('form-status'),async data=>{
-  const out=await request('join',data);
-  $('access-key-value').value=out.access;$('access-key').hidden=false;
+  await request('join',data);
+  await session();
+  $('form-status').textContent='가입했어요. 이제 내 앱을 올릴 수 있어요.';
+});
+bind($('login'),$('form-status'),async data=>{
+  await request('login',data);
   await session();
 });
-bind($('login'),$('form-status'),async data=>{await request('login',data);await session();});
 bind($('publish'),$('form-status'),async data=>{
   clearTimeout(lookupTimer);
   await updateIcon();
@@ -262,7 +278,6 @@ bind($('publish'),$('form-status'),async data=>{
 $('logout').addEventListener('click',async()=>{
   try{
     await request('logout',{});
-    $('access-key-value').value='';$('access-key').hidden=true;
     $('form-status').textContent='';
     await session();
   }catch(e){$('form-status').textContent=e.message;}

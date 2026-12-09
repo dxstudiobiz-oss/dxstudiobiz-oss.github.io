@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createHash,randomBytes} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {fetchListing} from './catalog.mjs';
 import worker,{monthBounds,storeLink,storeKey} from './worker.mjs';
@@ -21,7 +20,7 @@ const D1={prepare(sql){
   }catch(e){db.exec('ROLLBACK');throw e;}
 }};
 const origin='https://dxstudio.dev',root=origin+'/api/app-exchange/';
-const env={DB:D1,SITE_ORIGIN:origin};
+const env={DB:D1,SITE_ORIGIN:origin,AUTH_PEPPER:'3a'.repeat(32)};
 async function req(path,body,session,from=origin){
   const headers=new Headers();
   if(session)headers.set('Cookie',session);
@@ -30,26 +29,29 @@ async function req(path,body,session,from=origin){
   const setCookie=r.headers.get('set-cookie');
   return {status:r.status,data:await r.json(),session:setCookie?.split(';')[0],setCookie};
 }
-const invite=()=>{
-  const secret=randomBytes(32).toString('hex');
-  db.prepare('INSERT INTO invites VALUES (?,?)').run(createHash('sha256').update(secret).digest('hex'),Math.floor(Date.now()/1000)+10000);
-  return secret;
-};
+const password='correct testing passphrase';
 assert.deepEqual(monthBounds(new Date('2026-12-31T15:00:00Z')).label,'2027-01');
 assert.equal(monthBounds(new Date('2026-12-31T14:59:59Z')).label,'2026-12');
 assert.equal(storeLink('https://play.google.com/store/apps/details?id=com.demo.app&referrer=a','play'),'https://play.google.com/store/apps/details?id=com.demo.app');
 assert.equal(storeLink('https://apps.apple.com/kr/app/my-app/id12345?x=1','ios'),'https://apps.apple.com/kr/app/my-app/id12345');
 assert.equal(storeLink('https://play.google.com.evil.example/store/apps/details?id=com.demo.app','play'),false);
 assert.deepEqual((await req('ranking')).data.entries,[]);
-const aInvite=invite();
-const a=await req('join',{name:'A 개발자',invite:aInvite});
-assert.equal(a.status,200);
+const a=await req('join',{name:'A 개발자',password});
+assert.equal(a.status,201);
 assert.match(a.setCookie,/HttpOnly; Secure; SameSite=Strict/);
-assert.equal((await req('join',{name:'다른 회원',invite:aInvite})).status,403);
-const b=await req('join',{name:'B 개발자',invite:invite()});
-const x=await req('join',{name:'C 개발자',invite:invite()});
+assert.equal((await req('join',{name:'a 개발자',password})).status,409);
+assert.equal((await req('join',{name:'짧음',password:'short'})).status,400);
+const b=await req('join',{name:'B 개발자',password});
+const x=await req('join',{name:'C 개발자',password});
 assert.equal((await req('me',undefined,a.session)).data.account.name,'A 개발자');
-assert.equal((await req('login',{access:a.data.access})).status,200);
+assert.equal((await req('login',{name:'a 개발자',password})).status,200);
+assert.equal((await req('login',{name:'A 개발자',password:'different test passphrase'})).status,403);
+assert.equal((await req('login',{name:'Unknown name',password})).status,403);
+assert.equal((await req('login',{name:'a 개발자',password},null,'https://evil.example')).status,403);
+const privateRow=db.prepare("SELECT salt,verifier FROM people WHERE name_key='a 개발자'").get();
+assert.match(privateRow.salt,/^[a-f0-9]{32}$/);
+assert.match(privateRow.verifier,/^[a-f0-9]{64}$/);
+assert.notEqual(privateRow.verifier,db.prepare("SELECT verifier FROM people WHERE name_key='b 개발자'").get().verifier);
 const identifier={'앱 A':'a','앱 B':'b','앱 B2':'b2','앱 C':'c'};
 const post=(title,kind='review')=>({title,body:'앱을 직접 써보신 뒤 솔직한 의견을 남겨주세요.',kind,play:'https://play.google.com/store/apps/details?id=com.demo.'+identifier[title],ios:title==='앱 B2'?'https://apps.apple.com/kr/app/id12345':null});
 assert.equal((await req('posts',post('앱 A'),a.session,'https://evil.example')).status,403);
@@ -140,4 +142,4 @@ assert.equal(ios.title,'진짜 앱');
 db.prepare('INSERT INTO store_catalog VALUES (?,?,?,?)').run('play:com.demo.a','앱 A',icon,Math.floor(Date.now()/1000)+100);
 assert.equal((await req('catalog?url='+encodeURIComponent(post('앱 A').play),undefined,b.session)).data.icon,icon);
 assert.equal((await req('catalog?url='+encodeURIComponent('https://example.invalid/store/apps/details?id=a.b'),undefined,b.session)).status,400);
-console.log('PASS: Korea month, links, invite/session, authorization, moderation, duplicates, restricted proof access, confirmation, image deletion, expiry, ranking, logout');
+console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, restricted proof access, confirmation, image deletion, expiry, ranking, logout');

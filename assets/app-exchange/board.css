@@ -50,3 +50,32 @@ footer{padding-bottom:26px}
 
 .board-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:clamp(.55rem,2vw,1.25rem);font-size:.9rem}
 .bar .brand{white-space:nowrap}
+
+/* Studio board: clearer separation between app, request and participation. */
+.top a:not(.brand){text-decoration:none}.top a:not(.brand):hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,#0e332a 0%,#154436 62%,#1a5141 100%);box-shadow:0 14px 32px #123a2b17}
+.hero p{line-height:1.75}
+.hero p+p{margin-top:.45rem}
+.hero .button{margin-top:1.4rem}
+#app-exchange-spotlight{background:linear-gradient(150deg,#f7fbf8 0%,#fff 42%)}
+#posts{display:grid;gap:16px}
+#posts .card{margin:0;padding:clamp(16px,3.5vw,28px);border-radius:16px;background:#fff;box-shadow:0 4px 15px #1d443407}
+#posts .card:target{outline:2px solid #85b7a5;outline-offset:2px;border-width:1px;scroll-margin-top:18px}
+#posts .card h3{font-size:clamp(1.2rem,3.2vw,1.44rem);line-height:1.26}
+#posts .card .meta{margin-top:.55rem;gap:.4rem .6rem;line-height:1.65}
+#posts .card .post-intro{margin:1.16rem 0 1.1rem;line-height:1.83;max-width:75ch}
+#posts .card .stores{margin:0 0 .92rem;gap:.58rem .68rem}
+#posts .card .stores .button{min-height:40px;border-color:#abcfc0}
+#posts .card .post-thread,#posts .card .proof-panel{border-top:1px solid var(--line);padding-top:.68rem;margin-top:.75rem}
+#posts .card summary{min-height:34px;line-height:1.65}
+#posts .card .proof-panel summary{font-weight:800}
+@media(max-width:460px){
+  #posts .card .app-exchange-icon{width:46px;height:46px}
+  #posts .card .meta{font-size:.83rem}
+  #posts .card .post-intro{margin:.96rem 0;line-height:1.75}
+  .board-nav{font-size:.85rem}
+}
+.board-auth-nav{display:inline-flex;align-items:center;gap:.65rem;padding-left:.7rem;border-left:1px solid var(--line);white-space:nowrap;font-weight:750}
+#auth details{margin-top:.85rem;scroll-margin-top:18px}
+#auth details[open]>summary{margin-bottom:.55rem}
+@media(max-width:420px){.board-auth-nav{padding-left:0;border:0;gap:.6rem}.bar{gap:.55rem}}

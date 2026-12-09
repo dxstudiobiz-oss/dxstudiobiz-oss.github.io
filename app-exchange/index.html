@@ -12,7 +12,7 @@
 <script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
 </head>
 <body>
-<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a></nav></div></header>
+<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a></span></nav></div></header>
 <main class="outer">
   <div class="hero">
     <div class="tag">DX STUDIO · INDIE APPS</div>
@@ -27,6 +27,7 @@
       <div class="exchange-controls" hidden>
         <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
         <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
+        <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
       </div>
     </div>
     <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
@@ -46,15 +47,23 @@
       <p id="points-total"></p>
       <details><summary>월별 기록</summary><ul id="points-history"></ul></details>
     </div>
-    <div id="access-key" class="box" hidden><p><strong>접속 키를 지금 저장하세요.</strong> 다른 기기에서 로그인할 때 필요하며, 다시 볼 수 없어요.</p><input id="access-key-value" readonly aria-label="내 접속 키" autocomplete="off"></div>
     <button id="logout" type="button" hidden>로그아웃</button>
     <div id="auth" hidden>
-      <p class="muted">첫 운영은 초대제로 시작해요. 게시글과 댓글은 확인 후 공개합니다.</p>
-      <details><summary>초대 코드로 시작</summary>
-        <form id="join" class="box"><label>공개 닉네임<input name="name" maxlength="30" minlength="2" required autocomplete="nickname"></label><label>초대 코드<input name="invite" type="password" required pattern="[a-f0-9]{64}" maxlength="64" autocomplete="off"></label><button class="primary">가입하기</button></form>
+      <p class="muted">로그인하면 앱을 등록하고, 확인받은 참여를 내 계정에 쌓을 수 있어요.</p>
+      <details id="sign-up"><summary>회원가입</summary>
+        <form id="join" class="box">
+          <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
+          <label>비밀번호<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password"></label>
+          <p class="muted">비밀번호는 15자 이상으로 설정해 주세요. 이메일을 받지 않아 자동 재설정은 제공하지 않아요.</p>
+          <button class="primary">가입하기</button>
+        </form>
       </details>
-      <details><summary>이미 가입했어요</summary>
-        <form id="login" class="box"><label>접속 키<input name="access" type="password" required pattern="[a-f0-9]{64}" maxlength="64" autocomplete="current-password"></label><button class="primary">로그인</button></form>
+      <details id="sign-in"><summary>로그인</summary>
+        <form id="login" class="box">
+          <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
+          <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
+          <button class="primary">로그인</button>
+        </form>
       </details>
     </div>
     <form id="publish" class="box" hidden>

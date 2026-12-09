@@ -51,42 +51,122 @@ async function showRanking(){
   try{
     const result=await getJSON('ranking');
     if(!result || !/^\d{4}-\d{2}$/.test(result.month)||!Array.isArray(result.entries))return false;
-    const {month,entries}=result;
+    const {entries}=result;
     entries.slice(0,3).forEach((entry,i)=>{
-      const card=text('article','','exchange-card');
-      const heading=text('div','','app-exchange-card-heading'),icon=appIcon(entry.icon,60), info=text('div','');
+      const rank=i+1;
+      const card=text('article','','exchange-card');card.dataset.rank=String(rank);
+      const top=text('div','','exchange-card-top');
+      const badge=localText(rank+'위','#'+rank);badge.className='exchange-rank';top.append(badge);
+      if(Number.isFinite(entry.score)){
+        const score=localText(entry.score+'점',entry.score+' pts');score.className='exchange-score';top.append(score);
+      }
+      card.append(top);
+      const heading=text('div','','exchange-card-heading'),icon=appIcon(entry.icon,56),info=text('div','');
       if(icon)heading.append(icon);
-      info.append(text('p',month+' · #'+(i+1)),text('h3',entry.title),text('p',entry.name));
+      else {
+        const fallback=text('span',Array.from(entry.title?.trim()||'?')[0],'app-exchange-initial');
+        fallback.setAttribute('aria-hidden','true');heading.append(fallback);
+      }
+      info.append(text('h3',entry.title),text('p',entry.name,'exchange-owner'));
       heading.append(info);card.append(heading);
-      if(Number.isFinite(entry.score)) card.append(localText(entry.score+'점',entry.score+' pts'));
+      const links=text('div','','exchange-card-stores');
       for(const [key,host,label] of [['play','play.google.com','Google Play'],['ios','apps.apple.com','App Store']]){
         if(!entry[key])continue;
-        try{
+        try {
           const u=new URL(entry[key]);
           if(u.protocol!=='https:'||u.hostname!==host)continue;
-          const a=text('a',label+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';card.append(a);
+          const a=text('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';links.append(a);
         }catch{}
       }
-      track.append(card);
+      card.append(links);track.append(card);
     });
     if(!track.children.length){
       const empty=text('p','','exchange-empty');
       empty.append(localText('이번 달 활동왕을 기다리고 있어요.','This month’s standouts are on their way.'));
       track.append(empty);
-    }
-    if(track.children.length>1){
-      area.querySelector('.exchange-controls').hidden=false;
-      function move(dir){
-        const size=track.firstElementChild.getBoundingClientRect().width+14;
-        const max=track.scrollWidth-track.clientWidth;
-        const target=dir>0&&track.scrollLeft>=max-3?0:dir<0&&track.scrollLeft<=3?max:track.scrollLeft+dir*size;
-        track.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      }
-      document.getElementById('exchange-prev').addEventListener('click',()=>move(-1));
-      document.getElementById('exchange-next').addEventListener('click',()=>move(1));
-    }
+    } else configureAdvance(Array.from(track.children));
     return true;
   }catch{return false;}
+}
+export function carouselIndex(current,step,count){
+  if(count<1)return 0;
+  return ((current+step)%count+count)%count;
+}
+export function scrollOffset(offset,first,max){return Math.max(0,Math.min(max,offset-first));}
+function configureAdvance(cards){
+  const controls=area.querySelector('.exchange-controls');
+  const prev=document.getElementById('exchange-prev'),next=document.getElementById('exchange-next');
+  const pause=document.getElementById('exchange-pause');
+  let current=0, manualPause=false, hovered=false, tabFocused=false, visible=false;
+  let scrollGuard=0, indicator, interval;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const movement=()=>Math.max(0,track.scrollWidth-track.clientWidth);
+  const cardOffset=card=>scrollOffset(card.offsetLeft,cards[0].offsetLeft,movement());
+  function highlight(index){
+    current=index;
+    cards.forEach((card,i)=>card.classList.toggle('is-current',i===current));
+  }
+  function go(index,{immediate=false,scroll=true}={}){
+    highlight(index);
+    if(scroll&&movement()>2){
+      scrollGuard=Date.now()+550;
+      track.scrollTo({left:cardOffset(cards[current]),behavior:immediate||reduced.matches?'instant':'smooth'});
+    }
+  }
+  highlight(0);
+  if(cards.length<2||!controls||!prev||!next||!pause)return;
+  controls.hidden=false;
+  function toggleControls(){
+    const overflow=movement()>2;
+    prev.hidden=next.hidden=!overflow;
+    pause.hidden=reduced.matches;
+    controls.hidden=!overflow&&reduced.matches;
+  }
+  function pauseLabel(){
+    const ko=manualPause?'자동 넘김 켜기':'일시정지', en=manualPause?'Play':'Pause';
+    pause.dataset.ko=ko;pause.dataset.en=en;
+    pause.textContent=document.documentElement.dataset.lang==='en'?en:ko;
+    pause.setAttribute('aria-pressed',String(manualPause));
+  }
+  function restart(){
+    clearInterval(interval);
+    if(!visible||manualPause||hovered||tabFocused||reduced.matches||document.hidden)return;
+    interval=setInterval(()=>{
+      const nextIndex=carouselIndex(current,1,cards.length);
+      go(nextIndex,{immediate:nextIndex===0});
+    },4800);
+  }
+  function manualStep(delta){
+    go(carouselIndex(current,delta,cards.length));restart();
+  }
+  prev.addEventListener('click',()=>manualStep(-1));next.addEventListener('click',()=>manualStep(1));
+  pause.addEventListener('click',()=>{manualPause=!manualPause;pauseLabel();restart();});
+  track.addEventListener('keydown',e=>{
+    if(e.target!==track||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    if(movement()<=2)return;
+    e.preventDefault();manualStep(e.key==='ArrowRight'?1:-1);
+  });
+  track.addEventListener('scroll',()=>{
+    if(Date.now()<scrollGuard)return;
+    clearTimeout(indicator);
+    indicator=setTimeout(()=>{
+      let best=current,gap=Math.abs(cardOffset(cards[current])-track.scrollLeft);
+      cards.forEach((card,i)=>{
+        const distance=Math.abs(cardOffset(card)-track.scrollLeft);
+        if(distance+1<gap){best=i;gap=distance;}
+      });
+      highlight(best);restart();
+    },90);
+  },{passive:true});
+  area.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;restart();}});
+  area.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;restart();}});
+  area.addEventListener('focusin',()=>{tabFocused=true;restart();});
+  area.addEventListener('focusout',e=>{tabFocused=area.contains(e.relatedTarget);restart();});
+  new ResizeObserver(()=>{toggleControls();go(current,{immediate:true});}).observe(track);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart();},{threshold:.35}).observe(track);
+  document.addEventListener('visibilitychange',restart);
+  reduced.addEventListener('change',()=>{toggleControls();restart();});
+  toggleControls();pauseLabel();
 }
 async function render(){
   if(!area||!track)return;

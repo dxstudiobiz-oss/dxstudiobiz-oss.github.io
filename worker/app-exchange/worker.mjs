@@ -1,3 +1,4 @@
+import {nick,validPassword,secretReady,credentials,correct,admit} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
 const base = '/api/app-exchange/';
 const cookieName = '__Secure-dx_pilot';
@@ -69,6 +70,7 @@ export {storeLink,monthBounds,storeKey,validIcon};
 export default {
 async scheduled(_event,env){
  await expireProofs(env.DB);
+ await env.DB.prepare('DELETE FROM auth_attempts WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
 },
 async fetch(req, env){
@@ -190,22 +192,22 @@ async fetch(req, env){
     const body=await readJson(req,route==='proofs'?360000:12000);
     if (!body) return error('입력 내용을 확인해 주세요.');
     if (route==='join' || route==='login') {
-      const access=token();
+      if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
+      const n=nick(body.name);
+      if(!n||!validPassword(body.password))return route==='login'
+        ?error('닉네임이나 비밀번호를 확인해 주세요.',403)
+        :error('닉네임은 2–24자, 비밀번호는 15–128자로 입력해 주세요.');
+      if(!await admit(db,env,req,n.key,route,now()))return error('시도가 너무 많아요. 잠시 후 다시 시도해 주세요.',429);
       let person;
-      if (route==='join') {
-        const name=str(body.name,2,30);
-        if (!name || !isToken(body.invite)) return error('닉네임과 초대 코드를 확인해 주세요.');
+      if(route==='join'){
         person=crypto.randomUUID();
-        const inviteHash=await hash(body.invite);
-        const r=await db.batch([
-          db.prepare('INSERT INTO people SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM invites WHERE secret=? AND expires>?)').bind(person,name,await hash(access),now(),inviteHash,now()),
-          db.prepare('DELETE FROM invites WHERE secret=? AND EXISTS(SELECT 1 FROM people WHERE id=?)').bind(inviteHash,person)
-        ]);
-        if (!r[0].meta.changes) return error('사용할 수 없는 초대 코드예요.',403);
-      } else {
-        if (!isToken(body.access)) return error('접속 키를 확인해 주세요.',403);
-        const member=await db.prepare('SELECT id FROM people WHERE secret=?').bind(await hash(body.access)).first();
-        if (!member) return error('접속 키를 확인해 주세요.',403);
+        const {salt,verifier}=await credentials(env.AUTH_PEPPER,body.password);
+        const add=await db.prepare('INSERT OR IGNORE INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)')
+          .bind(person,n.name,n.key,salt,verifier,now()).run();
+        if(!add.meta.changes)return error('이미 사용 중인 닉네임이에요.',409);
+      }else{
+        const member=await db.prepare('SELECT id,salt,verifier FROM people WHERE name_key=?').bind(n.key).first();
+        if(!await correct(env.AUTH_PEPPER,body.password,member))return error('닉네임이나 비밀번호를 확인해 주세요.',403);
         person=member.id;
       }
       const sess=token();
@@ -213,7 +215,7 @@ async fetch(req, env){
         db.prepare('DELETE FROM sessions WHERE expires<=?').bind(now()),
         db.prepare('INSERT INTO sessions VALUES (?,?,?)').bind(await hash(sess),person,now()+ttl)
       ]);
-      return json(route==='join'?{access}:{ok:true},200,{'set-cookie':cookie(sess,ttl)});
+      return json({ok:true},route==='join'?201:200,{'set-cookie':cookie(sess,ttl)});
     }
     const account=await current(req,db);
     if (!account) return error('로그인 후 이용해 주세요.',401);
