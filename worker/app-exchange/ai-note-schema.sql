@@ -9,6 +9,10 @@ CREATE TABLE IF NOT EXISTS ai_app_notes (
   suggestion TEXT,
   basis TEXT CHECK(basis IN ('listing','screenshot','post')),
   diagnosis TEXT,
+  source_text TEXT,
+  refreshed_at INTEGER,
+  refresh_day INTEGER,
+  refresh_count INTEGER NOT NULL DEFAULT 0,
   CHECK(ios_key IS NOT NULL OR play_key IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS ai_app_notes_due ON ai_app_notes(status,due,attempts);

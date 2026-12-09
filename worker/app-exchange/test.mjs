@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {fetchListing} from './catalog.mjs';
+import {runAiNote,snapshot} from './ai-note.mjs';
 import {validPassword,validNewPassword} from './auth.mjs';
 import worker,{monthBounds,storeLink,storeKey} from './worker.mjs';
 
@@ -204,7 +205,7 @@ assert.equal((await req('tests',recruitment,a.session)).data.id,testId);
 const tests=(await req('tests')).data.posts;
 assert.equal(tests.length,1);
 assert.equal(tests[0].url,'https://play.google.com/apps/testing/com.demo.a');
-assert.deepEqual(Object.keys(tests[0]).sort(),['body','closed','created','goal','id','mine','name','title','url']);
+assert.deepEqual(Object.keys(tests[0]).sort(),['applicants','approved','body','checkins','closed','created','goal','id','mine','my_application','my_application_email','name','title','url']);
 assert.equal(tests[0].mine,0);
 assert.equal((await req('tests',undefined,a.session)).data.posts[0].mine,1);
 assert.equal((await req('test-close',{id:testId,closed:true},b.session)).status,404);
@@ -242,6 +243,145 @@ assert.equal((await req('tests',edit,a.session)).status,201); // Same URL can be
 assert.equal((await req('tests',{...recruitment,url:'https://play.google.com/apps/testing/com.demo.limit'},a.session)).status,429);
 assert.equal((await req('points',undefined,a.session)).data.cumulative,1);
 console.log('PASS: recruitment owner-only edit, delete, duplicate link protection, public removal and rolling quota');
+// Testers leave a Google Play address under a recruitment post. Only the post owner
+// (and the tester herself) ever receives that address, and confirming a tester grants
+// one activity point. A daily check-in confirmed by the owner grants one point per
+// KST day, on top of the same monthly activity score used by the app ranking.
+{
+  const openPosts=(await req('tests')).data.posts;
+  const recruitB=openPosts.find(p=>p.url==='https://play.google.com/apps/testing/com.demo.b');
+  const recruitC=openPosts.find(p=>p.url==='https://play.google.com/apps/testing/com.demo.c');
+  assert.ok(recruitB&&recruitC);
+  assert.equal(recruitB.applicants,0);
+  const tester=await req('join',{name:'D 테스터',password});
+  assert.equal(tester.status,201);
+  const testerMail='D.Tester@Example.com';
+  const testerAddress='d.tester@example.com';
+  assert.equal((await req('test-applications?post='+recruitB.id)).data.applications.length,0);
+  assert.equal((await req('test-applications?post=bad')).status,400);
+  assert.equal((await req('test-applications?post='+crypto.randomUUID())).status,404);
+  assert.equal((await req('test-apply',{post:recruitB.id,email:testerMail})).status,401);
+  assert.equal((await req('test-apply',{post:recruitB.id,email:testerMail},a.session)).status,403);
+  assert.equal((await req('test-apply',{post:crypto.randomUUID(),email:testerMail},tester.session)).status,404);
+  assert.equal((await req('test-apply',{post:recruitB.id,email:'not-an-address'},tester.session)).status,400);
+  assert.equal((await req('test-apply',{post:recruitB.id,email:testerMail,body:'가'.repeat(301)},tester.session)).status,400);
+  const applied=await req('test-apply',{post:recruitB.id,email:testerMail,body:'알림 기능을 써보고 싶어요.'},tester.session);
+  assert.equal(applied.status,201);
+  assert.equal(applied.data.status,'pending');
+  const applicationId=applied.data.id;
+  // Re-submitting fixes the address instead of failing as a duplicate.
+  const corrected=await req('test-apply',{post:recruitB.id,email:'d.tester@gmail.com',body:'알림 기능을 써보고 싶어요.'},tester.session);
+  assert.equal(corrected.status,200);
+  assert.equal(corrected.data.id,applicationId);
+  assert.equal(corrected.data.updated,true);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM closed_test_applications').get().n,1);
+  assert.equal(db.prepare('SELECT email FROM closed_test_applications WHERE id=?').get(applicationId).email,'d.tester@gmail.com');
+  const mineRow=(await req('tests',undefined,tester.session)).data.posts.find(p=>p.id===recruitB.id);
+  assert.equal(mineRow.applicants,1);
+  assert.equal(mineRow.my_application,'pending');
+  assert.equal(mineRow.my_application_email,'d.tester@gmail.com');
+  assert.equal((await req('tests')).data.posts.find(p=>p.id===recruitB.id).my_application,null);
+  // The contact address is never public: not to visitors, not to other members.
+  const publicView=(await req('test-applications?post='+recruitB.id)).data;
+  const memberView=(await req('test-applications?post='+recruitB.id,undefined,b.session)).data;
+  const ownView=(await req('test-applications?post='+recruitB.id,undefined,tester.session)).data;
+  const ownerView=(await req('test-applications?post='+recruitB.id,undefined,a.session)).data;
+  assert.equal(publicView.owner,false);
+  assert.equal(publicView.applicants,1);
+  assert.equal(publicView.approved,0);
+  assert.equal(publicView.applications[0].email,null);
+  assert.equal(memberView.applications[0].email,null);
+  assert.equal(JSON.stringify(publicView).includes('d.tester@gmail.com'),false);
+  assert.equal(JSON.stringify(memberView).includes('d.tester@gmail.com'),false);
+  assert.equal(ownView.applications[0].email,'d.tester@gmail.com');
+  assert.equal(ownView.applications[0].mine,true);
+  assert.equal(ownerView.owner,true);
+  assert.equal(ownerView.applications[0].email,'d.tester@gmail.com');
+  assert.equal(ownerView.applications[0].mine,false);
+  assert.equal(ownerView.applications[0].body,'알림 기능을 써보고 싶어요.');
+  assert.equal(publicView.applications[0].body,'알림 기능을 써보고 싶어요.');
+  // Only the owner of that recruitment post can confirm a tester.
+  assert.equal((await req('test-approve',{id:applicationId})).status,401);
+  assert.equal((await req('test-approve',{id:applicationId},b.session)).status,404);
+  assert.equal((await req('test-approve',{id:applicationId},tester.session)).status,404);
+  assert.equal((await req('test-approve',{id:applicationId},a.session,'https://evil.example')).status,403);
+  const approved=await req('test-approve',{id:applicationId},a.session);
+  assert.equal(approved.status,200);
+  assert.equal(approved.data.points,1);
+  const repeated=await req('test-approve',{id:applicationId},a.session);
+  assert.equal(repeated.data.points,0);
+  assert.equal(repeated.data.changed,false);
+  assert.equal((await req('points',undefined,tester.session)).data.current,1);
+  assert.equal((await req('points',undefined,tester.session)).data.cumulative,1);
+  assert.equal((await req('tests',undefined,tester.session)).data.posts.find(p=>p.id===recruitB.id).my_application,'approved');
+  assert.equal((await req('test-applications?post='+recruitB.id,undefined,a.session)).data.approved,1);
+  // A testers-only daily check-in: 15 characters, once per KST day, and only after
+  // the owner confirmed the tester on that recruitment post.
+  assert.equal((await req('test-checkin',{post:recruitC.id,body:'온보딩에서 뒤로가기가 막혀요.'},tester.session)).status,403);
+  assert.equal((await req('test-checkin',{post:recruitB.id,body:'짧아요'},tester.session)).status,400);
+  const secondApp=await req('test-apply',{post:recruitC.id,email:'d.tester@gmail.com',body:'온보딩도 확인하고 싶어요.'},tester.session);
+  assert.equal(secondApp.status,201);
+  assert.equal((await req('test-approve',{id:secondApp.data.id},a.session)).data.points,1);
+  assert.equal((await req('points',undefined,tester.session)).data.current,2);
+  const firstCheckin=await req('test-checkin',{post:recruitB.id,body:'첫 화면에서 알림 설정을 켜 봤어요. 알림은 정상이고 진동이 없어요.'},tester.session);
+  assert.equal(firstCheckin.status,201);
+  assert.equal((await req('test-checkin',{post:recruitB.id,body:'오늘 두 번째로 남기는 다른 내용의 체크인입니다.'},tester.session)).status,409);
+  assert.equal((await req('test-checkin',{post:recruitC.id,body:'첫 화면에서 알림 설정을 켜 봤어요. 알림은 정상이고 진동이 없어요.'},tester.session)).status,409);
+  const secondCheckin=await req('test-checkin',{post:recruitC.id,body:'온보딩에서 로그인 없이 둘러보기가 되면 좋겠어요.'},tester.session);
+  assert.equal(secondCheckin.status,201);
+  const viewable=(await req('test-checkins?post='+recruitB.id)).data;
+  assert.equal(viewable.checkins.length,1);
+  assert.equal(viewable.count,1);
+  assert.equal(viewable.checkins[0].helpful,false);
+  assert.equal(viewable.checkins[0].body,'첫 화면에서 알림 설정을 켜 봤어요. 알림은 정상이고 진동이 없어요.');
+  assert.equal((await req('test-checkins?post=bad')).status,400);
+  assert.equal((await req('test-checkins?post='+crypto.randomUUID())).status,404);
+  // Confirming is owner-only and caps at one daily point per tester per KST day.
+  assert.equal((await req('test-checkin-confirm',{id:firstCheckin.data.id})).status,401);
+  assert.equal((await req('test-checkin-confirm',{id:firstCheckin.data.id},b.session)).status,404);
+  assert.equal((await req('test-checkin-confirm',{id:firstCheckin.data.id},tester.session)).status,404);
+  const confirmed=await req('test-checkin-confirm',{id:firstCheckin.data.id},a.session);
+  assert.equal(confirmed.data.helpful,true);
+  assert.equal(confirmed.data.points,1);
+  const sameDay=await req('test-checkin-confirm',{id:secondCheckin.data.id},a.session);
+  assert.equal(sameDay.data.helpful,true);
+  assert.equal(sameDay.data.points,0);
+  assert.equal((await req('test-checkin-confirm',{id:firstCheckin.data.id},a.session)).data.points,0);
+  assert.equal((await req('points',undefined,tester.session)).data.current,3);
+  assert.equal((await req('points',undefined,tester.session)).data.cumulative,3);
+  assert.equal((await req('test-checkins?post='+recruitB.id)).data.checkins[0].helpful,true);
+  // The monthly activity score that ranks apps includes these points.
+  const testerApp=crypto.randomUUID(), testerRow=db.prepare("SELECT id FROM people WHERE name='D 테스터'").get().id;
+  db.prepare("INSERT INTO posts(id,person,title,body,kind,play,created,status) VALUES(?,?,?,?,?,?,unixepoch(),'live')")
+    .run(testerApp,testerRow,'테스터가 만든 앱','테스트 참여 점수가 순위에 반영되는지 보는 앱이에요.','feedback','https://play.google.com/store/apps/details?id=com.demo.tester');
+  const ranked=(await req('ranking')).data.entries.find(entry=>entry.id===testerApp);
+  assert.ok(ranked);
+  assert.equal(ranked.member_earned,3);
+  assert.equal(ranked.score,3);
+  // Closing a recruitment stops new sign-ups, check-ins and confirmations.
+  assert.equal((await req('test-close',{id:recruitC.id,closed:true},a.session)).status,200);
+  assert.equal((await req('test-apply',{post:recruitC.id,email:'d.tester@gmail.com'},b.session)).status,409);
+  assert.equal((await req('test-checkin',{post:recruitC.id,body:'마감 뒤에도 체크인을 남겨 볼 수 있는지 확인합니다.'},tester.session)).status,409);
+  assert.equal((await req('test-checkin-confirm',{id:secondCheckin.data.id},a.session)).status,409);
+  assert.equal((await req('test-approve',{id:secondApp.data.id},a.session)).status,409);
+  assert.equal((await req('test-close',{id:recruitC.id,closed:false},a.session)).status,200);
+  // Check-in credit ends 14 days after the tester was approved.
+  db.prepare('UPDATE closed_test_applications SET approved_at=? WHERE id=?').run(Math.floor(Date.now()/1000)-15*86400,applicationId);
+  assert.equal((await req('test-checkin',{post:recruitB.id,body:'등록일로부터 14일이 지난 뒤의 체크인 시도입니다.'},tester.session)).status,409);
+  db.prepare('UPDATE closed_test_applications SET approved_at=? WHERE id=?').run(Math.floor(Date.now()/1000),applicationId);
+  // Either side can clear an application; nobody else can.
+  assert.equal((await req('test-application-delete',{id:secondApp.data.id})).status,401);
+  assert.equal((await req('test-application-delete',{id:secondApp.data.id},b.session)).status,404);
+  assert.equal((await req('test-application-delete',{id:secondApp.data.id},tester.session)).status,200);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM closed_test_checkins WHERE post=?').get(recruitC.id).n,0);
+  assert.equal((await req('test-application-delete',{id:applicationId},a.session)).status,200);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM closed_test_applications').get().n,0);
+  // Points already earned stay after the application and its post are gone.
+  assert.equal((await req('points',undefined,tester.session)).data.cumulative,3);
+  db.exec('DELETE FROM closed_test_point_awards; DELETE FROM closed_test_checkins;');
+  db.prepare('DELETE FROM posts WHERE id=?').run(testerApp);
+}
+console.log('PASS: tester sign-up email stays private, owner-approved join point, daily check-in point once per KST day, closed and 14-day limits, monthly ranking integration');
 // Likes persist per verified member/post, cannot impersonate store reviews or activity points.
 const aId=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
 const bId=db.prepare("SELECT id FROM people WHERE name_key='b 개발자'").get().id;
@@ -292,6 +432,108 @@ db.prepare('DELETE FROM account_emails WHERE person=?').run(bId);
 db.prepare('DELETE FROM posts WHERE id IN (?,?,?)').run(second,third,hidden);
 assert.equal('confirmed' in (await req('posts')).data.posts.find(x=>x.title==='앱 B2'),false);
 assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
+// Owners can revise their app introduction. A changed introduction re-queues the AI
+// note; a short cooldown and a per-post daily cap stop edit spam from draining the
+// shared Workers AI quota.
+{
+  const appA=byTitle('앱 A');
+  const original=db.prepare('SELECT * FROM posts WHERE id=?').get(appA);
+  const note=()=>db.prepare('SELECT * FROM ai_app_notes WHERE post=?').get(appA);
+  const kstDay=()=>Math.floor((Math.floor(Date.now()/1000)+9*3600)/86400);
+  const body1='아이 숙제를 부모가 한눈에 보는 앱이에요. 첫 화면의 오늘의 숙제 탭을 누르면 남은 숙제가 나와요.';
+  const body2='가족 장보기 목록을 함께 쓰는 앱이에요. 첫 화면의 목록 만들기 버튼을 누르면 새 목록이 열려요.';
+  const body3='동네 산책 코스를 기록하는 앱이에요. 첫 화면의 기록 시작 버튼을 누르면 산책이 시작돼요.';
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A',body:body1})).status,401);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A',body:body1},b.session)).status,404);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A',body:body1},a.session,'https://evil.example')).status,403);
+  assert.equal((await req('post-edit',{id:'bad',title:'앱 A',body:body1},a.session)).status,400);
+  assert.equal((await req('post-edit',{id:appA,title:'A',body:body1},a.session)).status,400);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A',body:'짧음'},a.session)).status,400);
+  assert.equal((await req('post-diagnose',{id:appA})).status,401);
+  // The first diagnosis is still queued, so that run will read the new text as is.
+  assert.equal(note().status,'queued');
+  const firstEdit=await req('post-edit',{id:appA,title:'앱 A 수정',body:body1},a.session);
+  assert.equal(firstEdit.status,200);
+  assert.equal(firstEdit.data.rediagnosis,'pending');
+  assert.equal(firstEdit.data.post.title,'앱 A 수정');
+  assert.equal(firstEdit.data.post.body,body1);
+  assert.equal(firstEdit.data.post.mine,1);
+  assert.equal((await req('posts?id='+appA)).data.post.body,body1);
+  assert.equal((await req('posts?id='+appA)).data.post.mine,0);
+  const revised=db.prepare('SELECT * FROM posts WHERE id=?').get(appA);
+  assert.equal(revised.created,original.created);
+  assert.equal(revised.person,original.person);
+  assert.equal(revised.play,original.play);
+  // Saving an unchanged introduction leaves the finished diagnosis untouched.
+  db.prepare("UPDATE ai_app_notes SET status='ready',source_text=?,refreshed_at=NULL,refresh_day=NULL,refresh_count=0 WHERE post=?")
+    .run(snapshot('앱 A 수정',body1),appA);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A 수정',body:body1},a.session)).data.rediagnosis,'unchanged');
+  assert.equal(note().status,'ready');
+  // A changed introduction queues a fresh run for the owner who just edited.
+  const queued=await req('post-edit',{id:appA,title:'앱 A 수정',body:body2},a.session);
+  assert.equal(queued.data.rediagnosis,'queued');
+  assert.match(queued.data.message,/다시 진단/);
+  assert.equal(note().status,'queued');
+  assert.equal(note().attempts,0);
+  assert.equal(note().refresh_count,1);
+  assert.equal(note().refresh_day,kstDay());
+  assert.equal(note().source_text,snapshot('앱 A 수정',body1));
+  // Once that run finishes, an edit inside the cooldown saves the text but does not queue again.
+  db.prepare("UPDATE ai_app_notes SET status='ready',source_text=?,attempts=0 WHERE post=?").run(snapshot('앱 A 수정',body2),appA);
+  const limited=await req('post-edit',{id:appA,title:'앱 A 수정',body:body1},a.session);
+  assert.equal(limited.data.rediagnosis,'limited');
+  assert.match(limited.data.message,/10분에 한 번/);
+  assert.equal(limited.data.post.body,body1);
+  assert.equal(note().refresh_count,1);
+  assert.equal((await req('post-diagnose',{id:appA},a.session)).data.rediagnosis,'limited');
+  // The daily cap counts per KST day and resets on the next day.
+  db.prepare('UPDATE ai_app_notes SET refreshed_at=NULL,refresh_day=?,refresh_count=3 WHERE post=?').run(kstDay(),appA);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A 수정',body:body3},a.session)).data.rediagnosis,'limited');
+  db.prepare('UPDATE ai_app_notes SET refreshed_at=NULL,refresh_day=?,refresh_count=3 WHERE post=?').run(kstDay()-1,appA);
+  const nextDay=await req('post-edit',{id:appA,title:'앱 A 수정',body:body1},a.session);
+  assert.equal(nextDay.data.rediagnosis,'queued');
+  assert.equal(note().refresh_count,1);
+  // A manual retry after a failed run is owner-only and uses the same guard.
+  db.prepare("UPDATE ai_app_notes SET status='skipped',attempts=3,refreshed_at=NULL WHERE post=?").run(appA);
+  const retry=await req('post-diagnose',{id:appA},a.session);
+  assert.equal(retry.data.rediagnosis,'queued');
+  assert.equal(note().status,'queued');
+  assert.equal(note().attempts,0);
+  // Hidden posts cannot be edited, and a post without a store link keeps its text fix.
+  db.prepare("UPDATE posts SET status='hidden' WHERE id=?").run(appA);
+  assert.equal((await req('post-edit',{id:appA,title:'앱 A 수정',body:body2},a.session)).status,404);
+  assert.equal((await req('post-diagnose',{id:appA},a.session)).status,404);
+  db.prepare("UPDATE posts SET status='live' WHERE id=?").run(appA);
+  const noLink=crypto.randomUUID();
+  db.prepare("INSERT INTO posts(id,person,title,body,kind,created,status) VALUES(?,?,?,?,?,unixepoch(),'live')")
+    .run(noLink,userA,'링크 없는 예전 글','스토어 링크 없이 남아 있던 예전 글입니다.','feedback');
+  const noLinkEdit=await req('post-edit',{id:noLink,title:'링크 없는 예전 글',body:'스토어 링크 없이 남아 있던 예전 글을 고칩니다.'},a.session);
+  assert.equal(noLinkEdit.status,200);
+  assert.equal(noLinkEdit.data.rediagnosis,'missing');
+  assert.equal(noLinkEdit.data.post.body,'스토어 링크 없이 남아 있던 예전 글을 고칩니다.');
+  db.prepare('DELETE FROM posts WHERE id=?').run(noLink);
+  // The worker wakes the run for the edited post and stores it against the new text.
+  const pendingWork=[], priorAI=env.AI, priorFetchAI=globalThis.fetch;
+  env.AI={async run(){return {response:{kind:'app',core:{score:3,comment:'앱의 핵심 기능을 소개에서 확인했어요.'},
+    description:{score:4,comment:'첫 화면에서 시작할 기능이 소개에 적혀 있어요.'},
+    impression:{score:3,comment:'앱을 쓰는 상황을 한 줄 더 넣으면 좋아요.'}}}}};
+  globalThis.fetch=async()=>new Response('',{status:404});
+  try{
+    db.prepare("UPDATE ai_app_notes SET status='ready',source_text=?,attempts=0,refreshed_at=NULL,refresh_day=?,refresh_count=0 WHERE post=?")
+      .run(snapshot('앱 A 수정',body1),kstDay()-1,appA);
+    const edited=await req('post-edit',{id:appA,title:'앱 A 수정',body:body2},a.session,origin,undefined,{waitUntil(p){pendingWork.push(p);}});
+    assert.equal(edited.data.rediagnosis,'queued');
+    assert.equal(pendingWork.length,1);
+    await Promise.all(pendingWork);
+    const done=note();
+    assert.equal(done.status,'ready');
+    assert.equal(done.source_text,snapshot('앱 A 수정',body2));
+    assert.match(done.diagnosis,/"v":2,"kind":"app"/);
+  }finally{globalThis.fetch=priorFetchAI;env.AI=priorAI;}
+  // Leave the shared feed test below with no finished note of its own.
+  db.prepare("UPDATE ai_app_notes SET status='skipped',attempts=3 WHERE post=?").run(appA);
+}
+console.log('PASS: owner-only introduction edit, re-diagnosis only on a changed text, cooldown and daily cap, manual retry, no-link and hidden posts');
 assert.equal((await req('logout',{},a.session)).status,200);
 assert.equal((await req('me',undefined,a.session)).data.account,null);
 const icon='https://play-lh.googleusercontent.com/example=s512';

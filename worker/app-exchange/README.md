@@ -48,7 +48,23 @@ Cloudflare 계정에서 Workers 무료 플랜과 D1 사용 가능 여부를 확�
 
 ### AI냥이
 운영 DB에 `ai-note-schema.sql`을 적용하고 Workers AI를 `AI`로 바인딩합니다. 기존 일일 정리 스케줄은 그대로 두고 `*/5 * * * *` 복구 스케줄을 추가합니다. 새로 게시된 앱만 대기열에 들어가며, 스토어 앱 ID별 중복을 막습니다. 게시할 때 백그라운드로 먼저 요청하고 한도나 일시 오류는 스케줄에서 재시도합니다. 논평은 실제 사용 후기나 스토어 평가가 아니며 댓글 수, 초대 점수, 활동왕 순위와 무관합니다. 앱 소개와 스토어 공개 자료만 사용합니다. 앱 등록은 AI 성공 여부와 무관합니다.
+
+### 소개 작성 가이드와 수정·재진단
+작성 폼(`/app-exchange/?compose=1`)은 AI 진단 기준(핵심 기능, 첫 화면에서 누를 버튼과 다음 동작, 매력 한 문장)에 맞춘 안내와 예시, 800자 카운터를 보여 줍니다.
+작성자는 로그인 상태에서 자기 글의 앱 이름과 소개를 `POST /api/app-exchange/post-edit`로 고칠 수 있습니다. 진단이 끝난 글의 소개가 실제로 바뀌면 `ai_app_notes` 행을 새 대기열로 되돌리고, 이미 대기 중인 진단은 새 본문을 그대로 읽습니다. `POST /api/app-exchange/post-diagnose`는 같은 글의 진단을 다시 요청합니다. 재진단은 글마다 10분에 한 번, 하루 3번(KST)까지이며 공용 일일 한도(`ai_app_day`)도 그대로 적용됩니다. 본문·제목만 바뀌고 스토어 링크는 수정할 수 없습니다.
+운영 DB에는 배포 전에 `post-edit-schema.sql`을 적용하세요. 컬럼만 추가하며 기존 글, 점수, 순위, 좋아요는 바뀌지 않습니다.
 For an existing D1 database, apply `post-bump-schema.sql` before deploying a Worker with latest-list bump support. Bump timestamps are in milliseconds and only affect public post listing order; original creation dates, ranks, usage limits, referrals and other activities are unchanged.
+
+### 비공개 테스트 테스터 신청·일일 체크인 점수
+`/app-exchange/?view=tests`의 모집 글 카드 아래에서 테스터가 Google Play 계정 이메일을 남겨 참여를 신청합니다. 모집 글 주인만 그 이메일을 받고, 다른 방문자·회원에게는 응답에도 나가지 않습니다(신청자 본인은 자기 주소만 봅니다). 공개 목록에는 닉네임·상태·참여 메모만 보입니다.
+- `GET /api/app-exchange/test-applications?post=UUID` — 신청 목록. `email`은 모집 글 주인과 본인에게만 값이 있고 나머지는 `null`.
+- `POST /api/app-exchange/test-apply` `{post, email, body?}` — 신청. 같은 모집 글에 한 번만 신청하고, 다시 보내면 기존 신청의 이메일·메모를 고칩니다. 모집 마감 글 409, 내 글 403, 하루 신규 신청 10건.
+- `POST /api/app-exchange/test-approve` `{id}` — 주인이 `테스터 등록 확인`. 이때 신청자에게 활동 1점(글·테스터당 1회).
+- `GET /api/app-exchange/test-checkins?post=UUID` / `POST test-checkin` `{post, body}` — 확인된 테스터의 일일 체크인. 15~300자, 글·사람·KST 하루 1회, 같은 문구는 14일간 다른 글에도 재사용 불가.
+- `POST /api/app-exchange/test-checkin-confirm` `{id}` — 주인의 `성실 확인`. 그 체크인의 KST 날짜로 1점, 사람·날짜당 1회(여러 모집 글을 동시에 해도 하루 1점).
+- 점수는 테스터 등록일부터 14일(KST)까지만 쌓이고, 모집을 마감하면 신규 점수가 멈춥니다. 모집 글을 삭제해도 이미 받은 점수는 남습니다(포인트 원장에 글 외래키 없음).
+- 테스트 점수는 게시판 활동 점수와 같은 원장으로 합산되어 `points`(`current`·`cumulative`·월별)와 이달의 앱 순위 `member_earned`에 그대로 반영됩니다.
+- 운영 DB에는 배포 전에 `closed-test-tester-schema.sql`을 적용하세요. 테이블만 추가하며 기존 글·점수·순위는 바뀌지 않습니다.
 
 ### Monthly app ranking and likes
 

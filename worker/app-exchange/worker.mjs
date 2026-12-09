@@ -1,5 +1,5 @@
 import {attribution,invitation,invitationPreview} from './referral.mjs';
-import {queueAiNote,runAiNote} from './ai-note.mjs';
+import {queueAiNote,runAiNote,snapshot} from './ai-note.mjs';
 import {address,mailReady,pendingEmail,issueMail,profile,accountAction} from './account.mjs';
 import {nick,validPassword,secretReady,credentials,correct,admit,validNewPassword} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
@@ -43,6 +43,50 @@ function monthBounds(date = new Date()) {
   const local = new Date(date.getTime()+shift);
   const y = local.getUTCFullYear(), m = local.getUTCMonth();
   return {label:y+'-'+String(m+1).padStart(2,'0'), start:(Date.UTC(y,m,1)-shift)/1000, end:(Date.UTC(y,m+1,1)-shift)/1000};
+}
+const kstDay = t => Math.floor((t+9*3600)/86400);
+const rediagnosisMessages={
+  queued:'AI가 수정한 소개로 다시 진단하고 있어요. 몇 분 안에 결과가 나와요.',
+  pending:'소개를 저장했어요. 대기 중인 AI 진단이 새 소개로 결과를 만들어요.',
+  limited:'소개는 저장했어요. AI 재진단은 글마다 10분에 한 번, 하루 3번까지 할 수 있어요.',
+  unchanged:'소개를 저장했어요. 바뀐 내용이 없어 AI 진단은 그대로예요.',
+  missing:'소개를 저장했어요. 이 앱은 이미 다른 글로 AI 진단이 연결돼 있어 다시 진단할 수 없어요.'
+};
+const postSelect = `SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.icon,p.created,n.name,
+        pb.bumped_at,CASE WHEN p.person=? THEN 1 ELSE 0 END AS mine,
+        (SELECT public_key FROM member_avatars WHERE person=p.person) AS avatar,
+        (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
+        (SELECT COUNT(*) FROM app_likes l WHERE l.post=p.id) AS likes,
+        EXISTS(SELECT 1 FROM app_likes l WHERE l.post=p.id AND l.person=?) AS liked,
+        CASE WHEN ai.status='ready' THEN ai.strength END AS ai_strength,
+        CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
+        CASE WHEN ai.status='ready' THEN ai.basis END AS ai_basis,
+        CASE WHEN ai.status='ready' THEN ai.diagnosis END AS ai_diagnosis,
+        CASE WHEN ai.status='skipped' OR (ai.status='running' AND ai.attempts>=3 AND ai.due<=unixepoch()) THEN 1 ELSE 0 END AS ai_failed,
+        CASE WHEN (ai.status IN ('queued','running') AND ai.attempts<3) OR (ai.status='running' AND ai.due>unixepoch()) THEN 1 ELSE 0 END AS ai_pending
+        FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
+        WHERE p.status='live'`;
+const livePost = (db,id,viewer) => db.prepare(postSelect+' AND p.id=? LIMIT 1').bind(viewer||null,viewer||null,id).first();
+// Re-diagnosis is only meaningful when the introduction changed. A short cooldown and a
+// per-post daily cap keep edits from draining the shared Workers AI day quota.
+const refreshCooldown = 600, refreshDaily = 3;
+// A Play closed test runs about two weeks, so a tester's daily check-in credit is
+// limited to the 14 days that start on the day the owner approved the tester.
+const checkinDays = 14;
+async function requestDiagnosis(db,post,title,body,{force=false}={}) {
+  const t=now(), day=kstDay(t), text=snapshot(title,body);
+  const note=await db.prepare('SELECT source_text,status FROM ai_app_notes WHERE post=?').bind(post).first();
+  if(!note)return {diagnosis:'missing'};
+  // A queued run has not read the introduction yet, so it will pick up the new text.
+  if(note.status==='queued'&&!force)return {diagnosis:'pending'};
+  if(note.source_text===text&&!force)return {diagnosis:'unchanged'};
+  const saved=await db.prepare(`UPDATE ai_app_notes
+    SET status='queued',attempts=0,due=?,refreshed_at=?,refresh_day=?,
+      refresh_count=CASE WHEN refresh_day=? THEN refresh_count+1 ELSE 1 END
+    WHERE post=? AND (refreshed_at IS NULL OR refreshed_at<=?)
+      AND (refresh_day IS NULL OR refresh_day<>? OR refresh_count<?)`)
+    .bind(t,t,day,day,post,t-refreshCooldown,day,refreshDaily).run();
+  return {diagnosis:saved.meta.changes?'queued':'limited'};
 }
 async function current(request, db) {
   const val = request.headers.get('cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
@@ -112,9 +156,55 @@ async fetch(req, env, ctx){
       if(page<1||page>100)return error('페이지를 확인해 주세요.');
       const viewer=await current(req,db);
       const {results}=await db.prepare(`SELECT t.id,t.title,t.body,t.url,t.goal,t.created,n.name,t.closed,
-        CASE WHEN t.person=? THEN 1 ELSE 0 END AS mine FROM closed_test_posts t JOIN people n ON n.id=t.person
-        ORDER BY t.closed,t.created DESC,t.id DESC LIMIT 13 OFFSET ?`).bind(viewer?.id||null,(page-1)*12).all();
+        CASE WHEN t.person=? THEN 1 ELSE 0 END AS mine,
+        (SELECT COUNT(*) FROM closed_test_applications a WHERE a.post=t.id) AS applicants,
+        (SELECT COUNT(*) FROM closed_test_applications a WHERE a.post=t.id AND a.status='approved') AS approved,
+        (SELECT COUNT(*) FROM closed_test_checkins k WHERE k.post=t.id) AS checkins,
+        (SELECT a.status FROM closed_test_applications a WHERE a.post=t.id AND a.person=?) AS my_application,
+        (SELECT a.email FROM closed_test_applications a WHERE a.post=t.id AND a.person=?) AS my_application_email
+        FROM closed_test_posts t JOIN people n ON n.id=t.person
+        ORDER BY t.closed,t.created DESC,t.id DESC LIMIT 13 OFFSET ?`)
+        .bind(viewer?.id||null,viewer?.id||null,viewer?.id||null,(page-1)*12).all();
       return json({posts:results.slice(0,12),more:results.length>12&&page<100});
+    }
+    if (req.method==='GET' && route==='test-applications') {
+      const post=u.searchParams.get('post');
+      if(!isId(post))return error('모집 글을 확인해 주세요.');
+      const viewer=await current(req,db);
+      const found=await db.prepare('SELECT id,person,goal,closed FROM closed_test_posts WHERE id=?').bind(post).first();
+      if(!found)return error('모집 글을 찾지 못했어요.',404);
+      // The owner reads every contact address; everyone else only ever sees their
+      // own. A public visitor receives null, never another tester's email.
+      const owner=!!viewer&&viewer.id===found.person;
+      const {results}=await db.prepare(`SELECT a.id,a.body,a.created,a.status,n.name,
+        (SELECT public_key FROM member_avatars WHERE person=a.person) AS avatar,
+        CASE WHEN a.person=? THEN 1 ELSE 0 END AS mine,
+        ${owner?'a.email':'CASE WHEN a.person=? THEN a.email END'} AS email
+        FROM closed_test_applications a JOIN people n ON n.id=a.person
+        WHERE a.post=? ORDER BY (a.status='approved') DESC,a.created DESC,a.id DESC LIMIT 60`)
+        .bind(...(owner?[viewer.id,post]:[viewer?.id||null,viewer?.id||null,post])).all();
+      const totals=await db.prepare(`SELECT COUNT(*) AS applicants,
+        SUM(CASE WHEN status='approved' THEN 1 ELSE 0 END) AS approved
+        FROM closed_test_applications WHERE post=?`).bind(post).first();
+      return json({closed:!!found.closed,goal:found.goal,owner,
+        applicants:totals?.applicants||0,approved:totals?.approved||0,
+        applications:results.map(a=>({...a,mine:!!a.mine,email:a.email||null}))});
+    }
+    if (req.method==='GET' && route==='test-checkins') {
+      const post=u.searchParams.get('post');
+      if(!isId(post))return error('모집 글을 확인해 주세요.');
+      const viewer=await current(req,db);
+      const found=await db.prepare('SELECT id,person,closed FROM closed_test_posts WHERE id=?').bind(post).first();
+      if(!found)return error('모집 글을 찾지 못했어요.',404);
+      const {results}=await db.prepare(`SELECT k.id,k.body,k.day,k.created,(k.helpful_at IS NOT NULL) AS helpful,n.name,
+        (SELECT public_key FROM member_avatars WHERE person=k.person) AS avatar,
+        CASE WHEN k.person=? THEN 1 ELSE 0 END AS mine
+        FROM closed_test_checkins k JOIN people n ON n.id=k.person
+        WHERE k.post=? ORDER BY k.day DESC,k.created DESC,k.id DESC LIMIT 60`)
+        .bind(viewer?.id||null,post).all();
+      const totals=await db.prepare('SELECT COUNT(*) AS checkins FROM closed_test_checkins WHERE post=?').bind(post).first();
+      return json({closed:!!found.closed,owner:!!viewer&&viewer.id===found.person,count:totals?.checkins||0,
+        checkins:results.map(k=>({...k,helpful:!!k.helpful,mine:!!k.mine}))});
     }
     if(req.method==='GET'&&route==='avatar-image')return await serveAvatar(db,u.searchParams.get('key'),error);
     if (req.method==='GET' && route==='ranking') {
@@ -123,6 +213,8 @@ async fetch(req, env, ctx){
         WITH earned AS (
           SELECT c.person FROM community_feedback f JOIN comments c ON c.id=f.comment
           JOIN posts p ON p.id=c.post WHERE p.status='live' AND c.status='live' AND f.helpful_at>=? AND f.helpful_at<?
+          UNION ALL
+          SELECT person FROM closed_test_point_awards WHERE awarded_at>=? AND awarded_at<?
         ), member_scores AS (
           SELECT person,COUNT(*) AS member_earned FROM earned GROUP BY person
         ), invite_events AS (
@@ -150,7 +242,7 @@ async fetch(req, env, ctx){
         )
         SELECT id,title,ios,play,icon,name,member_score,member_earned,invite_score,likes,member_launch_bonus,app_launch_bonus,score
         FROM totals WHERE score>0 ORDER BY score DESC,created DESC,id DESC LIMIT 3
-      `).bind(month.start,month.end,month.start,month.end,month.start,month.end,month.label,month.label).all();
+      `).bind(month.start,month.end,month.start,month.end,month.start,month.end,month.start,month.end,month.label,month.label).all();
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
@@ -162,23 +254,8 @@ async fetch(req, env, ctx){
       const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
       if(page<1 || page>100) return error('페이지를 확인해 주세요.');
       const viewer=await current(req,db);
-      const {results}=await db.prepare(`
-        SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.icon,p.created,n.name,
-        pb.bumped_at,CASE WHEN p.person=? THEN 1 ELSE 0 END AS mine,
-        (SELECT public_key FROM member_avatars WHERE person=p.person) AS avatar,
-        (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
-        (SELECT COUNT(*) FROM app_likes l WHERE l.post=p.id) AS likes,
-        EXISTS(SELECT 1 FROM app_likes l WHERE l.post=p.id AND l.person=?) AS liked,
-        CASE WHEN ai.status='ready' THEN ai.strength END AS ai_strength,
-        CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
-        CASE WHEN ai.status='ready' THEN ai.basis END AS ai_basis,
-        CASE WHEN ai.status='ready' THEN ai.diagnosis END AS ai_diagnosis,
-        CASE WHEN ai.status='skipped' OR (ai.status='running' AND ai.attempts>=3 AND ai.due<=unixepoch()) THEN 1 ELSE 0 END AS ai_failed,
-        CASE WHEN (ai.status IN ('queued','running') AND ai.attempts<3) OR (ai.status='running' AND ai.due>unixepoch()) THEN 1 ELSE 0 END AS ai_pending
-        FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
-        WHERE p.status='live' AND ${post===null?'(? IS NULL OR p.kind=?)':'p.id=?'}
-        ${post===null?'ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?':'LIMIT 1'}
-      `).bind(viewer?.id||null,viewer?.id||null,...(post===null?[kind,kind,(page-1)*12]:[post])).all();
+      const {results}=await db.prepare(postSelect+(post===null?' AND (? IS NULL OR p.kind=?) ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?':' AND p.id=? LIMIT 1'))
+        .bind(viewer?.id||null,viewer?.id||null,...(post===null?[kind,kind,(page-1)*12]:[post])).all();
       wakeBoardJobs(env,ctx,results.some(item=>item.ai_pending));
       if(post!==null){
         const found=results[0];
@@ -225,9 +302,16 @@ async fetch(req, env, ctx){
       if(!account)return error('로그인 후 이용해 주세요.',401);
       const useful=`FROM community_feedback f JOIN comments c ON c.id=f.comment JOIN posts p ON p.id=c.post
         WHERE c.person=? AND c.status='live' AND p.status='live' AND f.helpful_at IS NOT NULL`;
-      const total=await db.prepare('SELECT COUNT(*) AS points '+useful).bind(account.id).first();
-      const {results}=await db.prepare(`SELECT strftime('%Y-%m',datetime(f.helpful_at,'unixepoch','+9 hours')) AS month,
-        COUNT(*) AS points ${useful} GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id).all();
+      const testUseful='FROM closed_test_point_awards WHERE person=?';
+      const total=await db.prepare(`SELECT (SELECT COUNT(*) ${useful})+(SELECT COUNT(*) ${testUseful}) AS points`)
+        .bind(account.id,account.id).first();
+      const {results}=await db.prepare(`SELECT month,SUM(points) AS points FROM (
+        SELECT strftime('%Y-%m',datetime(f.helpful_at,'unixepoch','+9 hours')) AS month,
+          COUNT(*) AS points ${useful} GROUP BY month
+        UNION ALL
+        SELECT strftime('%Y-%m',datetime(awarded_at,'unixepoch','+9 hours')) AS month,
+          COUNT(*) AS points ${testUseful} GROUP BY month
+        ) GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id,account.id).all();
       const month=monthBounds();
       const extra=await db.prepare(`SELECT
         (SELECT COUNT(*) FROM referrals WHERE inviter=? AND earned_at>=? AND earned_at<?) AS invite,
@@ -339,6 +423,41 @@ async fetch(req, env, ctx){
       const result=await bumpPost(db,body.post,account.id);
       return json(result.data,result.status);
     }
+    if (route==='post-edit' || route==='post-diagnose') {
+      if (!isId(body.id)) return error('내 게시글을 확인해 주세요.');
+      const saved=await db.prepare("SELECT id,title,body,ios,play FROM posts WHERE id=? AND person=? AND status='live'")
+        .bind(body.id,account.id).first();
+      if(!saved)return error('내 공개 글만 수정할 수 있어요.',404);
+      let title=saved.title, description=saved.body, changed=false;
+      if(route==='post-edit'){
+        title=str(body.title,2,70); description=str(body.body,10,800);
+        if(!title||!description)return error('앱 이름은 2~70자, 소개는 10~800자로 입력해 주세요.');
+      }
+      const iosKey=storeKey(saved.ios,'ios'), playKey=storeKey(saved.play,'play');
+      // A post without a store link has nothing to diagnose, but its owner can still fix the text.
+      if(!iosKey&&!playKey){
+        if(route==='post-edit'&&(title!==saved.title||description!==saved.body))
+          await db.prepare("UPDATE posts SET title=?,body=? WHERE id=? AND person=? AND status='live'")
+            .bind(title,description,saved.id,account.id).run();
+        const post=await livePost(db,saved.id,account.id);
+        return json({ok:true,rediagnosis:'missing',message:'소개를 저장했어요. 스토어 링크가 없어 AI 진단은 하지 않아요.',
+          post:post?{...post,liked:!!post.liked}:null});
+      }
+      if(route==='post-edit'&&(title!==saved.title||description!==saved.body)){
+        await db.prepare("UPDATE posts SET title=?,body=? WHERE id=? AND person=? AND status='live'")
+          .bind(title,description,saved.id,account.id).run();
+        changed=true;
+      }
+      const fresh=await queueAiNote(db,saved.id,iosKey,playKey,title,description).run();
+      const result=fresh.meta.changes?{diagnosis:'queued'}
+        :(changed||route==='post-diagnose')?await requestDiagnosis(db,saved.id,title,description,{force:route==='post-diagnose'})
+        :{diagnosis:'unchanged'};
+      if(result.diagnosis==='queued'&&ctx?.waitUntil&&env.AI?.run)
+        ctx.waitUntil(runAiNote(env,saved.id).catch(()=>console.warn('dx_ai_edit_note')));
+      const post=await livePost(db,saved.id,account.id);
+      return json({ok:true,rediagnosis:result.diagnosis,message:rediagnosisMessages[result.diagnosis],
+        post:post?{...post,liked:!!post.liked}:null});
+    }
     if (route==='posts') {
       const title=str(body.title,2,70), description=str(body.body,10,800);
       const ios=storeLink(body.ios,'ios'), play=storeLink(body.play,'play');
@@ -358,7 +477,7 @@ async fetch(req, env, ctx){
             AND NOT EXISTS (SELECT 1 FROM posts WHERE ${same})`)
           .bind(id,...identity,validIcon(cache?.icon),t,account.id,t-86400,...identity),
         db.prepare("UPDATE posts SET status='live' WHERE id=? AND person=? AND status='pending'").bind(id,account.id),
-        queueAiNote(db,id,storeKey(ios,'ios'),storeKey(play,'play'))
+        queueAiNote(db,id,storeKey(ios,'ios'),storeKey(play,'play'),title,description)
       ]);
       if(inserted.meta.changes && published.meta.changes){
         if(ctx?.waitUntil&&env.AI?.run)ctx.waitUntil(runAiNote(env,id).catch(()=>console.warn('dx_ai_cat_note_background')));
@@ -411,6 +530,114 @@ async fetch(req, env, ctx){
       const r=await db.prepare('UPDATE closed_test_posts SET closed=? WHERE id=? AND person=?')
         .bind(Number(body.closed),body.id,account.id).run();
       return r.meta.changes?json({ok:true}):error('내 모집 글만 변경할 수 있어요.',404);
+    }
+    if (route==='test-apply') {
+      if(!isId(body.post))return error('모집 글을 확인해 주세요.');
+      const email=address(body.email), memo=typeof body.body==='string'?body.body.trim():'';
+      if(!email)return error('Google Play에 로그인하는 이메일 주소를 확인해 주세요.');
+      if(memo.length>300)return error('참여 메모는 300자까지 쓸 수 있어요.');
+      const post=await db.prepare('SELECT id,person,closed FROM closed_test_posts WHERE id=?').bind(body.post).first();
+      if(!post)return error('모집 글을 찾지 못했어요.',404);
+      if(post.person===account.id)return error('내 모집 글에는 직접 신청할 수 없어요.',403);
+      if(post.closed)return error('모집이 마감된 글에는 신청할 수 없어요.',409);
+      if(!await admit(db,env,req,account.id,'test-apply',now()))return error('신청이 너무 많아요. 잠시 후 다시 시도해 주세요.',429);
+      const prior=await db.prepare('SELECT id,status FROM closed_test_applications WHERE post=? AND person=?')
+        .bind(body.post,account.id).first();
+      // Re-submitting fixes a mistyped address instead of failing as a duplicate.
+      if(prior){
+        await db.prepare('UPDATE closed_test_applications SET email=?,body=? WHERE id=?')
+          .bind(email,memo,prior.id).run();
+        return json({ok:true,id:prior.id,status:prior.status,updated:true});
+      }
+      const id=crypto.randomUUID(), stamp=now();
+      const inserted=await db.prepare(`INSERT OR IGNORE INTO closed_test_applications(id,post,person,body,email,created)
+        SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM closed_test_applications WHERE person=? AND created>?)<10`)
+        .bind(id,body.post,account.id,memo,email,stamp,account.id,stamp-86400).run();
+      if(inserted.meta.changes)return json({ok:true,id,status:'pending'},201);
+      const raced=await db.prepare('SELECT id,status FROM closed_test_applications WHERE post=? AND person=?')
+        .bind(body.post,account.id).first();
+      if(raced)return json({ok:true,id:raced.id,status:raced.status,updated:true});
+      return error('하루에 신청할 수 있는 모집 글 수를 넘었어요. 내일 다시 신청해 주세요.',429);
+    }
+    if (route==='test-approve') {
+      if(!isId(body.id))return error('신청을 확인해 주세요.');
+      const row=await db.prepare(`SELECT a.id,a.person,a.post,a.status,t.person AS owner,t.closed
+        FROM closed_test_applications a JOIN closed_test_posts t ON t.id=a.post WHERE a.id=?`).bind(body.id).first();
+      if(!row||row.owner!==account.id)return error('내 모집 글의 신청만 확인할 수 있어요.',404);
+      if(row.closed)return error('모집이 마감되어 테스터 등록을 확인할 수 없어요. 모집을 다시 열면 확인할 수 있어요.',409);
+      const stamp=now();
+      const [updated,awarded]=await db.batch([
+        db.prepare("UPDATE closed_test_applications SET status='approved',approved_at=? WHERE id=? AND status='pending'")
+          .bind(stamp,row.id),
+        // The application point is one per tester and post, even if the owner
+        // presses confirm again or re-approves after a re-open.
+        db.prepare(`INSERT OR IGNORE INTO closed_test_point_awards(id,person,post,kind,day,awarded_at)
+          VALUES(?,?,?,'join',0,?)`).bind(crypto.randomUUID(),row.person,row.post,stamp)
+      ]);
+      return json({ok:true,status:'approved',points:awarded.meta.changes?1:0,
+        changed:!!updated.meta.changes});
+    }
+    if (route==='test-application-delete') {
+      if(!isId(body.id))return error('신청을 확인해 주세요.');
+      const row=await db.prepare(`SELECT a.id,a.person,a.post,t.person AS owner
+        FROM closed_test_applications a JOIN closed_test_posts t ON t.id=a.post WHERE a.id=?`).bind(body.id).first();
+      if(!row||(row.person!==account.id&&row.owner!==account.id))
+        return error('내 신청이나 내 모집 글의 신청만 삭제할 수 있어요.',404);
+      const [,removed]=await db.batch([
+        db.prepare('DELETE FROM closed_test_checkins WHERE post=? AND person=?').bind(row.post,row.person),
+        db.prepare('DELETE FROM closed_test_applications WHERE id=?').bind(row.id)
+      ]);
+      return removed.meta.changes?json({ok:true}):error('신청을 찾지 못했어요.',404);
+    }
+    if (route==='test-checkin') {
+      if(!isId(body.post))return error('모집 글을 확인해 주세요.');
+      const text=str(body.body,15,300);
+      if(!text)return error('체크인은 무엇을 해봤는지 15자 이상 300자까지 적어 주세요.');
+      const post=await db.prepare('SELECT id,person,closed FROM closed_test_posts WHERE id=?').bind(body.post).first();
+      if(!post)return error('모집 글을 찾지 못했어요.',404);
+      const app=await db.prepare('SELECT status,approved_at FROM closed_test_applications WHERE post=? AND person=?')
+        .bind(body.post,account.id).first();
+      if(!app||app.status!=='approved')
+        return error('모집 글 주인이 테스터로 확인한 뒤에 체크인을 남길 수 있어요.',403);
+      if(post.closed)return error('모집이 마감된 글에는 체크인을 남길 수 없어요.',409);
+      const stamp=now(), day=kstDay(stamp), first=kstDay(app.approved_at||stamp);
+      if(day>first+checkinDays-1)
+        return error('체크인 점수는 테스터 등록일부터 '+checkinDays+'일 동안만 쌓여요.',409);
+      if(!await admit(db,env,req,account.id,'test-checkin',stamp))return error('잠시 후 다시 시도해 주세요.',429);
+      const id=crypto.randomUUID();
+      // One check-in per post and KST day, and the same text cannot be pasted into
+      // another recruitment post for two weeks.
+      const inserted=await db.prepare(`INSERT OR IGNORE INTO closed_test_checkins(id,post,person,day,body,created)
+        SELECT ?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM closed_test_checkins
+          WHERE (person=? AND post=? AND day=?) OR (person=? AND body=? AND created>?))`)
+        .bind(id,body.post,account.id,day,text,stamp,
+          account.id,body.post,day,account.id,text,stamp-14*86400).run();
+      if(!inserted.meta.changes){
+        const sameDay=await db.prepare('SELECT 1 FROM closed_test_checkins WHERE post=? AND person=? AND day=?')
+          .bind(body.post,account.id,day).first();
+        return sameDay
+          ?error('오늘은 이미 체크인을 남겼어요. 내일 다시 남겨 주세요.',409)
+          :error('같은 내용의 체크인을 이미 남겼어요. 오늘 해본 것을 새로 적어 주세요.',409);
+      }
+      return json({ok:true,id},201);
+    }
+    if (route==='test-checkin-confirm') {
+      if(!isId(body.id))return error('체크인을 확인해 주세요.');
+      const row=await db.prepare(`SELECT k.id,k.person,k.post,k.day,k.helpful_at,t.person AS owner,t.closed
+        FROM closed_test_checkins k JOIN closed_test_posts t ON t.id=k.post WHERE k.id=?`).bind(body.id).first();
+      if(!row||row.owner!==account.id)return error('내 모집 글의 체크인만 확인할 수 있어요.',404);
+      if(row.closed)return error('모집이 마감된 글에서는 성실 확인 점수를 더 쌓을 수 없어요.',409);
+      const stamp=now();
+      const [marked,awarded]=await db.batch([
+        db.prepare('UPDATE closed_test_checkins SET helpful_at=? WHERE id=? AND helpful_at IS NULL').bind(stamp,row.id),
+        // One daily point per tester per KST day, whichever recruitment post it
+        // came from, so two approved posts cannot double the daily credit.
+        db.prepare(`INSERT OR IGNORE INTO closed_test_point_awards(id,person,post,kind,day,awarded_at)
+          SELECT ?,?,?,'daily',?,? WHERE NOT EXISTS(SELECT 1 FROM closed_test_point_awards
+            WHERE person=? AND kind='daily' AND day=?)`)
+          .bind(crypto.randomUUID(),row.person,row.post,row.day,stamp,row.person,row.day)
+      ]);
+      return json({ok:true,helpful:true,points:awarded.meta.changes?1:0,first:!!marked.meta.changes});
     }
     if (route==='comment-helpful') {
       if(!isId(body.id))return error('댓글을 확인해 주세요.');

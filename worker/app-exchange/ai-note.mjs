@@ -4,6 +4,9 @@ const stamp=()=>Math.floor(Date.now()/1000);
 const allowedImage=u=>u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&
   (u.hostname==='play-lh.googleusercontent.com'||/^is[1-5](-ssl)?\.mzstatic\.com$/.test(u.hostname));
 const tidy=(value,cap)=>typeof value==='string'?value.replace(/<[^>]{0,800}>/g,' ').replace(/https?:\/\/\S+|\b\S+@\S+\.\S+\b|\b01[016789][ -]?\d{3,4}[ -]?\d{4}\b/gi,' ').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]+/g,' ').replace(/\s+/g,' ').trim().slice(0,cap):'';
+// The exact title and introduction an AI note was produced from. An edit that
+// changes this snapshot is what makes a re-diagnosis meaningful.
+export const snapshot=(title,body)=>tidy(title,80)+'\n'+tidy(body,500);
 const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(([,key,a,b])=>[key.toLowerCase(),a??b]));
 const entities=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
 async function bounded(url,max,accept,fetcher){
@@ -125,9 +128,12 @@ const system=[
   '각 의견은 쉬운 한국어 한 문장(약 35~65자)으로, 자료에서 실제 확인한 구체적인 점이나 보완점 하나만 적으세요.',
   '오직 다음 형식의 JSON을 출력하세요: {"kind":"game 또는 app","core":{"score":3,"comment":"한국어 의견","evidence":null},"description":{"score":3,"comment":"한국어 의견","evidence":null},"impression":{"score":3,"comment":"한국어 의견","evidence":null}}'
 ].join('\n');
-export function queueAiNote(db,id,ios,play){
-  return db.prepare(`INSERT OR IGNORE INTO ai_app_notes(post,ios_key,play_key)
-    SELECT id,?,? FROM posts WHERE id=? AND status='live'`).bind(ios,play,id);
+export function queueAiNote(db,id,ios,play,title,body){
+  if(typeof title==='string'&&typeof body==='string')
+    return db.prepare(`INSERT OR IGNORE INTO ai_app_notes(post,ios_key,play_key,source_text)
+      SELECT id,?,?,? FROM posts WHERE id=? AND status='live'`).bind(ios,play,snapshot(title,body),id);
+  return db.prepare(`INSERT OR IGNORE INTO ai_app_notes(post,ios_key,play_key,source_text)
+    SELECT id,?,?,substr(title,1,80)||char(10)||substr(body,1,500) FROM posts WHERE id=? AND status='live'`).bind(ios,play,id);
 }
 export async function runAiNote(env,postId=null,fetcher=fetch){
   if(!env.AI?.run)return false;
@@ -160,8 +166,8 @@ export async function runAiNote(env,postId=null,fetcher=fetch){
     if(!note) throw Error('invalid AI response');
     note=verifiedDiagnosis(note,source);
     const basis=usedImage?'screenshot':materials.some(x=>x.text)?'listing':'post';
-    const save=await db.prepare(`UPDATE ai_app_notes SET status='ready',strength=?,suggestion=?,basis=?,diagnosis=?
-      WHERE post=? AND status='running' AND attempts=? AND EXISTS(SELECT 1 FROM posts WHERE id=? AND status='live')`).bind(note.core.comment,note.description.comment,basis,JSON.stringify(note),item.post,item.attempts+1,item.post).run();
+    const save=await db.prepare(`UPDATE ai_app_notes SET status='ready',strength=?,suggestion=?,basis=?,diagnosis=?,source_text=?
+      WHERE post=? AND status='running' AND attempts=? AND EXISTS(SELECT 1 FROM posts WHERE id=? AND status='live')`).bind(note.core.comment,note.description.comment,basis,JSON.stringify(note),snapshot(item.title,item.body),item.post,item.attempts+1,item.post).run();
     return Boolean(save.meta.changes);
   }catch{
     console.warn('dx_ai_cat_note_retry');
