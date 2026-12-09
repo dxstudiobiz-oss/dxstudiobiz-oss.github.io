@@ -252,7 +252,13 @@ async function session(){
     const result=await request('me');
     ({account,mailEnabled}=result);
     mailEnabled=!!mailEnabled;
-    $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
+    $('auth').hidden=!!account;
+    if(!account){
+      $('publish-receipt').hidden=true;
+      $('publish-receipt-app').textContent='';
+    }
+    $('publish').hidden=!account||!$('publish-receipt').hidden;
+    $('logout').hidden=!account;
     $('nav-join').hidden=$('nav-login').hidden=!!account;
     $('nav-account').hidden=!account;
     composerVisibility();
@@ -286,7 +292,7 @@ bind($('join'),$('form-status'),async data=>{
     history.replaceState(null,'',url);
   }
   await session();
-  $('form-status').textContent=result.verifySent?'가입했어요. 받은 메일에서 복구 이메일을 확인해 주세요.':mailEnabled?'가입했어요. 확인 메일이 안 왔다면 마이페이지에서 다시 보낼 수 있어요.':'가입했어요. 이제 내 앱을 올릴 수 있어요.';
+  $('form-status').textContent=result.verifySent?'가입했어요. 이메일 주소 확인 메일을 보냈어요.':mailEnabled?'가입했어요. 주소 확인 메일이 안 왔다면 마이페이지에서 다시 보낼 수 있어요.':'가입했어요. 이제 내 앱을 올릴 수 있어요.';
 });
 bind($('login'),$('form-status'),async data=>{
   await request('login',data);
@@ -295,10 +301,22 @@ bind($('login'),$('form-status'),async data=>{
 bind($('publish'),$('form-status'),async data=>{
   clearTimeout(lookupTimer);
   await updateIcon();
-  await request('posts',{...data,title:fields.title.value||data.title});
+  const title=(fields.title.value||data.title).trim();
+  const result=await request('posts',{...data,title});
+  if(result?.ok!==true)throw Error('접수 결과를 확인할 수 없어요. 다시 올리기 전에 작성 화면의 내 앱 목록을 확인해 주세요.');
+  catalogBox.replaceChildren();
   catalogBox.hidden=true;
-  $('form-status').textContent='게시글을 받았어요. 확인 후 공개합니다.';
+  $('publish-receipt-app').textContent=title;
+  $('publish-receipt').hidden=false;
+  $('publish').hidden=true;
+  $('publish-receipt-title').focus();
   await myApps();
+});
+$('publish-again').addEventListener('click',()=>{
+  $('publish-receipt').hidden=true;
+  $('publish-receipt-app').textContent='';
+  $('publish').hidden=!account;
+  if(account)fields.title.focus();
 });
 async function logout(){
   try{
