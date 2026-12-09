@@ -70,14 +70,20 @@ function diagnosisPanel(raw,basis){
   block.append(el('h4','AI 진단 결과','diagnosis-title'));
   const list=el('ul',null,'diagnosis-list');
   for(const [k,label] of rows){
-    const {score,comment}=result[k];
+    const {score,comment,evidence}=result[k];
     const item=el('li'), head=el('div',null,'diagnosis-row'), stars=el('span',null,'diagnosis-stars');
     stars.setAttribute('role','img');stars.setAttribute('aria-label','5점 만점에 '+score+'점');
     const filled=el('span','★'.repeat(score),'diagnosis-filled'), empty=el('span','☆'.repeat(5-score),'diagnosis-empty');
     filled.setAttribute('aria-hidden','true');empty.setAttribute('aria-hidden','true');
     stars.append(filled,empty);
     head.append(el('strong',label),stars,el('span',score+'/5','diagnosis-score'));
-    item.append(head,el('p',comment,'diagnosis-opinion'));list.append(item);
+    item.append(head,el('p',comment,'diagnosis-opinion'));
+    if(typeof evidence==='string'&&evidence.trim()){
+      const note=el('p',null,'diagnosis-evidence');
+      note.append(el('strong','근거'),document.createTextNode(evidence.trim()));
+      item.append(note);
+    }
+    list.append(item);
   }
   block.append(list);
   const material={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'공개 게시글 소개'};
@@ -310,8 +316,29 @@ function testLink(raw){
   }catch{}
   return null;
 }
+function testPostData(form){
+  const title=form.title.trim(), body=form.body.trim(),url=testLink(form.url),goal=Number(form.goal);
+  if(title.length<2||title.length>70||body.length<10||body.length>800)
+    throw Error('앱 이름은 2~70자, 모집 안내는 10~800자로 입력해 주세요.');
+  if(!url)throw Error('Google Play 테스트 링크를 확인해 주세요.');
+  if(!Number.isInteger(goal)||goal<1||goal>500)throw Error('모집 목표는 1~500명을 입력해 주세요.');
+  return {title,body,url,goal};
+}
+function testEditor(post){
+  const form=$('test-publish').cloneNode(true);
+  form.removeAttribute('id');
+  form.className='test-edit-form box';
+  form.setAttribute('aria-label','모집 글 수정');
+  for(const key of ['title','body','url','goal'])form.elements[key].value=String(post[key]);
+  const submit=form.querySelector('button[type=submit]'), actions=el('div',null,'test-edit-actions');
+  const cancel=el('button','수정 취소'), status=el('p',null,'muted test-edit-status');
+  submit.textContent='수정 저장';cancel.type='button';status.setAttribute('role','status');
+  actions.append(submit,cancel);form.append(actions,status);
+  return {form,cancel,status,submit};
+}
 function testCard(post){
   const card=el('li',null,'card test-card'), meta=el('div',null,'meta');
+  card.id='test-'+post.id;
   const closed=!!post.closed;
   meta.append(el('span',closed?'모집 종료':'모집 중',closed?'chip test-closed':'chip test-open'));
   meta.append(el('span','목표 '+post.goal+'명'),el('span',post.name));
@@ -325,20 +352,72 @@ function testCard(post){
     const link=el('a',new URL(url).pathname.startsWith('/apps/testing/')?'Google Play 테스트 참여 ↗':'Google Play 앱 보기 ↗','button');
     link.href=url;link.target='_blank';link.rel='noopener noreferrer ugc';actions.append(link);
   }
+  if(actions.childElementCount)card.append(actions);
   if(post.mine){
+    const controls=el('div',null,'stores test-actions test-owner-actions');
     const button=el('button',closed?'모집 다시 열기':'모집 마감');
-    const status=el('p',null,'muted');status.setAttribute('role','status');button.type='button';
+    const edit=el('button','수정'), remove=el('button','삭제','test-delete');
+    const status=el('p',null,'muted test-edit-status');
+    status.setAttribute('role','status');
+    for(const control of [button,edit,remove])control.type='button';
     button.addEventListener('click',async()=>{
-      button.disabled=true;status.textContent='';
+      button.disabled=edit.disabled=remove.disabled=true;status.textContent='';
       try{
         await request('test-close',{id:post.id,closed:!closed});
-        await loadTests();
+        const updated=testCard({...post,closed:!closed});
+        card.replaceWith(updated);
+        updated.querySelector('.test-owner-actions button').focus({preventScroll:true});
         $('test-write-status').textContent=closed?'모집을 다시 열었어요.':'모집을 마감했어요.';
-      }catch(e){status.textContent=e.message;button.disabled=false;}
+      }catch(e){status.textContent=e.message;button.disabled=edit.disabled=remove.disabled=false;}
     });
-    actions.append(button,status);
+    edit.addEventListener('click',()=>{
+      const {form,cancel,status:editStatus,submit}=testEditor(post);
+      controls.hidden=true;status.textContent='';card.append(form);
+      form.elements.title.focus();
+      cancel.addEventListener('click',()=>{
+        form.remove();controls.hidden=false;edit.focus({preventScroll:true});
+      });
+      form.addEventListener('submit',async e=>{
+        e.preventDefault();submit.disabled=cancel.disabled=true;editStatus.textContent='';
+        try{
+          const updated=testPostData(formData(form));
+          await request('test-edit',{id:post.id,...updated});
+          const next=testCard({...post,...updated});
+          card.replaceWith(next);
+          next.querySelector('.test-edit-trigger').focus({preventScroll:true});
+          $('test-write-status').textContent='모집 글을 수정했어요.';
+        }catch(e){editStatus.textContent=e.message;}
+        finally{submit.disabled=cancel.disabled=false;}
+      });
+    });
+    edit.classList.add('test-edit-trigger');
+    remove.addEventListener('click',()=>{
+      const confirm=el('div',null,'box test-delete-confirm');
+      const prompt=el('p','이 모집 글을 삭제할까요? 삭제하면 공개 목록에서 사라지고 복구할 수 없어요.');
+      const choices=el('div',null,'test-edit-actions'), cancel=el('button','삭제 취소');
+      const yes=el('button','모집 글 삭제','test-delete');
+      const failure=el('p',null,'muted test-edit-status');
+      failure.setAttribute('role','status');
+      confirm.setAttribute('role','group');confirm.setAttribute('aria-label','모집 글 삭제 확인');
+      cancel.type=yes.type='button';choices.append(cancel,yes);confirm.append(prompt,choices,failure);
+      controls.hidden=true;status.textContent='';card.append(confirm);cancel.focus();
+      cancel.addEventListener('click',()=>{confirm.remove();controls.hidden=false;remove.focus({preventScroll:true});});
+      yes.addEventListener('click',async()=>{
+        yes.disabled=cancel.disabled=true;failure.textContent='';
+        try{
+          await request('test-delete',{id:post.id});
+          const sibling=card.nextElementSibling||card.previousElementSibling;
+          card.remove();
+          if(!sibling&&testPage>1)testPage--;
+          await loadTests();
+          const focus=sibling&&$(sibling.id)?.querySelector('button,a');
+          (focus||$('test-composer').querySelector('summary')).focus({preventScroll:true});
+          $('test-write-status').textContent='모집 글을 삭제했어요.';
+        }catch(e){failure.textContent=e.message;yes.disabled=cancel.disabled=false;}
+      });
+    });
+    controls.append(button,edit,remove,status);card.append(controls);
   }
-  if(actions.childElementCount)card.append(actions);
   return card;
 }
 async function loadTests(){
@@ -366,10 +445,7 @@ $('test-retry').addEventListener('click',()=>loadTests());
 $('test-prev').addEventListener('click',()=>{if(testPage>1){testPage--;loadTests();}});
 $('test-next').addEventListener('click',()=>{testPage++;loadTests();});
 bind($('test-publish'),$('test-write-status'),async form=>{
-  const url=testLink(form.url), goal=Number(form.goal);
-  if(!url)throw Error('Google Play 테스트 링크를 확인해 주세요.');
-  if(!Number.isInteger(goal)||goal<1||goal>500)throw Error('모집 목표는 1~500명을 입력해 주세요.');
-  const result=await request('tests',{...form,url,goal});
+  const result=await request('tests',testPostData(form));
   testPage=1;const refreshed=await loadTests();
   $('test-write-status').textContent=result.duplicate?(result.closed?'이미 마감한 글이 있어요. 목록에서 모집을 다시 열 수 있어요.':'같은 링크의 모집 글이 이미 있어요.'):refreshed?'모집 글을 등록했어요.':'모집 글은 등록됐어요. 목록을 다시 불러오면 확인할 수 있어요.';
   $('test-composer').open=false;
