@@ -27,7 +27,7 @@ Cloudflare 계정에서 Workers 무료 플랜과 D1 사용 가능 여부를 확�
 
 ## 운영
 `node manage.mjs pending`으로 대기 목록을 보고 `node manage.mjs show post UUID` 또는 `node manage.mjs show comment UUID`로 원문과 링크를 검토합니다.
-`node manage.mjs allow post UUID` / `node manage.mjs allow comment UUID`로 공개하고, `hide`로 비공개합니다.
+`node manage.mjs allow post UUID` / `node manage.mjs allow comment UUID`로 보류된 예전 글과 댓글을 공개하고, `hide`로 비공개합니다. 새 댓글은 등록 즉시 공개되며, 스크린샷은 기존 비공개 확인 절차를 유지합니다.
 삭제 요청 시 Cloudflare의 운영 DB에서 계정 ID를 검증한 뒤 그 사람의 세션, 관련 댓글, 스크린샷 제출 기록(본인 제출·본인 글에 연결된 기록), 보너스 및 조회 제한 기록, 게시글, 사람 레코드 순으로 삭제합니다. 원문과 비밀번호을 명령 기록이나 공개 이슈에 남기지 마세요.
 
 ## 계정 프로필 및 복구 메일

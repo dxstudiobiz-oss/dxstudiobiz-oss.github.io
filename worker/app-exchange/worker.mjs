@@ -392,11 +392,11 @@ async fetch(req, env, ctx){
       if (!message || !isId(body.post)) return error('댓글을 10자 이상 입력해 주세요.');
       const post=await db.prepare("SELECT person FROM posts WHERE id=? AND status='live'").bind(body.post).first();
       if (!post || post.person===account.id) return error('다른 사람의 공개 글에만 참여할 수 있어요.',403);
-      const r=await db.prepare(`INSERT OR IGNORE INTO comments (id,person,post,body,created)
-        SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM comments WHERE person=? AND created>?)<10
+      const r=await db.prepare(`INSERT OR IGNORE INTO comments (id,person,post,body,created,status)
+        SELECT ?,?,?,?,?,'live' WHERE (SELECT COUNT(*) FROM comments WHERE person=? AND created>?)<10
         AND NOT EXISTS(SELECT 1 FROM comments WHERE person=? AND body=?)`)
         .bind(crypto.randomUUID(),account.id,body.post,message,now(),account.id,now()-86400,account.id,message).run();
-      return r.meta.changes ? json({ok:true},201) : error('같은 글에 이미 참여했거나, 같은 댓글을 썼거나, 일일 한도에 도달했어요.',409);
+      return r.meta.changes ? json({ok:true,status:'live'},201) : error('같은 글에 이미 참여했거나, 같은 댓글을 썼거나, 일일 한도에 도달했어요.',409);
     }
     return error('찾을 수 없습니다.',404);
   } catch { return error('게시판에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',503); }
