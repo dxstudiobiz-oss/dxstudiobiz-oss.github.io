@@ -126,8 +126,8 @@ async fetch(req, env, ctx){
         const id=u.searchParams.get('id');
         if(!isId(id))return error('찾을 수 없습니다.',404);
         const found=await db.prepare(`SELECT f.image FROM proofs f JOIN posts p ON p.id=f.post
-          WHERE f.id=? AND f.status='pending' AND f.created>? AND p.status='live' AND (p.person=? OR f.person=?)`)
-          .bind(id,now()-7*86400,account.id,account.id).first();
+          WHERE f.id=? AND f.status='pending' AND f.created>? AND p.status='live' AND p.person=?`)
+          .bind(id,now()-7*86400,account.id).first();
         if(!found?.image)return error('열 수 없는 첨부 파일이에요.',404);
         return new Response(Uint8Array.from(atob(found.image), x=>x.charCodeAt(0)),{
           headers:{'content-type':'image/jpeg','x-content-type-options':'nosniff','cache-control':'no-store','cross-origin-resource-policy':'same-origin','content-disposition':'inline; filename="review-proof.jpg"'}

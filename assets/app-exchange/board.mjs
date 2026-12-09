@@ -117,7 +117,7 @@ function proofPanel(p){
           const f=el('form'),label=el('label','후기와 별점이 보이는 스크린샷'),input=el('input'),button=el('button','확인 요청','primary');
           input.type='file';input.name='image';input.accept='image/png,image/jpeg,image/webp';input.required=true;
           label.append(input);
-          f.append(label,el('p','개인 정보는 가려주세요. 이미지는 글 작성자와 나만 볼 수 있어요.','muted'),button);
+          f.append(label,el('p','개인 정보는 가려주세요. 제출한 이미지는 게시글 작성자만 열 수 있어요.','muted'),button);
           section.append(f);
           bind(f,status,async data=>{
             const image=await proofImage(data.image);
