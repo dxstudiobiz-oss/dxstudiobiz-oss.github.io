@@ -426,3 +426,35 @@ console.log('PASS: private invite links, representative +10 / regular +1 with ve
 console.log('PASS: verified-only nickname recovery, generic response, both network and address limits, credentials untouched');
 console.log('PASS: Korean nickname change, password change/session invalidation, verified-email-only recovery, single-use reset');
 console.log('PASS: Korea month, links, nickname/password/session, authorization, moderation, duplicates, retired proof routes, helpful feedback, closed test recruitment, ranking, logout');
+
+// The public feed may wake existing work if the scheduler is unavailable.
+// It still returns live posts immediately, and a second visit in the same
+// isolate cannot wake a second AI job or repeat the retention sweep.
+{
+  const priorFetch=globalThis.fetch, bg=[];
+  const oldImage=crypto.randomUUID(), stamp=Math.floor(Date.now()/1000);
+  db.prepare(`INSERT INTO proofs (id,person,post,store,store_key,image,digest,created)
+    VALUES(?,?,?,'ios','ios:99999','retention fixture',?,?)`)
+    .run(oldImage,userA,byTitle('앱 B2'),'retention-fixture',stamp-8*86400);
+  let runs=0;
+  env.AI={async run(){
+    runs++;
+    return {response:{kind:'app',core:{score:3,comment:'소개에서 주요 기능을 더 구체적으로 설명하면 좋아요.'},
+      description:{score:4,comment:'첫 화면에서 시작할 기능을 명확하게 소개합니다.'},
+      impression:{score:3,comment:'앱을 쓰는 구체적인 상황을 예로 들면 좋아요.'}}};
+  }};
+  globalThis.fetch=async()=>new Response('',{status:404});
+  const ctx={waitUntil(work){bg.push(work);}};
+  try{
+    const first=await req('posts',undefined,null,origin,undefined,ctx);
+    assert.equal(first.status,200);
+    assert.equal(bg.length,2);
+    await Promise.all(bg);
+    assert.equal(runs,1);
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM ai_app_notes WHERE status='ready'").get().n,1);
+    assert.equal(db.prepare('SELECT image FROM proofs WHERE id=?').get(oldImage).image,null);
+    assert.equal((await req('posts',undefined,null,origin,undefined,ctx)).status,200);
+    assert.equal(bg.length,2);
+  }finally{globalThis.fetch=priorFetch;delete env.AI;}
+}
+console.log('PASS: feed recovers queued diagnosis and old-image retention without blocking or duplicate background work');
