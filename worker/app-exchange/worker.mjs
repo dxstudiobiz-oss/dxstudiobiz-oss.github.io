@@ -50,6 +50,21 @@ async function current(request, db) {
   return db.prepare('SELECT p.id,p.name,s.secret session FROM sessions s JOIN people p ON p.id=s.person WHERE s.secret=? AND s.expires>?').bind(await hash(val),now()).first();
 }
 const expireProofs = db => db.prepare("UPDATE proofs SET image=NULL,status='expired' WHERE status='pending' AND created<=?").bind(now()-7*86400).run();
+// Scheduled runs remain preferred; ordinary visits can also wake one eligible job
+// without making the feed wait for the AI service. D1 claims and quota guard all runs.
+let nextAiWake=0, nextProofSweep=0;
+function wakeBoardJobs(env,ctx,hasPending) {
+  if(!ctx?.waitUntil)return;
+  const stamp=now();
+  if(hasPending&&env.AI?.run&&stamp>=nextAiWake){
+    nextAiWake=stamp+40;
+    ctx.waitUntil(runAiNote(env).catch(()=>console.warn('dx_ai_board_wake')));
+  }
+  if(stamp>=nextProofSweep){
+    nextProofSweep=stamp+3600;
+    ctx.waitUntil(expireProofs(env.DB).catch(()=>console.warn('dx_proof_retention_wake')));
+  }
+}
 function testLink(raw) {
   if (typeof raw!=='string' || raw.length>500) return null;
   try {
@@ -149,12 +164,13 @@ async fetch(req, env, ctx){
         CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
         CASE WHEN ai.status='ready' THEN ai.basis END AS ai_basis,
         CASE WHEN ai.status='ready' THEN ai.diagnosis END AS ai_diagnosis,
-        CASE WHEN ai.status='skipped' THEN 1 ELSE 0 END AS ai_failed,
-        CASE WHEN ai.status IN ('queued','running') AND ai.attempts<3 THEN 1 ELSE 0 END AS ai_pending
+        CASE WHEN ai.status='skipped' OR (ai.status='running' AND ai.attempts>=3 AND ai.due<=unixepoch()) THEN 1 ELSE 0 END AS ai_failed,
+        CASE WHEN (ai.status IN ('queued','running') AND ai.attempts<3) OR (ai.status='running' AND ai.due>unixepoch()) THEN 1 ELSE 0 END AS ai_pending
         FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
         WHERE p.status='live' AND ${post===null?'(? IS NULL OR p.kind=?)':'p.id=?'}
         ${post===null?'ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?':'LIMIT 1'}
       `).bind(viewer?.id||null,viewer?.id||null,...(post===null?[kind,kind,(page-1)*12]:[post])).all();
+      wakeBoardJobs(env,ctx,results.some(item=>item.ai_pending));
       if(post!==null){
         const found=results[0];
         return found?json({post:{...found,liked:!!found.liked}}):error('공개된 게시글을 찾지 못했어요.',404);

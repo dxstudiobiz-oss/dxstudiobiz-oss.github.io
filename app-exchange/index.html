@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 사용 피드백을 나누고 비공개 테스트 참여자를 모집하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=onsite-feedback-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=community-polish-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=real-rank-1">
 <script>
   // Defer the entry fragment so the browser cannot jump to it as the page loads.
@@ -27,17 +27,12 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=onsite-feedback-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs?v=open-post-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=community-polish-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=community-polish-1"></script>
 </head>
 <body>
 <header class="top"><div class="outer bar"><a class="brand" href="/" aria-label="DX STUDIO 홈"><span class="mark">DX</span><span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span></a><nav class="board-nav" aria-label="주요 메뉴"><a href="/#studio">스튜디오</a><a href="/#products">프로젝트</a><a href="/games/">게임라운지</a><a href="/app-exchange/" aria-current="page">앱 품앗이</a><a href="/#process">작업 방식</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?account=1" id="nav-account" hidden>마이페이지</a></span></nav></div></header>
 <main class="outer">
-  <section id="linked-post-panel" hidden aria-labelledby="linked-post-title">
-    <div class="section-row board-heading"><h2 id="linked-post-title">품앗이 게시글</h2><a href="/app-exchange/">목록 보기</a></div>
-    <p id="linked-post-status" class="muted" role="status"></p>
-    <div id="linked-post"></div>
-  </section>
   <section id="account-page" class="composer" hidden aria-labelledby="mypage-title">
     <div class="composer-head">
       <div><p class="tag composer-tag">MY PAGE</p><h2 id="mypage-title">마이페이지</h2></div>
@@ -56,7 +51,7 @@
       <p id="welcome-pending" class="muted" hidden></p>
       <p id="referral-points">초대 점수 0점</p>
       <p class="muted" id="invitation-terms">친구가 내 링크로 가입하고 이메일을 확인하면 초대 점수 1점이 쌓여요.</p>
-      <p class="muted">웰컴 점수와 초대 점수는 활동왕 순위에 반영되지 않아요.</p>
+      <p class="muted">웰컴 점수와 초대 점수는 이달의 앱 순위에 반영되지 않아요.</p>
       <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
       <button id="copy-referral" type="button">초대 링크 복사</button>
       <p id="referral-status" class="muted" role="status"></p>
@@ -165,12 +160,21 @@
     </form>
     <p id="form-status" role="status"></p>
   </section>
+  <section id="linked-post-panel" hidden aria-labelledby="linked-post-title">
+    <div class="section-row board-heading"><h2 id="linked-post-title">품앗이 게시글</h2><a href="/app-exchange/">목록 보기</a></div>
+    <p id="linked-post-status" class="muted" role="status"></p>
+    <div id="linked-post"></div>
+  </section>
   <div class="hero">
     <div class="tag">DX STUDIO · INDIE APPS</div>
     <h1>앱 품앗이<span>.</span></h1>
     <p>내가 만든 앱을 소개하고, 다른 개발자의 앱을 직접 써보고 의견을 나누는 곳이에요.</p>
-    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시판 둘러보기</a><a class="button secondary" href="?view=tests">비공개 테스트 모집</a></div>
+    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시글 보기</a></div>
   </div>
+  <nav class="section-tabs" aria-label="품앗이 게시판">
+    <a id="apps-tab" href="/app-exchange/" aria-current="page">앱 품앗이</a>
+    <a id="tests-tab" href="/app-exchange/?view=tests">비공개 테스트 모집</a>
+  </nav>
   <section id="app-exchange-spotlight" data-rank-list hidden aria-labelledby="spotlight-title">
     <div class="exchange-head">
       <h2 id="spotlight-title">이달의 앱 순위</h2>
@@ -188,16 +192,27 @@
     </div>
     <p class="feed-order">최신순</p>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
+    <button id="board-retry" type="button" hidden>게시글 다시 불러오기</button>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
   </section>
-  <section id="test-board" aria-labelledby="test-board-title">
-    <div class="section-row board-heading"><h2 id="test-board-title">비공개 테스트 모집</h2><a href="/app-exchange/#board">앱 목록</a></div>
-    <p class="muted">Google Play 비공개 테스트에 참여할 분을 모집해요.<br>모집 글은 누구나 볼 수 있지만, 테스트 참여는 Google Play에서 진행돼요.<br>링크를 누르거나 테스트에 가입하는 것만으로는 점수가 생기지 않아요.<br>이메일 주소나 계정 정보는 글에 쓰지 마세요.<br>모집 글을 올리려면 마이페이지에서 이메일을 확인해 주세요.</p>
-    <p class="muted"><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko" rel="noopener noreferrer" target="_blank">Google Play 비공개 테스트 요건 ↗</a></p>
+  <section id="test-board" aria-labelledby="test-board-title" hidden>
+    <h1 id="test-board-title">비공개 테스트 모집</h1>
+    <p class="test-lead">정식 출시 전에 앱을 써 볼 테스터를 모집하세요.</p>
+    <details class="test-guide">
+      <summary>비공개 테스트 이용 안내</summary>
+      <ul>
+        <li>모집 글은 공개되지만 테스트 가입과 진행은 Google Play에서 이루어져요.</li>
+        <li>개발자는 Play Console에서 승인한 계정만 테스트에 들어갈 수 있도록 설정해 주세요.</li>
+        <li>이메일 주소나 계정 정보를 공개 글에 적지 마세요.</li>
+        <li>링크 클릭이나 테스트 가입은 활동 점수에 반영되지 않아요.</li>
+      </ul>
+      <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko" rel="noopener noreferrer" target="_blank">Google Play 비공개 테스트 요건 ↗</a>
+    </details>
     <a id="test-login" class="button" href="?view=tests&amp;compose=1#sign-in">로그인하고 모집 글 올리기</a>
     <details id="test-composer" class="box" hidden>
       <summary>모집 글 올리기</summary>
+      <p class="muted">마이페이지에서 이메일 확인을 완료하면 모집 글을 올릴 수 있어요.</p>
       <form id="test-publish">
         <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
         <label>모집 안내<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="써볼 기능이나 원하는 피드백을 알려주세요."></textarea></label>
@@ -208,6 +223,7 @@
     </details>
     <p id="test-write-status" role="status"></p>
     <p id="test-status" class="muted" role="status">모집 글을 불러오는 중이에요.</p>
+    <button id="test-retry" type="button" hidden>모집 글 다시 불러오기</button>
     <ul id="test-posts" class="test-list" aria-label="테스트 모집 목록"></ul>
     <nav class="pages" aria-label="테스트 모집 글 페이지"><button id="test-prev" type="button" hidden>이전</button><span id="test-page"></span><button id="test-next" type="button" hidden>다음</button></nav>
   </section>
@@ -230,10 +246,10 @@
         <div><dt>이달의 앱</dt><dd>앱 주인의 이번 달 활동 점수와 앱의 좋아요가 순위에 반영돼요.</dd></div>
         <div><dt>일반 회원 초대</dt><dd>친구가 이메일을 확인하면, 초대한 사람 1점과 가입한 사람 웰컴 1점</dd></div>
       </dl>
-      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 활동왕 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
+      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 이달의 앱 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
     </div>
   </section>
 </main>
-<footer class="outer"><a href="/">DX STUDIO</a><a href="/app-exchange/privacy.html">게시판 데이터 안내</a></footer>
+<footer class="outer"><a href="/">DX STUDIO</a><a href="/app-exchange/privacy.html">게시판 데이터 안내</a><a href="/privacy.html">개인정보처리방침</a></footer>
 </body>
 </html>

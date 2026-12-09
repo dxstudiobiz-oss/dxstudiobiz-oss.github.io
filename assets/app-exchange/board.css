@@ -262,3 +262,22 @@ footer{padding-bottom:26px}
 .thread-helpful,.thread-rating{color:var(--teal);font-weight:750}
 .thread-helpful-button{min-height:36px;margin-top:.45rem;font-size:.8rem}
 .review-unrewarded{word-break:keep-all;overflow-wrap:anywhere}
+
+/* Shared board navigation stays visible above each feed. */
+.section-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}
+.section-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .85rem;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--muted);font-weight:700}
+.section-tabs a[aria-current="page"]{color:var(--teal);background:#203942;border-color:#597a84}
+#test-board h1{font-size:clamp(1.38rem,4vw,1.88rem);margin:0 0 .5rem;line-height:1.25;word-break:keep-all}
+#test-board .test-lead{margin:.4rem 0 .9rem;color:var(--muted)}
+.test-guide{margin:0 0 1rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:9px;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.test-guide summary{cursor:pointer;color:var(--ink);font-weight:680}
+.test-guide ul{margin:.55rem 0;padding-left:1.25rem;line-height:1.65}
+.test-guide li+li{margin-top:.32rem}
+#posts[aria-busy="true"],#test-posts[aria-busy="true"]{opacity:.75}
+#board-retry,#test-retry,.thread-retry{margin:.3rem 0;min-height:44px}
+.thread-form[hidden]{display:none}
+.thread-helpful-button,.thread-actions button,.thread-login{min-height:44px}
+.post-detail .post-intro,.test-card h3{overflow-wrap:anywhere}
+.diagnosis-wait{margin:.85rem 0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:9px}
+.diagnosis-wait p{margin:0 0 .4rem}
+.diagnosis-wait button{min-height:44px}

@@ -7,6 +7,8 @@ const $=id=>document.getElementById(id);
 const boardHash=()=>location.hash||document.documentElement.dataset.entryHash||'';
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 const entryPost=new URLSearchParams(location.search).get('post');
+const testView=new URLSearchParams(location.search).get('view')==='tests';
+const wantsCompose=new URLSearchParams(location.search).get('compose')==='1';
 const postKey=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
@@ -16,14 +18,22 @@ export function shouldOpenComposer(search,hash){
 }
 function composerVisibility(){
   const signed=!!account;
-  $('write').hidden=!(shouldOpenComposer(location.search,boardHash())||(wantsAccount&&!signed));
+  const authHash=['#sign-in','#sign-up','#forgot-password','#forgot-nickname'].includes(boardHash());
+  const showEditor=!testView&&!wantsAccount&&!entryPost&&(wantsCompose||boardHash()==='#write');
+  $('write').hidden=!(showEditor||(!signed&&(authHash||wantsAccount||(testView&&wantsCompose))));
+  $('write-title').textContent=signed?'앱 올리기':testView?'모집 글을 올리려면 로그인하세요':
+    entryPost?'참여하려면 로그인하세요':wantsAccount?'마이페이지에 로그인하세요':'로그인 또는 회원가입';
   $('account-page').hidden=!(wantsAccount&&signed);
 }
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
 let account=null, mailEnabled=false, savedApps=[], page=1, revision=0, filterKind='';
 composerVisibility();
 async function request(path,data) {
-  const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+  const signal=AbortSignal.timeout(15000);
+  let response;
+  try{
+    response=await fetch(api+path,data===undefined?{signal}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal});
+  }catch(e){throw Error(e.name==='TimeoutError'?'응답이 늦어지고 있어요. 잠시 뒤 다시 시도해 주세요.':'연결이 끊겼어요. 인터넷 연결을 확인해 주세요.');}
   let payload;
   try{payload=await response.json();}catch{throw Error('게시판에 연결하지 못했어요.');}
   if(!response.ok)throw Error(payload.error || '요청을 처리하지 못했어요.');
@@ -106,12 +116,17 @@ function card(p){
   const threadCount=el('span',String(publicReplies),'thread-count');
   header.append(heading,threadCount);
   list.setAttribute('aria-label','공개 댓글');
-  thread.append(header,state,list);
+  const retry=el('button','댓글 다시 불러오기','thread-retry');retry.type='button';retry.hidden=true;
+  thread.append(header,state,retry,list);
+  retry.addEventListener('click',()=>loadComments(true));
+  let commentForm=null;
+  const already=el('p','이미 이 글에 댓글을 남겼어요. 글 하나당 댓글과 평가에 한 번씩 참여할 수 있어요.','muted thread-status');
+  already.hidden=true;
   let loaded=false,loading=false,commentLoad=0;
   async function loadComments(refresh=false){
     if(!a.open||(!refresh&&(loaded||loading)))return;
     const rev=++commentLoad;
-    loading=true;state.textContent='댓글을 불러오는 중입니다.';
+    loading=true;retry.hidden=true;state.textContent='댓글을 불러오는 중입니다.';
     try{
       const {comments}=await request('comments?post='+encodeURIComponent(p.id));
       if(rev!==commentLoad)return;
@@ -135,8 +150,8 @@ function card(p){
             confirm.disabled=true;message.textContent='';
             try{
               await request('comment-helpful',{id:c.id});
-              await loadComments(true);
-              message.textContent='도움됨으로 표시했어요.';
+              const updated=await loadComments(true);
+              message.textContent=updated?'도움됨으로 표시했어요.':'도움됨 표시는 저장됐어요. 댓글을 다시 불러오면 확인할 수 있어요.';
               window.dispatchEvent(new Event('exchange-ranking-change'));
               points();
             }catch(e){message.textContent=e.message;confirm.disabled=false;}
@@ -145,14 +160,17 @@ function card(p){
         }
         return item;
       }));
-      state.textContent=comments.length?'':'아직 댓글이 없습니다.';
-      loaded=true;
-    }catch(e){if(rev===commentLoad){loaded=false;state.textContent=e.message;}}
+      const foundOwn=!!account&&comments.some(c=>c.name===account.name);
+      if(foundOwn&&commentForm){commentForm.hidden=true;already.hidden=false;}
+      state.textContent=comments.length?'':'아직 댓글이 없어요. 첫 사용 의견을 남겨 보세요.';
+      loaded=true;return true;
+    }catch(e){if(rev===commentLoad){loaded=false;state.textContent=e.message;retry.hidden=false;}}
     finally{if(rev===commentLoad)loading=false;}
   }
   a.addEventListener('toggle',()=>loadComments());
   if(account&&!p.mine){
     const f=el('form',null,'thread-form'), label=el('label','댓글 쓰기');
+    commentForm=f;
     const input=el('textarea'), actions=el('div',null,'thread-actions'), button=el('button','댓글 등록','primary');
     const hint=el('span','10~500자 · 등록 즉시 공개','muted');
     input.name='body';input.rows=3;input.minLength=10;input.maxLength=500;input.required=true;
@@ -166,7 +184,7 @@ function card(p){
     }
     ratingLabel.append(ratings);
     button.type='submit';
-    actions.append(hint,button);label.append(input);f.append(label,ratingLabel,actions);thread.append(f);
+    actions.append(hint,button);label.append(input);f.append(label,ratingLabel,actions);thread.append(f,already);
     bind(f,message,async data=>{
       const result=await request('comments',{body:data.body,post:p.id,...(data.rating?{rating:Number(data.rating)}:{})});
       if(result.status!=='live'){
@@ -175,12 +193,13 @@ function card(p){
       }
       publicReplies++;
       count.textContent='댓글 '+publicReplies;threadCount.textContent=String(publicReplies);
+      f.hidden=true;already.hidden=false;
       loaded=false;await loadComments(true);
-      message.textContent='댓글이 공개되었습니다.';
+      message.textContent='댓글이 공개됐어요.';
     });
   }else if(!account){
     const login=el('a','로그인하고 댓글 쓰기','thread-login');
-    login.href='#sign-in';thread.append(login);
+    login.href='?post='+encodeURIComponent(p.id)+'#sign-in';thread.append(login);
   }
   thread.append(message);
   body.append(el('p',p.body,'post-intro'));
@@ -194,7 +213,7 @@ function card(p){
     paintCount(p.likes);meta.append(likeCount);
     const actions=el('div',null,'stores post-reactions');
     if(!p.mine&&!account){
-      const link=el('a','로그인하고 좋아요','button');link.href='#sign-in';actions.append(link);
+      const link=el('a','로그인하고 좋아요','button');link.href='?post='+encodeURIComponent(p.id)+'#sign-in';actions.append(link);
     }else if(!p.mine){
       const button=el('button',null,'like-button');
       button.type='button';
@@ -220,7 +239,24 @@ function card(p){
   }
   const diagnosis=diagnosisPanel(p.ai_diagnosis,p.ai_basis);
   if(diagnosis)body.append(diagnosis);
-  else if(p.ai_pending)body.append(el('p','AI 진단을 준비 중입니다.','muted diagnosis-wait'));
+  else if(p.ai_pending){
+    const pending=el('div',null,'diagnosis-wait');
+    const info=el('p','공개 소개를 바탕으로 AI 진단을 준비 중이에요.','muted');
+    info.setAttribute('role','status');
+    const refresh=el('button','진단 상태 확인');refresh.type='button';
+    refresh.addEventListener('click',async()=>{
+      refresh.disabled=true;
+      try{
+        const {post}=await request('posts?id='+encodeURIComponent(p.id));
+        const fresh=diagnosisPanel(post.ai_diagnosis,post.ai_basis);
+        if(fresh)pending.replaceWith(fresh);
+        else if(post.ai_failed){info.textContent='AI 진단을 완료하지 못했어요.';refresh.remove();}
+        else info.textContent='아직 진단 결과가 나오지 않았어요.';
+      }catch(e){info.textContent=e.message;}
+      finally{refresh.disabled=false;}
+    });
+    pending.append(info,refresh);body.append(pending);
+  }
   else if(p.ai_failed)body.append(el('p','AI 진단을 표시할 수 없습니다.','muted diagnosis-wait'));
   body.append(thread);
   if(p.mine)body.append(postBumpControl(el,p,request,async()=>{
@@ -238,23 +274,27 @@ function card(p){
 async function load(){
   const build=++revision;
   $('board-status').textContent='글을 불러오는 중이에요.';
-  $('prev').hidden=$('next').hidden=true;
-  $('page-label').textContent='';
-  $('posts').replaceChildren();
+  $('board-retry').hidden=true;
+  $('prev').disabled=$('next').disabled=true;
+  $('posts').setAttribute('aria-busy','true');
   try{
     const result=await request('posts?page='+page+(filterKind?'&kind='+encodeURIComponent(filterKind):''));
     if(build!==revision)return;
     $('posts').replaceChildren(...result.posts.map(card));
-    $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
+    $('board-status').textContent=result.posts.length?'':'아직 공개된 앱이 없어요. 내 앱을 첫 글로 올려 보세요.';
     $('prev').hidden=page===1;$('next').hidden=!result.more;
     $('page-label').textContent=page>1||result.more?page+'쪽':'';
 
     openLinkedPost();
-  }catch(e){if(build===revision)$('board-status').textContent=e.message;}
+  }catch(e){if(build===revision){$('board-status').textContent=e.message;$('board-retry').hidden=false;}}
+  finally{if(build===revision){$('posts').removeAttribute('aria-busy');$('prev').disabled=$('next').disabled=false;}}
 }
+$('board-retry').addEventListener('click',()=>load());
 let testPage=1,testRev=0;
-const testView=new URLSearchParams(location.search).get('view')==='tests';
 if(testView){
+  $('test-board').hidden=false;
+  $('apps-tab').removeAttribute('aria-current');
+  $('tests-tab').setAttribute('aria-current','page');
   document.title='비공개 테스트 모집 | DX STUDIO';
   for(const e of [$('board'),$('how-to'),document.querySelector('.hero'),$('app-exchange-spotlight')]){
     if(e)e.classList.add('hide-in-test-view');
@@ -282,7 +322,7 @@ function testCard(post){
   card.append(el('h3',post.title),meta,el('p',post.body));
   const url=testLink(post.url), actions=el('div',null,'stores test-actions');
   if(url&&!closed){
-    const link=el('a','Google Play 테스트 참여 ↗','button');
+    const link=el('a',new URL(url).pathname.startsWith('/apps/testing/')?'Google Play 테스트 참여 ↗':'Google Play 앱 보기 ↗','button');
     link.href=url;link.target='_blank';link.rel='noopener noreferrer ugc';actions.append(link);
   }
   if(post.mine){
@@ -305,7 +345,9 @@ async function loadTests(){
   const rev=++testRev;
   $('test-composer').hidden=!account;
   $('test-login').hidden=!!account;
-  $('test-prev').hidden=$('test-next').hidden=true;
+  $('test-retry').hidden=true;
+  $('test-prev').disabled=$('test-next').disabled=true;
+  $('test-posts').setAttribute('aria-busy','true');
   $('test-status').textContent='모집 글을 불러오는 중이에요.';
   try{
     const result=await request('tests?page='+testPage);
@@ -313,13 +355,14 @@ async function loadTests(){
     $('test-posts').replaceChildren(...result.posts.map(testCard));
     $('test-status').textContent=result.posts.length?'':'아직 테스트 모집 글이 없어요.';
     $('test-prev').hidden=testPage===1;$('test-next').hidden=!result.more;
-    $('test-page').textContent=testPage>1||result.more?testPage+'쪽':'';
+    $('test-page').textContent=testPage>1||result.more?testPage+'쪽':'';return true;
   }catch(e){if(rev===testRev){
-    $('test-posts').replaceChildren();
-    $('test-page').textContent='';
     $('test-status').textContent=e.message;
+    $('test-retry').hidden=false;
   }}
+  finally{if(rev===testRev){$('test-posts').removeAttribute('aria-busy');$('test-prev').disabled=$('test-next').disabled=false;}}
 }
+$('test-retry').addEventListener('click',()=>loadTests());
 $('test-prev').addEventListener('click',()=>{if(testPage>1){testPage--;loadTests();}});
 $('test-next').addEventListener('click',()=>{testPage++;loadTests();});
 bind($('test-publish'),$('test-write-status'),async form=>{
@@ -327,8 +370,8 @@ bind($('test-publish'),$('test-write-status'),async form=>{
   if(!url)throw Error('Google Play 테스트 링크를 확인해 주세요.');
   if(!Number.isInteger(goal)||goal<1||goal>500)throw Error('모집 목표는 1~500명을 입력해 주세요.');
   const result=await request('tests',{...form,url,goal});
-  testPage=1;await loadTests();
-  $('test-write-status').textContent=result.duplicate?(result.closed?'이미 마감한 글이 있어요. 목록에서 모집을 다시 열 수 있어요.':'같은 링크의 모집 글이 이미 있어요.'):'모집 글을 등록했어요.';
+  testPage=1;const refreshed=await loadTests();
+  $('test-write-status').textContent=result.duplicate?(result.closed?'이미 마감한 글이 있어요. 목록에서 모집을 다시 열 수 있어요.':'같은 링크의 모집 글이 이미 있어요.'):refreshed?'모집 글을 등록했어요.':'모집 글은 등록됐어요. 목록을 다시 불러오면 확인할 수 있어요.';
   $('test-composer').open=false;
 });
 let lookupVersion=0, checkedLinks=null;
@@ -434,7 +477,7 @@ async function session(){
       $('publish-receipt').hidden=true;
       $('publish-receipt-app').textContent='';
     }
-    $('publish').hidden=testView||!account||!$('publish-receipt').hidden;
+    $('publish').hidden=testView||!!entryPost||!account||!$('publish-receipt').hidden;
     $('logout').hidden=!account;
     $('nav-join').hidden=$('nav-login').hidden=!!account;
     $('nav-account').hidden=!account;
@@ -443,7 +486,13 @@ async function session(){
     openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await Promise.all([myApps(),points(),load(),loadTests(),showProfile(),showReferral(),showEntryPost()]);
+  await Promise.all([
+    !testView?load():loadTests(),
+    wantsAccount?Promise.all([points(),showProfile(),showReferral()]):null,
+    !testView&&!entryPost&&wantsCompose?myApps():null,
+    !testView?showEntryPost():null
+  ]);
+  if(testView&&account&&wantsCompose)$('test-composer').open=true;
 }
 const filters=$('filter');
 function setFilter(kind){
@@ -531,6 +580,8 @@ bind($('join'),$('form-status'),async data=>{
 bind($('login'),$('form-status'),async data=>{
   await request('login',data);
   await session();
+  if(testView&&wantsCompose)$('test-composer').querySelector('summary').focus();
+  else if(entryPost&&postKey.test(entryPost))$('linked-post').querySelector('.post-row')?.focus();
 });
 $('publish').addEventListener('submit',async e=>{
   e.preventDefault();

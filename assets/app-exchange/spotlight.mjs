@@ -210,7 +210,7 @@ function configureAdvance(cards){
   toggleControls();pauseLabel();
 }
 async function render(){
-  if(!area||!track)return;
+  if(!area||!track||(area.hasAttribute('data-rank-list')&&new URLSearchParams(location.search).get('view')==='tests'))return;
   const [ranking, recent]=await Promise.all([showRanking(),showRecent()]);
   if(!ranking&&!recent)return;
   area.hidden=false;
