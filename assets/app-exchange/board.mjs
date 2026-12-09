@@ -1,7 +1,9 @@
+import {appIcon} from './icons.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
+const storeNames={ios:'App Store',play:'Google Play'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
 let account=null, savedApps=[], page=1, revision=0;
 async function request(path,data) {
@@ -65,7 +67,7 @@ function proofPanel(p){
         if(!result.proofs.length)content.append(el('p','아직 제출된 스크린샷이 없어요.','muted'));
         for(const row of result.proofs){
           const item=el('div',null,'box');
-          item.append(el('strong',row.name+' · '+(state[row.status]||'')));
+          item.append(el('strong',row.name+' · '+(storeNames[row.store]||'')+' · '+(state[row.status]||'')));
           if(row.status==='pending'){
             const view=el('a','스크린샷 열기','button');
             view.href=api+'proof-image?id='+encodeURIComponent(row.id);view.target='_blank';view.rel='noopener noreferrer';
@@ -91,20 +93,27 @@ function proofPanel(p){
           content.append(item);
         }
       } else {
-        const row=result.proofs[0];
-        if(row)content.append(el('p',state[row.status]||'','muted'));
-        if(row&&['pending','confirmed'].includes(row.status))return;
-        const f=el('form',null,'box'), label=el('label','스토어 후기와 별점이 보이는 스크린샷'), input=el('input'), button=el('button','확인 요청','primary');
-        input.type='file';input.name='image';input.accept='image/png,image/jpeg,image/webp';input.required=true;
-        label.append(input);
-        f.append(label,el('p','닉네임·프로필·알림 등 개인 정보는 가려주세요. 이미지는 글 작성자와 나만 볼 수 있고, 확인·반려되면 바로 삭제돼요.','muted'),button);
-        content.append(f);
-        bind(f,status,async data=>{
-          const image=await proofImage(data.image);
-          await request('proofs',{post:p.id,image});
-          await render();
-          status.textContent='스크린샷을 제출했어요. 글 작성자의 확인을 기다려요.';
-        });
+        for(const store of ['ios','play']){
+          if(!p[store])continue;
+          const row=result.proofs.find(x=>x.store===store);
+          const section=el('div',null,'box');
+          section.append(el('strong',storeNames[store]+' · 1점'));
+          if(row)section.append(el('p',state[row.status]||'','muted'));
+          content.append(section);
+          if(row&&['pending','confirmed'].includes(row.status))continue;
+          const f=el('form'),label=el('label','후기와 별점이 보이는 스크린샷'),input=el('input'),button=el('button','확인 요청','primary');
+          input.type='file';input.name='image';input.accept='image/png,image/jpeg,image/webp';input.required=true;
+          label.append(input);
+          f.append(label,el('p','개인 정보는 가려주세요. 이미지는 글 작성자와 나만 볼 수 있어요.','muted'),button);
+          section.append(f);
+          bind(f,status,async data=>{
+            const image=await proofImage(data.image);
+            await request('proofs',{post:p.id,store,image});
+            await render();
+            status.textContent='제출했어요. 글 작성자의 확인을 기다려요.';
+          });
+        }
+        if(p.ios&&p.play)content.append(el('p','두 스토어 모두 확인되면 보너스 1점이 더해져요.','muted'));
       }
     }catch(e){status.textContent=e.message;}
   }
@@ -138,7 +147,11 @@ function card(p){
     label.append(input);f.append(label,button,message);thread.append(f);
     bind(f,message,async data=>{await request('comments',{...data,post:p.id});message.textContent='댓글을 받았어요. 확인 후 공개합니다.';});
   }
-  a.append(meta,el('h3',p.title),el('p',p.body),stores,thread);
+  const header=el('div',null,'app-exchange-card-heading');
+  const icon=appIcon(p.icon), title=el('div');
+  if(icon)header.append(icon);
+  title.append(meta,el('h3',p.title));header.append(title);
+  a.append(header,el('p',p.body),stores,thread);
   if(p.kind==='review'){
     if(account)a.append(proofPanel(p));
     else {
@@ -164,6 +177,42 @@ async function load(){
     if(highlighted?.classList.contains('card'))highlighted.scrollIntoView();
   }catch(e){if(build===revision)$('board-status').textContent=e.message;}
 }
+let lookupVersion=0, lookupTimer;
+const catalogBox=$('icon-preview'), fields=$('publish').elements;
+async function updateIcon(){
+  const revision=++lookupVersion;
+  const links=[fields.ios.value.trim(),fields.play.value.trim()].filter(x=>/^https:\/\/(?:apps\.apple\.com|play\.google\.com)\//.test(x));
+  catalogBox.replaceChildren();
+  catalogBox.hidden=!links.length;
+  if(!links.length)return;
+  catalogBox.append(el('p','스토어 아이콘을 불러오는 중이에요.','muted'));
+  try{
+    const results=await Promise.allSettled(links.map(url=>request('catalog?url='+encodeURIComponent(url))));
+    if(revision!==lookupVersion)return;
+    const item=results.find(x=>x.status==='fulfilled'&&x.value.icon)?.value;
+    const icon=appIcon(item?.icon);
+    catalogBox.replaceChildren();
+    if(icon){
+      catalogBox.append(icon,el('strong',item.title||'스토어 아이콘'));
+      if(item.title&&!fields.title.value.trim())fields.title.value=item.title;
+    }else catalogBox.append(el('p','아이콘을 불러오지 못했어요. 링크가 맞으면 아이콘 없이 등록할 수 있어요.','muted'));
+  }catch{if(revision===lookupVersion)catalogBox.replaceChildren(el('p','아이콘을 불러오지 못했어요.','muted'));}
+}
+function queueIcon(){
+  lookupVersion++;clearTimeout(lookupTimer);
+  lookupTimer=setTimeout(updateIcon,320);
+}
+for(const f of [fields.ios,fields.play]) f.addEventListener('input',queueIcon);
+async function points(){
+  $('my-points').hidden=true;
+  if(!account)return;
+  try{
+    const data=await request('points');
+    $('points-total').textContent='이번 달 '+data.current+'점 · 누적 '+data.cumulative+'점';
+    $('points-history').replaceChildren(...data.months.map(x=>el('li',x.month+' · '+x.points+'점')));
+    $('my-points').hidden=false;
+  }catch{}
+}
 async function myApps(){
   savedApps=[];
   if(account){
@@ -179,6 +228,7 @@ $('apply-saved-app').addEventListener('click',()=>{
   fields.title.value=item.title;
   fields.play.value=item.play||'';
   fields.ios.value=item.ios||'';
+  queueIcon();
 });
 async function session(){
   try{
@@ -186,7 +236,7 @@ async function session(){
     $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await Promise.all([myApps(),load()]);
+  await Promise.all([myApps(),points(),load()]);
 }
 $('filter').addEventListener('change',()=>{page=1;load();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
@@ -198,7 +248,10 @@ bind($('join'),$('form-status'),async data=>{
 });
 bind($('login'),$('form-status'),async data=>{await request('login',data);await session();});
 bind($('publish'),$('form-status'),async data=>{
-  await request('posts',data);
+  clearTimeout(lookupTimer);
+  await updateIcon();
+  await request('posts',{...data,title:fields.title.value||data.title});
+  catalogBox.hidden=true;
   $('form-status').textContent='게시글을 받았어요. 확인 후 공개합니다.';
   await myApps();
 });

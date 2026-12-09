@@ -41,6 +41,11 @@
   <section id="write">
     <h2>앱 올리기</h2>
     <p id="account-status" role="status"></p>
+    <div id="my-points" class="box" hidden>
+      <strong>내 활동 기록</strong>
+      <p id="points-total"></p>
+      <details><summary>월별 기록</summary><ul id="points-history"></ul></details>
+    </div>
     <div id="access-key" class="box" hidden><p><strong>접속 키를 지금 저장하세요.</strong> 다른 기기에서 로그인할 때 필요하며, 다시 볼 수 없어요.</p><input id="access-key-value" readonly aria-label="내 접속 키" autocomplete="off"></div>
     <button id="logout" type="button" hidden>로그아웃</button>
     <div id="auth" hidden>
@@ -58,6 +63,7 @@
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 어떤 기능을 써보면 좋은지 알려주세요."></textarea></label>
       <div class="links-form"><label>Google Play 링크<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
+      <div id="icon-preview" class="stores" hidden></div>
       <p class="muted">공식 링크는 하나 이상 넣어주세요. 별점이나 후기 내용은 써본 사람이 자유롭게 정해요.</p>
       <button class="primary">검토 요청하기</button>
     </form>

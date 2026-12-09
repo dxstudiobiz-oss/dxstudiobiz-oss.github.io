@@ -1,3 +1,4 @@
+import {appIcon} from './icons.mjs';
 const area=document.getElementById('app-exchange-spotlight'),track=document.getElementById('exchange-track');
 function text(tag,value,cls){
   const item=document.createElement(tag);
@@ -19,7 +20,7 @@ async function getJSON(resource,fetcher=fetch){
 export function recentData(posts){
   return (Array.isArray(posts)?posts:[]).filter(p=>p&&typeof p.title==='string'
     &&typeof p.id==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(p.id))
-    .slice(0,3).map(p=>({id:p.id,title:p.title,body:typeof p.body==='string'?p.body:'',kind:p.kind}));
+    .slice(0,3).map(p=>({id:p.id,title:p.title,body:typeof p.body==='string'?p.body:'',kind:p.kind,icon:p.icon}));
 }
 async function showRecent(){
   const block=document.getElementById('exchange-home-board'), list=document.getElementById('exchange-recent');
@@ -31,8 +32,11 @@ async function showRecent(){
       const row=text('li','','exchange-recent-card'), link=text('a',''), body=text('div','');
       link.href='/app-exchange/#app-'+p.id;
       body.append(text('strong',p.title),text('p',p.body));
+      const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon,45);
+      if(icon)item.append(icon);
+      item.append(body);
       const chip=p.kind==='review'?localText('후기·별점 요청','Store review request'):localText('사용 피드백','Feedback wanted');
-      chip.className='exchange-kind';link.append(body,chip);row.append(link);list.append(row);
+      chip.className='exchange-kind';link.append(item,chip);row.append(link);list.append(row);
     }
     if(!list.children.length) {
       const empty=text('li','','exchange-empty');
@@ -50,7 +54,11 @@ async function showRanking(){
     const {month,entries}=result;
     entries.slice(0,3).forEach((entry,i)=>{
       const card=text('article','','exchange-card');
-      card.append(text('p',month+' · #'+(i+1)),text('h3',entry.title),text('p',entry.name));
+      const heading=text('div','','app-exchange-card-heading'),icon=appIcon(entry.icon,60), info=text('div','');
+      if(icon)heading.append(icon);
+      info.append(text('p',month+' · #'+(i+1)),text('h3',entry.title),text('p',entry.name));
+      heading.append(info);card.append(heading);
+      if(Number.isFinite(entry.score)) card.append(localText(entry.score+'점',entry.score+' pts'));
       for(const [key,host,label] of [['play','play.google.com','Google Play'],['ios','apps.apple.com','App Store']]){
         if(!entry[key])continue;
         try{

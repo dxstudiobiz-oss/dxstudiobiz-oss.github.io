@@ -1,3 +1,4 @@
+import {fetchListing,validIcon} from './catalog.mjs';
 const base = '/api/app-exchange/';
 const cookieName = '__Secure-dx_pilot';
 const ttl = 86400 * 30;
@@ -25,6 +26,11 @@ function storeLink(raw, type) {
     if (type === 'ios' && u.hostname === 'apps.apple.com' && /^\/[a-z]{2}\/app(?:\/[^/]+)?\/id\d+\/?$/.test(u.pathname)) return 'https://apps.apple.com'+u.pathname;
   } catch {}
   return false;
+}
+function storeKey(url,kind) {
+  if(!url)return null;
+  const u=new URL(url);
+  return kind==='play'?'play:'+u.searchParams.get('id'):'ios:'+u.pathname.match(/id(\d+)\/?$/)?.[1];
 }
 function monthBounds(date = new Date()) {
   const shift = 9*3600*1000;
@@ -59,9 +65,12 @@ async function readJson(request,limit=12000) {
   }
   try { const raw=JSON.parse(await new Blob(chunks).text()); return raw && typeof raw==='object' && !Array.isArray(raw) ? raw : null; } catch { return null; }
 }
-export {storeLink,monthBounds};
+export {storeLink,monthBounds,storeKey,validIcon};
 export default {
-async scheduled(_event,env){await expireProofs(env.DB);},
+async scheduled(_event,env){
+ await expireProofs(env.DB);
+ await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
+},
 async fetch(req, env){
   try {
     const u=new URL(req.url);
@@ -70,17 +79,15 @@ async fetch(req, env){
     if (req.method==='GET' && route==='ranking') {
       const month=monthBounds();
       const {results}=await db.prepare(`
-        WITH scores AS (
-          SELECT c.person,COUNT(DISTINCT p.person) AS score
-          FROM proofs c JOIN posts p ON p.id=c.post
-          WHERE c.status='confirmed' AND p.status='live' AND c.decided>=? AND c.decided<? AND p.person<>c.person
-          GROUP BY c.person
-        )
-        SELECT a.id,a.title,a.ios,a.play,n.name,s.score
+        WITH earned AS (
+          SELECT person,decided AS at FROM proofs WHERE status='confirmed' AND decided>=? AND decided<?
+          UNION ALL SELECT person,earned AS at FROM proof_bonus WHERE earned>=? AND earned<?
+        ),scores AS (SELECT person,COUNT(*) AS score FROM earned GROUP BY person)
+        SELECT a.id,a.title,a.ios,a.play,a.icon,n.name,s.score
         FROM scores s JOIN people n ON n.id=s.person
         JOIN posts a ON a.id=(SELECT id FROM posts WHERE person=s.person AND status='live' ORDER BY created DESC,id DESC LIMIT 1)
         ORDER BY s.score DESC,n.name COLLATE NOCASE,n.id LIMIT 3
-      `).bind(month.start,month.end).all();
+      `).bind(month.start,month.end,month.start,month.end).all();
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
@@ -90,7 +97,7 @@ async fetch(req, env){
       const page=/^\d{1,3}$/.test(pageText)? Number(pageText):0;
       if(page<1 || page>100) return error('페이지를 확인해 주세요.');
       const {results}=await db.prepare(`
-        SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.created,n.name,
+        SELECT p.id,p.title,p.body,p.kind,p.ios,p.play,p.icon,p.created,n.name,
         (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
         (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed
         FROM posts p JOIN people n ON n.id=p.person
@@ -123,21 +130,55 @@ async fetch(req, env){
       }
       const id=u.searchParams.get('post');
       if(!isId(id))return error('게시글을 확인해 주세요.');
-      const p=await db.prepare("SELECT person,kind FROM posts WHERE id=? AND status='live'").bind(id).first();
+      const p=await db.prepare("SELECT person,kind,ios,play FROM posts WHERE id=? AND status='live'").bind(id).first();
       if(!p || p.kind!=='review')return error('찾을 수 없습니다.',404);
       const owner=p.person===account.id;
-      const {results}=await db.prepare(`SELECT f.id,n.name,CASE WHEN f.status='pending' AND f.created<=?
+      const {results}=await db.prepare(`SELECT f.id,n.name,f.store,CASE WHEN f.status='pending' AND f.created<=?
         THEN 'expired' ELSE f.status END AS status
-        FROM proofs f JOIN people n ON n.id=f.person WHERE f.post=? AND (?=1 OR f.person=?)
+        FROM proofs f JOIN people n ON n.id=f.person
+        WHERE ((?=1 AND f.post=?) OR (f.person=? AND f.store_key IN (?,?)))
         ORDER BY (f.status='pending' AND f.created>?) DESC,f.created DESC LIMIT 100`)
-        .bind(now()-7*86400,id,owner?1:0,account.id,now()-7*86400).all();
+        .bind(now()-7*86400,owner?1:0,id,account.id,storeKey(p.ios,'ios'),storeKey(p.play,'play'),now()-7*86400).all();
       return json({owner,proofs:results});
+    }
+    if(req.method==='GET'&&route==='catalog'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const input=u.searchParams.get('url'), ios=storeLink(input,'ios'),play=storeLink(input,'play');
+      if(!ios&&!play)return error('공식 스토어 앱 링크를 넣어 주세요.');
+      const kind=ios?'ios':'play',key=storeKey(ios||play,kind),stamp=now();
+      const hit=await db.prepare('SELECT title,icon FROM store_catalog WHERE store_key=? AND expires>?').bind(key,stamp).first();
+      if(hit)return json(hit);
+      const limit=await db.prepare(`INSERT INTO catalog_quota(person,hour,hits) VALUES(?,?,1)
+        ON CONFLICT(person,hour) DO UPDATE SET hits=hits+1 WHERE hits<30`).bind(account.id,Math.floor(stamp/3600)).run();
+      if(!limit.meta.changes)return error('링크 조회 횟수를 초과했어요. 조금 뒤 다시 시도해 주세요.',429);
+      const found=await fetchListing(kind,key);
+      const data=found||{title:null,icon:null};
+      await db.prepare(`INSERT INTO store_catalog(store_key,title,icon,expires) VALUES(?,?,?,?)
+        ON CONFLICT(store_key) DO UPDATE SET title=excluded.title,icon=excluded.icon,expires=excluded.expires`)
+        .bind(key,data.title,data.icon,stamp+(found?86400:600)).run();
+      return json(data);
+    }
+    if(req.method==='GET' && route==='points'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      const totals=await db.prepare(`SELECT
+        (SELECT COUNT(*) FROM proofs WHERE person=? AND status='confirmed') AS storePoints,
+        (SELECT COUNT(*) FROM proof_bonus WHERE person=?) AS bonuses`).bind(account.id,account.id).first();
+      const {results}=await db.prepare(`WITH e AS (
+        SELECT decided AS at FROM proofs WHERE person=? AND status='confirmed'
+        UNION ALL SELECT earned AS at FROM proof_bonus WHERE person=?)
+        SELECT strftime('%Y-%m',datetime(at,'unixepoch','+9 hours')) AS month,COUNT(*) AS points
+        FROM e GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id,account.id).all();
+      const month=monthBounds().label;
+      return json({month,current:results.find(x=>x.month===month)?.points||0,
+        cumulative:(totals?.storePoints||0)+(totals?.bonuses||0),months:results});
     }
     if(req.method==='GET' && route==='my-apps'){
       const account=await current(req,db);
       if(!account)return error('로그인 후 이용해 주세요.',401);
-      const {results}=await db.prepare(`SELECT title,ios,play FROM posts WHERE person=? AND status<>'hidden'
-        GROUP BY title,ios,play ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
+      const {results}=await db.prepare(`SELECT title,ios,play,icon FROM posts WHERE person=? AND status<>'hidden'
+        GROUP BY title,ios,play,icon ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
       return json({apps:results});
     }
     if (req.method==='GET' && route==='me') {
@@ -184,31 +225,50 @@ async fetch(req, env){
       const title=str(body.title,2,70), description=str(body.body,10,800);
       const ios=storeLink(body.ios,'ios'), play=storeLink(body.play,'play');
       if (!title || !description || !['review','feedback'].includes(body.kind) || ios===false || play===false || !(ios||play)) return error('앱 이름, 소개, 분류와 공식 스토어 링크를 확인해 주세요.');
-      const r=await db.prepare(`INSERT INTO posts (id,person,title,body,kind,ios,play,created)
-        SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3`)
-        .bind(crypto.randomUUID(),account.id,title,description,body.kind,ios,play,now(),account.id,now()-86400).run();
+      const cache=await db.prepare(`SELECT icon FROM store_catalog WHERE store_key IN (?,?) AND icon IS NOT NULL
+        ORDER BY (store_key LIKE 'ios:%') DESC LIMIT 1`).bind(storeKey(ios,'ios'),storeKey(play,'play')).first();
+      const r=await db.prepare(`INSERT INTO posts (id,person,title,body,kind,ios,play,icon,created)
+        SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM posts WHERE person=? AND created>?)<3`)
+        .bind(crypto.randomUUID(),account.id,title,description,body.kind,ios,play,validIcon(cache?.icon),now(),account.id,now()-86400).run();
       return r.meta.changes ? json({ok:true},201) : error('하루에 3개까지만 등록할 수 있어요.',429);
     }
     if(route==='proofs'){
-      if(!isId(body.post)||!jpeg(body.image))return error('스크린샷을 다시 선택해 주세요.');
-      const post=await db.prepare("SELECT person FROM posts WHERE id=? AND kind='review' AND status='live'").bind(body.post).first();
-      if(!post || post.person===account.id)return error('다른 개발자의 후기 요청에만 제출할 수 있어요.',403);
-      const stamp=now(), id=crypto.randomUUID(), digest=await hash(body.image);
+      const {post:id,store}=body;
+      if(!isId(id)||!jpeg(body.image)||!['ios','play'].includes(store))return error('스토어와 스크린샷을 확인해 주세요.');
+      const post=await db.prepare("SELECT person,ios,play FROM posts WHERE id=? AND kind='review' AND status='live'").bind(id).first();
+      if(!post || post.person===account.id || !post[store])return error('다른 개발자가 올린 스토어에만 제출할 수 있어요.',403);
+      const stamp=now(), digest=await hash(body.image), key=storeKey(post[store],store);
       await expireProofs(db);
-      const r=await db.prepare(`INSERT OR IGNORE INTO proofs(id,person,post,image,digest,created)
-        SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM proofs WHERE person=? AND created>?)<5
-        ON CONFLICT(person,post) DO UPDATE SET image=excluded.image,digest=excluded.digest,created=excluded.created,status='pending',decided=NULL
+      const r=await db.prepare(`INSERT OR IGNORE INTO proofs(id,person,post,store,store_key,image,digest,created)
+        SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM proofs WHERE person=? AND created>?)<5
+        ON CONFLICT(person,store_key) DO UPDATE SET post=excluded.post,image=excluded.image,digest=excluded.digest,created=excluded.created,status='pending',decided=NULL
         WHERE proofs.status IN ('expired','rejected') AND proofs.created<=? AND NOT EXISTS (SELECT 1 FROM proofs WHERE digest=excluded.digest)`)
-        .bind(id,account.id,body.post,body.image,digest,stamp,account.id,stamp-86400,stamp-86400).run();
+        .bind(crypto.randomUUID(),account.id,id,store,key,body.image,digest,stamp,account.id,stamp-86400,stamp-86400).run();
       return r.meta.changes?json({ok:true},201):error('이미 제출했거나, 중복 이미지이거나, 다시 올리기까지 하루가 지나지 않았어요.',409);
     }
     if(route==='proof-decision'){
       if(!isId(body.id)||!['confirmed','rejected'].includes(body.decision))return error('확인 정보를 확인해 주세요.');
       const t=now();
-      const r=await db.prepare(`UPDATE proofs SET status=?,decided=?,image=NULL
+      const candidate=await db.prepare(`SELECT p.ios,p.play,f.person FROM proofs f JOIN posts p ON p.id=f.post
+        WHERE f.id=? AND f.status='pending' AND f.created>? AND p.person=? AND p.status='live'`)
+        .bind(body.id,t-7*86400,account.id).first();
+      if(!candidate)return error('처리할 수 없거나 이미 확인한 요청이에요.',404);
+      const update=db.prepare(`UPDATE proofs SET status=?,decided=?,image=NULL
         WHERE id=? AND status='pending' AND created>? AND EXISTS(
           SELECT 1 FROM posts p WHERE p.id=proofs.post AND p.person=? AND p.status='live')`)
-        .bind(body.decision,t,body.id,t-7*86400,account.id).run();
+        .bind(body.decision,t,body.id,t-7*86400,account.id);
+      const ios=storeKey(candidate.ios,'ios'),play=storeKey(candidate.play,'play');
+      if(body.decision==='confirmed'&&ios&&play){
+        const addBonus=db.prepare(`INSERT OR IGNORE INTO proof_bonus(person,ios_key,play_key,earned)
+          SELECT a.person,?,?,? FROM proofs a JOIN proofs g ON g.person=a.person
+          JOIN posts pa ON pa.id=a.post JOIN posts pg ON pg.id=g.post
+          WHERE a.person=? AND pa.person=? AND pg.person=?
+          AND a.store_key=? AND g.store_key=? AND a.status='confirmed' AND g.status='confirmed'
+          AND (a.id=? OR g.id=?)`).bind(ios,play,t,candidate.person,account.id,account.id,ios,play,body.id,body.id);
+        const [r]=await db.batch([update,addBonus]);
+        return r.meta.changes?json({ok:true}):error('이미 처리한 요청이에요.',404);
+      }
+      const r=await update.run();
       return r.meta.changes?json({ok:true}):error('처리할 수 없거나 이미 확인한 요청이에요.',404);
     }
     if (route==='comments') {

@@ -19,3 +19,6 @@
 .exchange-empty{color:#4a625a;font-size:.9rem}
 [data-exchange-nav][hidden]{display:none!important}
 @media(max-width:430px){.exchange-recent-card a{align-items:start;flex-direction:column;gap:4px}}
+.app-exchange-card-heading{display:flex;align-items:center;gap:.72rem;min-width:0}
+.app-exchange-card-heading>div{min-width:0}
+.app-exchange-icon{width:auto;max-width:none;flex:none;aspect-ratio:1;object-fit:cover;border-radius:18%;background:#e7eee9;border:1px solid #dce7e2}
