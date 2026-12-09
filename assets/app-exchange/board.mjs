@@ -1,11 +1,10 @@
 import {appIcon,catIcon} from './icons.mjs?v=instant-1';
-import {avatarEditor,memberIdentity} from './member-avatar.mjs?v=avatar-1';
+import {memberIdentity} from './member-avatar.mjs?v=avatar-1';
 import {postBumpControl} from './post-bump.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
 const boardHash=()=>location.hash||document.documentElement.dataset.entryHash||'';
-const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 const entryPost=new URLSearchParams(location.search).get('post');
 const testView=new URLSearchParams(location.search).get('view')==='tests';
 const wantsCompose=new URLSearchParams(location.search).get('compose')==='1';
@@ -19,11 +18,10 @@ export function shouldOpenComposer(search,hash){
 function composerVisibility(){
   const signed=!!account;
   const authHash=['#sign-in','#sign-up','#forgot-password','#forgot-nickname'].includes(boardHash());
-  const showEditor=!testView&&!wantsAccount&&!entryPost&&(wantsCompose||boardHash()==='#write');
-  $('write').hidden=!(showEditor||(!signed&&(authHash||wantsAccount||(testView&&wantsCompose))));
+  const showEditor=!testView&&!entryPost&&(wantsCompose||boardHash()==='#write');
+  $('write').hidden=!(showEditor||(!signed&&(authHash||(testView&&wantsCompose))));
   $('write-title').textContent=signed?'앱 올리기':testView?'모집 글을 올리려면 로그인하세요':
-    entryPost?'참여하려면 로그인하세요':wantsAccount?'마이페이지에 로그인하세요':'로그인 또는 회원가입';
-  $('account-page').hidden=!(wantsAccount&&signed);
+    entryPost?'참여하려면 로그인하세요':'로그인 또는 회원가입';
 }
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
 let account=null, mailEnabled=false, savedApps=[], page=1, revision=0, filterKind='';
@@ -159,7 +157,6 @@ function card(p){
               const updated=await loadComments(true);
               message.textContent=updated?'도움됨으로 표시했어요.':'도움됨 표시는 저장됐어요. 댓글을 다시 불러오면 확인할 수 있어요.';
               window.dispatchEvent(new Event('exchange-ranking-change'));
-              points();
             }catch(e){message.textContent=e.message;confirm.disabled=false;}
           });
           item.append(confirm);
@@ -513,22 +510,6 @@ async function checkLinks(){
 }
 checkButton.addEventListener('click',checkLinks);
 for(const f of [fields.ios,fields.play]) f.addEventListener('input',invalidateCheck);
-async function points(){
-  $('my-points').hidden=true;
-  if(!account)return;
-  try{
-    const data=await request('points');
-    $('points-total').textContent='이번 달 활동 '+data.current+'점 · 누적 활동 '+data.cumulative+'점';
-    const bonus=$('ranking-bonus');
-    const invite=data.monthInvite??0,welcome=data.monthWelcome??0,launch=data.launchBonus??0;
-    bonus.hidden=false;
-    bonus.replaceChildren(el('strong','이번 달 내 순위 점수 '+(data.rankingPoints??(data.current+launch))+'점'),
-      document.createElement('br'),document.createTextNode('활동 '+data.current+' · 초대 '+invite+' · 웰컴 '+welcome+' · 오픈 보너스 '+launch),
-      document.createElement('br'),document.createTextNode('앱별 좋아요와 앱 오픈 보너스는 해당 앱의 순위 점수에 더해져요.'));
-    $('points-history').replaceChildren(...data.months.map(x=>el('li',x.month+' · '+x.points+'점')));
-    $('my-points').hidden=false;
-  }catch{}
-}
 async function myApps(){
   savedApps=[];
   if(account){
@@ -567,7 +548,6 @@ async function session(){
   }catch(e){$('account-status').textContent=e.message;}
   await Promise.all([
     !testView?load():loadTests(),
-    wantsAccount?Promise.all([points(),showProfile(),showReferral()]):null,
     !testView&&!entryPost&&wantsCompose?myApps():null,
     !testView?showEntryPost():null
   ]);
@@ -590,7 +570,7 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth(scroll=false) {
   if(account)return;
-  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#forgot-nickname'?'forgot-nickname':boardHash()==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
+  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#forgot-nickname'?'forgot-nickname':boardHash()==='#sign-in'||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
@@ -700,10 +680,9 @@ async function logout(){
     invalidateCheck();
     $('publish').reset();
     await session();
-  }catch(e){$('form-status').textContent=e.message;$('profile-status').textContent=e.message;}
+  }catch(e){$('form-status').textContent=e.message;}
 }
 $('logout').addEventListener('click',logout);
-$('profile-logout').addEventListener('click',logout);
 function setMailUI(){
   $('join-email-label').hidden=!mailEnabled;
   $('join-recovery-hint').hidden=!mailEnabled;
@@ -715,58 +694,6 @@ function setMailUI(){
   $('forgot-form').hidden=!mailEnabled;
   $('forgot-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
 }
-const updateAvatarEditor=avatarEditor(request);
-async function showProfile(){
-  if(!account||!wantsAccount)return;
-  try{
-    const profile=await request('account');
-    $('account-name').textContent='로그인한 닉네임: '+profile.name;
-    updateAvatarEditor(profile);
-    $('nickname-form').elements.name.placeholder=profile.name;
-    $('email-form').hidden=!profile.mailEnabled;
-    $('email-form').elements.email.placeholder=profile.email||'name@example.com';
-    $('email-state').textContent=!profile.mailEnabled?'복구 메일 발송 연결 전입니다.':profile.pendingEmail?'확인 대기: '+profile.pendingEmail:profile.email?'확인된 이메일: '+profile.email:'등록된 복구 이메일이 없어요.';
-  }catch(e){$('profile-status').textContent=e.message;}
-}
-async function showReferral(){
-  $('my-invitation').hidden=true;
-  if(!account||!wantsAccount)return;
-  try{
-    const data=await request('referral');
-    $('referral-url').value=data.url;
-    $('referral-points').textContent='누적 초대 점수 '+data.points+'점';
-    $('welcome-points').textContent='받은 웰컴 점수 '+(data.welcomePoints??0)+'점';
-    $('welcome-pending').hidden=!data.welcomePending;
-    $('welcome-pending').textContent=data.welcomePending?'이메일 확인 후 웰컴 '+data.welcomePending+'점이 들어와요.':'';
-    $('invitation-terms').textContent='친구가 내 링크를 통해 새로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
-    $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
-    $('my-invitation').hidden=false;
-  }catch{
-    // The board and account settings stay usable while the referral API is unavailable.
-  }
-}
-$('copy-referral').addEventListener('click',async ()=>{
-  const link=$('referral-url');
-  if(!link.value)return;
-  try{
-    await navigator.clipboard.writeText(link.value);
-    $('referral-status').textContent='초대 링크를 복사했어요.';
-  }catch{
-    link.focus();
-    link.select();
-    $('referral-status').textContent='선택된 링크를 복사해 주세요.';
-  }
-});
-bind($('nickname-form'),$('profile-status'),async data=>{
-  await request('account/nickname',data);await session();$('profile-status').textContent='닉네임을 바꿨어요. 이제 새 닉네임으로 로그인하세요.';
-});
-bind($('email-form'),$('profile-status'),async data=>{
-  await request('account/email',data);await showProfile();$('profile-status').textContent='확인 메일을 보냈어요. 링크를 열어야 이메일이 바뀌어요.';
-});
-bind($('password-form'),$('profile-status'),async data=>{
-  await request('account/password',data);await session();
-  $('form-status').textContent='비밀번호를 바꿨어요. 새 비밀번호로 다시 로그인해 주세요.';
-});
 if($('forgot-nickname-form'))bind($('forgot-nickname-form'),$('forgot-nickname-status'),async data=>{
   await request('account/nickname-request',data);
   $('forgot-nickname-status').textContent='확인한 이메일 주소라면 닉네임 안내 메일이 전송돼요.';
