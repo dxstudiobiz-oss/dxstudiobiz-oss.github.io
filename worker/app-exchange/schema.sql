@@ -146,6 +146,10 @@ CREATE TABLE IF NOT EXISTS ai_app_notes (
   suggestion TEXT,
   basis TEXT CHECK(basis IN ('listing','screenshot','post')),
   diagnosis TEXT,
+  source_text TEXT,
+  refreshed_at INTEGER,
+  refresh_day INTEGER,
+  refresh_count INTEGER NOT NULL DEFAULT 0,
   CHECK(ios_key IS NOT NULL OR play_key IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS ai_app_notes_due ON ai_app_notes(status,due,attempts);
@@ -198,6 +202,44 @@ CREATE TABLE IF NOT EXISTS closed_test_posts (
   UNIQUE(person,url)
 );
 CREATE INDEX IF NOT EXISTS closed_test_posts_order ON closed_test_posts(closed,created DESC,id DESC);
+-- Tester applications and daily check-ins for a recruitment post. The email is
+-- a contact address shared only with the post owner, never with the public feed.
+CREATE TABLE IF NOT EXISTS closed_test_applications (
+  id TEXT PRIMARY KEY,
+  post TEXT NOT NULL REFERENCES closed_test_posts(id) ON DELETE CASCADE,
+  person TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  body TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved')),
+  approved_at INTEGER,
+  created INTEGER NOT NULL,
+  UNIQUE(person, post)
+);
+CREATE INDEX IF NOT EXISTS closed_test_applications_post ON closed_test_applications(post, status, created DESC);
+CREATE INDEX IF NOT EXISTS closed_test_applications_person ON closed_test_applications(person, created DESC);
+CREATE TABLE IF NOT EXISTS closed_test_checkins (
+  id TEXT PRIMARY KEY,
+  post TEXT NOT NULL REFERENCES closed_test_posts(id) ON DELETE CASCADE,
+  person TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  day INTEGER NOT NULL,
+  body TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  helpful_at INTEGER,
+  UNIQUE(person, post, day)
+);
+CREATE INDEX IF NOT EXISTS closed_test_checkins_post ON closed_test_checkins(post, day DESC, created DESC);
+-- No foreign key to the post: a deleted recruitment post keeps earned points.
+CREATE TABLE IF NOT EXISTS closed_test_point_awards (
+  id TEXT PRIMARY KEY,
+  person TEXT NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  post TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('join','daily')),
+  day INTEGER NOT NULL DEFAULT 0,
+  awarded_at INTEGER NOT NULL,
+  UNIQUE(person, post, kind, day)
+);
+CREATE INDEX IF NOT EXISTS closed_test_point_awards_person_day ON closed_test_point_awards(person, kind, day);
+CREATE INDEX IF NOT EXISTS closed_test_point_awards_month ON closed_test_point_awards(awarded_at);
 -- A text-free quota ledger preserves the rolling limit after a post is deleted.
 CREATE TABLE IF NOT EXISTS closed_test_deleted_quota (
   id TEXT PRIMARY KEY,
