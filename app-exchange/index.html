@@ -12,35 +12,13 @@
 <script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
 </head>
 <body>
-<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a></span></nav></div></header>
+<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a><span class="board-auth-nav"><a href="#sign-in" id="nav-login">로그인</a><a href="#sign-up" id="nav-join">회원가입</a><a href="?compose=1" id="nav-account" hidden>내 활동</a></span></nav></div></header>
 <main class="outer">
-  <div class="hero">
-    <div class="tag">DX STUDIO · INDIE APPS</div>
-    <h1>앱 품앗이<span>.</span></h1>
-    <p>내 앱이 필요한 사람에게 닿도록, 서로의 앱을 소개해요.</p>
-    <p>스토어 후기나 별점을 부탁하거나, 써본 사람에게 솔직한 피드백을 받아보세요.</p>
-    <a class="button primary" href="#write">앱 올리기 <span aria-hidden="true">↘</span></a>
-  </div>
-  <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
-    <div class="exchange-head">
-      <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
-      <div class="exchange-controls" hidden>
-        <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
-        <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
-        <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
-      </div>
+  <section id="write" class="composer" hidden aria-labelledby="write-title">
+    <div class="composer-head">
+      <div><p class="tag composer-tag">APP EXCHANGE</p><h2 id="write-title">앱 올리기</h2></div>
+      <a href="/app-exchange/" class="button">게시판으로 돌아가기</a>
     </div>
-    <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
-    <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
-  </section>
-  <section id="board">
-    <div class="section-row"><h2>품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
-    <p id="board-status" role="status">글을 불러오는 중이에요.</p>
-    <div id="posts"></div>
-    <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
-  </section>
-  <section id="write">
-    <h2>앱 올리기</h2>
     <p id="account-status" role="status"></p>
     <div id="my-points" class="box" hidden>
       <strong>내 활동 기록</strong>
@@ -77,6 +55,31 @@
       <button class="primary">검토 요청하기</button>
     </form>
     <p id="form-status" role="status"></p>
+  </section>
+  <div class="hero">
+    <div class="tag">DX STUDIO · INDIE APPS</div>
+    <h1>앱 품앗이<span>.</span></h1>
+    <p>내 앱이 필요한 사람에게 닿도록, 서로의 앱을 소개해요.</p>
+    <p>스토어 후기나 별점을 부탁하거나, 써본 사람에게 솔직한 피드백을 받아보세요.</p>
+    <a class="button primary" href="?compose=1">앱 올리기 <span aria-hidden="true">↘</span></a>
+  </div>
+  <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
+    <div class="exchange-head">
+      <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
+      <div class="exchange-controls" hidden>
+        <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
+        <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
+        <button type="button" id="exchange-pause" aria-pressed="false" data-en="Pause">일시정지</button>
+      </div>
+    </div>
+    <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
+    <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
+  </section>
+  <section id="board">
+    <div class="section-row"><h2>품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
+    <p id="board-status" role="status">글을 불러오는 중이에요.</p>
+    <div id="posts"></div>
+    <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
   </section>
 </main>
 <footer class="outer"><a href="/">DX STUDIO</a><a href="/app-exchange/privacy.html">게시판 데이터 안내</a></footer>

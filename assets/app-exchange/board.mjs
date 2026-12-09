@@ -2,6 +2,13 @@ import {appIcon} from './icons.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
+export function shouldOpenComposer(search,hash){
+  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write'].includes(hash);
+}
+function composerVisibility(){
+  $('write').hidden=!shouldOpenComposer(location.search,location.hash);
+}
+composerVisibility();
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
 const storeNames={ios:'App Store',play:'Google Play'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
@@ -159,7 +166,7 @@ function card(p){
   if(p.kind==='review'){
     if(account)a.append(proofPanel(p));
     else {
-      const login=el('a','로그인하고 스크린샷 제출');login.href='#write';a.append(login);
+      const login=el('a','로그인하고 스크린샷 제출');login.href='#sign-in';a.append(login);
     }
   }
   return a;
@@ -239,6 +246,7 @@ async function session(){
     ({account}=await request('me'));
     $('auth').hidden=!!account;$('publish').hidden=!account;$('logout').hidden=!account;
     $('nav-join').hidden=$('nav-login').hidden=!!account;
+    $('nav-account').hidden=!account;
     openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
@@ -257,7 +265,7 @@ function openAuth() {
     target.scrollIntoView({block:'start'});
   }
 }
-window.addEventListener('hashchange',openAuth);
+window.addEventListener('hashchange',()=>{composerVisibility();openAuth();});
 bind($('join'),$('form-status'),async data=>{
   await request('join',data);
   await session();
