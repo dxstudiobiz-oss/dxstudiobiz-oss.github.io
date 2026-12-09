@@ -191,7 +191,7 @@ try{
   const owner=await req('login',{name:'한글집사',password:'6248'});
   assert.equal((await req('referral')).status,401);
   const invitation=(await req('referral',undefined,owner.session)).data;
-  assert.deepEqual(Object.keys(invitation).sort(),['points','url']);
+  assert.deepEqual(Object.keys(invitation).sort(),['points','url','welcomePending','welcomePoints']);
   assert.equal(invitation.points,0);
   const link=new URL(invitation.url);
   const ref=link.searchParams.get('ref');
