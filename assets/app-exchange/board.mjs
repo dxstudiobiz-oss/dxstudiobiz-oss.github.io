@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
-$('join-referral').hidden=!referral;
+$('join-referral').hidden=true;
 export function shouldOpenComposer(search,hash){
   return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password'].includes(hash);
 }
@@ -406,6 +406,10 @@ async function showReferral(){
     const data=await request('referral');
     $('referral-url').value=data.url;
     $('referral-points').textContent='초대 점수 '+data.points+'점';
+    $('welcome-points').textContent='웰컴 점수 '+(data.welcomePoints??0)+'점';
+    $('welcome-pending').hidden=!data.welcomePending;
+    $('welcome-pending').textContent=data.welcomePending?'이메일 확인 후 웰컴 '+data.welcomePending+'점이 들어와요.':'';
+    $('invitation-terms').textContent='친구가 내 링크로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
   }catch{
@@ -452,3 +456,10 @@ if(emailLink){
   });
 }
 session();
+if(referral){
+  request('referral-preview?ref='+encodeURIComponent(referral)).then(({points})=>{
+    if(!referral||![1,10].includes(points))return;
+    $('join-referral').textContent=(points===10?'DX STUDIO 대표 초대 링크예요. ':'회원 초대 링크예요. ')+'가입 후 이메일을 확인하면 웰컴 '+points+'점을 받아요.';
+    $('join-referral').hidden=false;
+  }).catch(()=>{});
+}
