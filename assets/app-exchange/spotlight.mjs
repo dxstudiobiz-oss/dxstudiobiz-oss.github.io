@@ -7,24 +7,18 @@ function text(tag,value,cls){
   if(cls)item.className=cls;
   return item;
 }
-function safeStore(entry){
-  for(const [key,host] of [['play','play.google.com'],['ios','apps.apple.com']]){
-    if(!entry[key])continue;
-    try{
-      const url=new URL(entry[key]);
-      if(url.protocol==='https:'&&url.hostname===host)return url.href;
-    }catch{}
-  }
-  return '';
+function boardPostUrl(id,inBoard=false){
+  if(typeof id!=='string'||! /^(?:[a-f0-9]{8}-)(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id))return '';
+  return inBoard?'#app-'+id:'/app-exchange/?post='+id;
 }
 function renderRankList(entries,month){
   const period=area.querySelector('#exchange-rank-period');
   period.textContent=Number(month.slice(5))+'월 · TOP 3';
   for(const [i, entry] of entries.entries()){
     const item=text('li','','rank-list-item');
-    const href=safeStore(entry);
+    const href=boardPostUrl(entry.id,true);
     const row=text(href?'a':'div','','rank-list-row');
-    if(href){row.href=href;row.target='_blank';row.rel='noopener noreferrer ugc';}
+    if(href)row.href=href;
     const number=text('span',String(i+1),'rank-list-number');
     number.setAttribute('aria-label',(i+1)+'위');
     const iconBox=text('span','','rank-list-icon');
@@ -70,7 +64,7 @@ async function showRecent(){
     if(!Array.isArray(result?.posts))return false;
     for(const p of recentData(result.posts)){
       const row=text('li','','exchange-recent-card'), link=text('a',''), body=text('div','');
-      link.href='/app-exchange/#app-'+p.id;
+      link.href=boardPostUrl(p.id);
       body.append(text('strong',p.title),text('p',p.body));
       if(p.name)body.append(memberIdentity(p.name,p.avatar));
       const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon||catIcon(p.ios,p.play),45);
@@ -103,7 +97,9 @@ async function showRanking(){
     }
     entries.slice(0,3).forEach((entry,i)=>{
       const rank=i+1;
-      const card=text('article','','exchange-card');card.dataset.rank=String(rank);
+      const href=boardPostUrl(entry.id);
+      const card=text(href?'a':'article','','exchange-card');card.dataset.rank=String(rank);
+      if(href)card.href=href;
       const top=text('div','','exchange-card-top');
       const badge=localText(rank+'위','#'+rank);badge.className='exchange-rank';top.append(badge);
       if(Number.isFinite(entry.score)){
@@ -119,14 +115,7 @@ async function showRanking(){
       info.append(text('h3',entry.title),text('p',entry.name,'exchange-owner'));
       heading.append(info);card.append(heading);
       const links=text('div','','exchange-card-stores');
-      for(const [key,host,label] of [['play','play.google.com','Google Play'],['ios','apps.apple.com','App Store']]){
-        if(!entry[key])continue;
-        try {
-          const u=new URL(entry[key]);
-          if(u.protocol!=='https:'||u.hostname!==host)continue;
-          const a=text('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';links.append(a);
-        }catch{}
-      }
+      if(href)links.append(localText('게시글 보기 →','View post →'));
       if(entry.member_launch_bonus||entry.app_launch_bonus){
         info.append(localText('오픈 보너스 포함','Includes launch bonus'));
       }

@@ -6,11 +6,13 @@ const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textCo
 const $=id=>document.getElementById(id);
 const boardHash=()=>location.hash||document.documentElement.dataset.entryHash||'';
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
+const entryPost=new URLSearchParams(location.search).get('post');
+const postKey=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
 $('join-referral').hidden=true;
 export function shouldOpenComposer(search,hash){
-  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password'].includes(hash);
+  return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password','#forgot-nickname'].includes(hash);
 }
 function composerVisibility(){
   const signed=!!account;
@@ -391,7 +393,7 @@ async function session(){
     openAuth();
     $('account-status').textContent=account?account.name+' 님으로 로그인했어요.':'';
   }catch(e){$('account-status').textContent=e.message;}
-  await Promise.all([myApps(),points(),load(),showProfile(),showReferral()]);
+  await Promise.all([myApps(),points(),load(),showProfile(),showReferral(),showEntryPost()]);
 }
 const filters=$('filter');
 function setFilter(kind){
@@ -410,7 +412,7 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth(scroll=false) {
   if(account)return;
-  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
+  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#forgot-nickname'?'forgot-nickname':boardHash()==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
@@ -418,9 +420,20 @@ function openAuth(scroll=false) {
     if(scroll)target.scrollIntoView({block:'start'});
   }
 }
+async function showEntryPost(){
+  if(!entryPost||!postKey.test(entryPost))return;
+  const panel=$('linked-post-panel'), status=$('linked-post-status'), slot=$('linked-post');
+  panel.hidden=false;status.textContent='게시글을 불러오는 중이에요.';
+  try{
+    const {post}=await request('posts?id='+entryPost);
+    const view=card(post);
+    view.id='linked-app-'+post.id;view.open=true;
+    slot.replaceChildren(view);status.textContent='';
+  }catch(e){slot.replaceChildren();status.textContent=e.message;}
+}
 async function openLinkedPost(scroll=false){
   const id=boardHash().slice(1);
-  if(!/^app-[a-f0-9-]{36}$/.test(id))return;
+  if(!id.startsWith('app-')||!postKey.test(id.slice(4)))return;
   let target=$(id);
   if(scroll&&!target&&(filterKind||page>1)){
     setFilter('');page=1;
@@ -428,9 +441,20 @@ async function openLinkedPost(scroll=false){
     if(boardHash()!=='#'+id)return;
     target=$(id);
   }
+  if(!target && (scroll||(!filterKind&&page===1))){
+    try{
+      const {post}=await request('posts?id='+id.slice(4));
+      if(boardHash()!=='#'+id)return;
+      target=$(id);
+      if(!target){
+        target=card(post);
+        $('posts').prepend(target);
+      }
+    }catch(e){if(boardHash()==='#'+id)$('board-status').textContent=e.message;return;}
+  }
   if(target?.classList.contains('post-card')){
     target.open=true;
-    if(scroll)target.scrollIntoView({block:'start'});
+    if(scroll){target.scrollIntoView({block:'start'});target.querySelector('.post-row').focus({preventScroll:true});}
   }
 }
 window.addEventListener('hashchange',()=>{
@@ -498,6 +522,10 @@ function setMailUI(){
   $('join-email-label').hidden=!mailEnabled;
   $('join-recovery-hint').hidden=!mailEnabled;
   $('join').elements.email.required=mailEnabled;
+  if($('forgot-nickname-form')){
+    $('forgot-nickname-form').hidden=!mailEnabled;
+    $('forgot-nickname-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
+  }
   $('forgot-form').hidden=!mailEnabled;
   $('forgot-status').textContent=mailEnabled?'':'복구 메일 발송은 아직 연결되지 않았어요.';
 }
@@ -552,6 +580,10 @@ bind($('email-form'),$('profile-status'),async data=>{
 bind($('password-form'),$('profile-status'),async data=>{
   await request('account/password',data);await session();
   $('form-status').textContent='비밀번호를 바꿨어요. 새 비밀번호로 다시 로그인해 주세요.';
+});
+if($('forgot-nickname-form'))bind($('forgot-nickname-form'),$('forgot-nickname-status'),async data=>{
+  await request('account/nickname-request',data);
+  $('forgot-nickname-status').textContent='확인한 이메일 주소라면 닉네임 안내 메일이 전송돼요.';
 });
 bind($('forgot-form'),$('forgot-status'),async data=>{
   await request('account/reset-request',data);$('forgot-status').textContent='확인된 복구 이메일이면 재설정 링크가 전송돼요.';
