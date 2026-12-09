@@ -310,7 +310,7 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth() {
   if(account)return;
-  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount?'sign-in':null;
+  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
@@ -412,6 +412,7 @@ async function showReferral(){
     $('invitation-terms').textContent='친구가 내 링크로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
+    if(location.hash==='#my-invitation')$('my-invitation').scrollIntoView({block:'start'});
   }catch{
     // The board and account settings stay usable while the referral API is unavailable.
   }

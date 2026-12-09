@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=unified-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=guide-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs?v=invite-tier-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=guide-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=instant-1"></script>
 </head>
 <body>
@@ -128,10 +128,38 @@
   <div class="hero">
     <div class="tag">DX STUDIO · INDIE APPS</div>
     <h1>앱 품앗이<span>.</span></h1>
-    <p>내 앱이 필요한 사람에게 닿도록, 서로의 앱을 소개해요.</p>
-    <p>스토어 후기나 별점을 부탁하거나, 써본 사람에게 솔직한 피드백을 받아보세요.</p>
-    <a class="button primary" href="?compose=1">앱 올리기 <span aria-hidden="true">↘</span></a>
+    <p>내가 만든 앱을 소개하고, 다른 개발자의 앱을 직접 써보고 의견을 나누는 곳이에요.</p>
+    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시판 둘러보기</a></div>
   </div>
+  <section id="how-to" aria-labelledby="how-to-title">
+    <p class="tag composer-tag">GET STARTED</p>
+    <h2 id="how-to-title">처음이라면 이렇게 시작하세요</h2>
+    <ol class="guide-grid">
+      <li><h3>내 앱 올리기</h3><p>로그인하고 앱 소개와 스토어 링크를 넣으세요.<br>한 곳에만 출시했어도 올릴 수 있어요.</p><p><b>링크·아이콘 확인</b>이 끝나면 <b>게시하기</b>를 누르세요.<br>게시판에 바로 공개돼요.</p><a class="button" href="?compose=1">등록 화면 열기</a></li>
+      <li><h3>다른 앱에 피드백 남기기</h3><p>게시판에서 앱을 골라 직접 써보세요.<br>좋았던 점이나 불편했던 점을 글의 <b>품앗이 댓글</b>에 남기면 돼요.</p><p>예: “첫 화면에서 게임 시작 버튼을 찾기 어려웠어요.”</p><a class="button" href="#board">앱 목록 보기</a></li>
+      <li><h3>친구 초대하기</h3><p><b>마이페이지 → 친구 초대 → 초대 링크 복사</b>에서 내 링크를 공유하세요.</p><p>일반 초대는 친구가 이메일을 확인하면 양쪽에 1점씩 쌓여요.<br>링크를 클릭하기만 하면 점수가 생기지 않아요.</p><a class="button" href="?account=1#my-invitation">내 초대 링크 보기</a></li>
+    </ol>
+    <div class="guide-detail">
+      <h3 id="proof-guide">스토어 후기 스크린샷은 이렇게 제출해요</h3>
+      <ol class="proof-steps">
+        <li>게시글의 <b>Google Play</b> 또는 <b>App Store</b> 링크를 눌러 앱을 직접 써보세요.</li>
+        <li>스토어에 후기를 남겼다면 후기와 별점이 보이게 캡처하세요.<br>이름이나 프로필 등 공개하고 싶지 않은 정보는 가려주세요.</li>
+        <li>원래 게시글의 <b>후기 스크린샷 제출·확인</b>을 열고 해당 스토어에 이미지를 첨부한 뒤 <b>확인 요청</b>을 누르세요.</li>
+        <li>앱 주인이 <b>확인 완료</b>를 눌러야 점수가 들어와요.<br>그전에는 ‘확인 대기’로 표시돼요.</li>
+      </ol>
+      <p class="muted">스크린샷은 제출자와 앱을 올린 사람만 볼 수 있어요.<br>앱 평가는 실제 사용 경험대로 남기고, 특정 별점을 요구하지 마세요.</p>
+    </div>
+    <div class="guide-detail" id="points-guide">
+      <h3>점수는 이렇게 쌓여요</h3>
+      <dl class="guide-scores">
+        <div><dt>Google Play</dt><dd>앱 주인이 스크린샷을 확인하면 활동 1점</dd></div>
+        <div><dt>App Store</dt><dd>앱 주인이 스크린샷을 확인하면 활동 1점</dd></div>
+        <div><dt>같은 앱, 두 스토어 모두 확인</dt><dd>보너스 1점이 더해져 총 3점</dd></div>
+        <div><dt>일반 회원 초대</dt><dd>친구가 이메일을 확인하면, 초대한 사람 1점과 가입한 사람 웰컴 1점</dd></div>
+      </dl>
+      <p class="guide-note">같은 앱의 같은 스토어에 여러 번 제출해도 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>웰컴·초대 점수는 활동왕 순위에 들어가지 않아요.<br><a href="?account=1#my-points">마이페이지에서 내 점수 보기</a></p>
+    </div>
+  </section>
   <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
     <div class="exchange-head">
       <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
@@ -146,6 +174,7 @@
   </section>
   <section id="board">
     <div class="section-row"><h2>앱 품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
+    <p class="muted">앱을 골라 스토어에서 설치하거나, 글의 ‘품앗이 댓글’을 열어 의견을 남기세요.</p>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
