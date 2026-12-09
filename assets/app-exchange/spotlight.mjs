@@ -1,19 +1,56 @@
 const area=document.getElementById('app-exchange-spotlight'),track=document.getElementById('exchange-track');
-function text(tag,value){
+function text(tag,value,cls){
   const item=document.createElement(tag);
   item.textContent=value;
+  if(cls)item.className=cls;
   return item;
 }
-async function render(){
-  if(!area||!track)return;
+function localText(ko,en){
+  const e=text('span',ko);
+  e.dataset.ko=ko;e.dataset.en=en;
+  e.textContent=document.documentElement.dataset.lang==='en'?en:ko;
+  return e;
+}
+async function getJSON(resource,fetcher=fetch){
+  const r=await fetcher('/api/app-exchange/'+resource,{signal:AbortSignal.timeout(4500)});
+  if(!r.ok)return null;
+  return r.json();
+}
+export function recentData(posts){
+  return (Array.isArray(posts)?posts:[]).filter(p=>p&&typeof p.title==='string'
+    &&typeof p.id==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(p.id))
+    .slice(0,3).map(p=>({id:p.id,title:p.title,body:typeof p.body==='string'?p.body:'',kind:p.kind}));
+}
+async function showRecent(){
+  const block=document.getElementById('exchange-home-board'), list=document.getElementById('exchange-recent');
+  if(!block||!list)return false;
+  try {
+    const result=await getJSON('posts?page=1');
+    if(!Array.isArray(result?.posts))return false;
+    for(const p of recentData(result.posts)){
+      const row=text('li','','exchange-recent-card'), link=text('a',''), body=text('div','');
+      link.href='/app-exchange/#app-'+p.id;
+      body.append(text('strong',p.title),text('p',p.body));
+      const chip=p.kind==='review'?localText('후기·별점 요청','Store review request'):localText('사용 피드백','Feedback wanted');
+      chip.className='exchange-kind';link.append(body,chip);row.append(link);list.append(row);
+    }
+    if(!list.children.length) {
+      const empty=text('li','','exchange-empty');
+      empty.append(localText('첫 품앗이 글을 올려보세요.','Be the first to post.'));
+      list.append(empty);
+    }
+    block.hidden=false;
+    return true;
+  } catch { return false; }
+}
+async function showRanking(){
   try{
-    const r=await fetch('/api/app-exchange/ranking',{signal:AbortSignal.timeout(4500)});
-    if(!r.ok)return;
-    const {month,entries}=await r.json();
-    if(!/^\d{4}-\d{2}$/.test(month)||!Array.isArray(entries))return;
+    const result=await getJSON('ranking');
+    if(!result || !/^\d{4}-\d{2}$/.test(result.month)||!Array.isArray(result.entries))return false;
+    const {month,entries}=result;
     entries.slice(0,3).forEach((entry,i)=>{
-      const card=text('article','');card.className='exchange-card';
-      card.append(text('p',month+' · #'+(i+1)),text('h3',entry.title),text('p',entry.name+' · '+entry.score));
+      const card=text('article','','exchange-card');
+      card.append(text('p',month+' · #'+(i+1)),text('h3',entry.title),text('p',entry.name));
       for(const [key,host,label] of [['play','play.google.com','Google Play'],['ios','apps.apple.com','App Store']]){
         if(!entry[key])continue;
         try{
@@ -24,7 +61,11 @@ async function render(){
       }
       track.append(card);
     });
-    area.hidden=false;
+    if(!track.children.length){
+      const empty=text('p','','exchange-empty');
+      empty.append(localText('이번 달 활동왕을 기다리고 있어요.','This month’s standouts are on their way.'));
+      track.append(empty);
+    }
     if(track.children.length>1){
       area.querySelector('.exchange-controls').hidden=false;
       function move(dir){
@@ -36,6 +77,15 @@ async function render(){
       document.getElementById('exchange-prev').addEventListener('click',()=>move(-1));
       document.getElementById('exchange-next').addEventListener('click',()=>move(1));
     }
-  }catch{}
+    return true;
+  }catch{return false;}
+}
+async function render(){
+  if(!area||!track)return;
+  const [ranking, recent]=await Promise.all([showRanking(),showRecent()]);
+  if(!ranking&&!recent)return;
+  area.hidden=false;
+  document.querySelectorAll('[data-exchange-nav]').forEach(a=>{a.hidden=false;});
+  if(location.hash==='#app-exchange-spotlight')area.scrollIntoView();
 }
 render();

@@ -7,10 +7,12 @@
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 스토어 후기와 사용 피드백을 부탁하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
 <script type="module" src="/assets/app-exchange/board.mjs"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs"></script>
 </head>
 <body>
-<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><a href="/"><span aria-hidden="true">↖</span> 홈페이지</a></div></header>
+<header class="top"><div class="outer bar"><a class="brand" href="/">DX STUDIO</a><nav class="board-nav" aria-label="주요 메뉴"><a href="/">홈페이지</a><a href="/games/">게임라운지</a><a href="/quote/">견적 신청</a></nav></div></header>
 <main class="outer">
   <div class="hero">
     <div class="tag">DX STUDIO · INDIE APPS</div>
@@ -19,16 +21,23 @@
     <p>스토어 후기나 별점을 부탁하거나, 써본 사람에게 솔직한 피드백을 받아보세요.</p>
     <a class="button primary" href="#write">앱 올리기 <span aria-hidden="true">↘</span></a>
   </div>
+  <section id="app-exchange-spotlight" hidden aria-labelledby="spotlight-title">
+    <div class="exchange-head">
+      <div><p class="tag exchange-tag">MONTHLY SPOTLIGHT</p><h2 id="spotlight-title">이달의 활동왕</h2></div>
+      <div class="exchange-controls" hidden>
+        <button type="button" id="exchange-prev" aria-label="이전 앱">←</button>
+        <button type="button" id="exchange-next" aria-label="다음 앱">→</button>
+      </div>
+    </div>
+    <p class="exchange-sub">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
+    <div id="exchange-track" tabindex="0" role="region" aria-label="활동왕 대표 앱"></div>
+  </section>
   <section id="board">
     <div class="section-row"><h2>품앗이 게시판</h2><label for="filter">분류 <select id="filter"><option value="">전체</option><option value="review">스토어 후기·별점 요청</option><option value="feedback">사용 피드백 요청</option></select></label></div>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <div id="posts"></div>
     <nav class="pages" aria-label="게시글 페이지"><button id="prev" type="button" hidden>이전</button><span id="page-label"></span><button id="next" type="button" hidden>다음</button></nav>
   </section>
-  <aside aria-labelledby="rule-title"><h2 id="rule-title">이달의 활동왕</h2>
-    <p>이번 달 스크린샷을 확인해 준 다른 개발자의 수로 순위를 매겨요. 같은 개발자의 앱 여러 개에 참여해도 한 번만 세요.</p>
-    <p>상위 3명의 가장 최근 공개 앱을 DX STUDIO 메인에 소개해요. 게시판 댓글 수나 별점의 높낮이는 순위에 반영하지 않아요. 확인은 개발자 판단이며 스토어의 공식 인증은 아니에요.</p>
-  </aside>
   <section id="write">
     <h2>앱 올리기</h2>
     <p id="account-status" role="status"></p>

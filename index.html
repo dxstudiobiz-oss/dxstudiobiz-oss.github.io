@@ -311,16 +311,17 @@
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#studio" data-en="Studio">스튜디오</a>
       <a href="#products" data-en="Products">프로덕트</a>
-      <a href="/games/" data-en="Games">게임</a>
+      <a href="/games/" data-en="Game lounge">게임라운지</a>
+      <a href="#app-exchange-spotlight" data-exchange-nav hidden data-en="App exchange">앱 품앗이</a>
       <a href="#process" data-en="Process">작업 방식</a>
-      <a href="/quote/" data-en="Contact">문의</a>
+      <a href="/quote/" data-en="Quote request">견적 신청</a>
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn-dark btn-sm" href="/games/" data-en="Game lounge →">게임 라운지 →</a>
+      <a class="btn btn-dark btn-sm" href="/games/" data-en="Game lounge →">게임라운지 →</a>
     </div>
   </div>
 </header>
@@ -336,7 +337,7 @@
         <p class="lede" data-en="From mobile games and Toss mini apps to AI and web products — we turn ideas into shipping software.">게임부터 AI, 모바일 앱, 웹 서비스까지. 아이디어를 실제 서비스로 구현합니다.</p>
         <div class="hero-cta">
           <a class="btn btn-dark" href="#products" data-en="Explore Projects">프로젝트 살펴보기</a>
-          <a class="btn btn-line" href="/quote/" data-en="Start a project">개발 문의</a>
+          <a class="btn btn-line" href="/quote/" data-en="Quote request">견적 신청</a>
         </div>
         <div class="facts">
           <div class="fact"><b>7</b><span data-en="Mobile Projects">모바일 프로젝트</span><em data-en="4 shipped · 3 in dev">출시 4 · 개발·심사 3</em></div>
@@ -556,12 +557,20 @@
         <div><p class="eyebrow" data-en="INDIE APP EXCHANGE">앱 품앗이</p><h2 data-en="This month’s community standouts">이달의 활동왕</h2></div>
         <a class="btn btn-line" href="/app-exchange/" data-en="Open app exchange →">앱 품앗이 열기 →</a>
       </div>
-      <p class="exchange-sub" data-en="Spotlighting apps whose owners received community recognition through confirmed screenshot submissions.">다른 개발자에게 참여 확인을 받은 사람들의 대표 앱을 소개해요. 별점의 높낮이는 순위에 들어가지 않아요.</p>
+      <p class="exchange-sub" data-en="Meet the apps behind this month’s active members.">서로의 앱을 응원한 개발자와 그들의 앱을 만나보세요.</p>
       <div class="exchange-controls" hidden>
         <button type="button" class="btn btn-line" id="exchange-prev" aria-label="Previous / 이전 앱">←</button>
         <button type="button" class="btn btn-line" id="exchange-next" aria-label="Next / 다음 앱">→</button>
       </div>
       <div id="exchange-track" tabindex="0" role="region" aria-label="Community apps / 활동왕 대표 앱"></div>
+      <div id="exchange-home-board" class="exchange-home-board" hidden>
+        <div class="exchange-head">
+          <div><h3 data-en="App exchange board">품앗이 게시판</h3><p class="exchange-sub" data-en="Find an app to try, or introduce yours.">새로 올라온 앱을 둘러보고, 내 앱도 소개해 보세요.</p></div>
+          <a class="btn btn-line" href="/app-exchange/#write" data-en="Post an app">내 앱 올리기</a>
+        </div>
+        <ul id="exchange-recent" aria-label="최신 품앗이 글 / Latest app posts"></ul>
+        <a class="exchange-more" href="/app-exchange/#board" data-en="See all posts">게시판 전체 보기</a>
+      </div>
     </div>
   </section>
 
@@ -599,7 +608,7 @@
           <p data-en="Outsourcing starts with the quote form: project type, budget, timeline and what you need. Partnership offers and bug reports can go to the same inbox. We read everything and reply within two to three business days.">외주는 견적 신청서로 시작합니다. 유형·예산·납기와 요구사항을 적어 보내주시면 영업일 기준 2~3일 안에 회신드립니다. 제휴 제안과 버그 제보는 같은 메일로 받습니다.</p>
         </div>
         <div class="contact-a">
-          <a class="btn btn-white" href="/quote/" data-en="Start a project →">견적 신청서 작성 →</a>
+          <a class="btn btn-white" href="/quote/" data-en="Quote request →">견적 신청 →</a>
           <a class="btn btn-ghost" href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
           <a class="btn btn-ghost" href="https://github.com/dxstudiobiz-oss" target="_blank" rel="noopener" data-en="GitHub — dxstudiobiz-oss">GitHub — dxstudiobiz-oss</a>
           <small data-en="For outsourcing, scope and schedule are confirmed before anything starts.">외주는 범위와 일정을 먼저 확인한 뒤 진행합니다.</small>
