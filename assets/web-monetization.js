@@ -1,0 +1,72 @@
+/* First-party basic opt-in: no request to Google until the visitor allows analytics. */
+(function () {
+  "use strict";
+  var id = (window.DX_WEB_METRICS || {}).measurementId || "";
+  var panel = document.getElementById("web-privacy");
+  var settings = document.getElementById("web-privacy-settings");
+  if (!/^G-[A-Z0-9]+$/.test(id) || !panel || !settings || window.location.origin !== "https://dxstudio.dev") return;
+  var key = "dxstudio.webAnalytics.v1";
+  var allow = document.getElementById("web-analytics-allow");
+  var deny = document.getElementById("web-analytics-deny");
+  var started = false;
+  var choice;
+  try { choice = window.localStorage.getItem(key); } catch (e) {}
+
+  function enable() {
+    if (started) return;
+    started = true;
+    window["ga-disable-" + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag("js", new Date());
+    tag("config", id, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var referrer = "";
+    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
+    tag("event", "page_view", {
+      page_location: window.location.origin + "/",
+      page_referrer: referrer,
+      page_title: "DX STUDIO"
+    });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(script);
+  }
+
+  function save(next) {
+    choice = next;
+    try { window.localStorage.setItem(key, next); } catch (e) {}
+    panel.hidden = true;
+    settings.focus();
+  }
+  function removeAnalyticsCookies() {
+    document.cookie.split(";").forEach(function (part) {
+      var name = part.split("=")[0].trim();
+      if (name !== "_ga" && name !== "_ga_" + id.slice(2)) return;
+      var deleted = name + "=; Max-Age=0; Path=/; SameSite=Lax; Secure";
+      document.cookie = deleted;
+      document.cookie = deleted + "; Domain=dxstudio.dev";
+    });
+  }
+
+  settings.hidden = false;
+  settings.addEventListener("click", function () {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) deny.focus();
+  });
+  allow.addEventListener("click", function () { save("allow"); enable(); });
+  deny.addEventListener("click", function () {
+    save("deny");
+    window["ga-disable-" + id] = true;
+    if (started) {
+      removeAnalyticsCookies();
+      window.location.reload();
+    }
+  });
+  if (choice === "allow") enable();
+  else if (choice !== "deny") panel.hidden = false;
+})();
