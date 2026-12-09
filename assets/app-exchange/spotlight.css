@@ -105,3 +105,6 @@ a.rank-list-row:focus-visible{outline-color:#80e2de;outline-offset:-1px;border-r
 [data-rank-list] .exchange-sub,.rank-list-empty{color:#c4cdda;font-size:.76rem;line-height:1.5;word-break:keep-all}
 [data-rank-list] .exchange-sub{margin:.45rem 0 0;padding-top:.5rem;border-top:1px solid #374658}
 .rank-list-empty{padding:.65rem .2rem}
+
+.rank-list-label,.rank-list-breakdown{display:block;min-width:0}
+.rank-list-breakdown{color:#bac7d8;font-size:.68rem;line-height:1.35;margin-top:.18rem;word-break:keep-all;overflow-wrap:anywhere}

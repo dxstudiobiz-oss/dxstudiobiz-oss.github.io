@@ -190,6 +190,54 @@ assert.equal(db.prepare('SELECT status FROM proofs WHERE id=?').get(expire.id).s
 assert.equal((await image(b.session,expire.id)).status,404);
 const entries=(await req('ranking')).data.entries;
 assert.deepEqual(entries.map(x=>[x.title,x.score]),[['앱 A',4],['앱 C',1]]);
+// Likes persist per verified member/post, cannot impersonate store reviews or activity points.
+const aId=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
+const bId=db.prepare("SELECT id FROM people WHERE name_key='b 개발자'").get().id;
+const postA=byTitle('앱 A'), postC=byTitle('앱 C');
+const vote=(post,liked,who,from=origin)=>req('likes',{post,liked},who,from);
+assert.equal((await vote(postA,true)).status,401);
+assert.equal((await vote(postA,true,b.session,'https://evil.example')).status,403);
+assert.equal((await vote(postA,true,a.session)).status,403);
+assert.equal((await vote(postA,true,b.session)).status,403);
+assert.equal((await vote(postA,1,b.session)).status,400);
+assert.equal((await vote(crypto.randomUUID(),true,b.session)).status,404);
+const confirmMail=db.prepare('INSERT INTO account_emails(person,verified,verified_at) VALUES(?,?,?)');
+confirmMail.run(bId,'rank-test@example.com',Math.floor(Date.now()/1000));
+assert.deepEqual((await vote(postA,true,b.session)).data,{likes:1,liked:true});
+assert.deepEqual((await vote(postA,true,b.session)).data,{likes:1,liked:true});
+const listA=async who=>(await req('posts',undefined,who)).data.posts.find(p=>p.id===postA);
+assert.equal((await listA(b.session)).likes,1);
+assert.equal((await listA(b.session)).liked,true);
+assert.equal((await listA(a.session)).liked,false);
+assert.equal((await listA()).liked,false);
+assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false});
+assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false});
+assert.equal((await vote(postA,true,b.session)).status,200);
+assert.equal((await req('points',undefined,b.session)).data.current,0);
+assert.equal((await req('ranking')).data.entries.find(a=>a.id===postA).score,5);
+const rankMonth=monthBounds().label;
+const insertApp=db.prepare('INSERT INTO posts(id,person,title,body,kind,play,created,status) VALUES(?,?,?,?,?,?,?,?)');
+const second=crypto.randomUUID(), third=crypto.randomUUID(), hidden=crypto.randomUUID();
+for(const [id,title,create,status] of [[second,'같은 개발자 둘째 앱',10,'live'],[third,'같은 개발자 셋째 앱',20,'live'],[hidden,'숨긴 앱',30,'hidden']]){
+  insertApp.run(id,aId,title,'랭킹 테스트 설명','feedback','https://play.google.com/store/apps/details?id=com.demo.rank',create,status);
+}
+const memberBonus=db.prepare('INSERT INTO ranking_member_launch_bonus(month,person,points) VALUES(?,?,?)');
+const appBonus=db.prepare('INSERT INTO ranking_app_launch_bonus(month,post,points) VALUES(?,?,?)');
+memberBonus.run(rankMonth,aId,10);
+memberBonus.run('2000-01',aId,99);
+appBonus.run(rankMonth,postA,2);
+appBonus.run(rankMonth,second,1);
+appBonus.run(rankMonth,hidden,99);
+appBonus.run('2000-01',third,99);
+assert.equal((await vote(hidden,true,b.session)).status,404);
+assert.deepEqual((await req('ranking')).data.entries.map(r=>[r.id,r.score,r.member_score,r.member_earned,r.likes,r.member_launch_bonus,r.app_launch_bonus]),[
+  [postA,17,14,4,1,10,2],[second,15,14,4,0,10,1],[third,14,14,4,0,10,0]
+]);
+assert.equal((await req('points',undefined,a.session)).data.launchBonus,10);
+assert.equal((await req('points',undefined,a.session)).data.current,4);
+db.exec('DELETE FROM ranking_app_launch_bonus; DELETE FROM ranking_member_launch_bonus; DELETE FROM app_likes;');
+db.prepare('DELETE FROM account_emails WHERE person=?').run(bId);
+db.prepare('DELETE FROM posts WHERE id IN (?,?,?)').run(second,third,hidden);
 assert.equal((await req('posts')).data.posts.find(x=>x.title==='앱 B2').confirmed,2);
 assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
 assert.equal((await req('logout',{},a.session)).status,200);

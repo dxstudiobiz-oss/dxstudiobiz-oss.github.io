@@ -93,12 +93,26 @@ async fetch(req, env, ctx){
         WITH earned AS (
           SELECT person,decided AS at FROM proofs WHERE status='confirmed' AND decided>=? AND decided<?
           UNION ALL SELECT person,earned AS at FROM proof_bonus WHERE earned>=? AND earned<?
-        ),scores AS (SELECT person,COUNT(*) AS score FROM earned GROUP BY person)
-        SELECT a.id,a.title,a.ios,a.play,a.icon,n.name,s.score
-        FROM scores s JOIN people n ON n.id=s.person
-        JOIN posts a ON a.id=(SELECT id FROM posts WHERE person=s.person AND status='live' ORDER BY created DESC,id DESC LIMIT 1)
-        ORDER BY s.score DESC,n.name COLLATE NOCASE,n.id LIMIT 3
-      `).bind(month.start,month.end,month.start,month.end).all();
+        ), member_scores AS (
+          SELECT person,COUNT(*) AS member_earned FROM earned GROUP BY person
+        ), app_scores AS (
+          SELECT a.id,a.title,a.ios,a.play,a.icon,n.name,a.created,
+            COALESCE(m.member_earned,0) AS member_earned,
+            COALESCE(mb.points,0) AS member_launch_bonus,
+            COALESCE(ab.points,0) AS app_launch_bonus,
+            (SELECT COUNT(*) FROM app_likes l WHERE l.post=a.id) AS likes
+          FROM posts a JOIN people n ON n.id=a.person
+          LEFT JOIN member_scores m ON m.person=a.person
+          LEFT JOIN ranking_member_launch_bonus mb ON mb.person=a.person AND mb.month=?
+          LEFT JOIN ranking_app_launch_bonus ab ON ab.post=a.id AND ab.month=?
+          WHERE a.status='live'
+        ), totals AS (
+          SELECT *, member_earned+member_launch_bonus AS member_score,
+            member_earned+member_launch_bonus+likes+app_launch_bonus AS score FROM app_scores
+        )
+        SELECT id,title,ios,play,icon,name,member_score,member_earned,likes,member_launch_bonus,app_launch_bonus,score
+        FROM totals WHERE score>0 ORDER BY score DESC,created DESC,id DESC LIMIT 3
+      `).bind(month.start,month.end,month.start,month.end,month.label,month.label).all();
       return json({month:month.label,entries:results});
     }
     if (req.method==='GET' && route==='posts') {
@@ -113,6 +127,8 @@ async fetch(req, env, ctx){
         pb.bumped_at,CASE WHEN p.person=? THEN 1 ELSE 0 END AS mine,
         (SELECT public_key FROM member_avatars WHERE person=p.person) AS avatar,
         (SELECT COUNT(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies,
+        (SELECT COUNT(*) FROM app_likes l WHERE l.post=p.id) AS likes,
+        EXISTS(SELECT 1 FROM app_likes l WHERE l.post=p.id AND l.person=?) AS liked,
         (SELECT COUNT(*) FROM proofs c WHERE c.post=p.id AND c.status='confirmed') confirmed,
         CASE WHEN ai.status='ready' THEN ai.strength END AS ai_strength,
         CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
@@ -121,8 +137,8 @@ async fetch(req, env, ctx){
         FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
         WHERE p.status='live' AND (? IS NULL OR p.kind=?)
         ORDER BY COALESCE(pb.bumped_at,p.created*1000) DESC,(pb.bumped_at IS NOT NULL) DESC,p.id DESC LIMIT 13 OFFSET ?
-      `).bind(viewer?.id||null,kind,kind,(page-1)*12).all();
-      return json({posts:results.slice(0,12),more:results.length>12&&page<100});
+      `).bind(viewer?.id||null,viewer?.id||null,kind,kind,(page-1)*12).all();
+      return json({posts:results.slice(0,12).map(post=>({...post,liked:!!post.liked})),more:results.length>12&&page<100});
     }
     if (req.method==='GET' && route==='comments') {
       const id=u.searchParams.get('post');
@@ -191,8 +207,9 @@ async fetch(req, env, ctx){
         SELECT strftime('%Y-%m',datetime(at,'unixepoch','+9 hours')) AS month,COUNT(*) AS points
         FROM e GROUP BY month ORDER BY month DESC LIMIT 12`).bind(account.id,account.id).all();
       const month=monthBounds().label;
+      const launch=await db.prepare('SELECT points FROM ranking_member_launch_bonus WHERE month=? AND person=?').bind(month,account.id).first();
       return json({month,current:results.find(x=>x.month===month)?.points||0,
-        cumulative:(totals?.storePoints||0)+(totals?.bonuses||0),months:results});
+        cumulative:(totals?.storePoints||0)+(totals?.bonuses||0),months:results,launchBonus:launch?.points||0});
     }
     if(req.method==='GET' && route==='my-apps'){
       const account=await current(req,db);
@@ -268,6 +285,26 @@ async fetch(req, env, ctx){
     if (route==='logout') {
       await db.prepare('DELETE FROM sessions WHERE secret=?').bind(account.session).run();
       return json({ok:true},200,{'set-cookie':cookie('',0)});
+    }
+    if (route==='likes') {
+      if(!isId(body.post)||typeof body.liked!=='boolean')return error('게시글과 좋아요 상태를 확인해 주세요.');
+      const post=await db.prepare("SELECT person FROM posts WHERE id=? AND status='live'").bind(body.post).first();
+      if(!post)return error('공개된 게시글을 찾지 못했어요.',404);
+      if(post.person===account.id)return error('내 앱에는 좋아요를 누를 수 없어요.',403);
+      if(body.liked){
+        const verified=await db.prepare('SELECT 1 FROM account_emails WHERE person=? AND verified IS NOT NULL').bind(account.id).first();
+        if(!verified)return error('마이페이지에서 이메일을 확인한 뒤 좋아요를 눌러 주세요.',403);
+        await db.prepare(`INSERT OR IGNORE INTO app_likes(post,person,created)
+          SELECT p.id,e.person,? FROM posts p JOIN account_emails e ON e.person=?
+          WHERE p.id=? AND p.status='live' AND p.person<>e.person AND e.verified IS NOT NULL`)
+          .bind(now(),account.id,body.post).run();
+      }else{
+        await db.prepare('DELETE FROM app_likes WHERE post=? AND person=?').bind(body.post,account.id).run();
+      }
+      const state=await db.prepare(`SELECT COUNT(*) AS likes,
+        EXISTS(SELECT 1 FROM app_likes WHERE post=? AND person=?) AS liked FROM app_likes WHERE post=?`)
+        .bind(body.post,account.id,body.post).first();
+      return json({likes:state.likes,liked:!!state.liked});
     }
     if (route==='post-bump') {
       if (!isId(body.post)) return error('게시글을 확인해 주세요.');

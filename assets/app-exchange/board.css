@@ -212,3 +212,7 @@ footer{padding-bottom:26px}
   .exchange-theme .post-icon,.exchange-theme .post-icon .app-exchange-icon{width:38px;height:38px}
   .exchange-theme .board-filters button{padding-inline:.65rem}
 }
+
+.post-like-status:empty{display:none}
+.post-reactions .like-button[aria-pressed="true"]{color:#ffc7d4;border-color:#cf809a}
+.post-likes-count{color:var(--muted);white-space:nowrap}
