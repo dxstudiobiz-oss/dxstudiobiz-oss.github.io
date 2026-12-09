@@ -190,8 +190,8 @@ async fetch(req, env, ctx){
     if(req.method==='GET'&&route==='referral'){
       const account=await current(req,db);
       if(!account)return error('로그인 후 이용해 주세요.',401);
-      const {slug,points}=await invitation(db,account.id,token);
-      return json({url:`${env.SITE_ORIGIN}/app-exchange/?ref=${slug}#sign-up`,points},200,{'cache-control':'no-store'});
+      const {slug,points,welcomePoints,welcomePending}=await invitation(db,account.id,token);
+      return json({url:`${env.SITE_ORIGIN}/app-exchange/?ref=${slug}#sign-up`,points,welcomePoints,welcomePending},200,{'cache-control':'no-store'});
     }
     if(req.method==='GET'&&route==='account'){
       const account=await current(req,db);

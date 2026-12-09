@@ -216,17 +216,29 @@ try{
   const refRanking=await req('ranking');
   const refActivity=await req('points',undefined,owner.session);
   const guest1=await joinInvite(1);
+  const award=async session=>(await req('referral',undefined,session)).data;
+  assert.equal((await award(guest1.session)).welcomePoints,0);
+  assert.equal((await award(guest1.session)).welcomePending,true);
+  assert.equal((await award(owner.session)).welcomePoints,0);
   const invitedPost={title:'초대 앱 1',body:'첫 화면과 검색 접근성을 확인해 주세요.',kind:'feedback',play:'https://play.google.com/store/apps/details?id=com.demo.invite'};
   assert.equal(await ownerPoints(),0);
   assert.equal((await req('posts',invitedPost,guest1.session)).status,201);
   assert.equal(await ownerPoints(),0); // Public, but no verified email.
   await verifyInvite(guest1.token);
+  assert.equal((await award(guest1.session)).welcomePoints,10);
+  assert.equal((await award(guest1.session)).welcomePending,false);
   assert.equal(await ownerPoints(),1);
+  const duplicateVerify=await req('account/verify',{token:guest1.token});
+  assert.notEqual(duplicateVerify.status,200);
+  assert.equal((await award(guest1.session)).welcomePoints,10);
+  db.exec(readFileSync(new URL('./welcome-schema.sql',import.meta.url),'utf8'));
+  assert.equal((await award(guest1.session)).welcomePoints,10);
   db.prepare("UPDATE posts SET status='hidden' WHERE title=?").run(invitedPost.title);
   db.prepare("UPDATE posts SET status='live' WHERE title=?").run(invitedPost.title);
   assert.equal(await ownerPoints(),1); // Approval repeated; no second point.
   const guest2=await joinInvite(2);
   await verifyInvite(guest2.token);
+  assert.equal((await award(guest2.session)).welcomePoints,10);
   assert.equal(await ownerPoints(),1);
   assert.equal((await req('comments',comment('앱 A','첫 화면에서 리플레이 메뉴를 찾기 쉬웠어요.'),guest2.session)).status,201);
   assert.equal(await ownerPoints(),1);
@@ -246,8 +258,11 @@ try{
   assert.equal(db.prepare('SELECT COUNT(*) n FROM referrals WHERE inviter=(SELECT id FROM people WHERE name=?)').get('C 개발자').n,0);
   const unknown=await joinInvite(4,'f'.repeat(64));
   await verifyInvite(unknown.token);
+  assert.equal((await award(unknown.session)).welcomePoints,0);
+  assert.equal((await award(unknown.session)).welcomePending,false);
   const ownSession=await joinInvite(5,ref,owner.session);
   await verifyInvite(ownSession.token);
+  assert.equal((await award(ownSession.session)).welcomePoints,0);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM referrals').get().n,3);
   assert.deepEqual((await req('ranking')).data,refRanking.data);
   assert.deepEqual((await req('points',undefined,owner.session)).data,refActivity.data);

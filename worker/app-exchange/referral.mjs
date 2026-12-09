@@ -15,6 +15,10 @@ export async function invitation(db,person,generate){
     row=await db.prepare('SELECT slug FROM referral_links WHERE person=?').bind(person).first();
   }
   if(!row)throw Error('Could not create an invitation');
-  const score=await db.prepare('SELECT COUNT(*) AS points FROM referrals WHERE inviter=? AND earned_at IS NOT NULL').bind(person).first();
-  return {slug:row.slug,points:score.points};
+  const score=await db.prepare(`SELECT
+    (SELECT COUNT(*) FROM referrals WHERE inviter=? AND earned_at IS NOT NULL) AS points,
+    COALESCE((SELECT points FROM welcome_awards WHERE person=?),0) AS welcomePoints,
+    EXISTS(SELECT 1 FROM referrals WHERE invitee=?) AS invited`).bind(person,person,person).first();
+  return {slug:row.slug,points:score.points,welcomePoints:score.welcomePoints,
+    welcomePending:Boolean(score.invited&&!score.welcomePoints)};
 }

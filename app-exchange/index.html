@@ -9,7 +9,7 @@
 <title>앱 품앗이 | DX STUDIO</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css?v=unified-1">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css">
-<script type="module" src="/assets/app-exchange/board.mjs?v=instant-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=welcome-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=instant-1"></script>
 </head>
 <body>
@@ -28,9 +28,11 @@
     </div>
     <div id="my-invitation" class="box" hidden>
       <strong>친구 초대</strong>
+      <p id="welcome-points">웰컴 점수 0점</p>
+      <p id="welcome-pending" class="muted" hidden>이메일 주소를 확인하면 웰컴 10점이 들어와요.</p>
       <p id="referral-points">초대 점수 0점</p>
-      <p class="muted">친구가 이 링크로 가입한 뒤 이메일을 확인하고, 첫 앱 글을 공개하거나 첫 댓글이 승인되면 초대한 사람에게 1점이 쌓여요.</p>
-      <p class="muted">초대 점수는 활동왕 순위에 반영되지 않아요.</p>
+      <p class="muted">초대 링크로 가입한 친구는 이메일 확인 후 웰컴 10점을 한 번 받아요.<br>친구가 첫 앱 글을 공개하거나 첫 댓글이 승인되면 초대한 사람에게도 초대 1점이 쌓여요.</p>
+      <p class="muted">웰컴 점수와 초대 점수는 활동왕 순위에 반영되지 않아요.</p>
       <label>내 초대 링크<input id="referral-url" type="url" readonly></label>
       <button id="copy-referral" type="button">초대 링크 복사</button>
       <p id="referral-status" class="muted" role="status"></p>
@@ -81,7 +83,7 @@
       <p class="muted">로그인하면 앱을 등록하고, 확인받은 참여를 내 계정에 쌓을 수 있어요.</p>
       <details id="sign-up"><summary>회원가입</summary>
         <form id="join" class="box">
-          <p id="join-referral" class="muted" hidden>초대 링크로 가입하고 있어요.</p>
+          <p id="join-referral" class="muted" hidden>회원 초대 링크로 가입하고 있어요.<br>이메일 주소를 확인하면 웰컴 10점을 받아요.</p>
           <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
           <label id="join-email-label" hidden>이메일 <small class="email-hint">패스워드 분실시 필요</small><input name="email" type="email" maxlength="254" autocomplete="email"></label>
           <label>비밀번호<input name="password" type="password" required minlength="4" maxlength="20" autocomplete="new-password"></label>

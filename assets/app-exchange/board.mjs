@@ -406,6 +406,8 @@ async function showReferral(){
     const data=await request('referral');
     $('referral-url').value=data.url;
     $('referral-points').textContent='초대 점수 '+data.points+'점';
+    $('welcome-points').textContent='웰컴 점수 '+(data.welcomePoints??0)+'점';
+    $('welcome-pending').hidden=!data.welcomePending;
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
   }catch{
