@@ -1,15 +1,84 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,follow"><title>앱 품앗이 데이터 안내 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css">
-<body><main class="outer"><p><a href="/app-exchange/">← 앱 품앗이</a></p>
-<section><h1>앱 품앗이 데이터 안내</h1>
-<p>실명은 받지 않습니다. 복구 이메일을 등록한 경우 계정 확인과 비밀번호 재설정에만 씁니다. 공개 닉네임, 앱 소개, 공식 링크, 공개 승인된 댓글 및 활동 순위가 다른 방문자에게 표시됩니다.</p>
-<p>초대 링크로 가입하면 초대한 계정과 가입한 계정의 관계를 기록합니다. 가입한 회원의 이메일 확인 여부에 따라 웰컴 점수와 초대 점수를 적립합니다. 초대한 사람에게는 전체 초대 점수만 표시하며, 가입한 사람의 계정 목록이나 이메일 주소는 보여주지 않습니다.</p>
-<p>프로필 사진을 직접 올리면 게시글과 댓글에 닉네임과 함께 공개됩니다. 마이페이지에서 바꾸거나 지울 수 있습니다.</p>
-<p>제출된 스크린샷 원본은 해당 게시글 작성자만 열 수 있습니다. 제출자는 본인의 확인 상태만 볼 수 있습니다. 확인·반려 시 이미지가 삭제되며, 미처리 이미지는 제출 후 7일이 지나면 접근을 막고 매일 삭제합니다. 공개 화면에는 확인 완료 건수만 표시됩니다. 재사용 방지용 이미지 해시와 참여 상태는 저장됩니다.</p>
-<p>비밀번호 원문은 저장하지 않으며, 검증용 해시값과 로그인 세션 확인값만 서버에 저장됩니다. 로그인 시도 제한을 위해 접속 정보를 되돌릴 수 없는 값으로 바꿔 잠시 기록합니다. 브라우저에는 로그인에 필요한 세션 쿠키만 최대 30일 저장됩니다.</p>
-<p>이 페이지는 Cloudflare에서 요청과 게시판 데이터를 처리합니다. 복구 메일 기능이 켜져 있으면 확인받을 이메일 주소는 발송을 위해 메일 서비스 제공업체 Resend에 전달됩니다. 스토어 계정을 연동하거나 스토어에서 작성한 후기·별점을 가져오지 않습니다. AI냥이는 공개 게시글 소개와 공식 스토어 소개·스크린샷을 AI로 분석합니다. 제출된 후기 인증 스크린샷이나 회원 정보는 AI 분석에 사용하지 않습니다.</p>
-<p>게시글·댓글·계정 삭제나 개인정보 관련 문의는 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 보내주세요. 비밀번호는 이메일이나 게시글에 적지 마세요.</p>
-<p><a href="/privacy.html#website">DX STUDIO 홈페이지 개인정보처리방침</a></p>
-</section></main></body></html>
+<html lang="ko" class="exchange-theme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>앱 품앗이 데이터 안내 | DX STUDIO</title>
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=entry-1">
+<style>
+.data-guide{width:min(100% - 32px,720px);margin:18px auto 30px;word-break:keep-all;overflow-wrap:break-word}
+.data-guide>a{display:inline-block;padding:.45rem 0;margin-bottom:6px;font-size:.9rem}
+.data-guide h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.28;letter-spacing:-.035em;margin:0 0 .55rem}
+.data-guide h2{font-size:1.07rem;line-height:1.35;margin:0 0 .5rem}
+.data-guide p,.data-guide li{font-size:.94rem;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.data-guide ul{margin:0;padding-inline-start:1.18rem;display:grid;gap:.34rem}
+.data-guide section{padding:clamp(14px,4vw,24px);margin-bottom:9px}
+.data-guide .policy-link{margin-top:.6rem}
+</style>
+</head>
+<body>
+<main class="data-guide">
+  <a href="/app-exchange/">← 앱 품앗이로 돌아가기</a>
+  <section aria-labelledby="data-title">
+    <h1 id="data-title">앱 품앗이 데이터 안내</h1>
+    <p class="muted">어떤 정보가 공개되고, 어떤 정보가 비공개로 처리되는지 확인하실 수 있습니다.</p>
+  </section>
+  <section aria-labelledby="public-title">
+    <h2 id="public-title">공개되는 정보</h2>
+    <ul>
+      <li>닉네임, 앱 소개와 공식 링크, 공개가 승인된 댓글, 활동 순위가 표시됩니다.</li>
+      <li>프로필 사진을 올리면 닉네임과 함께 글과 댓글에 표시됩니다.</li>
+      <li>프로필 사진은 마이페이지에서 바꾸거나 삭제할 수 있습니다.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="account-title">
+    <h2 id="account-title">계정과 로그인</h2>
+    <ul>
+      <li>실명은 받지 않습니다.</li>
+      <li>복구 이메일은 계정 확인과 비밀번호 재설정에만 사용합니다.</li>
+      <li>비밀번호 원문은 저장하지 않습니다.</li>
+      <li>서버에는 비밀번호 검증값과 로그인 세션 확인값을 저장합니다.</li>
+      <li>로그인 시도를 제한하기 위해 접속 정보를 원래 값으로 되돌릴 수 없는 형태로 잠시 기록합니다.</li>
+      <li>브라우저에는 로그인 세션 쿠키가 최대 30일간 남습니다.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="invite-title">
+    <h2 id="invite-title">초대 링크와 점수</h2>
+    <ul>
+      <li>초대 링크로 가입하면 초대한 계정과 가입한 계정의 관계를 기록합니다.</li>
+      <li>가입한 분이 이메일을 확인하면 조건에 따라 웰컴 점수와 초대 점수를 적립합니다.</li>
+      <li>초대한 분에게는 합산 초대 점수만 표시합니다.</li>
+      <li>가입한 분의 계정 목록이나 이메일은 보여주지 않습니다.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="proof-data-title">
+    <h2 id="proof-data-title">후기 스크린샷</h2>
+    <ul>
+      <li><strong>원본은 해당 게시글 작성자만 볼 수 있습니다.</strong></li>
+      <li>제출한 분은 본인의 확인 상태만 볼 수 있습니다.</li>
+      <li>공개 화면에는 확인 완료 건수만 표시됩니다.</li>
+      <li>작성자가 확인하거나 반려하면 이미지를 삭제합니다.</li>
+      <li>미처리 이미지는 제출 7일 후 열 수 없게 되며, 매일 진행하는 정리 작업에서 삭제합니다.</li>
+      <li>중복 제출 방지용 이미지 식별값(해시)과 참여 상태는 저장합니다.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="service-title">
+    <h2 id="service-title">외부 서비스와 AI냥이</h2>
+    <ul>
+      <li>Cloudflare가 게시판 요청과 데이터를 처리합니다.</li>
+      <li>복구 메일 기능 이용 시 발송 서비스 Resend에 이메일 주소를 전달합니다.</li>
+      <li>스토어 계정을 연동하지 않으며 스토어 후기나 별점을 직접 가져오지 않습니다.</li>
+      <li>AI냥이는 공개된 게시글의 앱 소개와 공식 스토어 소개·스크린샷을 참고합니다.</li>
+      <li>회원 정보나 제출한 후기 스크린샷은 AI 분석에 사용하지 않습니다.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="contact-title">
+    <h2 id="contact-title">삭제 요청과 개인정보 문의</h2>
+    <p>게시글·댓글·계정 삭제나 개인정보 문의는 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 보내주세요.</p>
+    <p>비밀번호는 이메일이나 게시글에 적지 마세요.</p>
+    <p class="policy-link"><a href="/privacy.html#website">DX STUDIO 홈페이지 개인정보처리방침</a></p>
+  </section>
+</main>
+</body>
+</html>

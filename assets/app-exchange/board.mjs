@@ -4,6 +4,7 @@ import {postBumpControl} from './post-bump.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
+const boardHash=()=>location.hash||document.documentElement.dataset.entryHash||'';
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
@@ -13,13 +14,13 @@ export function shouldOpenComposer(search,hash){
 }
 function composerVisibility(){
   const signed=!!account;
-  $('write').hidden=!(shouldOpenComposer(location.search,location.hash)||(wantsAccount&&!signed));
+  $('write').hidden=!(shouldOpenComposer(location.search,boardHash())||(wantsAccount&&!signed));
   $('account-page').hidden=!(wantsAccount&&signed);
 }
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
 const storeNames={ios:'App Store',play:'Google Play'};
 const date=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'});
-let account=null, mailEnabled=false, savedApps=[], page=1, revision=0;
+let account=null, mailEnabled=false, savedApps=[], page=1, revision=0, filterKind='';
 composerVisibility();
 async function request(path,data) {
   const response=await fetch(api+path,data===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
@@ -146,11 +147,11 @@ function card(p){
   const type=el('span',p.kind==='review'?'스토어 후기':'사용 피드백','chip');
   const stamp=el('time',date.format(p.created*1000),'post-date');
   stamp.dateTime=new Date(p.created*1000).toISOString();
-  meta.append(type,memberIdentity(p.name,p.avatar),stamp);
-  label.append(el('span',p.title,'post-title'),meta);
   const count=el('span','댓글 '+(p.replies||0),'post-replies'), arrow=el('span',null,'post-chevron');
+  meta.append(memberIdentity(p.name,p.avatar),stamp,count);
+  label.append(type,el('span',p.title,'post-title'),meta);
   arrow.setAttribute('aria-hidden','true');
-  row.append(iconBox,label,count,arrow);
+  row.append(label,iconBox,arrow);
   const body=el('div',null,'post-detail');
   a.append(row,body);
   const stores=el('div',null,'stores');
@@ -223,7 +224,7 @@ async function load(){
   $('page-label').textContent='';
   $('posts').replaceChildren();
   try{
-    const result=await request('posts?page='+page+($('filter').value?'&kind='+encodeURIComponent($('filter').value):''));
+    const result=await request('posts?page='+page+(filterKind?'&kind='+encodeURIComponent(filterKind):''));
     if(build!==revision)return;
     $('posts').replaceChildren(...result.posts.map(card));
     $('board-status').textContent=result.posts.length?'':'아직 공개된 글이 없어요.';
@@ -344,28 +345,48 @@ async function session(){
   }catch(e){$('account-status').textContent=e.message;}
   await Promise.all([myApps(),points(),load(),showProfile(),showReferral()]);
 }
-$('filter').addEventListener('change',()=>{page=1;load();});
+const filters=$('filter');
+function setFilter(kind){
+  filterKind=kind;
+  for(const button of filters.querySelectorAll('button[data-kind]')){
+    button.setAttribute('aria-pressed',String(button.dataset.kind===kind));
+  }
+}
+filters.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-kind]');
+  if(!button||button.dataset.kind===filterKind)return;
+  setFilter(button.dataset.kind);
+  page=1;load();
+});
 $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
-function openAuth() {
+function openAuth(scroll=false) {
   if(account)return;
-  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
+  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
     target.open=true;
-    target.scrollIntoView({block:'start'});
+    if(scroll)target.scrollIntoView({block:'start'});
   }
 }
-function openLinkedPost(){
-  const target=document.getElementById(location.hash.slice(1));
+async function openLinkedPost(scroll=false){
+  const id=boardHash().slice(1);
+  if(!/^app-[a-f0-9-]{36}$/.test(id))return;
+  let target=$(id);
+  if(scroll&&!target&&(filterKind||page>1)){
+    setFilter('');page=1;
+    await load();
+    if(boardHash()!=='#'+id)return;
+    target=$(id);
+  }
   if(target?.classList.contains('post-card')){
     target.open=true;
-    target.scrollIntoView({block:'start'});
+    if(scroll)target.scrollIntoView({block:'start'});
   }
 }
 window.addEventListener('hashchange',()=>{
-  composerVisibility();openAuth();openLinkedPost();
+  composerVisibility();openAuth(true);openLinkedPost(true);
 });
 bind($('join'),$('form-status'),async data=>{
   const result=await request('join',referral?{...data,ref:referral}:data);
@@ -396,12 +417,12 @@ $('publish').addEventListener('submit',async e=>{
     $('publish').reset();
     invalidateCheck();
     $('publish-receipt-app').textContent=title;
-    $('publish-view').href='/app-exchange/#app-'+result.id;
+    $('publish-view').href='#app-'+result.id;
     $('publish-receipt').hidden=false;
     $('publish').hidden=true;
     $('publish-receipt-title').focus();
     page=1;
-    $('filter').value='';
+    setFilter('');
     await Promise.all([myApps(),load()]);
   }catch(err){
     $('form-status').textContent=err.message;
@@ -458,7 +479,6 @@ async function showReferral(){
     $('invitation-terms').textContent='친구가 내 링크로 가입하고 이메일을 확인하면, 친구는 웰컴 '+(data.inviteeReward??1)+'점, 나는 초대 1점을 받아요.';
     $('referral-status').textContent=mailEnabled?'':'이메일 확인 기능이 켜진 뒤부터 초대 점수가 쌓여요.';
     $('my-invitation').hidden=false;
-    if(location.hash==='#my-invitation')$('my-invitation').scrollIntoView({block:'start'});
   }catch{
     // The board and account settings stay usable while the referral API is unavailable.
   }
@@ -488,7 +508,7 @@ bind($('password-form'),$('profile-status'),async data=>{
 bind($('forgot-form'),$('forgot-status'),async data=>{
   await request('account/reset-request',data);$('forgot-status').textContent='확인된 복구 이메일이면 재설정 링크가 전송돼요.';
 });
-const emailLink=location.hash.match(/^#(email-verify|password-reset)=([a-f0-9]{64})$/);
+const emailLink=boardHash().match(/^#(email-verify|password-reset)=([a-f0-9]{64})$/);
 if(emailLink){
   history.replaceState(null,'',location.pathname+location.search);
   $('account-link').hidden=false;
