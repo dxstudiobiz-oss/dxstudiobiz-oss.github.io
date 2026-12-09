@@ -4,6 +4,7 @@ import {postBumpControl} from './post-bump.mjs';
 const api='/api/app-exchange/';
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value)n.textContent=value;if(cls)n.className=cls;return n;};
 const $=id=>document.getElementById(id);
+const boardHash=()=>location.hash||document.documentElement.dataset.entryHash||'';
 const wantsAccount=new URLSearchParams(location.search).get('account')==='1';
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
@@ -13,7 +14,7 @@ export function shouldOpenComposer(search,hash){
 }
 function composerVisibility(){
   const signed=!!account;
-  $('write').hidden=!(shouldOpenComposer(location.search,location.hash)||(wantsAccount&&!signed));
+  $('write').hidden=!(shouldOpenComposer(location.search,boardHash())||(wantsAccount&&!signed));
   $('account-page').hidden=!(wantsAccount&&signed);
 }
 const kinds={review:'스토어 후기·별점 요청',feedback:'사용 피드백 요청'};
@@ -349,7 +350,7 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth(scroll=false) {
   if(account)return;
-  const id=location.hash==='#sign-up'?'sign-up':location.hash==='#forgot-password'?'forgot-password':location.hash==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
+  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#sign-in'||wantsAccount||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){
@@ -358,7 +359,7 @@ function openAuth(scroll=false) {
   }
 }
 function openLinkedPost(scroll=false){
-  const target=document.getElementById(location.hash.slice(1));
+  const target=document.getElementById(boardHash().slice(1));
   if(target?.classList.contains('post-card')){
     target.open=true;
     if(scroll)target.scrollIntoView({block:'start'});
@@ -487,7 +488,7 @@ bind($('password-form'),$('profile-status'),async data=>{
 bind($('forgot-form'),$('forgot-status'),async data=>{
   await request('account/reset-request',data);$('forgot-status').textContent='확인된 복구 이메일이면 재설정 링크가 전송돼요.';
 });
-const emailLink=location.hash.match(/^#(email-verify|password-reset)=([a-f0-9]{64})$/);
+const emailLink=boardHash().match(/^#(email-verify|password-reset)=([a-f0-9]{64})$/);
 if(emailLink){
   history.replaceState(null,'',location.pathname+location.search);
   $('account-link').hidden=false;
