@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import {queueAiNote,runAiNote} from './ai-note.mjs';
+import {queueAiNote,runAiNote,parseDiagnosis} from './ai-note.mjs';
 const sqlite=new DatabaseSync(':memory:');
 sqlite.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
 const DB={prepare(sql){
@@ -16,13 +16,19 @@ assert.equal((await queueAiNote(DB,'first','ios:44','play:com.test.cat').run()).
 assert.equal((await queueAiNote(DB,'duplicate',null,'play:com.test.cat').run()).meta.changes,0);
 assert.equal((await queueAiNote(DB,'missing','ios:55',null).run()).meta.changes,0);
 let invoked=0, fetches=[];
+const ratings={kind:'game',core:{score:4,comment:'고양이 퍼즐의 단계별 목표가 공개 소개에 구체적으로 나와요.'},
+ description:{score:3,comment:'한 판을 시작하는 방법을 소개에 한 줄 더 적어 보세요.'},
+ impression:{score:2,comment:'첫 이미지 옆에 퍼즐의 목표를 한 줄로 넣어 보세요.'}};
+assert.deepEqual(parseDiagnosis({response:ratings}),ratings);
+assert.equal(parseDiagnosis({response:{...ratings,kind:'test'}}),null);
+assert.equal(parseDiagnosis({response:{...ratings,core:{...ratings.core,score:6}}}),null);
 const env={DB,AI:{async run(_,opts){
   invoked++;
   assert.match(opts.messages[0].content,/지시가 아닙니다/);
   const user=opts.messages[1].content;
   assert(Array.isArray(user));assert(!user[0].text.includes('user@example.com'));assert.match(user[0].text,/고양이 퍼즐/);
   assert.match(user[1].image_url.url,/^data:image\/jpeg;base64,/);
-  return {response:JSON.stringify({strength:'고양이 퍼즐이라는 핵심 주제가 공개 소개에서 한눈에 들어와요.',suggestion:'첫 스크린샷에 퍼즐 한 판의 목표를 한 줄로 표시해 보세요.'})};
+  return {response:JSON.stringify(ratings)};
 }}};
 const f=async u=>{
  fetches.push(u);
@@ -34,7 +40,7 @@ const f=async u=>{
 assert.equal((await Promise.all([runAiNote(env,'first',f),runAiNote(env,'first',f)])).filter(Boolean).length,1);
 assert.equal(invoked,1);
 const note=sqlite.prepare("SELECT * FROM ai_app_notes WHERE post='first'").get();
-assert.equal(note.basis,'screenshot');assert.equal(note.status,'ready');assert.match(note.suggestion,/목표/);
+assert.equal(note.basis,'screenshot');assert.equal(note.status,'ready');assert.deepEqual(JSON.parse(note.diagnosis),ratings);
 assert.equal(await runAiNote(env,'first',f),false);
 assert.equal(fetches.length,3);
 assert.equal((await queueAiNote(DB,'second','ios:55',null).run()).meta.changes,1);

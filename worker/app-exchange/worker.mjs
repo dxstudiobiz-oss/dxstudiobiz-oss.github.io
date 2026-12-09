@@ -133,6 +133,8 @@ async fetch(req, env, ctx){
         CASE WHEN ai.status='ready' THEN ai.strength END AS ai_strength,
         CASE WHEN ai.status='ready' THEN ai.suggestion END AS ai_suggestion,
         CASE WHEN ai.status='ready' THEN ai.basis END AS ai_basis,
+        CASE WHEN ai.status='ready' THEN ai.diagnosis END AS ai_diagnosis,
+        CASE WHEN ai.status='skipped' THEN 1 ELSE 0 END AS ai_failed,
         CASE WHEN ai.status IN ('queued','running') AND ai.attempts<3 THEN 1 ELSE 0 END AS ai_pending
         FROM posts p JOIN people n ON n.id=p.person LEFT JOIN ai_app_notes ai ON ai.post=p.id LEFT JOIN post_bumps pb ON pb.post=p.id
         WHERE p.status='live' AND (? IS NULL OR p.kind=?)

@@ -136,6 +136,30 @@ function proofPanel(p){
   panel.addEventListener('toggle',()=>{if(panel.open){status.textContent='';render();}});
   return panel;
 }
+function diagnosisPanel(raw,basis){
+  let result;
+  try{result=typeof raw==='string'?JSON.parse(raw):raw;}catch{return null;}
+  if(!result||!['game','app'].includes(result.kind))return null;
+  const rows=[['core',result.kind==='game'?'게임성':'핵심 기능'],['description','설명'],['impression','첫인상']];
+  if(!rows.every(([k])=>Number.isInteger(result[k]?.score)&&result[k].score>=1&&result[k].score<=5&&typeof result[k].comment==='string'))return null;
+  const block=el('div',null,'app-diagnosis');
+  block.append(el('h4','AI 진단 결과','diagnosis-title'));
+  const list=el('ul',null,'diagnosis-list');
+  for(const [k,label] of rows){
+    const {score,comment}=result[k];
+    const item=el('li'), head=el('div',null,'diagnosis-row'), stars=el('span',null,'diagnosis-stars');
+    stars.setAttribute('role','img');stars.setAttribute('aria-label','5점 만점에 '+score+'점');
+    const filled=el('span','★'.repeat(score),'diagnosis-filled'), empty=el('span','☆'.repeat(5-score),'diagnosis-empty');
+    filled.setAttribute('aria-hidden','true');empty.setAttribute('aria-hidden','true');
+    stars.append(filled,empty);
+    head.append(el('strong',label),stars,el('span',score+'/5','diagnosis-score'));
+    item.append(head,el('p',comment,'diagnosis-opinion'));list.append(item);
+  }
+  block.append(list);
+  const material={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'공개 게시글 소개'};
+  block.append(el('p',(material[basis]||material.post)+' 기준입니다. 직접 사용한 후기나 스토어 평점이 아닙니다.','muted diagnosis-basis'));
+  return block;
+}
 function card(p){
   const a=el('details',null,'card post-card');a.id='app-'+p.id;
   const row=el('summary',null,'post-row'), iconBox=el('span',null,'post-icon');
@@ -215,21 +239,10 @@ function card(p){
     }
     if(actions.childElementCount)body.append(actions);
   }
-  if(p.ai_strength&&p.ai_suggestion){
-    const note=el('div',null,'ai-cat-note');
-    const avatar=el('img');avatar.src='/assets/app-exchange/ai-cat.svg';avatar.alt='';avatar.width=34;avatar.height=34;avatar.loading='lazy';
-    const name=el('div',null,'ai-cat-heading');
-    name.append(avatar,el('strong','AI냥이'),el('span','AI 의견','ai-cat-label'));
-    note.append(name);
-    const add=(label,value)=>{
-      const line=el('p',null,'ai-cat-line');
-      line.append(el('b',label),document.createTextNode(' '+value));note.append(line);
-    };
-    add('좋은 점',p.ai_strength);add('개선 제안',p.ai_suggestion);
-    const basis={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'게시글의 공개 소개'};
-    note.append(el('p',(basis[p.ai_basis]||basis.post)+' 기준이에요. 앱을 직접 사용한 후기는 아니에요.','muted'));
-    body.append(note);
-  }else if(p.ai_pending)body.append(el('p','🐾 AI냥이가 공개 앱 자료를 살펴보고 있어요. 잠시 뒤 다시 확인해 주세요.','muted ai-cat-wait'));
+  const diagnosis=diagnosisPanel(p.ai_diagnosis,p.ai_basis);
+  if(diagnosis)body.append(diagnosis);
+  else if(p.ai_pending)body.append(el('p','AI 진단을 준비 중입니다.','muted diagnosis-wait'));
+  else if(p.ai_failed)body.append(el('p','AI 진단을 표시할 수 없습니다.','muted diagnosis-wait'));
   body.append(thread);
   if(p.kind==='review'){
     if(account)body.append(proofPanel(p));
