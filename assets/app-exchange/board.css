@@ -90,3 +90,8 @@ footer{padding-bottom:26px}
   .composer-head .button{min-height:44px}
   .composer .box select,.composer .box input,.composer .box textarea{font-size:16px}
 }
+
+.email-hint{font-size:.82rem;font-weight:600;color:var(--muted)}
+#account-page details{margin-top:1rem}
+#account-page #my-points{margin:1rem 0 1.25rem}
+#account-page #profile-status,#account-link #account-link-status{margin:.8rem 0;line-height:1.65}

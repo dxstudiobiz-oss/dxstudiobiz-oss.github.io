@@ -1,4 +1,5 @@
-import {nick,validPassword,secretReady,credentials,correct,admit} from './auth.mjs';
+import {address,mailReady,pendingEmail,issueMail,profile,accountAction} from './account.mjs';
+import {nick,validPassword,secretReady,credentials,correct,admit,validNewPassword} from './auth.mjs';
 import {fetchListing,validIcon} from './catalog.mjs';
 const base = '/api/app-exchange/';
 const cookieName = '__Secure-dx_pilot';
@@ -71,9 +72,10 @@ export default {
 async scheduled(_event,env){
  await expireProofs(env.DB);
  await env.DB.prepare('DELETE FROM auth_attempts WHERE expires<=?').bind(now()).run();
+ await env.DB.prepare('DELETE FROM account_tokens WHERE expires<=?').bind(now()).run();
  await env.DB.prepare('DELETE FROM catalog_quota WHERE hour<?').bind(Math.floor(now()/3600)-2).run();
 },
-async fetch(req, env){
+async fetch(req, env, ctx){
   try {
     const u=new URL(req.url);
     if (!u.pathname.startsWith(base)) return error('찾을 수 없습니다.',404);
@@ -183,9 +185,14 @@ async fetch(req, env){
         GROUP BY title,ios,play,icon ORDER BY MAX(created) DESC LIMIT 20`).bind(account.id).all();
       return json({apps:results});
     }
+    if(req.method==='GET'&&route==='account'){
+      const account=await current(req,db);
+      if(!account)return error('로그인 후 이용해 주세요.',401);
+      return json({name:account.name,...await profile(env,account.id)});
+    }
     if (req.method==='GET' && route==='me') {
       const account=await current(req,db);
-      return json({account:account?{name:account.name}:null});
+      return json({account:account?{name:account.name}:null,mailEnabled:mailReady(env)});
     }
     if (req.method!=='POST') return error('찾을 수 없습니다.',404);
     if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
@@ -194,17 +201,22 @@ async fetch(req, env){
     if (route==='join' || route==='login') {
       if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
       const n=nick(body.name);
-      if(!n||!validPassword(body.password))return route==='login'
+      const joining=route==='join', email=joining?address(body.email):null;
+      if(joining&&mailReady(env)&&!email)return error('이메일 주소를 확인해 주세요.');
+      if(!n||!(joining?validNewPassword(body.password):validPassword(body.password)))return route==='login'
         ?error('닉네임이나 비밀번호를 확인해 주세요.',403)
-        :error('닉네임은 2–24자, 비밀번호는 15–128자로 입력해 주세요.');
+        :error('닉네임은 2–24자, 비밀번호는 4~20자로 입력해 주세요.');
       if(!await admit(db,env,req,n.key,route,now()))return error('시도가 너무 많아요. 잠시 후 다시 시도해 주세요.',429);
-      let person;
+      let person, verifySent=false;
       if(route==='join'){
         person=crypto.randomUUID();
         const {salt,verifier}=await credentials(env.AUTH_PEPPER,body.password);
         const add=await db.prepare('INSERT OR IGNORE INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)')
           .bind(person,n.name,n.key,salt,verifier,now()).run();
         if(!add.meta.changes)return error('이미 사용 중인 닉네임이에요.',409);
+        if(email&&mailReady(env)&&await admit(db,env,req,email,'mail:verify',now())&&await pendingEmail(db,person,email)){
+          verifySent=await issueMail(env,'verify',person,email);
+        }
       }else{
         const member=await db.prepare('SELECT id,salt,verifier FROM people WHERE name_key=?').bind(n.key).first();
         if(!await correct(env.AUTH_PEPPER,body.password,member))return error('닉네임이나 비밀번호를 확인해 주세요.',403);
@@ -215,9 +227,10 @@ async fetch(req, env){
         db.prepare('DELETE FROM sessions WHERE expires<=?').bind(now()),
         db.prepare('INSERT INTO sessions VALUES (?,?,?)').bind(await hash(sess),person,now()+ttl)
       ]);
-      return json({ok:true},route==='join'?201:200,{'set-cookie':cookie(sess,ttl)});
+      return json({ok:true,verifySent},route==='join'?201:200,{'set-cookie':cookie(sess,ttl)});
     }
     const account=await current(req,db);
+    if(route.startsWith('account/'))return accountAction({req,env,ctx,route,body,user:account,json,error,expireSession:cookie('',0)});
     if (!account) return error('로그인 후 이용해 주세요.',401);
     if (route==='logout') {
       await db.prepare('DELETE FROM sessions WHERE secret=?').bind(account.session).run();
