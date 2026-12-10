@@ -499,7 +499,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
         <div>
           <div class="eyebrow" data-t="pr.kicker">Pricing</div>
           <h2 data-t="pr.title">Pay once. No subscription.</h2>
-          <p class="lead" data-t="pr.sub">Four packages, same promise: our curated free directories, with the form filled, the account verified, the submission made and the proof kept for every one — and a report of every live link.</p>
+          <p class="lead" data-t="pr.sub">Choose a one-time submission package or request four weeks of launch management. We track submissions separately from live listings.</p>
         </div>
       </div>
       <div class="pricing-grid">
@@ -544,23 +544,23 @@ footer .biz b{color:#c9d8f2;font-weight:700}
           <button class="btn light pick" data-pkg="full" data-t="pr.cta3" type="button">Order Everything</button>
         </div>
         <div class="tier drip">
-          <h3>Monthly Drip</h3>
-          <div class="price"><b>$249</b><span data-t="pr.oneM">4 weekly runs</span></div>
-          <div class="cnt" data-t="pr.c4">102 directories · 4 weeks</div>
-          <p class="desc" data-t="pr.d4">The whole 102 spread over four weeks — about 25–26 a week, one run at a time — so the launch doesn’t land all at once and something new keeps going up. A report after every run: what went live, with links.</p>
+          <h3 data-t="pr.mTitle">4-Week Launch Management</h3>
+          <div class="price"><b data-t="pr.mPrice">Custom quote</b></div>
+          <div class="cnt" data-t="pr.c4">4 weeks · weekly status report</div>
+          <p class="desc" data-t="pr.d4">We start with directories that fit your product. In weeks 2–4, we submit to additional suitable directories within the agreed scope, check pending submissions, and follow up where possible.</p>
           <ul>
-            <li data-t="pr.f13">102 directories over 4 weekly runs</li>
-            <li data-t="pr.f14">About 25–26 directories each week</li>
-            <li data-t="pr.f15">Weekly live-link report × 4</li>
-            <li data-t="pr.f16">Same free paths, same copy per directory</li>
+            <li data-t="pr.f13">Week 1: select suitable directories and start submissions</li>
+            <li data-t="pr.f14">Weeks 2–4: add suitable directories and track reviews</li>
+            <li data-t="pr.f15">Four reports: submitted, pending, published with links, or declined</li>
+            <li data-t="pr.f16">Agree on scope and price before paying. Publication is not guaranteed.</li>
           </ul>
-          <button class="btn light pick" data-pkg="monthly" data-t="pr.cta4" type="button">Order Monthly Drip</button>
+          <a class="btn light" href="mailto:dxstudio.biz@gmail.com?subject=LaunchDesk%20%7C%204-Week%20Launch%20Management&amp;body=Product%20name%3A%0AProduct%20URL%3A%0ATarget%20audience%3A%0ALaunch%20date%20(if%20known)%3A" data-t="pr.cta4">Request a quote</a>
         </div>
       </div>
       <div class="price-note">
         <span><b data-t="pr.n1">No paid directories.</b> <span data-t="pr.n2">Every listing in every package is a free submission path.</span></span>
         <span data-t="pr.n3">Prices in USD. We confirm fit before you pay.</span>
-        <span data-t="pr.n4">Monthly Drip is one payment for four weekly runs — not a subscription.</span>
+        <span data-t="pr.n4">4-Week Launch Management is quoted separately. An inquiry does not place an order or charge you.</span>
       </div>
     </div>
   </section>
@@ -601,7 +601,6 @@ footer .biz b{color:#c9d8f2;font-weight:700}
                 <option value="starter" data-t="pr.o1">Starter — 30 directories · $79</option>
                 <option value="growth" selected data-t="pr.o2">Growth — 60 directories · $129</option>
                 <option value="full" data-t="pr.o3">Everything — 102 directories · $189</option>
-                <option value="monthly" data-t="pr.o4">Monthly Drip — 102 directories · 4 weeks · $249</option>
               </select>
             </div>
           </div>
@@ -745,7 +744,7 @@ const KO = {
   'i.quote': '전체 목록은 공개하지 않습니다. 규모와 카테고리 구성은 결제 전에 보여드리고, 대표 9곳은 이 페이지에, 102곳 전체는 이름과 라이브 링크까지 리포트로 받으십니다.',
   'pr.kicker': '가격',
   'pr.title': '한 번 결제. 구독 없음.',
-  'pr.sub': '네 패키지 모두 같은 약속입니다. 검증한 무료 디렉터리에 디렉터리별 규정에 맞춰 폼 작성·계정 인증·제출 및 증빙까지 대행하고, 라이브 링크 리포트를 드립니다.',
+  'pr.sub': '1회 제출 패키지와 4주 론칭 관리 중 선택하세요. 제출 완료와 실제 게재는 구분해 알려드립니다.',
   'pr.one': '1회',
   'pr.c1': '30곳',
   'pr.c2': '60곳',
@@ -753,16 +752,16 @@ const KO = {
   'pr.o1': 'Starter — 30곳 · $79',
   'pr.o2': 'Growth — 60곳 · $129',
   'pr.o3': 'Everything — 102곳 · $189',
-  'pr.o4': 'Monthly Drip — 102곳 · 4주 · $249',
-  'pr.oneM': '4주 진행',
-  'pr.c4': '102곳 · 4주',
-  'pr.d4': '102곳 전체를 4주에 걸쳐 주 1회, 약 25~26곳씩 나눠 등록합니다. 한 번에 몰아 올리지 않아 4주 내내 새 등록이 계속 올라갑니다. 회차마다 라이브 링크 리포트를 드립니다.',
-  'pr.f13': '102곳을 주 1회 × 4주로 분산 등록',
-  'pr.f14': '주당 약 25~26곳',
-  'pr.f15': '주간 라이브 링크 리포트 4회',
-  'pr.f16': '무료 경로·디렉터리별 문구 동일',
-  'pr.cta4': 'Monthly Drip 신청',
-  'pr.n4': 'Monthly Drip은 4주 분산 등록 1회 결제입니다 — 구독이 아닙니다.',
+  'pr.mTitle': '4주 론칭 관리',
+  'pr.mPrice': '맞춤 견적',
+  'pr.c4': '4주 진행 · 주간 리포트',
+  'pr.d4': '1주 차에는 제품에 맞는 곳부터 제출합니다. 2~4주 차에는 합의한 범위에서 적합한 제출처를 더하고, 기존 건의 심사와 보완 요청을 챙깁니다.',
+  'pr.f13': '1주 차: 제출처 선정과 첫 제출',
+  'pr.f14': '2~4주 차: 적합한 제출처 추가와 심사 확인',
+  'pr.f15': '주간 리포트 4회: 제출 완료·심사 중·게재 링크·반려',
+  'pr.f16': '제출 범위와 비용은 결제 전에 합의합니다. 실제 게재는 보장되지 않습니다.',
+  'pr.cta4': '4주 관리 견적 문의',
+  'pr.n4': '4주 론칭 관리는 별도 견적입니다. 문의만으로 주문되거나 결제되지 않습니다.',
   'pr.d1': '첫 런치에 꼭 필요한 30곳. 런치보드, 제품 커뮤니티, 개발자 플랫폼 — 첫 사용자가 실제로 모이는 자리들입니다.',
   'pr.d2': 'Starter 전체에 AI·SaaS·스타트업 디렉터리를 더합니다. 새 툴을 직접 리뷰하고, 런치 주간이 지나도 계속 유입이 남는 채널입니다.',
   'pr.d3': '목록의 102곳 전체. 심사가 긴 보드는 포함하되, 고객 홈페이지에 배지·백링크를 요구하는 곳은 전부 뺐습니다. 고객 사이트를 고칠 일이 없습니다.',
@@ -919,7 +918,7 @@ function renderResult(kind){
 
 /* Pay for the package that was just ordered: paypal.me amount is fixed per tier. */
 const PAYPAL_ME = 'https://paypal.me/dxstudiobiz';
-const PAYPAL_AMOUNT = {starter: 79, growth: 129, full: 189, monthly: 249};
+const PAYPAL_AMOUNT = {starter: 79, growth: 129, full: 189};
 let paidPkg = 'growth';
 
 function paypalUrl(pkg){ return PAYPAL_ME + '/' + (PAYPAL_AMOUNT[pkg] || PAYPAL_AMOUNT.growth); }
@@ -1007,8 +1006,7 @@ function validUrl(u){ try{ const x = new URL(u); return x.protocol === 'http:' |
 const PKG_INFO = {
   starter: {label: 'Starter', ko: 'Starter · 30곳', count: 30, price: 79},
   growth: {label: 'Growth', ko: 'Growth · 60곳', count: 60, price: 129},
-  full: {label: 'Everything', ko: 'Everything · 102곳', count: 102, price: 189},
-  monthly: {label: 'Monthly Drip', ko: 'Monthly Drip · 102곳 / 4주', count: 102, price: 249}
+  full: {label: 'Everything', ko: 'Everything · 102곳', count: 102, price: 189}
 };
 
 $('#orderForm').addEventListener('submit', async (e) => {
