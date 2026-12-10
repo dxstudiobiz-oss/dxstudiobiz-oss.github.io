@@ -28,7 +28,7 @@
   --shadow:0 1px 2px rgba(11,18,32,.06),0 18px 44px -28px rgba(11,18,32,.4);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 a{color:inherit}
@@ -153,25 +153,32 @@ html[lang="ko"] .hero h1{line-height:1.16}
 .pricing-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px;align-items:stretch}
 .tier{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;display:flex;flex-direction:column;position:relative}
-.tier.pop{border:2px solid var(--ink);box-shadow:0 28px 60px -34px rgba(11,18,32,.55)}
+.tier.pop{border:2px solid var(--ink);padding:25px;box-shadow:0 28px 60px -34px rgba(11,18,32,.55)}
 .tier .pop-tag{position:absolute;top:-12px;left:24px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
-.tier h3{font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
-.tier .price{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
-.tier .price b{font-size:44px;letter-spacing:-.05em;line-height:1}
-.tier .price del{font-size:17px;font-weight:700;color:#9aa6b8;text-decoration:line-through;text-decoration-thickness:2px}
-.tier .deal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px}
+.tier h3{font-size:14.5px;font-weight:800;letter-spacing:.05em;line-height:1.4;text-transform:uppercase;color:var(--muted);min-height:2.8em}
+.tier .price{display:flex;align-items:baseline;gap:8px;margin:12px 0 0;min-height:44px;flex-wrap:wrap}
+.tier .price b{font-size:42px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.tier .price del{font-size:16px;font-weight:700;line-height:1;color:#9aa6b8;text-decoration:line-through;text-decoration-thickness:1.5px}
+.tier .price span{font-size:12.5px;line-height:1;color:var(--muted);white-space:nowrap}
+.tier .deal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;min-height:22px}
 .tier .deal .off{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#e5484d;color:#fff;font-size:11.5px;font-weight:850;letter-spacing:.02em}
 .tier .deal .evt{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#fff1f0;color:#b42318;border:1px solid #ffd1cc;font-size:11.5px;font-weight:800}
 .tier.pop .deal .evt{background:#fff;border-color:#e2c9c6}
-.tier .price span{font-size:13px;color:var(--muted)}
-.tier .cnt{font-size:13.5px;color:#334155;font-weight:700;margin-bottom:10px}
-.tier .desc{font-size:13px;color:var(--muted);min-height:58px}
-.tier ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:13.5px;color:#26334a}
+.tier .cnt{font-size:13.5px;line-height:1.5;color:#334155;font-weight:700;margin:12px 0 0}
+.tier .desc{font-size:13px;line-height:1.68;color:var(--muted);margin-top:8px;min-height:58px}
+.tier ul{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:9px;font-size:13.5px;line-height:1.55;color:#26334a;align-content:start;align-items:start}
 .tier li{display:flex;gap:9px}
 .tier li:before{content:"";width:15px;height:15px;flex:0 0 auto;margin-top:4px;border-radius:50%;background:var(--green-50);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e9f6e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");background-size:10px;background-repeat:no-repeat;background-position:center}
 .tier .btn{margin-top:auto;width:100%}
 .tier.pop .btn{background:var(--ink);border-color:var(--ink)}
 .tier.pop .btn:hover{background:#1d2b45}
+/* 같은 줄에 놓인 카드의 제목·가격·배지·설명 줄을 가로로 일직선에 맞춘다 */
+@supports (grid-template-rows:subgrid){
+  .pricing-grid{grid-auto-rows:auto}
+  .tier{display:grid;grid-row:span 7;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;align-content:start}
+  .tier>*{grid-column:1;min-width:0}
+  .tier .btn{margin-top:0;align-self:end}
+}
 .price-note{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 .price-note b{color:#26334a}
 
@@ -286,6 +293,9 @@ footer .biz b{color:#c9d8f2;font-weight:700}
   .split,.compare .inner,.order-grid,.faq-grid{grid-template-columns:1fr;gap:32px}
   .aside{position:static}
   .tier .desc{min-height:0}
+  .tier h3{min-height:0}
+  .tier .price{min-height:0}
+  .tier .deal{min-height:0}
   .two{grid-template-columns:1fr}
   .nav .right .lang{padding:6px 9px}
   .nav .wrap{gap:12px;height:60px}
@@ -300,6 +310,10 @@ footer .biz b{color:#c9d8f2;font-weight:700}
   .wrap{padding:0 16px}
   .hero h1 em{white-space:normal}
   .price{flex-wrap:wrap}
+  .tier{padding:22px}
+  .tier.pop{padding:21px}
+  .tier .price{gap:7px}
+  .tier .price b{font-size:38px}
   .stats .wrap{padding-top:22px;padding-bottom:22px}
   .stat b{font-size:24px}
 }
