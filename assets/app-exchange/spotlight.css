@@ -5,6 +5,20 @@
 }
 .exchange-head{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
 .exchange-sub{color:var(--exchange-muted);margin-top:.7rem;line-height:1.7}
+/* Standing perk: free 10-directory submission for any real app posting. */
+.exchange-perk{
+  margin-top:16px;padding:.6rem .85rem;border-radius:11px;border:1px solid #b6ddca;
+  background:#e9f6f0;color:#0e3b2e;font-size:.93rem;line-height:1.6;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.exchange-perk b{color:#05604a;font-weight:800}
+.exchange-perk .perk-note{display:block;margin-top:.15rem;font-size:.82rem;line-height:1.5;color:#3a6558}
+[data-rank-list] .exchange-perk,.exchange-theme .exchange-perk{
+  margin:.85rem 0 0;padding:.55rem .7rem;border-radius:9px;border-color:#3d6a76;
+  background:#1b3a45;color:#e9f5fb;font-size:.85rem;line-height:1.55;
+}
+[data-rank-list] .exchange-perk b,.exchange-theme .exchange-perk b{color:#8ef0e7}
+[data-rank-list] .exchange-perk .perk-note,.exchange-theme .exchange-perk .perk-note{color:#a9c4cf}
 .exchange-tag{color:var(--exchange-accent);margin:0 0 .55rem}
 .exchange-controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
 #app-exchange-spotlight .exchange-controls button{
