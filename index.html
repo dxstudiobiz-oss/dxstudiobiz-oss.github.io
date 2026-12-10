@@ -66,7 +66,7 @@
     --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.66;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -275,7 +275,7 @@
   @media (max-width:720px){
     body{font-size:15.5px}
     .wrap{width:calc(100% - 36px)}
-    .nav-in{height:60px;gap:12px}
+    .nav-in{height:56px;gap:12px}
     .mark{width:31px;height:31px;border-radius:8px;font-size:11.5px}
     .brand-t b{font-size:13.5px}
     .brand-t span{font-size:8.5px;letter-spacing:.13em}
@@ -283,14 +283,17 @@
     .lang button{height:27px;padding:0 7px;font-size:11px}
     .section{padding:56px 0}
     .eyebrow{font-size:10px;letter-spacing:.1em}
-    .hero{padding:40px 0 44px}
+    .hero{padding:52px 0 46px}
     .hero h1{margin-top:16px}
     br.br-m{display:inline}
     .lede{font-size:15px;margin-top:16px}
     .hero-cta{margin-top:24px}
-    .facts{grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px}
-    .fact span{font-size:11.5px}
-    .fact b{font-size:19px}
+    .facts{grid-template-columns:1.12fr 1fr 1fr;gap:0 10px;margin-top:30px;padding-top:20px}
+    .fact b{font-size:20px;line-height:1.25}
+    .fact span{font-size:11px;line-height:1.42;margin-top:3px}
+    .fact em{font-size:10.5px;line-height:1.45;margin-top:6px}
+    .fact-note{font-size:11.6px;line-height:1.85;margin-top:18px}
+    .fact-note .fn-sep{display:none}
     .sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px}
     .grid-p{grid-template-columns:1fr;gap:16px}
     .card.wide{flex-direction:column}
@@ -317,6 +320,7 @@
     .copyright{flex-direction:column;gap:6px}
   }
   @media (max-width:480px){
+    html{scroll-padding-top:64px}
     .menu-btn .ico{display:block}
     .menu-btn span{display:none}
     .menu-btn{padding:0 9px}
@@ -385,7 +389,7 @@
           <div class="fact"><b>3</b><span data-en="Toss Mini Apps">토스 미니앱</span></div>
           <div class="fact"><b>2</b><span data-en="Web Projects">웹 프로젝트</span></div>
         </div>
-        <p class="fact-note" data-en="<b>12 titles in all</b> — 7 mobile games &amp; apps, 3 Toss mini apps, 2 web. Of the mobile lineup: <b>4 shipped</b> Cat Tower · SSUMDAY · Sky Post · SECOND LIFE <span>/</span> <b>3 in development</b> Hidden Dugout · Starlight Wizard · Idle Forge"><b>개별 타이틀 12종</b> — 모바일 게임·앱 7, 토스 미니앱 3, 웹 2. 모바일 기준으로는 <b>출시 완료 4종</b> 탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND&nbsp;LIFE <span>/</span> <b>개발·심사 중 3종</b> 히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
+        <p class="fact-note" data-en="<b>12 titles in all</b> — 7 mobile games &amp; apps, 3 Toss mini apps, 2 web.<br class='br-m'> Of the mobile lineup: <b>4 shipped</b> Cat Tower&nbsp;· SSUMDAY&nbsp;· Sky Post&nbsp;· SECOND LIFE <span class='fn-sep'>/</span><br class='br-m'> <b>3 in development</b> Hidden Dugout&nbsp;· Starlight Wizard&nbsp;· Idle Forge"><b>개별 타이틀 12종</b> — 모바일 게임·앱 7, 토스 미니앱 3, 웹 2.<br class="br-m"> 모바일 기준으로는 <b>출시 완료 4종</b> 탑 쌓는 고양이&nbsp;· 썸데이&nbsp;· 하늘우체국&nbsp;· SECOND&nbsp;LIFE <span class="fn-sep">/</span><br class="br-m"> <b>개발·심사 중 3종</b> 히든 더그아웃&nbsp;· 별빛 마법사 키우기&nbsp;· 담금질 키우기</p>
       </div>
       <aside class="log" aria-label="릴리스 기록" data-en-aria="Release log">
         <div class="log-h"><b data-en="RELEASE LOG">릴리스 기록</b><span>2025 – 2026</span></div>
