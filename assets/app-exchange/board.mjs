@@ -358,7 +358,7 @@ if(testView){
   $('apps-tab').removeAttribute('aria-current');
   $('tests-tab').setAttribute('aria-current','page');
   document.title='비공개 테스트 모집 | DX STUDIO';
-  for(const e of [$('board'),document.querySelector('.hero'),$('app-exchange-spotlight')]){
+  for(const e of [$('board'),document.querySelector('.hero'),$('app-exchange-spotlight'),document.querySelector('.quick-start')]){
     if(e)e.classList.add('hide-in-test-view');
   }
   $('test-board-title').textContent='비공개 테스트 모집';
