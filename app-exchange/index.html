@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="독립 개발자가 서로 앱을 소개하고 사용 피드백을 나누고 비공개 테스트 참여자를 모집하는 DX STUDIO 앱 품앗이.">
 <title>앱 품앗이 | DX STUDIO</title>
-<link rel="stylesheet" href="/assets/app-exchange/board.css?v=test-tester-1">
-<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=community-controls-1">
+<link rel="stylesheet" href="/assets/app-exchange/board.css?v=simple-1">
+<link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=simple-1">
 <style id="award-card-spacing">
 /* Give the awards card breathing room below the ranking rules. */
 [data-rank-list] .launchdesk-awards{
@@ -43,8 +43,8 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=test-tester-1"></script>
-<script type="module" src="/assets/app-exchange/spotlight.mjs?v=invite-ranking-1"></script>
+<script type="module" src="/assets/app-exchange/board.mjs?v=simple-1"></script>
+<script type="module" src="/assets/app-exchange/spotlight.mjs?v=simple-1"></script>
 </head>
 <body>
 <header class="top">
@@ -75,15 +75,15 @@
     <p id="account-status" role="status"></p>
     <button id="logout" type="button" hidden>로그아웃</button>
     <div id="auth" hidden>
-      <p class="muted">로그인하면 앱을 등록하고, 확인받은 참여를 내 계정에 쌓을 수 있어요.</p>
+      <p class="muted">로그인하고 앱을 올려 보세요.</p>
       <details id="sign-up"><summary>회원가입</summary>
         <form id="join" class="box">
           <p id="join-referral" class="muted" hidden>초대 링크로 가입하고 있어요.</p>
           <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
           <label id="join-email-label" hidden>이메일 <small class="email-hint">패스워드 분실시 필요</small><input name="email" type="email" maxlength="254" autocomplete="email"></label>
           <label>비밀번호<input name="password" type="password" required minlength="4" maxlength="20" autocomplete="new-password"></label>
-          <p class="muted">비밀번호는 4~20자예요. 비밀번호는 원문을 저장하지 않아 운영자도 확인할 수 없어요.</p>
-          <p id="join-recovery-hint" class="muted" hidden>가입하면 먼저 주소 확인 메일이 와요.<br>이메일 확인을 마치면 나중에 닉네임을 찾거나 비밀번호를 재설정할 수 있어요.</p>
+          <p class="muted">비밀번호 4~20자. 원문은 저장하지 않아요.</p>
+          <p id="join-recovery-hint" class="muted" hidden>가입하면 주소 확인 메일이 와요.<br>확인하면 나중에 닉네임·비밀번호를 찾을 수 있어요.</p>
           <button class="primary">가입하기</button>
         </form>
       </details>
@@ -112,33 +112,26 @@
     <section id="publish-receipt" class="box" aria-labelledby="publish-receipt-title" hidden>
       <h3 id="publish-receipt-title" tabindex="-1">게시 완료</h3>
       <p><strong id="publish-receipt-app"></strong></p>
-      <p>게시한 글은 공개 게시판에서 바로 볼 수 있어요.</p>
+      <p>게시판에 바로 공개됐어요.</p>
       <div class="stores"><button id="publish-again" type="button">다른 앱 올리기</button><a class="button" id="publish-view" href="/app-exchange/#board">게시글 보기</a></div>
     </section>
     <form id="publish" class="box" hidden>
       <div id="saved-apps" class="stores" hidden><label>이전에 올린 내 앱<select id="saved-app-select"><option value="">앱 선택</option></select></label><button id="apply-saved-app" type="button">이름·링크 불러오기</button></div>
-      <label>어떤 도움을 원하세요?<select name="kind"><option value="feedback">사용 피드백 요청</option><option value="review">자율 스토어 후기 요청 (무보상)</option></select></label>
+      <label>어떤 도움을 원하세요?<select name="kind"><option value="feedback">사용 피드백 요청</option><option value="review">스토어 후기 부탁</option></select></label>
       <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
       <label>앱 소개와 부탁할 내용<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="무슨 앱인지, 첫 화면에서 무엇을 눌러 시작하는지, 어떤 점을 봐주면 좋을지 알려주세요."></textarea></label>
       <p class="muted body-count" id="publish-body-count">0/800자</p>
       <details class="writing-guide" id="writing-guide">
-        <summary>AI 진단을 잘 받는 작성법 · 예시 보기</summary>
-        <p>AI는 게시글 소개와 스토어 공개 자료만 보고 세 가지를 봐요. 아래 순서대로 한두 문장씩만 적으면 충분해요.</p>
-        <ul>
-          <li><b>핵심 기능</b> — 누가, 언제, 무엇을 하는 앱인지 적어 주세요. 예: “아이 숙제를 부모가 한눈에 확인하는 앱이에요.”</li>
-          <li><b>설명</b> — 첫 화면에서 무엇을 눌러 시작하는지 버튼 이름과 다음 동작까지 적어 주세요. 예: “첫 화면의 ‘시작하기’ 버튼을 누르면 숙제 확인이 바로 시작돼요.”</li>
-          <li><b>첫인상</b> — 앱의 매력을 한 문장으로 보여 주세요. 예: “30초면 오늘 할 일이 정리돼요.”</li>
-        </ul>
-        <p class="muted">실제 사용 경험·재미·성능은 AI가 확인하지 않아요. 과장보다 확인할 수 있는 내용이 좋아요.</p>
+        <summary>잘 쓰는 법 · 예시</summary>
+        <p>핵심 기능, 첫 화면에서 누를 버튼, 매력 한 문장. 이 세 가지면 AI 진단이 잘 나와요.</p>
         <div class="writing-guide-example">
-          <p><b>이렇게 쓰면 좋아요</b></p>
           <p>아이 숙제를 부모가 한눈에 확인하는 앱이에요. 첫 화면의 ‘시작하기’ 버튼을 누르면 숙제 확인이 바로 시작돼요. 30초면 오늘 할 일이 정리돼요.</p>
-          <button type="button" id="use-guide-example">이 예시로 시작하기</button>
+          <button type="button" id="use-guide-example">이 예시로 채우기</button>
         </div>
       </details>
       <div class="links-form"><label>Google Play 링크 (선택)<input name="play" type="url" maxlength="500" placeholder="https://play.google.com/…"></label><label>App Store 링크 (선택)<input name="ios" type="url" maxlength="500" placeholder="https://apps.apple.com/…"></label></div>
       <div id="icon-preview" class="box" role="status" hidden></div>
-      <p class="muted">한 곳에만 출시했다면 그 스토어 링크만 넣어주세요.<br>먼저 링크와 앱 아이콘을 확인하고 게시하세요.<br>게시 후 AI가 공개 소개를 바탕으로 세 항목에 별점과 한 줄 의견을 남겨요.</p>
+      <p class="muted">한 곳만 출시했어도 올릴 수 있어요. 링크·아이콘 확인 후 게시하면 AI가 세 항목에 별점과 한마디를 남겨요.</p>
       <div class="stores"><button id="check-store-links" type="button">링크·아이콘 확인</button><button id="publish-submit" class="primary" type="submit" disabled>게시하기</button></div>
     </form>
     <p id="form-status" role="status"></p>
@@ -151,8 +144,8 @@
   <div class="hero">
     <div class="tag">DX STUDIO · INDIE APPS</div>
     <h1>앱 품앗이<span>.</span></h1>
-    <p>내가 만든 앱을 소개하고, 다른 개발자의 앱을 직접 써보고 의견을 나누는 곳이에요.</p>
-    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">게시글 보기</a></div>
+    <p>앱 올리고, 서로 써보고, 한마디 남기는 곳.</p>
+    <div class="hero-actions"><a class="button primary" href="?compose=1">내 앱 올리기 <span aria-hidden="true">↘</span></a><a class="button secondary" href="#board">앱 구경하기</a></div>
   </div>
   <nav class="section-tabs" aria-label="품앗이 게시판">
     <a id="apps-tab" href="/app-exchange/" aria-current="page">앱 품앗이</a>
@@ -164,26 +157,25 @@
       <span id="exchange-rank-period" class="exchange-rank-period">월간 TOP 3</span>
     </div>
     <ol id="exchange-track" aria-label="이달의 앱 순위"></ol>
-    <p class="exchange-sub">순위 점수 = 앱 주인의 이번 달 활동·초대·웰컴 점수 + 앱 좋아요 + 오픈 보너스.<br>스토어 후기와 AI 진단은 반영되지 않아요.</p>
+    <p class="exchange-sub">이번 달 활동·좋아요 점수로 매겨요. 댓글에 ‘도움됨’을 받거나 테스트에 참여하면 점수가 쌓여요.</p>
     <aside aria-labelledby="launchdesk-awards-title" id="launchdesk-awards" class="launchdesk-awards">
       <h3 id="launchdesk-awards-title">월간 TOP 3 혜택</h3>
-      <p>매월 최종 1~3위 앱에 <a href="/launchdesk/">LaunchDesk</a> 홍보 디렉터리 제출 대행을 무료로 제공해요.</p>
-      <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem .75rem;margin:.75rem 0">
-        <dt><strong>1위</strong></dt><dd style="margin:0">Everything · 102곳</dd>
-        <dt><strong>2위</strong></dt><dd style="margin:0">Growth · 60곳</dd>
-        <dt><strong>3위</strong></dt><dd style="margin:0">Starter · 30곳</dd>
+      <p>1~3위 앱에는 <a href="/launchdesk/">LaunchDesk</a> 홍보 디렉터리 제출을 무료로 해 드려요.</p>
+      <dl class="awards-tiers">
+        <dt>1위</dt><dd>Everything · 102곳</dd>
+        <dt>2위</dt><dd>Growth · 60곳</dd>
+        <dt>3위</dt><dd>Starter · 30곳</dd>
       </dl>
-      <p class="exchange-sub">월말 한국 시간 기준 순위로 선정해요.<br>최종 순위에 든 앱 등록자는 앱 이름을 적어 <a href="mailto:dxstudio.biz@gmail.com?subject=LaunchDesk%20TOP%203">이메일로 혜택을 신청</a>해 주세요.<br>각 디렉터리의 게재 여부는 해당 사이트가 결정해요.</p>
+      <p class="exchange-sub">월말 순위 기준. 앱 이름을 적어 <a href="mailto:dxstudio.biz@gmail.com?subject=LaunchDesk%20TOP%203">메일</a>로 신청해 주세요.</p>
     </aside>
   </section>
   <section id="board">
-    <div class="section-row board-heading"><h2>앱 품앗이 게시판</h2><a href="#how-to">이용 안내</a></div>
+    <div class="section-row board-heading"><h2>앱 품앗이 게시판</h2><a class="button" href="?compose=1">＋ 내 앱 올리기</a></div>
     <div class="board-filters" id="filter" role="group" aria-label="게시글 분류">
       <button type="button" data-kind="" aria-pressed="true">전체</button>
       <button type="button" data-kind="feedback" aria-pressed="false">사용 피드백</button>
-      <button type="button" data-kind="review" aria-pressed="false">자율 스토어 후기</button>
+      <button type="button" data-kind="review" aria-pressed="false">스토어 후기</button>
     </div>
-    <p class="feed-order">최신순</p>
     <p id="board-status" role="status">글을 불러오는 중이에요.</p>
     <button id="board-retry" type="button" hidden>게시글 다시 불러오기</button>
     <div id="posts"></div>
@@ -191,30 +183,17 @@
   </section>
   <section id="test-board" aria-labelledby="test-board-title" hidden>
     <h1 id="test-board-title">비공개 테스트 모집</h1>
-    <p class="test-lead">정식 출시 전에 앱을 써 볼 테스터를 모집하세요.</p>
-    <p class="test-points-note"><strong>테스터로 확인되면 활동 1점</strong>, 성실하게 하루 한 번 체크인하면 <strong>하루 1점</strong>이 쌓여요.</p>
-    <details class="test-guide">
-      <summary>비공개 테스트 이용 안내와 점수 규칙</summary>
-      <ul>
-        <li>테스터는 모집 글 아래에 Google Play 계정 이메일을 남겨 참여를 신청해요. 이메일은 <b>모집 글 주인에게만</b> 보이고 다른 방문자에게는 보이지 않아요.</li>
-        <li>모집 글 주인이 ‘테스터 등록 확인’을 누르면 신청자에게 <b>활동 1점</b>이 쌓여요. 같은 모집 글에는 한 번만 신청할 수 있어요.</li>
-        <li>확인된 테스터가 하루 한 번(KST) 테스트 진행·버그·소감을 15자 이상 구체적으로 남기고 주인이 ‘성실 확인’을 누르면 그날 <b>1점</b>이 쌓여요.</li>
-        <li>일일 점수는 테스터 등록일부터 14일 동안만 쌓이고, 모집을 마감하면 멈춰요. 하루에 쌓이는 테스트 점수는 1점까지예요.</li>
-        <li>테스트 점수는 게시판 활동 점수와 함께 이달의 앱 순위에 반영돼요. Google Play 링크만 눌러 보는 것으로는 점수가 생기지 않아요.</li>
-        <li>모집 글은 공개되지만 테스트 가입과 진행은 Google Play에서 이루어져요. 개발자는 Play Console에서 승인한 계정만 테스트에 들어갈 수 있도록 설정해 주세요.</li>
-        <li>공개 글에는 이메일 주소나 계정 정보를 적지 말고, 신청란의 이메일 칸에만 남겨 주세요.</li>
-      </ul>
-      <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko" rel="noopener noreferrer" target="_blank">Google Play 비공개 테스트 요건 ↗</a>
-    </details>
-    <a id="test-login" class="button" href="?view=tests&amp;compose=1#sign-in">로그인하고 모집 글 올리기</a>
+    <p class="test-lead">출시 전 앱을 써 볼 테스터를 모아요. 테스터는 구글 계정 이메일만 남기면 신청 끝.</p>
+    <p class="test-points-note"><strong>테스터 확인 1점</strong> · <strong>하루 체크인 1점</strong> · 등록일부터 14일</p>
+    <a id="test-login" class="button primary" href="?view=tests&amp;compose=1#sign-in">로그인하고 모집 글 올리기</a>
     <details id="test-composer" class="box" hidden>
       <summary>＋ 새 비공개 테스트 모집 글 올리기</summary>
-      <p class="muted">마이페이지에서 이메일 확인을 완료하면 모집 글을 올릴 수 있어요.</p>
       <form id="test-publish">
         <label>앱 이름<input name="title" minlength="2" maxlength="70" required></label>
         <label>모집 안내<textarea name="body" rows="4" minlength="10" maxlength="800" required placeholder="써볼 기능이나 원하는 피드백을 알려주세요."></textarea></label>
         <label>Google Play 테스트 링크<input name="url" type="url" maxlength="500" placeholder="https://play.google.com/apps/testing/…" required></label>
         <label>모집 목표 (명)<input name="goal" type="number" min="1" max="500" step="1" value="12" required></label>
+        <p class="muted">보통 12명을 모아요. 테스트 참여는 Play Console에서 승인한 계정만 할 수 있어요. <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko" rel="noopener noreferrer" target="_blank">비공개 테스트 요건 ↗</a></p>
         <button class="primary" type="submit">모집 글 등록</button>
       </form>
     </details>
@@ -225,36 +204,18 @@
     <nav class="pages" aria-label="테스트 모집 글 페이지"><button id="test-prev" type="button" hidden>이전</button><span id="test-page"></span><button id="test-next" type="button" hidden>다음</button></nav>
     <div id="test-footer-cta" class="test-footer-cta">
       <div class="test-footer-copy">
-        <p><strong>우리 앱도 테스터를 모집해 보세요.</strong></p>
-        <p class="muted" id="test-footer-note">로그인하면 누구나 내 앱 테스트 모집 글을 올릴 수 있어요.</p>
+        <p><strong>내 앱도 테스터를 모아 보세요.</strong></p>
+        <p class="muted" id="test-footer-note">로그인하면 누구나 모집 글을 올릴 수 있어요.</p>
       </div>
       <a id="test-footer-login" class="button primary" href="?view=tests&amp;compose=1#sign-in">로그인하고 모집 글 올리기</a>
       <button id="test-footer-write" class="primary" type="button" hidden>＋ 새 비공개 테스트 모집 글 올리기</button>
     </div>
   </section>
-  <section id="how-to" aria-labelledby="how-to-title">
-    <p class="tag composer-tag">GET STARTED</p>
-    <h2 id="how-to-title">처음이라면 이렇게 시작하세요</h2>
-    <ol class="guide-grid">
-      <li><h3>내 앱 올리기</h3><p>로그인하고 앱 소개와 스토어 링크를 넣으세요.<br>한 곳에만 출시했어도 올릴 수 있어요.</p><p><b>링크·아이콘 확인</b>이 끝나면 <b>게시하기</b>를 누르세요.<br>게시판에 바로 공개돼요.</p><a class="button" href="?compose=1">등록 화면 열기</a></li>
-      <li><h3>다른 앱에 피드백 남기기</h3><p>게시판에서 앱을 골라 직접 써보세요.<br>좋았던 점이나 불편했던 점을 글을 열고 아래 <b>댓글 쓰기</b>에 남기면 돼요.</p><p>예: “첫 화면에서 게임 시작 버튼을 찾기 어려웠어요.”</p><a class="button" href="#board">앱 목록 보기</a></li>
-      <li><h3>친구 초대하기</h3><p><b>마이페이지 → 친구 초대 → 초대 링크 복사</b>에서 내 링크를 공유하세요.</p><p>일반 초대는 친구가 링크를 통해 새로 가입하고 이메일을 확인하면 양쪽에 1점씩 쌓여요.<br>클릭이나 기존 회원 로그인만으로는 점수가 생기지 않아요.</p><a class="button" href="/app-exchange/mypage/#my-invitation">내 초대 링크 보기</a></li>
-    </ol>
-    <div class="guide-detail">
-      <h3>스토어 후기는 자율이에요</h3>
-      <p>Google Play나 App Store에 후기를 부탁할 수는 있지만, 후기를 작성할 의무는 없어요.<br>스토어 후기에는 점수나 순위 혜택이 없고, 인증도 받지 않아요.<br>특정 별점을 요구하거나 후기 교환을 조건으로 걸지 마세요.</p>
-    </div>
-    <div class="guide-detail" id="points-guide">
-      <h3>점수는 이렇게 쌓여요</h3>
-      <dl class="guide-scores">
-        <div><dt>게시판 댓글·앱 평가</dt><dd>이메일을 확인한 회원이 댓글을 남기고, 앱 주인이 ‘도움됨’을 누르면 작성자에게 활동 1점이 쌓여요.</dd></div>
-        <div><dt>비공개 테스트</dt><dd>모집 글 주인이 테스터 등록을 확인하면 1점, 성실 체크인은 하루 1점씩 쌓여요. 일일 점수는 등록일부터 14일 동안이에요.</dd></div>
-        <div><dt>이달의 앱</dt><dd>이번 달 활동·초대·웰컴 점수와 앱 좋아요, 오픈 보너스가 순위에 반영돼요.</dd></div>
-        <div><dt>일반 회원 초대</dt><dd>친구가 초대 링크로 새로 가입하고 이메일을 확인하면 초대한 사람 1점, 가입한 사람 웰컴 1점</dd></div>
-      </dl>
-      <p class="guide-note">같은 글에서 댓글과 별점을 함께 남겨도 활동 점수는 한 번만 쌓여요.<br>월간 활동 점수는 한국 시간 기준 매달 새로 계산하고, 누적 기록은 남아요.<br>초대·웰컴 점수는 이메일 확인을 완료한 달의 순위에 반영돼요.<br><a href="/app-exchange/mypage/#my-points">마이페이지에서 내 점수 보기</a></p>
-    </div>
-  </section>
+  <nav class="quick-start hide-in-test-view" aria-label="빠른 시작">
+    <a href="?compose=1"><b>내 앱 올리기</b><span>스토어 링크만 있으면 돼요</span></a>
+    <a href="#board"><b>피드백 남기기</b><span>써보고 댓글 한 줄</span></a>
+    <a href="/app-exchange/mypage/#my-invitation"><b>친구 초대</b><span>초대하면 둘 다 1점</span></a>
+  </nav>
 </main>
 <footer class="outer"><a href="/">DX STUDIO</a><a href="/app-exchange/privacy.html">게시판 데이터 안내</a><a href="/privacy.html">개인정보처리방침</a></footer>
 </body>

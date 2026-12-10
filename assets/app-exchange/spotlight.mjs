@@ -57,15 +57,12 @@ function totalLabel(score,cls){
 function rankingBreakdown(entry){
   const values=rankingComponents(entry);
   if(!values)return null;
+  const ko=['활동 '+values.earned,'좋아요 '+values.likes];
+  const en=['Activity '+values.earned,'Likes '+values.likes];
+  if(values.invite){ko.push('초대 '+values.invite);en.push('Invites '+values.invite);}
+  if(values.bonus){ko.push('보너스 +'+values.bonus);en.push('Bonus +'+values.bonus);}
   const box=text('span','','exchange-breakdown');
-  const actual=localText('실제 활동 '+values.earned+' · 좋아요 '+values.likes,'Activity '+values.earned+' · Likes '+values.likes);
-  actual.className='exchange-earned';
-  const bonus=localText('오픈 보너스 +'+values.bonus,'Launch bonus +'+values.bonus);
-  bonus.className='exchange-launch-bonus';
-  bonus.dataset.positive=String(values.bonus>0);
-  const invite=localText('초대·웰컴 '+values.invite,'Invite & welcome '+values.invite);
-  invite.className='exchange-earned';
-  box.append(actual,invite,bonus);
+  box.append(localText(ko.join(' · '),en.join(' · ')));
   return box;
 }
 async function getJSON(resource,fetcher=fetch){
@@ -92,7 +89,7 @@ async function showRecent(){
       const item=text('div','','app-exchange-card-heading'),icon=appIcon(p.icon||catIcon(p.ios,p.play),45);
       if(icon)item.append(icon);
       item.append(body);
-      const chip=p.kind==='review'?localText('자율 스토어 후기 (무보상)','Optional store review (no reward)'):localText('사용 피드백','Feedback wanted');
+      const chip=p.kind==='review'?localText('스토어 후기','Store review'):localText('사용 피드백','Feedback wanted');
       chip.className='exchange-kind';link.append(item,chip);row.append(link);list.append(row);
     }
     if(!list.children.length) {
