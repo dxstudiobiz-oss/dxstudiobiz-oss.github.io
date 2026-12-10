@@ -156,6 +156,7 @@ footer{padding-bottom:26px}
 .exchange-theme .hero .secondary{background:transparent;color:var(--ink);border-color:#526175}
 .exchange-theme :is(button,.button,input,select,textarea){background:#172233;color:var(--ink);border-color:#4b5d72}
 .exchange-theme :is(button,.button):hover{border-color:var(--teal)}
+.exchange-theme .primary{color:#142b35;background:var(--teal);border-color:var(--teal)}
 .exchange-theme :is(aside,.box){background:#182536;border-color:var(--line)}
 .exchange-theme :is(.chip,.member-avatar){color:var(--teal);background:var(--pale)}
 .exchange-theme :focus-visible{outline-color:var(--teal)}
