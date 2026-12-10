@@ -86,7 +86,8 @@
   .brand-t b{font-size:15px;font-weight:800;letter-spacing:.01em}
   .brand-t span{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--dim);margin-top:3px}
   .nav-links{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:var(--muted);margin-left:6px}
-  .menu-btn{display:none;flex:none;align-items:center;justify-content:center;height:32px;padding:0 11px;white-space:nowrap;border:1px solid var(--line-2);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink-2);cursor:pointer}
+  .menu-btn{display:none;flex:none;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 11px;white-space:nowrap;border:1px solid var(--line-2);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink-2);cursor:pointer}
+  .menu-btn .ico{display:none}
   .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
   .nav-links a:hover{color:var(--ink);border-color:var(--ink)}
   .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -315,6 +316,11 @@
     footer{margin-top:56px}
     .copyright{flex-direction:column;gap:6px}
   }
+  @media (max-width:480px){
+    .menu-btn .ico{display:block}
+    .menu-btn span{display:none}
+    .menu-btn{padding:0 9px}
+  }
   @media (max-width:380px){
     .brand-t span{display:none}
     .nav-right .btn-dark{display:none}
@@ -356,7 +362,7 @@
         <a href="/app-exchange/#sign-in" data-en="Log in">로그인</a><a href="/app-exchange/#sign-up" data-en="Sign up">회원가입</a>
       </span>
       <a class="btn btn-dark btn-sm" href="/games/" data-en="Game lounge →">게임라운지 →</a>
-      <button class="menu-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navMenu" data-en="Menu">메뉴</button>
+      <button class="menu-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="메뉴" data-en-aria="Menu"><svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-en="Menu">메뉴</span></button>
     </div>
   </div>
 </header>
@@ -780,8 +786,6 @@
     nodes.forEach(function(n){ n.innerHTML = (lang === 'en') ? n.dataset.en : n.dataset.ko; });
     ariaNodes.forEach(function(n){ n.setAttribute('aria-label', (lang === 'en') ? n.dataset.enAria : n.dataset.koAria); });
     altNodes.forEach(function(n){ n.setAttribute('alt', (lang === 'en') ? n.dataset.enAlt : n.dataset.koAlt); });
-    var m = document.getElementById('navMenuBtn');
-    if(m){ m.innerHTML = (lang === 'en') ? m.dataset.en : m.dataset.ko; }
     btns.forEach(function(b){
       var on = b.dataset.lang === lang;
       b.classList.toggle('on', on);
