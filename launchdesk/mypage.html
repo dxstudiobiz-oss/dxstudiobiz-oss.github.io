@@ -482,10 +482,17 @@ function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-/* PayPal.Me amount is fixed per package (same values as the landing page). */
+/* Preserve the original amount for orders placed before the price change. */
 const PAYPAL_ME = 'https://paypal.me/dxstudiobiz';
-const PAYPAL_PRICE = {starter: 79, growth: 129, full: 189, monthly: 249};
-function paypalUrl(tier){ return PAYPAL_PRICE[tier] ? PAYPAL_ME + '/' + PAYPAL_PRICE[tier] : null; }
+const LEGACY_PAYPAL_PRICES = Object.freeze({starter: 79, growth: 129, full: 189, monthly: 249});
+const CURRENT_PAYPAL_PRICES = Object.freeze({starter: 39, growth: 59, full: 89, monthly: 249});
+const PRICE_EFFECTIVE_AT = Date.parse('2026-12-10T00:54:02Z');
+function orderPayAmount(order){
+  const createdAt = Date.parse(iso(order.created_at));
+  if (!Number.isFinite(createdAt)) return null;
+  const prices = createdAt >= PRICE_EFFECTIVE_AT ? CURRENT_PAYPAL_PRICES : LEGACY_PAYPAL_PRICES;
+  return Object.hasOwn(prices, order.package_tier) ? prices[order.package_tier] : null;
+}
 
 function showMsg(kind, text){
   const el = $('#authMsg');
@@ -528,8 +535,9 @@ function orderCard(o){
   const stepCls = (i) => i < stepDone ? 'done' : (i === stepDone ? 'on' : '');
   const myLink = location.origin + location.pathname + '?token=' + encodeURIComponent(o.access_token || tokenOnly || '');
   const token = o.access_token || (tokenOnly || '');
-  const payUrl = (st === 'pending' || st === 'awaiting_payment') ? paypalUrl(o.package_tier) : null;
-  const payPrice = PAYPAL_PRICE[o.package_tier] ? '$' + PAYPAL_PRICE[o.package_tier] : '';
+  const amount = orderPayAmount(o);
+  const payUrl = amount && (st === 'pending' || st === 'awaiting_payment') ? PAYPAL_ME + '/' + amount : null;
+  const payPrice = amount ? '$' + amount : '';
   return `
   <article class="card order" data-id="${esc(o.id)}">
     <div class="top">
