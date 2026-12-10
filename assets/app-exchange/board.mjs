@@ -84,8 +84,8 @@ function diagnosisPanel(raw,basis){
     list.append(item);
   }
   block.append(list);
-  const material={screenshot:'공개 스토어 소개와 스크린샷',listing:'공개 스토어 소개',post:'공개 게시글 소개'};
-  block.append(el('p',(material[basis]||material.post)+' 기준입니다. 직접 사용한 후기나 스토어 평점이 아니며 순위에 반영되지 않습니다.','muted diagnosis-basis'));
+  const material={screenshot:'AI가 스토어 소개와 스크린샷을 보고 쓴 참고 의견이에요.',listing:'AI가 스토어 소개를 보고 쓴 참고 의견이에요.',post:'AI가 게시글 소개를 보고 쓴 참고 의견이에요.'};
+  block.append(el('p',material[basis]||material.post,'muted diagnosis-basis'));
   return block;
 }
 function card(p){
@@ -96,7 +96,7 @@ function card(p){
   iconBox.append(el('span',Array.from(p.title||'앱')[0]));
   if(icon)iconBox.append(icon);
   const label=el('span',null,'post-label'), meta=el('span',null,'post-meta');
-  const type=el('span',p.kind==='review'?'자율 스토어 후기':'사용 피드백','chip');
+  const type=el('span',p.kind==='review'?'스토어 후기':'사용 피드백','chip');
   const stamp=el('time',date.format(p.created*1000),'post-date');
   stamp.dateTime=new Date(p.created*1000).toISOString();
   let publicReplies=p.replies||0;
@@ -124,7 +124,7 @@ function card(p){
   thread.append(header,state,retry,list);
   retry.addEventListener('click',()=>loadComments(true));
   let commentForm=null;
-  const already=el('p','이미 이 글에 댓글을 남겼어요. 글 하나당 댓글과 평가에 한 번씩 참여할 수 있어요.','muted thread-status');
+  const already=el('p','이미 참여했어요.','muted thread-status');
   already.hidden=true;
   let loaded=false,loading=false,commentLoad=0;
   async function loadComments(refresh=false){
@@ -165,7 +165,7 @@ function card(p){
       }));
       const foundOwn=!!account&&comments.some(c=>c.name===account.name);
       if(foundOwn&&commentForm){commentForm.hidden=true;already.hidden=false;}
-      state.textContent=comments.length?'':'아직 댓글이 없어요. 첫 사용 의견을 남겨 보세요.';
+      state.textContent=comments.length?'':'아직 댓글이 없어요. 첫 의견을 남겨 보세요.';
       loaded=true;return true;
     }catch(e){if(rev===commentLoad){loaded=false;state.textContent=e.message;retry.hidden=false;}}
     finally{if(rev===commentLoad)loading=false;}
@@ -206,7 +206,6 @@ function card(p){
   }
   thread.append(message);
   body.append(el('p',p.body,'post-intro'));
-  if(p.kind==='review')body.append(el('p','앱을 직접 써보신 뒤 원하시면 스토어에 솔직한 후기를 남겨주세요. 스토어 후기는 자율이며 인증이나 점수 보상은 없어요.','muted review-unrewarded'));
   if(stores.childElementCount)body.append(stores);
   if(Number.isFinite(p.likes)){
     const likeCount=el('span',null,'post-likes-count');
@@ -295,7 +294,7 @@ function card(p){
       const bodyLabel=el('label','앱 소개와 부탁할 내용'), area=el('textarea');
       area.name='body';area.rows=5;area.required=true;area.minLength=10;area.maxLength=800;area.value=p.body;
       bodyLabel.append(area);
-      const hint=el('p','수정한 소개는 AI가 다시 진단해요. 재진단은 글마다 10분에 한 번, 하루 3번까지 할 수 있어요.','muted');
+      const hint=el('p','저장하면 AI가 다시 진단해요.','muted');
       const actions=el('div',null,'stores post-edit-actions');
       const save=el('button','수정 저장','primary');save.type='submit';
       const cancel=el('button','취소');cancel.type='button';
@@ -359,7 +358,7 @@ if(testView){
   $('apps-tab').removeAttribute('aria-current');
   $('tests-tab').setAttribute('aria-current','page');
   document.title='비공개 테스트 모집 | DX STUDIO';
-  for(const e of [$('board'),$('how-to'),document.querySelector('.hero'),$('app-exchange-spotlight')]){
+  for(const e of [$('board'),document.querySelector('.hero'),$('app-exchange-spotlight')]){
     if(e)e.classList.add('hide-in-test-view');
   }
   $('test-board-title').textContent='비공개 테스트 모집';
@@ -419,7 +418,7 @@ function testApplicantRow(post, application, status, reload){
       try{
         const result=await request('test-approve',{id:application.id});
         await reload();
-        status.textContent=result.points?'테스터로 확인했어요. 신청자에게 활동 1점을 줬어요.':'테스터로 확인했어요.';
+        status.textContent=result.points?'테스터로 확인했어요. 1점을 줬어요.':'테스터로 확인했어요.';
         window.dispatchEvent(new Event('exchange-ranking-change'));
       }catch(e){status.textContent=e.message;confirm.disabled=false;}
     });
@@ -506,7 +505,7 @@ function testTesterPanel(post){
     const actions=el('div',null,'stores'), submit=el('button',post.my_application?'신청 내용 저장':'참여 신청','primary');
     submit.type='submit';actions.append(submit);
     panel.append(emailLabel,memoLabel,actions,
-      el('p',post.my_application?'이미 신청했어요. 이메일을 고쳐 다시 저장할 수 있어요.':'이메일은 모집 글 주인에게만 보여요. 주인이 확인하면 활동 1점을 받아요.','muted test-privacy'));
+      el('p',post.my_application?'신청했어요. 이메일은 고쳐 저장할 수 있어요.':'이메일은 모집한 사람에게만 보여요.','muted test-privacy'));
     panel.addEventListener('submit',async e=>{
       e.preventDefault();
       submit.disabled=true;status.textContent='신청을 저장하고 있어요.';
@@ -516,14 +515,14 @@ function testTesterPanel(post){
         submit.textContent='신청 내용 저장';
         await reload(true);
         status.textContent=result.status==='approved'
-          ?'이미 확인된 테스터예요. 이메일을 저장했어요.'
-          :'참여 신청을 저장했어요. 모집 글 주인이 확인하면 활동 1점을 받아요.';
+          ?'이미 확인된 테스터예요.'
+          :'신청했어요. 모집한 사람이 확인하면 1점이 쌓여요.';
       }catch(err){status.textContent=err.message;}
       finally{submit.disabled=false;}
     });
     return panel;
   };
-  if(post.mine)box.append(el('p','신청자 이메일은 나에게만 보여요. Play Console 테스터 목록에 추가한 뒤 ‘테스터 등록 확인’을 눌러 주세요.','muted test-privacy'));
+  if(post.mine)box.append(el('p','신청자 이메일은 나만 볼 수 있어요. Play Console에 추가한 뒤 ‘테스터 등록 확인’을 눌러 주세요.','muted test-privacy'));
   else if(!account){
     const login=el('a','로그인하고 참여 신청하기','button');
     login.href='?view=tests#sign-in';
@@ -600,7 +599,7 @@ function testCheckinPanel(post){
     const actions=el('div',null,'stores'), submit=el('button','오늘 체크인 남기기','primary');
     submit.type='submit';actions.append(submit);
     form.append(label,actions,
-      el('p','하루 한 번(KST), 테스터 등록일부터 14일 동안 점수가 쌓여요. 모집을 마감하면 멈춰요.','muted test-privacy'));
+      el('p','하루 한 번, 등록일부터 14일 동안 점수가 쌓여요.','muted test-privacy'));
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       submit.disabled=true;status.textContent='체크인을 저장하고 있어요.';
@@ -608,13 +607,13 @@ function testCheckinPanel(post){
         await request('test-checkin',{post:post.id,body:area.value.trim()});
         area.value='';
         await reload(true);
-        status.textContent='오늘 체크인을 남겼어요. 모집 글 주인이 성실 확인을 누르면 오늘 1점이 쌓여요.';
+        status.textContent='오늘 체크인을 남겼어요. 모집한 사람이 ‘성실 확인’을 누르면 1점이 쌓여요.';
       }catch(err){status.textContent=err.message;}
       finally{submit.disabled=false;}
     });
     box.append(form);
   }else if(post.mine&&!post.closed){
-    box.append(el('p','테스터의 체크인을 읽고 ‘성실 확인’을 누르면 그 테스터에게 그날 1점이 쌓여요.','muted test-privacy'));
+    box.append(el('p','체크인을 읽고 ‘성실 확인’을 누르면 그 테스터에게 1점이 쌓여요.','muted test-privacy'));
   }
   box.append(details,status);
   return box;
@@ -714,8 +713,8 @@ async function loadTests(){
   $('test-footer-write').hidden=!account;
   $('test-footer-login').hidden=!!account;
   $('test-footer-note').textContent=account
-    ?'모집 글을 올리고 신청한 테스터의 Google 이메일을 확인해 Play Console에 추가하세요.'
-    :'로그인하면 누구나 내 앱 테스트 모집 글을 올릴 수 있어요. 마이페이지에서 이메일 확인을 마치면 바로 올릴 수 있어요.';
+    ?'신청한 테스터의 이메일을 Play Console에 추가하면 돼요.'
+    :'로그인하면 누구나 모집 글을 올릴 수 있어요.';
   $('test-retry').hidden=true;
   $('test-prev').disabled=$('test-next').disabled=true;
   $('test-posts').setAttribute('aria-busy','true');

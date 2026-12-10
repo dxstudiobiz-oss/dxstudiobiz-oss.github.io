@@ -107,13 +107,8 @@ a.rank-list-row:focus-visible{outline-color:#80e2de;outline-offset:-1px;border-r
 .rank-list-empty{padding:.65rem .2rem}
 
 .rank-list-label{display:block;min-width:0}
-.exchange-breakdown{display:flex;align-items:flex-start;flex-direction:column;gap:.28rem;min-width:0;font-size:.82rem;line-height:1.28;font-variant-numeric:tabular-nums}
-.exchange-earned{color:var(--exchange-muted);font-weight:700;min-width:0;overflow-wrap:anywhere}
-.exchange-launch-bonus{color:var(--exchange-muted);font-weight:750;border-radius:.3rem;max-width:100%;overflow-wrap:anywhere}
-.exchange-launch-bonus[data-positive="true"]{background:#fff0cb;color:#694504;padding:.14rem .38rem}
-[data-rank-list] .exchange-breakdown{font-size:.73rem;gap:.16rem;margin-top:.25rem}
-[data-rank-list] .exchange-earned,[data-rank-list] .exchange-launch-bonus{color:#c4cdda}
-[data-rank-list] .exchange-launch-bonus[data-positive="true"]{background:#43351f;color:#ffe0a2}
+.exchange-breakdown{display:block;min-width:0;font-size:.8rem;line-height:1.35;color:var(--exchange-muted);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+[data-rank-list] .exchange-breakdown{font-size:.73rem;margin-top:.2rem;color:#c4cdda}
 
 a.exchange-card{color:var(--exchange-ink);text-decoration:none}
 a.exchange-card:hover .exchange-card-stores span{text-decoration:underline;text-underline-offset:.2em}
