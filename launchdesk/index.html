@@ -316,6 +316,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
 }
 @media (max-width:520px){
   .wrap{padding:0 16px}
+  .wide-only{display:none}
   .hero h1 em{white-space:normal}
   .price{flex-wrap:wrap}
   .tier{padding:22px}
@@ -360,7 +361,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="badge"><i></i><span data-t="hero.badge">102 curated directories · checked by hand · December 2026 · zero badge requirements</span></div>
+        <div class="badge"><i></i><span data-t="hero.badge">102 curated directories · <span class="wide-only">checked by hand · December 2026 · </span>zero badge requirements</span></div>
         <h1 data-t="hero.title">Submit your startup to 102 <em>verified directories</em> — without spending weeks filling forms.</h1>
         <p class="sub" data-t="hero.sub">Send your product details once. We write each submission to fit its limits, put it in front of launch boards, AI and SaaS directories, and developer and product communities — then send you a report with every live link.</p>
         <div class="cta">
@@ -737,7 +738,7 @@ const KO = {
   'nav.mypage': '마이페이지',
   'nav.faq': '자주 묻는 질문',
   'nav.cta': '신청하기',
-  'hero.badge': '검증한 디렉터리 102곳 · 2026년 12월 직접 확인 · 배지 필수 0곳',
+  'hero.badge': '검증한 디렉터리 102곳 · <span class="wide-only">2026년 12월 직접 확인 · </span>배지 필수 0곳',
   'hero.title': '몇 주씩 폼 채우지 마시고, 검증된 디렉터리 <em>102곳</em>에 등록해 드립니다.',
   'hero.sub': '제품 정보를 한 번만 보내주세요. 디렉터리마다 글자 수 제한에 맞춰 소개 문구를 새로 쓰고, 런치보드와 AI·SaaS 디렉터리, 개발자·제품 커뮤니티에 등록한 뒤 실제 게시된 링크가 모두 담긴 리포트를 보내드립니다.',
   'hero.cta1': '패키지 보기',
