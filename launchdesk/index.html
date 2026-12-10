@@ -298,6 +298,16 @@ footer .biz b{color:#c9d8f2;font-weight:700}
   .stats .wrap{padding-top:22px;padding-bottom:22px}
   .stat b{font-size:24px}
 }
+.nav .home-link{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:#334155;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;border-radius:8px}
+.nav .home-link:hover,.nav .home-link:focus-visible{color:var(--brand);background:#eef2ff}
+@media(max-width:900px){.nav .right{margin-left:auto}}
+@media(max-width:420px){
+  .nav .wrap{padding-inline:12px;gap:8px}
+  .nav .right{gap:5px}
+  .nav .home-link{padding-inline:5px}
+  .nav .btn{white-space:nowrap}
+}
+@media(max-width:350px){.nav .logo .mk{display:none}}
 </style>
 </head>
 <body>
@@ -312,6 +322,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
       <a href="#faq" data-t="nav.faq">FAQ</a>
     </nav>
     <div class="right">
+      <a class="home-link" href="/" data-t="nav.home">← Home</a>
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">한국어</button>
       <a class="btn" href="#order" data-t="nav.cta">Get listed</a>
     </div>
@@ -663,6 +674,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
       <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
     </div>
     <div class="cols">
+      <a href="/" data-t="ft.home">DX Studio home</a>
       <a href="#how" data-t="nav.how">How it works</a>
       <a href="#pricing" data-t="nav.pricing">Pricing</a>
       <a href="mypage.html" data-t="nav.mypage">My page</a>
@@ -686,6 +698,8 @@ footer .biz b{color:#c9d8f2;font-weight:700}
 'use strict';
 const $ = (s) => document.querySelector(s);
 const KO = {
+  'nav.home': '← 홈',
+  'ft.home': 'DX STUDIO 홈',
   'nav.how': '진행 방식',
   'nav.pricing': '가격',
   'nav.mypage': '마이페이지',

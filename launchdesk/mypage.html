@@ -156,6 +156,16 @@ footer .fnav a{color:#6b7a92}
 footer .fnav a:hover{color:var(--brand-600)}
 footer .biz{margin-top:10px;font-size:11.3px;color:#94a3b8;line-height:1.8;max-width:840px}
 footer .biz b{color:#5b6b84;font-weight:700}
+.nav .home-link{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:#334155;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;border-radius:8px}
+.nav .home-link:hover,.nav .home-link:focus-visible{color:var(--brand);background:#eef2ff}
+@media(max-width:900px){.nav .right{margin-left:auto}}
+@media(max-width:420px){
+  .nav .wrap{padding-inline:12px;gap:8px}
+  .nav .right{gap:5px}
+  .nav .home-link{padding-inline:5px}
+  .nav .btn{white-space:nowrap}
+}
+@media(max-width:350px){.nav .logo .mk{display:none}}
 </style>
 </head>
 <body>
@@ -170,6 +180,7 @@ footer .biz b{color:#5b6b84;font-weight:700}
       <a href="index.html#faq" data-t="nav.faq">FAQ</a>
     </nav>
     <div class="right">
+      <a class="home-link" href="/" data-t="nav.home">← Home</a>
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">한국어</button>
       <a class="btn sm" href="index.html#order" data-t="nav.cta">Get listed</a>
     </div>
@@ -297,7 +308,7 @@ try{
 const I18N = {
   en: {
     title: 'LaunchDesk — My page',
-    'nav.how': 'How it works', 'nav.pricing': 'Pricing', 'nav.mypage': 'My page', 'nav.faq': 'FAQ', 'nav.cta': 'Get listed',
+    'nav.home': '← Home', 'nav.how': 'How it works', 'nav.pricing': 'Pricing', 'nav.mypage': 'My page', 'nav.faq': 'FAQ', 'nav.cta': 'Get listed',
     'm.kicker': 'My page',
     'm.title': 'Your order, live.',
     'm.sub': 'Every order you sent us, with the status as we work: received → in progress → completed. Once the suitability check passes and your PayPal payment is confirmed, work starts within 24 hours and submissions go out across up to 102 directories within 24 hours of work starting (publication timing depends on each directory’s review queue). Each live directory link appears here the moment it goes up.',
@@ -350,7 +361,7 @@ const I18N = {
   },
   ko: {
     title: 'LaunchDesk — 마이페이지',
-    'nav.how': '진행 방식', 'nav.pricing': '가격', 'nav.mypage': '마이페이지', 'nav.faq': '자주 묻는 질문', 'nav.cta': '신청하기',
+    'nav.home': '← 홈', 'nav.how': '진행 방식', 'nav.pricing': '가격', 'nav.mypage': '마이페이지', 'nav.faq': '자주 묻는 질문', 'nav.cta': '신청하기',
     'm.kicker': '마이페이지',
     'm.title': '주문 진행 상황, 실시간으로.',
     'm.sub': '보내주신 주문 전부와 그 진행 상태입니다. 접수 대기 → 진행 중 → 완료. 적합성 확인을 통과하고 결제가 확인되면 24시간 안에 작업을 시작해 작업 시작 후 24시간 내 최대 102곳에 제출합니다. 실제 공개·반영 시점은 각 사이트 심사 대기열에 따라 다릅니다. 라이브로 올라간 디렉터리 링크는 올라오는 즉시 여기에 뜹니다.',
