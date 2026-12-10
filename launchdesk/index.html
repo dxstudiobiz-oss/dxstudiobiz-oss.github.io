@@ -156,8 +156,13 @@ html[lang="ko"] .hero h1{line-height:1.16}
 .tier.pop{border:2px solid var(--ink);box-shadow:0 28px 60px -34px rgba(11,18,32,.55)}
 .tier .pop-tag{position:absolute;top:-12px;left:24px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
 .tier h3{font-size:15px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
-.tier .price{display:flex;align-items:baseline;gap:4px;margin:10px 0 2px}
+.tier .price{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
 .tier .price b{font-size:44px;letter-spacing:-.05em;line-height:1}
+.tier .price del{font-size:17px;font-weight:700;color:#9aa6b8;text-decoration:line-through;text-decoration-thickness:2px}
+.tier .deal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px}
+.tier .deal .off{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#e5484d;color:#fff;font-size:11.5px;font-weight:850;letter-spacing:.02em}
+.tier .deal .evt{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#fff1f0;color:#b42318;border:1px solid #ffd1cc;font-size:11.5px;font-weight:800}
+.tier.pop .deal .evt{background:#fff;border-color:#e2c9c6}
 .tier .price span{font-size:13px;color:var(--muted)}
 .tier .cnt{font-size:13.5px;color:#334155;font-weight:700;margin-bottom:10px}
 .tier .desc{font-size:13px;color:var(--muted);min-height:58px}
@@ -508,7 +513,8 @@ footer .biz b{color:#c9d8f2;font-weight:700}
       <div class="pricing-grid">
         <div class="tier">
           <h3>Starter</h3>
-          <div class="price"><b>$39</b><span data-t="pr.one">one-time</span></div>
+          <div class="price"><del>$78</del><b>$39</b><span data-t="pr.one">one-time</span></div>
+          <div class="deal"><span class="off" data-t="pr.off">50% OFF</span><span class="evt" data-t="pr.evt">Launch event</span></div>
           <div class="cnt" data-t="pr.c1">30 directories</div>
           <p class="desc" data-t="pr.d1">The essentials for any launch: the launch boards, product communities and developer platforms where a first wave of users actually comes from.</p>
           <ul>
@@ -522,7 +528,8 @@ footer .biz b{color:#c9d8f2;font-weight:700}
         <div class="tier pop">
           <div class="pop-tag" data-t="pr.pop">Most popular</div>
           <h3>Growth</h3>
-          <div class="price"><b>$59</b><span data-t="pr.one">one-time</span></div>
+          <div class="price"><del>$118</del><b>$59</b><span data-t="pr.one">one-time</span></div>
+          <div class="deal"><span class="off" data-t="pr.off">50% OFF</span><span class="evt" data-t="pr.evt">Launch event</span></div>
           <div class="cnt" data-t="pr.c2">60 directories</div>
           <p class="desc" data-t="pr.d2">Starter plus the AI, SaaS and startup directories that review new tools and keep sending traffic long after launch week.</p>
           <ul>
@@ -535,7 +542,8 @@ footer .biz b{color:#c9d8f2;font-weight:700}
         </div>
         <div class="tier">
           <h3>Everything</h3>
-          <div class="price"><b>$89</b><span data-t="pr.one">one-time</span></div>
+          <div class="price"><del>$178</del><b>$89</b><span data-t="pr.one">one-time</span></div>
+          <div class="deal"><span class="off" data-t="pr.off">50% OFF</span><span class="evt" data-t="pr.evt">Launch event</span></div>
           <div class="cnt" data-t="pr.c3">102 directories</div>
           <p class="desc" data-t="pr.d3">Every directory on the list, including the boards with long review queues. The ones that ask for a badge or backlink on your site were left out entirely — nothing on your site changes. Nothing held back.</p>
           <ul>
@@ -548,7 +556,8 @@ footer .biz b{color:#c9d8f2;font-weight:700}
         </div>
         <div class="tier drip">
           <h3 data-t="pr.mTitle">4-Week Launch Management</h3>
-          <div class="price"><b>$249</b><span data-t="pr.one">one-time</span></div>
+          <div class="price"><del>$498</del><b>$249</b><span data-t="pr.one">one-time</span></div>
+          <div class="deal"><span class="off" data-t="pr.off">50% OFF</span><span class="evt" data-t="pr.evt">Launch event</span></div>
           <div class="cnt" data-t="pr.c4">4 weeks · weekly status report</div>
           <p class="desc" data-t="pr.d4">We start with directories that fit your product. In weeks 2–4, we submit to additional suitable directories within the agreed scope, check pending submissions, and follow up where possible.</p>
           <ul>
@@ -563,6 +572,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
       <div class="price-note">
         <span><b data-t="pr.n1">No paid directories.</b> <span data-t="pr.n2">Every listing in every package is a free submission path.</span></span>
         <span data-t="pr.n3">Prices in USD. We confirm fit before you pay.</span>
+        <span data-t="pr.n5">The crossed-out price is the regular price once the launch event ends. Payments stay at the discounted amount.</span>
         <span data-t="pr.n4">4-Week Launch Management costs $249 once. We confirm the scope and send payment instructions after you inquire.</span>
       </div>
     </div>
@@ -772,6 +782,9 @@ const KO = {
   'pr.f16': '제출 범위는 결제 전에 합의합니다. 실제 게재는 보장되지 않습니다.',
   'pr.cta4': '4주 관리 문의',
   'pr.n4': '4주 론칭 관리는 $249 1회 결제입니다. 문의 후 범위를 확인하고 결제를 안내합니다.',
+  'pr.off': '50% 할인',
+  'pr.evt': '런칭 이벤트 중',
+  'pr.n5': '취소선 가격은 런칭 이벤트가 끝난 뒤 적용되는 정가입니다. 실제 결제는 할인가로 진행됩니다.',
   'pr.d1': '첫 런치에 꼭 필요한 30곳. 런치보드, 제품 커뮤니티, 개발자 플랫폼 — 첫 사용자가 실제로 모이는 자리들입니다.',
   'pr.d2': 'Starter 전체에 AI·SaaS·스타트업 디렉터리를 더합니다. 새 툴을 직접 리뷰하고, 런치 주간이 지나도 계속 유입이 남는 채널입니다.',
   'pr.d3': '목록의 102곳 전체. 심사가 긴 보드는 포함하되, 고객 홈페이지에 배지·백링크를 요구하는 곳은 전부 뺐습니다. 고객 사이트를 고칠 일이 없습니다.',

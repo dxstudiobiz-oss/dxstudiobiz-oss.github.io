@@ -85,7 +85,8 @@
   .brand-t{display:flex;flex-direction:column;line-height:1.1}
   .brand-t b{font-size:15px;font-weight:800;letter-spacing:.01em}
   .brand-t span{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--dim);margin-top:3px}
-  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--muted);margin-left:6px}
+  .nav-links{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:var(--muted);margin-left:6px}
+  .menu-btn{display:none;flex:none;align-items:center;justify-content:center;height:32px;padding:0 11px;white-space:nowrap;border:1px solid var(--line-2);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink-2);cursor:pointer}
   .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
   .nav-links a:hover{color:var(--ink);border-color:var(--ink)}
   .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -127,7 +128,8 @@
   .log-h b{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-2)}
   .log-h span{font-family:var(--mono);font-size:11px;color:var(--dim)}
   .log ul{padding:6px 0}
-  .log li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:11px 18px;font-size:13.5px;color:var(--ink-2);border-top:1px solid #f1f2f4}
+  .log li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:11px 18px;font-size:13.5px;color:var(--ink-2);border-top:1px solid #f1f2f4;word-break:keep-all;overflow-wrap:break-word}
+  .log li span{text-wrap:pretty}
   .log li:first-child{border-top:0}
   .log li i{font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--dim);padding-top:2px}
   .log li.now b{color:var(--accent)}
@@ -180,21 +182,40 @@
 
   /* ---------- games & apps ---------- */
   .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .app-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .app-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
   .app-row:hover{border-color:var(--line-2);box-shadow:0 16px 32px -26px rgba(13,17,23,.4);transform:translateY(-1px)}
-  .app-hit{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .app-hit{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 190px}
   .app-ico{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--bg-soft);font-size:19px;font-weight:900;color:#fff;letter-spacing:0}
   .app-ico img{width:100%;height:100%;object-fit:cover}
   .app-ico.star{background:linear-gradient(150deg,#b7a6ff,#4d63e6)}
-  .app-txt{min-width:0}
-  .app-txt b{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .app-txt span{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .app-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:none;max-width:52%}
+  .app-txt{min-width:0;flex:1}
+  .app-txt h3{margin:0;display:block;font-size:14.5px;font-weight:750;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word}
+  .app-txt span{display:block;margin-top:2px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
+  .app-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:0 1 auto}
   .st-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11.5px;font-weight:750;color:var(--ink-2);white-space:nowrap;transition:border-color .18s,color .18s}
   a.st-btn:hover{border-color:var(--ink-2);color:var(--ink)}
   .st-btn.soon{color:var(--dim);border-style:dashed;background:transparent}
   .apps-note{margin-top:16px;max-width:74ch;font-size:12px;line-height:1.7;color:var(--dim)}
   .apps-cta{margin-top:18px}
+
+  /* ---------- toss mini apps ---------- */
+  .toss-block{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+  .toss-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .toss-head h3{font-size:19px;letter-spacing:-.03em}
+  .toss-head p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted);max-width:64ch}
+  .toss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .toss-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .toss-card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 22px 44px -34px rgba(13,17,23,.45)}
+  .toss-media{display:block;aspect-ratio:3/4;max-height:330px;background:#0d1117;overflow:hidden}
+  .toss-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .toss-body{display:flex;gap:11px;align-items:flex-start;padding:13px 14px 15px}
+  .toss-ico{width:44px;height:44px;flex:none;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .toss-ico img{width:100%;height:100%;object-fit:cover}
+  .toss-copy{min-width:0}
+  .toss-copy h4{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .toss-copy p{margin-top:4px;font-size:12.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
+  .toss-go{display:inline-flex;margin-top:8px;font-size:12.5px;font-weight:750;color:var(--accent)}
+  .toss-go:hover{text-decoration:underline;text-underline-offset:3px}
 
   /* ---------- process ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
@@ -228,6 +249,9 @@
   .biz{margin-top:10px;font-size:11.4px;line-height:1.8;color:var(--dim);max-width:860px}
   .biz b{color:var(--muted);font-weight:700}
 
+  @media (max-width:1120px){
+    .nav-links{gap:18px;font-size:14px}
+  }
   @media (max-width:1000px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .hero{padding:60px 0 56px}
@@ -240,14 +264,17 @@
     .contact{grid-template-columns:1fr;padding:40px 32px}
     .foot{grid-template-columns:1fr 1fr}
   }
-  @media (max-width:820px){
-    .nav-links{display:none}
+  @media (max-width:980px){
+    .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:4px 18px 10px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 22px 34px -26px rgba(13,17,23,.5);font-size:15px}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 0;border-bottom:1px solid var(--line)}
+    .nav-links a:last-child{border-bottom:0}
+    .menu-btn{display:inline-flex}
   }
   @media (max-width:720px){
     body{font-size:15.5px}
     .wrap{width:calc(100% - 36px)}
     .nav-in{height:60px;gap:12px}
-    .nav-links{display:none}
     .mark{width:31px;height:31px;border-radius:8px;font-size:11.5px}
     .brand-t b{font-size:13.5px}
     .brand-t span{font-size:8.5px;letter-spacing:.13em}
@@ -271,11 +298,12 @@
     .apps{grid-template-columns:1fr;gap:10px}
     .app-row{padding:11px 12px}
     .app-ico{width:38px;height:38px;border-radius:10px}
-    .app-txt b{font-size:13.5px}
-    .app-links{max-width:48%}
+    .app-txt h3{font-size:13.5px}
     .st-btn{height:26px;padding:0 8px;font-size:11px}
     .pbody{padding:18px 18px 20px}
     .pbody h3{font-size:17.5px}
+    .toss-grid{grid-template-columns:1fr}
+    .toss-media{aspect-ratio:16/11;max-height:none}
     .steps{grid-template-columns:1fr}
     .step{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}
     .step:nth-child(3),.step:nth-child(4){border-bottom:1px solid var(--line)}
@@ -289,6 +317,7 @@
   }
   @media (max-width:380px){
     .brand-t span{display:none}
+    .nav-right .btn-dark{display:none}
     .nav-right{gap:6px}
     .nav-in{gap:8px}
     .btn-sm{height:30px;padding:0 10px;font-size:12px}
@@ -304,17 +333,19 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="DX STUDIO 홈">
+    <a class="brand" href="/" aria-label="DX STUDIO 홈" data-en-aria="DX STUDIO home">
       <span class="mark">DX</span>
       <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
     </a>
-    <nav class="nav-links" aria-label="주요 메뉴">
+    <nav class="nav-links" id="navMenu" aria-label="주요 메뉴" data-en-aria="Main menu">
       <a href="#studio" data-en="Studio">스튜디오</a>
       <a href="#products" data-en="Projects">프로젝트</a>
+      <a href="/launchdesk/" data-en="LaunchDesk">LaunchDesk</a>
       <a href="/games/" data-en="Game lounge">게임라운지</a>
       <a href="/app-exchange/" data-exchange-nav hidden data-en="App exchange">앱 품앗이</a>
       <a href="#process" data-en="Process">작업 방식</a>
       <a href="/quote/" data-en="Quote request">견적 신청</a>
+      <a href="#contact" data-en="Contact">문의</a>
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language">
@@ -325,6 +356,7 @@
         <a href="/app-exchange/#sign-in" data-en="Log in">로그인</a><a href="/app-exchange/#sign-up" data-en="Sign up">회원가입</a>
       </span>
       <a class="btn btn-dark btn-sm" href="/games/" data-en="Game lounge →">게임라운지 →</a>
+      <button class="menu-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navMenu" data-en="Menu">메뉴</button>
     </div>
   </div>
 </header>
@@ -347,14 +379,14 @@
           <div class="fact"><b>3</b><span data-en="Toss Mini Apps">토스 미니앱</span></div>
           <div class="fact"><b>2</b><span data-en="Web Projects">웹 프로젝트</span></div>
         </div>
-        <p class="fact-note" data-en="<b>Shipped 4</b> Cat Tower · SSUMDAY · Sky Post · SECOND LIFE <span>/</span> <b>In development / in review 3</b> Hidden Dugout · Starlight Wizard · Idle Forge"><b>출시 완료 4종</b> 탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span>/</span> <b>개발·심사 중 3종</b> 히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
+        <p class="fact-note" data-en="<b>12 titles in all</b> — 7 mobile games &amp; apps, 3 Toss mini apps, 2 web. Of the mobile lineup: <b>4 shipped</b> Cat Tower · SSUMDAY · Sky Post · SECOND LIFE <span>/</span> <b>3 in development</b> Hidden Dugout · Starlight Wizard · Idle Forge"><b>개별 타이틀 12종</b> — 모바일 게임·앱 7, 토스 미니앱 3, 웹 2. 모바일 기준으로는 <b>출시 완료 4종</b> 탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND&nbsp;LIFE <span>/</span> <b>개발·심사 중 3종</b> 히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
       </div>
-      <aside class="log" aria-label="릴리스 기록">
+      <aside class="log" aria-label="릴리스 기록" data-en-aria="Release log">
         <div class="log-h"><b data-en="RELEASE LOG">릴리스 기록</b><span>2025 – 2026</span></div>
         <ul>
           <li><i>2025.12</i><span data-en="DX STUDIO founded">DX STUDIO 설립</span></li>
           <li><i>2026.10</i><span data-en="3 Toss mini apps shipped">토스 미니앱 3종 출시</span></li>
-          <li><i>2026.11</i><span data-en="Cat Tower, Sky Post, SECOND LIFE live on stores">탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</span></li>
+          <li><i>2026.11</i><span data-en="Cat Tower, Sky Post, SECOND LIFE live on stores">탑 쌓는 고양이 · 하늘우체국 · SECOND&nbsp;LIFE 출시</span></li>
           <li><i>2026.12</i><span data-en="SSUMDAY on iOS, Hidden Dugout in review">썸데이 iOS 출시 · 히든 더그아웃 심사 준비</span></li>
           <li class="now"><i data-en="NOW">현재</i><span data-en="Damgeumjil in Google Play closed test, LaunchDesk in operation">담금질 키우기 비공개 테스트 · LaunchDesk 운영 중</span></li>
         </ul>
@@ -382,7 +414,7 @@
             <div><span class="k" data-en="Founded">설립</span><span class="v">2025. 12</span></div>
             <div><span class="k" data-en="Form">형태</span><span class="v" data-en="Independent software studio · Incheon, Korea">독립 소프트웨어 스튜디오 · 대한민국 인천</span></div>
             <div><span class="k" data-en="Platforms">플랫폼</span><span class="v" data-en="iOS · Android · Toss mini apps · Web">iOS · Android · 토스 미니앱 · Web</span></div>
-            <div><span class="k" data-en="Lineup">라인업</span><span class="v" data-en="7 games &amp; apps (4 shipped · 3 in development) · 3 Toss mini apps · 2 web">게임·앱 7종(출시 4 · 개발·심사 3) · 토스 미니앱 3종 · 웹 2종</span></div>
+            <div><span class="k" data-en="Lineup">라인업</span><span class="v" data-en="12 titles: 7 games &amp; apps (4 shipped · 3 in development) · 3 Toss mini apps (Meal Defense · Pilgrim Walk · Attic Cafe) · 2 web">총 12종: 게임·앱 7종(출시 4 · 개발·심사 3) · 토스 미니앱 3종(식비 수비대 · 순례길 · 다락방 카페) · 웹 2종</span></div>
           </div>
         </div>
         <div>
@@ -411,8 +443,8 @@
       <div class="grid-p">
 
         <article class="card">
-          <a class="card-link" href="/launchdesk/" aria-label="LaunchDesk 열기">
-            <div class="pmedia"><img src="/assets/studio/launchdesk.jpg" alt="LaunchDesk 웹사이트 화면" width="1400" height="787" loading="lazy"></div>
+          <a class="card-link" href="/launchdesk/" aria-label="LaunchDesk 열기" data-en-aria="Open LaunchDesk">
+            <div class="pmedia"><img src="/assets/studio/launchdesk.jpg" alt="LaunchDesk 웹사이트 화면" data-en-alt="LaunchDesk website screenshot" width="1400" height="787" loading="lazy"></div>
             <div class="pbody">
               <span class="ptag live"><i></i><span data-en="Service · Live">서비스 · 운영 중</span></span>
               <h3>LaunchDesk</h3>
@@ -425,11 +457,11 @@
         </article>
 
         <article class="card">
-          <a class="card-link" href="/hanbando-sky/" aria-label="온누리 열기">
-            <div class="pmedia"><img src="/assets/studio/onnuri.jpg" alt="온누리 3D 공중 뷰 화면" width="1400" height="787" loading="lazy"></div>
+          <a class="card-link" href="/hanbando-sky/" aria-label="온누리 열기" data-en-aria="Open ONNURI">
+            <div class="pmedia"><img src="/assets/studio/onnuri.jpg" alt="온누리 3D 공중 뷰 화면" data-en-alt="ONNURI 3D aerial view screenshot" width="1400" height="787" loading="lazy"></div>
             <div class="pbody">
               <span class="ptag live"><i></i><span data-en="Web app · Live">웹 앱 · 라이브</span></span>
-              <h3 data-en="ONNURI <small>온누리</small>">온누리 <small>ONNURI</small></h3>
+              <h3 data-en="ONNURI">온누리 <small>ONNURI</small></h3>
               <p data-en="A 3D aerial map of the Korean peninsula and the rest of the world. Snow cover, cloud, sunset and city lights are drawn from live data, and the map flies itself when you leave it alone. No install — it opens in a browser.">한반도와 전 세계를 공중에서 내려다보는 3D 지도. 적설과 구름, 노을과 도시의 밤불빛을 실시간 데이터로 그립니다. 가만히 두면 스스로 비행합니다. 설치 없이 브라우저에서 바로 열립니다.</p>
             </div>
           </a>
@@ -439,12 +471,12 @@
         </article>
 
         <article class="card wide">
-          <a class="card-link" href="/games/" aria-label="게임 · 앱 라운지 입장">
-            <div class="pmedia"><img src="/assets/studio/lounge.jpg" alt="게임 · 앱 라운지 작품 라인업 화면" width="1400" height="787" loading="lazy"></div>
+          <a class="card-link" href="/games/" aria-label="게임 · 앱 라운지 입장" data-en-aria="Enter the games and apps lounge">
+            <div class="pmedia"><img src="/assets/studio/lounge.jpg" alt="게임 · 앱 라운지 작품 라인업 화면" data-en-alt="Games & apps lounge lineup screenshot" width="1400" height="787" loading="lazy"></div>
             <div class="pbody">
               <span class="ptag"><i></i><span data-en="Official lounge">공식 라운지</span></span>
               <h3 data-en="Games &amp; apps lounge">게임 · 앱 라운지</h3>
-              <p data-en="The official lounge for 7 mobile games and apps (4 shipped, 3 in development) and 3 Toss mini apps. Story, characters, notices and updates for each title — plus store links and privacy notices.">모바일 게임·앱 7종(출시 완료 4종, 개발·심사 중 3종)과 토스 미니앱 3종의 공식 라운지. 작품별 소개와 스토리, 등장인물, 공지와 업데이트를 한곳에서 볼 수 있습니다.</p>
+              <p data-en="The official lounge for 7 mobile games and apps (4 shipped, 3 in development), 3 Toss mini apps (Meal Defense, Pilgrim Walk, Attic Cafe) and ONNURI. Story, characters, notices and updates for each title, with store links.">모바일 게임·앱 7종(출시 4종 · 개발·심사 3종), 토스 미니앱 3종(식비 수비대 · 순례길 · 다락방 카페), 온누리의 공식 라운지. 작품별 소개와 스토리, 등장인물, 공지와 업데이트를 한곳에서 볼 수 있습니다.</p>
             </div>
           </a>
           <div class="card-act">
@@ -471,9 +503,9 @@
       <div class="apps">
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-cattower" aria-label="탑 쌓는 고양이 라운지 열기">
+          <a class="app-hit" href="/games/#app-cattower" aria-label="탑 쌓는 고양이 라운지 열기" data-en-aria="Open the Cat Tower lounge">
             <span class="app-ico"><img src="/games/assets/cattower.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b data-en="Cat Tower">탑 쌓는 고양이</b><span data-en="Pixel arcade · Live on iOS / Android">픽셀 아케이드 · iOS / Android 출시</span></span>
+            <div class="app-txt"><h3 data-en="Cat Tower">탑 쌓는 고양이</h3><span data-en="Pixel arcade · Live on iOS / Android">픽셀 아케이드 · iOS / Android 출시</span></div>
           </a>
           <span class="app-links">
             <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.cattower" target="_blank" rel="noopener">Google Play</a>
@@ -482,9 +514,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-ssumday" aria-label="썸데이 SSUMDAY 라운지 열기">
+          <a class="app-hit" href="/games/#app-ssumday" aria-label="썸데이 SSUMDAY 라운지 열기" data-en-aria="Open the SSUMDAY lounge">
             <span class="app-ico"><img src="/games/assets/ssumday.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b data-en="SSUMDAY">썸데이 SSUMDAY</b><span data-en="Romance simulation · Live on iOS / Android">동거 연애 시뮬레이션 · iOS / Android 출시</span></span>
+            <div class="app-txt"><h3 data-en="SSUMDAY">썸데이 SSUMDAY</h3><span data-en="Romance simulation · Live on iOS / Android">동거 연애 시뮬레이션 · iOS / Android 출시</span></div>
           </a>
           <span class="app-links">
             <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife" target="_blank" rel="noopener">Google Play</a>
@@ -493,9 +525,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-skypost" aria-label="하늘우체국 라운지 열기">
+          <a class="app-hit" href="/games/#app-skypost" aria-label="하늘우체국 라운지 열기" data-en-aria="Open the Sky Post lounge">
             <span class="app-ico"><img src="/games/assets/skypost.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b data-en="Sky Post">하늘우체국</b><span data-en="Anonymous letters · Live on Android">익명 편지 · Android 출시</span></span>
+            <div class="app-txt"><h3 data-en="Sky Post">하늘우체국</h3><span data-en="Anonymous letters · Live on Android">익명 편지 · Android 출시</span></div>
           </a>
           <span class="app-links">
             <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.dxstudio.paperplane" target="_blank" rel="noopener">Google Play</a>
@@ -504,9 +536,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-secondlife" aria-label="SECOND LIFE 라운지 열기">
+          <a class="app-hit" href="/games/#app-secondlife" aria-label="SECOND LIFE 라운지 열기" data-en-aria="Open the SECOND LIFE lounge">
             <span class="app-ico"><img src="/games/assets/secondlife.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b>SECOND LIFE</b><span data-en="Life &amp; capital simulation · Live on Android">인생 · 자본 시뮬레이션 · Android 출시</span></span>
+            <div class="app-txt"><h3>SECOND LIFE</h3><span data-en="Life &amp; capital simulation · Live on Android">인생 · 자본 시뮬레이션 · Android 출시</span></div>
           </a>
           <span class="app-links">
             <a class="st-btn" href="https://play.google.com/store/apps/details?id=com.secondlife.capital" target="_blank" rel="noopener">Google Play</a>
@@ -515,9 +547,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-dugout" aria-label="히든 더그아웃 라운지 열기">
+          <a class="app-hit" href="/games/#app-dugout" aria-label="히든 더그아웃 라운지 열기" data-en-aria="Open the Hidden Dugout lounge">
             <span class="app-ico"><img src="/games/assets/dugout.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b data-en="Hidden Dugout">히든 더그아웃</b><span data-en="Baseball management · In development">야구 경영 시뮬레이션 · 출시 준비</span></span>
+            <div class="app-txt"><h3 data-en="Hidden Dugout">히든 더그아웃</h3><span data-en="Baseball management · In development">야구 경영 시뮬레이션 · 출시 준비</span></div>
           </a>
           <span class="app-links">
             <span class="st-btn soon" data-en="Coming soon">출시 준비 중</span>
@@ -525,9 +557,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-starlight" aria-label="별빛 마법사 키우기 라운지 열기">
+          <a class="app-hit" href="/games/#app-starlight" aria-label="별빛 마법사 키우기 라운지 열기" data-en-aria="Open the Starlight Wizard lounge">
             <span class="app-ico star">★</span>
-            <span class="app-txt"><b data-en="Starlight Wizard">별빛 마법사 키우기</b><span data-en="Idle RPG · iOS TestFlight test">방치형 RPG · iOS TestFlight 테스트</span></span>
+            <div class="app-txt"><h3 data-en="Starlight Wizard">별빛 마법사 키우기</h3><span data-en="Idle RPG · iOS TestFlight test">방치형 RPG · iOS TestFlight 테스트</span></div>
           </a>
           <span class="app-links">
             <span class="st-btn soon" data-en="TestFlight test">TestFlight 테스트</span>
@@ -535,9 +567,9 @@
         </article>
 
         <article class="app-row">
-          <a class="app-hit" href="/games/#app-damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 라운지 열기">
+          <a class="app-hit" href="/games/#app-damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 라운지 열기" data-en-aria="Open the Idle Forge lounge">
             <span class="app-ico"><img src="/assets/damgeumjil.png" alt="" width="42" height="42" loading="lazy"></span>
-            <span class="app-txt"><b data-en="Idle Forge">담금질 키우기</b><span data-en="Idle forge RPG · Android closed test v0.4.4">방치형 대장간 RPG · Android 비공개 테스트</span></span>
+            <div class="app-txt"><h3 data-en="Idle Forge">담금질 키우기</h3><span data-en="Idle forge RPG · Android closed test v0.4.4">방치형 대장간 RPG · Android 비공개 테스트</span></div>
           </a>
           <span class="app-links">
             <span class="st-btn soon" data-en="Closed testing">비공개 테스트 중</span>
@@ -545,6 +577,57 @@
           </span>
         </article>
 
+      </div>
+
+      <div class="toss-block">
+        <div class="toss-head">
+          <div>
+            <h3 data-en="Toss mini apps — 3 titles">토스 미니앱 3종</h3>
+            <p data-en="No install: they run inside the Toss app. Tap a link below to open one.">설치 없이 토스 앱 안에서 바로 실행합니다. 아래 링크로 열거나, 토스 앱 → 전체 → 미니앱에서 이름으로 찾아 실행하세요.</p>
+          </div>
+          <span class="sec-num" data-en="TOSS × 3">토스 3종</span>
+        </div>
+        <div class="toss-grid">
+          <article class="toss-card">
+            <a class="toss-media" href="https://tossminiapp.com/d/meal-defense" target="_blank" rel="noopener" aria-label="식비 수비대 토스에서 열기" data-en-aria="Open Meal Defense in Toss">
+              <img src="/assets/toss/meal-defense-1.jpg" alt="식비 수비대 화면 — 내 주변 5천 원 식당을 표시한 지도" data-en-alt="Meal Defense screenshot — a map of 5,000-won restaurants nearby" width="640" height="1055" loading="lazy">
+            </a>
+            <div class="toss-body">
+              <span class="toss-ico"><img src="/assets/toss/meal-defense-icon.png" alt="" width="44" height="44" loading="lazy"></span>
+              <div class="toss-copy">
+                <h4 data-en="Meal Defense">식비 수비대</h4>
+                <p data-en="Finds 5,000-won meals near you on a map, and scores how well you defend your food budget.">내 주변 5천 원대 한 끼를 지도에서 찾고, 수비대 랭킹으로 식비 관리 실력을 겨룹니다.</p>
+                <a class="toss-go" href="https://tossminiapp.com/d/meal-defense" target="_blank" rel="noopener" data-en="Open in Toss →">토스에서 열기 →</a>
+              </div>
+            </div>
+          </article>
+          <article class="toss-card">
+            <a class="toss-media" href="https://tossminiapp.com/d/pilgrim-walk" target="_blank" rel="noopener" aria-label="순례길 토스에서 열기" data-en-aria="Open Pilgrim Walk in Toss">
+              <img src="/assets/toss/pilgrim-walk-2.jpg" alt="순례길 화면 — 다섯 성소 광장과 시작 화면" data-en-alt="Pilgrim Walk screenshot — the five-sanctuary plaza" width="640" height="1055" loading="lazy">
+            </a>
+            <div class="toss-body">
+              <span class="toss-ico"><img src="/assets/toss/pilgrim-walk-icon.png" alt="" width="44" height="44" loading="lazy"></span>
+              <div class="toss-copy">
+                <h4 data-en="Pilgrim Walk">순례길</h4>
+                <p data-en="Walk five sanctuaries in 3D and leave a wish. Other walkers show up on the path with you.">다섯 성소를 3D로 걸으며 소원을 남기는 산책형 미니앱. 같은 길을 걷는 사람들이 화면에 함께 보입니다.</p>
+                <a class="toss-go" href="https://tossminiapp.com/d/pilgrim-walk" target="_blank" rel="noopener" data-en="Open in Toss →">토스에서 열기 →</a>
+              </div>
+            </div>
+          </article>
+          <article class="toss-card">
+            <a class="toss-media" href="https://tossminiapp.com/d/attic-cafe" target="_blank" rel="noopener" aria-label="다락방 카페 토스에서 열기" data-en-aria="Open Attic Cafe in Toss">
+              <img src="/assets/toss/attic-cafe-1.jpg" alt="다락방 카페 화면 — 빗소리가 흐르는 창가 자리와 25분 집중 타이머" data-en-alt="Attic Cafe screenshot — a window seat in the rain with a 25-minute focus timer" width="640" height="1055" loading="lazy">
+            </a>
+            <div class="toss-body">
+              <span class="toss-ico"><img src="/assets/toss/attic-cafe-icon.png" alt="" width="44" height="44" loading="lazy"></span>
+              <div class="toss-copy">
+                <h4 data-en="Attic Cafe">다락방 카페</h4>
+                <p data-en="A rainy attic with LP jazz, a 25-minute focus timer, and a warm drink to order.">빗소리와 LP 재즈가 흐르는 다락방에서 25분 집중 타이머를 돌리고, 따뜻한 한 잔을 주문합니다.</p>
+                <a class="toss-go" href="https://tossminiapp.com/d/attic-cafe" target="_blank" rel="noopener" data-en="Open in Toss →">토스에서 열기 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <p class="apps-note" data-en="Damgeumjil is in a Google Play closed test, so the store limits public installs; the iOS version is in preparation. Titles still in development show their state instead of a store button.">담금질 키우기는 Google Play 비공개 테스트 중이라 스토어에서 일반 설치가 제한되고, iOS 버전은 출시 준비 중입니다. 개발·심사 중인 작품은 스토어 버튼 대신 현재 상태를 표시합니다.</p>
@@ -561,6 +644,7 @@
         <a class="btn btn-line" href="/app-exchange/" data-en="Open app exchange →">앱 품앗이 열기 →</a>
       </div>
       <p class="exchange-sub" data-en="Rankings separate activity, likes, invite and welcome points, and launch bonuses.">실제 활동, 좋아요, 초대·웰컴 점수와 오픈 보너스를 나눠 표시합니다.</p>
+      <p class="exchange-sub" data-en="App names and descriptions below are written by the makers who posted them.">아래 앱 이름과 소개는 등록한 개발자가 직접 쓴 글입니다.</p>
       <div class="exchange-controls" hidden>
         <button type="button" class="btn btn-line" id="exchange-prev" aria-label="Previous / 이전 앱">←</button>
         <button type="button" class="btn btn-line" id="exchange-next" aria-label="Next / 다음 앱">→</button>
@@ -629,7 +713,7 @@
   <div class="wrap">
     <div class="foot">
       <div class="foot-brand">
-        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈" data-en-aria="DX STUDIO home">
           <span class="mark">DX</span>
           <span class="brand-t"><b>DX STUDIO</b><span data-en="APP &amp; WEB">앱 · 웹 스튜디오</span></span>
         </a>
@@ -683,6 +767,10 @@
   var KEY = 'dxstudio.lang';
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   nodes.forEach(function(n){ if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; } });
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria]'));
+  ariaNodes.forEach(function(n){ if(!n.dataset.koAria){ n.dataset.koAria = n.getAttribute('aria-label') || ''; } });
+  var altNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-alt]'));
+  altNodes.forEach(function(n){ if(!n.dataset.koAlt){ n.dataset.koAlt = n.getAttribute('alt') || ''; } });
   var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
   var TITLE = {ko:'DX STUDIO — 앱 · 웹 프로젝트 스튜디오', en:'DX STUDIO — App & Web Project Studio'};
   function set(lang, save){
@@ -690,6 +778,10 @@
     document.documentElement.dataset.lang = lang;
     document.title = TITLE[lang] || TITLE.ko;
     nodes.forEach(function(n){ n.innerHTML = (lang === 'en') ? n.dataset.en : n.dataset.ko; });
+    ariaNodes.forEach(function(n){ n.setAttribute('aria-label', (lang === 'en') ? n.dataset.enAria : n.dataset.koAria); });
+    altNodes.forEach(function(n){ n.setAttribute('alt', (lang === 'en') ? n.dataset.enAlt : n.dataset.koAlt); });
+    var m = document.getElementById('navMenuBtn');
+    if(m){ m.innerHTML = (lang === 'en') ? m.dataset.en : m.dataset.ko; }
     btns.forEach(function(b){
       var on = b.dataset.lang === lang;
       b.classList.toggle('on', on);
@@ -701,6 +793,19 @@
   var saved = null;
   try{ saved = localStorage.getItem(KEY); }catch(e){}
   if(saved === 'en'){ set('en', false); }
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('navMenuBtn');
+  var navMenu = document.getElementById('navMenu');
+  if(menuBtn && navMenu){
+    var closeMenu = function(){ navMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); };
+    menuBtn.addEventListener('click', function(){
+      var open = navMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navMenu.addEventListener('click', function(e){ if(e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && navMenu.classList.contains('open')){ closeMenu(); menuBtn.focus(); } });
+  }
 })();
 </script>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
