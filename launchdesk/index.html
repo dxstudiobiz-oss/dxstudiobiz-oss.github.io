@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img{max-width:100%}
 a{color:inherit}
 h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.1;word-break:keep-all}
@@ -74,7 +74,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#cfe0ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(201,242,106,.18)}
 .hero h1{font-size:clamp(34px,4.6vw,57px);margin:20px 0 18px;letter-spacing:-.045em;line-height:1.04}
-html[lang="ko"] .hero h1{line-height:1.16}
+html[lang="ko"] .hero h1{line-height:1.2;letter-spacing:-.035em;font-size:clamp(30px,3.7vw,47px)}
+html[lang="ko"] .section h2,html[lang="ko"] .compare h2{letter-spacing:-.025em}
+html[lang="ko"] .faq-grid h2{font-size:clamp(25px,2.6vw,30px)}
+html[lang="ko"] .lead{line-height:1.68}
+@media (max-width:900px){html[lang="ko"] .hero h1{font-size:clamp(29px,7.6vw,40px)}}
 .hero h1 em{font-style:normal;color:var(--lime);position:relative;white-space:nowrap}
 .hero p.sub{color:#b7c6e2;font-size:17.5px;max-width:520px;line-height:1.6}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 16px}
@@ -697,7 +701,7 @@ footer .biz b{color:#c9d8f2;font-weight:700}
 <footer>
   <div class="wrap">
     <div>
-      <b>LaunchDesk</b> — a service by DX Studio<br>
+      <b>LaunchDesk</b><span data-t="ft.tag"> — a service by DX Studio</span><br>
       <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
     </div>
     <div class="cols">
@@ -879,6 +883,7 @@ const KO = {
   'f.a9': '사전 검수를 통과한 뒤 PayPal로 결제합니다. 결제 버튼은 접수 확인 화면과 마이페이지에 있고, 금액은 패키지별로 고정되어 있습니다($39 Starter / $59 Growth / $89 Everything, USD). 이 사이트에는 카드 정보를 입력하지 않습니다. 검수에서 부적합 판정이 나면 아무것도 제출하지 않고, 이미 결제한 금액은 전액 환불합니다.',
   'ft.fine': '가격은 USD 기준입니다. 디렉터리 목록과 가격은 2026년 12월에 확인한 내용이고, 각 디렉터리의 이용 조건과 승인 정책은 바뀔 수 있습니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다. 모든 등록은 각 디렉터리의 무료 제출 절차를 통해 이루어집니다.',
   'ft.privacy': '개인정보처리방침',
+  'ft.tag': ' — DX Studio가 만든 서비스',
   'ft.terms': '이용약관',
   'ft.biz': '디엑스스튜디오 (DX STUDIO) · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>',
   'd.kicker': '목록',
