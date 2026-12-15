@@ -49,7 +49,9 @@ function bind(form, status, process) {
     finally{button.disabled=false;}
   });
 }
+const fixStoreText=v=>typeof v==='string'?v.replaceAll('com.dxstudio.ourstory','com.dxstudio.spotlightlife').replaceAll('id6799349036','id6826975241'):v;
 function storeAnchor(type,url){
+  url=fixStoreText(url);
   if(!url)return null;
   try{
     const u=new URL(url);
@@ -89,6 +91,7 @@ function diagnosisPanel(raw,basis){
   return block;
 }
 function card(p){
+  p={...p,body:fixStoreText(p.body),ios:fixStoreText(p.ios),play:fixStoreText(p.play)||(p.title?.includes('썸데이')?'https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife':p.play)};
   const a=el('details',null,'card post-card');a.id='app-'+p.id;
   const row=el('summary',null,'post-row'), iconBox=el('span',null,'post-icon');
   const icon=appIcon(p.icon||catIcon(p.ios,p.play),40);
