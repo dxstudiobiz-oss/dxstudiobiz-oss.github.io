@@ -3,5 +3,7 @@ Allow: /
 
 # 비공개 주문 조회 페이지 (토큰으로만 접근)
 Disallow: /launchdesk/mypage.html
+Disallow: /launchdesk/report/
+Disallow: /app-exchange/mypage/
 
 Sitemap: https://dxstudio.dev/sitemap.xml
