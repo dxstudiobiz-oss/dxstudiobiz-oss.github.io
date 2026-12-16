@@ -8,7 +8,7 @@ Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudi
 - 라우트: `dxstudio.dev/api/arcade/*` (Zone `dxstudio.dev`)
 - 프론트: `index.html` 의 `#minigames` 섹션 (카드 `🏆 TOP 10` 버튼 → 모달, 게임 종료 시 10위권 진입 판정)
 
-## 게임 키와 정렬
+- 홍보 링크: 등록 시 선택 입력 `link`(http/https, 200자, 스킴 생략 가능). TOP 10 닉네임 옆 아이콘으로 표시되며 `nofollow ugc noopener` 새 탭 링크입니다. 기존 DB는 `ALTER TABLE arcade_scores ADD COLUMN link TEXT;` 마이그레이션이 필요합니다.  ## 게임 키와 정렬
 
 | game | 화면 게임 | score | 정렬 | 유효 범위 |
 | --- | --- | --- | --- | --- |
