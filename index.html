@@ -1140,7 +1140,7 @@
           +'<div class="arcade-new">NEW RECORD! <span class="arcade-blink">TOP 10</span> '+t("진입","ENTERED")+' <em>'+rankTxt+'</em></div>'
           +'<form class="arcade-form" data-game="'+game+'" autocomplete="off" novalidate>'
           +'<input class="arcade-nick" type="text" name="nickname" maxlength="12" placeholder="'+t("닉네임 1~12자","Nickname (1–12)")+'" aria-label="'+t("닉네임","Nickname")+'" value="'+esc(p.nick)+'"'+(busy?" disabled":"")+'>'
-          +'<input class="arcade-link" type="url" name="link" maxlength="200" inputmode="url" autocomplete="url" placeholder="'+t("홍보 링크 (선택) — x.com/… · Threads · 홈페이지","Promo link (optional) — X · Threads · homepage")+'" value="'+esc(p.link||"")+'" aria-label="'+t("홍보 링크 (선택)","Promo link (optional)")+'"'+(busy?" disabled":"")+'>'+'<div class="arcade-link-hint">'+t("닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.","Shown as an icon next to your nickname. Optional.")+'</div>'+'<button type="submit" class="arcade-save"'+(busy?" disabled":"")+'>'+t(busy?"등록 중…":"등록",busy?"SAVING…":"SAVE")+'</button>'
+          +'<input class="arcade-link" type="text" name="link" maxlength="200" inputmode="url" autocomplete="url" placeholder="'+t("홍보 링크 (선택) — x.com/… · Threads · 홈페이지","Promo link (optional) — X · Threads · homepage")+'" value="'+esc(p.link||"")+'" aria-label="'+t("홍보 링크 (선택)","Promo link (optional)")+'"'+(busy?" disabled":"")+'>'+'<div class="arcade-link-hint">'+t("닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.","Shown as an icon next to your nickname. Optional.")+'</div>'+'<button type="submit" class="arcade-save"'+(busy?" disabled":"")+'>'+t(busy?"등록 중…":"등록",busy?"SAVING…":"SAVE")+'</button>'
           +'</form>'
           +(p.err?'<div class="arcade-err" role="alert">'+esc(p.err)+'</div>':'')
           +'</div>';
