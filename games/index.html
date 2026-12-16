@@ -1610,7 +1610,7 @@
   /* =========================================================
      helpers
      ========================================================= */
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"""); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"\u0026quot;"); }
   function iconHTML(app, cls){
     if(app.icon.img) return '<span class="icon ' + (cls||"") + '"><img src="' + app.icon.img + '" alt="" width="76" height="76"></span>';
     return '<span class="icon ph ' + (cls||"") + '" style="--c1:' + app.icon.ph[0] + ';--c2:' + app.icon.ph[1] + '">' + app.icon.txt + "</span>";
