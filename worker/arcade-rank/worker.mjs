@@ -1,0 +1,250 @@
+/*
+ * DX STUDIO mini game arcade — TOP 10 ranking API
+ * Route: https://dxstudio.dev/api/arcade/*
+ * Storage: Cloudflare D1 (binding DB, database dxstudio-arcade)
+ *
+ * GET  /api/arcade/health
+ * GET  /api/arcade/scores                 -> all six boards
+ * GET  /api/arcade/scores?game=cat        -> one board
+ * GET  /api/arcade/qualify?game=&score=   -> would this score enter the TOP 10?
+ * POST /api/arcade/scores  {game, score, nickname, cid?}
+ */
+
+const GAMES = {
+  reaction: { dir: "ASC", min: 50, max: 6000, decimals: 0 },   // score = average ms (lower is better)
+  cat:      { dir: "DESC", min: 1, max: 1000, decimals: 0 },    // 30s catch score
+  memory:   { dir: "DESC", min: 1, max: 500, decimals: 0 },    // cleared levels
+  click:    { dir: "DESC", min: 1, max: 500, decimals: 0 },    // clicks in 5s
+  color:    { dir: "DESC", min: 1, max: 2000, decimals: 0 },    // stroop score
+  number:   { dir: "ASC", min: 1, max: 3600, decimals: 1 },     // completion seconds (lower is better)
+};
+const GAME_KEYS = Object.keys(GAMES);
+const SITE_ORIGIN = "https://dxstudio.dev";
+const MAX_BODY = 2048;
+const TOP_N = 10;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+function cleanNickname(raw) {
+  if (typeof raw !== "string") return null;
+  let s = raw.normalize("NFC");
+  // strip control, bidi and zero-width characters
+  s = s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "");
+  // strip HTML-special characters so a stored name can never act as markup
+  s = s.replace(/[<>"'`&\\]/g, "");
+  s = s.replace(/\s+/g, " ").trim();
+  const chars = Array.from(s);
+  if (chars.length < 1 || chars.length > 12) return null;
+  return chars.join("");
+}
+
+function cleanCid(raw) {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim();
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(s)) return null;
+  return s;
+}
+
+function normalizeScore(game, raw) {
+  const cfg = GAMES[game];
+  if (!cfg) return null;
+  let v;
+  if (typeof raw === "number") v = raw;
+  else if (typeof raw === "string" && /^-?\d+(\.\d+)?$/.test(raw.trim())) v = Number(raw);
+  else return null;
+  if (!Number.isFinite(v)) return null;
+  v = cfg.decimals ? Math.round(v * 10) / 10 : Math.round(v);
+  if (v < cfg.min || v > cfg.max) return null;
+  return v;
+}
+
+function sortDir(game) {
+  return GAMES[game].dir === "ASC" ? "ASC" : "DESC";
+}
+
+function isBetter(game, a, b) {
+  return GAMES[game].dir === "ASC" ? a < b : a > b;
+}
+
+async function topRows(env, game) {
+  const sql = `SELECT id, nickname, score, created_at FROM arcade_scores
+               WHERE game = ? ORDER BY score ${sortDir(game)}, created_at ASC, id ASC LIMIT ?`;
+  const res = await env.DB.prepare(sql).bind(game, TOP_N).all();
+  return res.results || [];
+}
+
+function formatRows(rows) {
+  const out = [];
+  for (let i = 0; i < TOP_N; i++) {
+    const r = rows[i];
+    if (!r) { out.push({ rank: i + 1, id: null, nickname: null, score: null }); continue; }
+    out.push({ rank: i + 1, id: r.id, nickname: r.nickname, score: r.score });
+  }
+  return out;
+}
+
+function boardFor(rows) {
+  // compact list without empty slots for API consumers that only need entries
+  return rows.map((r, i) => ({ rank: i + 1, id: r.id, nickname: r.nickname, score: r.score }));
+}
+
+function classify(game, score, rows) {
+  const cfg = GAMES[game];
+  let ahead = 0;
+  for (const r of rows) {
+    if (isBetter(game, r.score, score) || r.score === score) ahead++;
+  }
+  const rank = ahead + 1;
+  const cutoff = rows.length >= TOP_N ? rows[TOP_N - 1].score : null;
+  const qualifies = rows.length < TOP_N || isBetter(game, score, rows[TOP_N - 1].score);
+  return { qualifies, rank, cutoff, total: rows.length };
+}
+
+function originAllowed(request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return true; // non-browser client (curl, server)
+  return origin === SITE_ORIGIN;
+}
+
+async function handleGetAll(env) {
+  const stmts = GAME_KEYS.map((g) =>
+    env.DB.prepare(`SELECT id, nickname, score FROM arcade_scores WHERE game = ? ORDER BY score ${sortDir(g)}, created_at ASC, id ASC LIMIT ?`).bind(g, TOP_N)
+  );
+  const results = await env.DB.batch(stmts);
+  const boards = {};
+  GAME_KEYS.forEach((g, i) => {
+    const rows = (results[i] && results[i].results) || [];
+    boards[g] = rows.map((r, idx) => ({ rank: idx + 1, id: r.id, nickname: r.nickname, score: r.score }));
+  });
+  return json({ ok: true, games: GAME_KEYS, boards });
+}
+
+async function handleGetOne(env, game) {
+  const rows = await topRows(env, game);
+  return json({
+    ok: true,
+    game,
+    order: GAMES[game].dir,
+    entries: boardFor(rows),
+    slots: formatRows(rows),
+    cutoff: rows.length >= TOP_N ? rows[TOP_N - 1].score : null,
+  });
+}
+
+async function handleQualify(env, url) {
+  const game = url.searchParams.get("game") || "";
+  if (!GAMES[game]) return json({ ok: false, error: "bad_game" }, 400);
+  const score = normalizeScore(game, url.searchParams.get("score"));
+  if (score === null) return json({ ok: false, error: "bad_score" }, 400);
+  const rows = await topRows(env, game);
+  const c = classify(game, score, rows);
+  return json({ ok: true, game, score, order: GAMES[game].dir, qualifies: c.qualifies, rank: c.rank, cutoff: c.cutoff, total: c.total });
+}
+
+async function handlePost(request, env) {
+  if (!originAllowed(request)) return json({ ok: false, error: "bad_origin" }, 403);
+  let text;
+  try { text = await request.text(); } catch (e) { return json({ ok: false, error: "bad_body" }, 400); }
+  if (text.length > MAX_BODY) return json({ ok: false, error: "too_large" }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch (e) { return json({ ok: false, error: "bad_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ ok: false, error: "bad_body" }, 400);
+
+  const game = body.game;
+  if (typeof game !== "string" || !GAMES[game]) return json({ ok: false, error: "bad_game" }, 400);
+  const score = normalizeScore(game, body.score);
+  if (score === null) return json({ ok: false, error: "bad_score" }, 400);
+  const nickname = cleanNickname(body.nickname);
+  if (nickname === null) return json({ ok: false, error: "bad_nickname" }, 400);
+  const cid = cleanCid(body.cid);
+
+  const rowsBefore = await topRows(env, game);
+
+  // idempotent retry: the same browser already saved this exact score
+  if (cid) {
+    const existing = await env.DB.prepare("SELECT id, nickname, score FROM arcade_scores WHERE game = ? AND cid = ? AND score = ? LIMIT 1")
+      .bind(game, cid, score).first();
+    if (existing) {
+      const rank = rowsBefore.findIndex((r) => r.id === existing.id) + 1;
+      if (rank > 0) {
+        return json({
+          ok: true, duplicate: true, game, id: existing.id, rank, nickname: existing.nickname, score: existing.score,
+          entries: boardFor(rowsBefore), cutoff: rowsBefore.length >= TOP_N ? rowsBefore[TOP_N - 1].score : null,
+        });
+      }
+    }
+  }
+
+  const c = classify(game, score, rowsBefore);
+  if (!c.qualifies) {
+    return json({ ok: false, error: "not_top10", cutoff: c.cutoff, rank: c.rank, total: c.total }, 409);
+  }
+
+  const id = crypto.randomUUID();
+  const createdAt = Date.now();
+  const dir = GAMES[game].dir;
+  const insert = env.DB.prepare(
+    "INSERT INTO arcade_scores (id, game, nickname, score, cid, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, game, nickname, score, cid || null, createdAt);
+  const prune = env.DB.prepare(
+    `DELETE FROM arcade_scores WHERE game = ? AND id NOT IN (
+       SELECT id FROM arcade_scores WHERE game = ? ORDER BY score ${dir}, created_at ASC, id ASC LIMIT ?
+     )`
+  ).bind(game, game, TOP_N);
+  await env.DB.batch([insert, prune]);
+
+  const rowsAfter = await topRows(env, game);
+  const idx = rowsAfter.findIndex((r) => r.id === id);
+  if (idx < 0) {
+    return json({ ok: false, error: "not_top10", cutoff: rowsAfter.length >= TOP_N ? rowsAfter[TOP_N - 1].score : null, rank: null, total: rowsAfter.length }, 409);
+  }
+  return json({
+    ok: true,
+    game,
+    id,
+    rank: idx + 1,
+    nickname,
+    score,
+    entries: boardFor(rowsAfter),
+    cutoff: rowsAfter.length >= TOP_N ? rowsAfter[TOP_N - 1].score : null,
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "");
+    if (path === "/api/arcade/health") {
+      return json({ ok: true, service: "dxstudio-arcade", games: GAME_KEYS });
+    }
+    if (path === "/api/arcade/scores") {
+      if (request.method === "GET") {
+        const game = url.searchParams.get("game");
+        if (game) {
+          if (!GAMES[game]) return json({ ok: false, error: "bad_game" }, 400);
+          return handleGetOne(env, game);
+        }
+        return handleGetAll(env);
+      }
+      if (request.method === "POST") return handlePost(request, env);
+      return json({ ok: false, error: "method_not_allowed" }, 405);
+    }
+    if (path === "/api/arcade/qualify") {
+      if (request.method !== "GET") return json({ ok: false, error: "method_not_allowed" }, 405);
+      return handleQualify(env, url);
+    }
+    if (path === "/api/arcade" || path === "/api/arcade/") {
+      return json({ ok: true, service: "dxstudio-arcade", games: GAME_KEYS });
+    }
+    return json({ ok: false, error: "not_found" }, 404);
+  },
+};

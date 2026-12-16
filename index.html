@@ -414,6 +414,68 @@
     .mg-num.hint{box-shadow:0 0 0 3px rgba(242,183,5,.65)}
     .mg-grade{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#fff3c4;color:#8a6100;font-size:12px;font-weight:900;letter-spacing:.04em}
     .mg-plays{margin-left:auto;font-size:13px;color:var(--muted);font-weight:800;align-self:center}
+    /* arcade TOP 10 ranking */
+    .mg-top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .mg-rank-btn{border:1px solid #1b1b33;background:#0d0d1a;color:#ffe45e;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;font-weight:900;letter-spacing:.02em;cursor:pointer;white-space:nowrap;line-height:1.25;transition:box-shadow .15s,color .15s}
+    .mg-rank-btn:hover{box-shadow:0 0 0 2px rgba(255,228,94,.35);color:#fff}
+    .arcade-panel{position:relative;width:100%;border-radius:12px;padding:11px 12px 12px;background:#0a0a15;color:#f4f4ff;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Courier New',monospace;box-shadow:inset 0 0 0 2px #2b2b55,0 0 0 1px #000;text-align:center;overflow:hidden;user-select:text;-webkit-user-select:text}
+    .arcade-panel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+    .arcade-panel>*{position:relative}
+    .arcade-panel.checking,.arcade-panel.offline,.arcade-panel.cut{font-size:12px;font-weight:800;line-height:1.5;color:#cfd3ff}
+    .arcade-panel.cut b{color:#ffe45e;font-size:13px}
+    .arcade-panel.offline{color:#ffb3b3}
+    .arcade-new{font-size:12px;font-weight:900;letter-spacing:.06em;color:#ffe45e;line-height:1.5}
+    .arcade-new em{font-style:normal;color:#7dffb2}
+    .arcade-blink{animation:arcade-blink 1.05s steps(1,end) infinite}
+    @keyframes arcade-blink{50%{opacity:.25}}
+    .arcade-form{display:flex;gap:6px;margin-top:8px}
+    .arcade-nick{flex:1;min-width:0;height:38px;border-radius:8px;border:1px solid #3a3a6e;background:#14142a;color:#fff;padding:0 10px;font:inherit;font-size:13px;font-weight:700}
+    .arcade-nick::placeholder{color:#8a8fc4}
+    .arcade-save{flex:0 0 auto;height:38px;border:0;border-radius:8px;background:#ffe45e;color:#11111f;font:inherit;font-size:13px;font-weight:900;padding:0 14px;cursor:pointer}
+    .arcade-save:disabled,.arcade-nick:disabled{opacity:.55;cursor:default}
+    .arcade-err{margin-top:6px;font-size:11.5px;font-weight:700;color:#ff9b9b;line-height:1.45}
+    .arcade-saved{font-size:12.5px;font-weight:800;color:#cfd3ff;margin-top:3px;line-height:1.5}
+    .arcade-saved b{color:#ffe45e}
+    .arcade-view{margin-top:8px;border:1px solid #ffe45e;background:transparent;color:#ffe45e;border-radius:8px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:.04em;cursor:pointer}
+    .arcade-view:hover{background:#ffe45e;color:#11111f}
+    .mg-rank-btn:focus-visible,.arcade-save:focus-visible,.arcade-view:focus-visible,.arcade-modal-x:focus-visible,.arcade-tab:focus-visible,.arcade-nick:focus-visible,.arcade-retry:focus-visible{outline:3px solid rgba(255,228,94,.6);outline-offset:2px}
+    html.arcade-open,html.arcade-open body{overflow:hidden}
+    .arcade-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+    .arcade-modal[hidden]{display:none}
+    .arcade-modal-backdrop{position:absolute;inset:0;background:rgba(6,6,18,.72);backdrop-filter:blur(3px)}
+    .arcade-modal-card{position:relative;width:min(420px,100%);max-height:min(640px,calc(100vh - 32px));overflow:auto;border-radius:16px;background:#0a0a15;color:#f4f4ff;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Courier New',monospace;box-shadow:inset 0 0 0 2px #35356b,0 0 0 1px #000,0 24px 70px rgba(0,0,0,.55);padding:16px 16px 12px}
+    .arcade-modal-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);pointer-events:none;border-radius:16px}
+    .arcade-modal-card>*{position:relative}
+    .arcade-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .arcade-modal-kicker{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:#8f96ff}
+    .arcade-modal-head h3{margin:4px 0 0;font-size:16.5px;font-weight:900;color:#ffe45e;line-height:1.35;letter-spacing:-.01em}
+    .arcade-modal-x{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid #35356b;background:#14142a;color:#f4f4ff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;line-height:1}
+    .arcade-modal-x:hover{border-color:#ffe45e;color:#ffe45e}
+    .arcade-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+    .arcade-tab{border:1px solid #2b2b55;background:#11112a;color:#b9bdf2;border-radius:999px;padding:5px 9px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .arcade-tab.on{background:#ffe45e;color:#11111f;border-color:#ffe45e}
+    .arcade-rule{margin:0 0 8px;font-size:11px;font-weight:700;color:#8f96ff;line-height:1.4}
+    .arcade-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+    .arcade-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;min-height:34px;padding:4px 9px;border-radius:8px;background:#111127;border:1px solid #1f1f42;font-size:13px;font-weight:800}
+    .arcade-pos{text-align:center;font-size:12px;font-weight:900;color:#8f96ff}
+    .arcade-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+    .arcade-val{font-variant-numeric:tabular-nums;color:#ffe45e;white-space:nowrap}
+    .arcade-row.r1{border-color:#b98b00;background:linear-gradient(90deg,rgba(255,212,64,.18),rgba(255,212,64,.03))}
+    .arcade-row.r1 .arcade-pos,.arcade-row.r1 .arcade-val{color:#ffd43b}
+    .arcade-row.r2{border-color:#7d879c}.arcade-row.r2 .arcade-pos{color:#d5dbea}
+    .arcade-row.r3{border-color:#8a5a2b}.arcade-row.r3 .arcade-pos{color:#e8a66b}
+    .arcade-row.mine{border-color:#35d07f;background:linear-gradient(90deg,rgba(53,208,127,.22),rgba(53,208,127,.05));box-shadow:0 0 0 1px #35d07f,0 0 18px rgba(53,208,127,.22)}
+    .arcade-row.mine .arcade-name{color:#b7ffd6}
+    .arcade-row.empty{opacity:.42;background:transparent;border-style:dashed;border-color:#23234a}
+    .arcade-row.empty .arcade-name{color:#6a6fa5;letter-spacing:.12em}
+    .arcade-my{font-style:normal;font-size:10px;font-weight:900;color:#35d07f;letter-spacing:.05em;margin-left:2px}
+    .arcade-loading,.arcade-empty{margin:10px 0 2px;font-size:12px;font-weight:700;color:#b9bdf2;line-height:1.5;text-align:center}
+    .arcade-retry{margin-left:4px;border:1px solid #ffe45e;background:transparent;color:#ffe45e;border-radius:6px;padding:2px 7px;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
+    .arcade-modal-foot{margin-top:12px;padding-top:9px;border-top:1px dashed #2b2b55;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#8f96ff;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;line-height:1.5}
+    .arcade-modal-foot .arcade-blink{color:#ffe45e}
+    .arcade-modal-foot span:last-child{letter-spacing:0;font-weight:700;color:#b9bdf2}
+    @media(max-width:640px){.arcade-modal{padding:10px;align-items:flex-end}.arcade-modal-card{width:100%;max-height:88vh;border-radius:16px 16px 12px 12px}}
+    @media(prefers-reduced-motion:reduce){.arcade-blink{animation:none}}
     @media(hover:hover){.mg-card{transition:transform .18s,box-shadow .18s}.mg-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(13,17,23,.1)}}
   </style>
 <link rel="stylesheet" href="/assets/web-monetization.css?v=20261209a">
@@ -732,7 +794,7 @@
         <div>
           <p class="eyebrow" style="white-space:nowrap;word-break:keep-all" data-en="MINI GAMES">미니게임 게시판</p>
           <h2 style="white-space:nowrap;word-break:keep-all;max-width:none" data-en="Mini games, right here.">바로 즐기는 미니게임</h2>
-          <p data-en="Six quick games. Best scores save in this browser.">짧은 게임 6종. 최고 기록은 이 브라우저에 저장됩니다.</p>
+          <p data-en="Six quick games. Your best is saved in this browser, and TOP 10 records are shared with every visitor.">짧은 게임 6종. 최고 기록은 이 브라우저에 저장되고, TOP 10은 모든 방문자와 겨룹니다.</p>
         </div>
         <span class="sec-num" data-chapter>04 / 06</span>
       </div>
@@ -746,37 +808,37 @@
       </div>
       <div class="mg-grid">
         <article class="mg-card" data-cat="speed">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">⚡</span><span class="mg-tag">SPEED</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">⚡</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="reaction" aria-haspopup="dialog" aria-label="반응 속도 테스트 TOP 10 보기" data-en-aria="View Reaction Test TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Reaction Test">반응 속도 테스트</h3><p data-en="Click when it turns green. How fast?">3번 측정해 평균 내기. 몇 ms인가요?</p></div>
           <div class="mg-stage" id="mg-reaction-stage" role="button" tabindex="0" aria-label="반응 속도 테스트 영역" data-en-aria="Reaction test area"><div class="mg-status" data-en="Press start, then wait for green.">시작을 누르고 초록색을 기다리세요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-reaction-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-reaction-btn" data-en="Start">시작</button></div>
         </article>
         <article class="mg-card" data-cat="speed focus">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🐱</span><span class="mg-tag">SPEED</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🐱</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="cat" aria-haspopup="dialog" aria-label="고양이 잡기 TOP 10 보기" data-en-aria="View Catch the Cat TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Catch the Cat">고양이 잡기</h3><p data-en="Catch cats for 30 seconds!">30초 고양이 잡기. 황금 고양이는 3점!</p></div>
           <div class="mg-stage col" id="mg-mole-stage"><div class="mg-status" data-en="The cat is hiding. Press start!">고양이가 숨어 있어요. 시작을 눌러 보세요!</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-mole-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-mole-btn" data-en="Start">시작</button></div>
         </article>
         <article class="mg-card" data-cat="memory">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🧠</span><span class="mg-tag">MEMORY</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🧠</span><span class="mg-top-r"><span class="mg-tag">MEMORY</span><button type="button" class="mg-rank-btn" data-game="memory" aria-haspopup="dialog" aria-label="색깔 기억력 TOP 10 보기" data-en-aria="View Color Memory TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Color Memory">색깔 기억력</h3><p data-en="Repeat the flashing color sequence.">빛나는 색의 순서를 외워 따라 누르세요.</p></div>
           <div class="mg-stage col" id="mg-simon-stage"><div class="mg-status" data-en="Press start and watch the colors.">시작을 누르고 색의 순서를 보세요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-simon-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-simon-btn" data-en="Start">시작</button></div>
         </article>
         <article class="mg-card" data-cat="speed">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">👆</span><span class="mg-tag">SPEED</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">👆</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="click" aria-haspopup="dialog" aria-label="클릭 속도 TOP 10 보기" data-en-aria="View Click Speed TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Click Speed">클릭 속도</h3><p data-en="How many clicks in 5 seconds?">5초 동안 몇 번 클릭할 수 있나요?</p></div>
           <div class="mg-stage col" id="mg-click-stage"><div class="mg-status" data-en="Click the circle to begin.">동그라미를 누르면 바로 시작됩니다.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-click-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-click-btn" data-en="Reset">다시 하기</button></div>
         </article>
         <article class="mg-card" data-cat="focus">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🎨</span><span class="mg-tag">FOCUS</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🎨</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="color" aria-haspopup="dialog" aria-label="색깔 맞히기 TOP 10 보기" data-en-aria="View Color Match TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Color Match">색깔 맞히기</h3><p data-en="Pick the ink color, not the word.">글자가 아닌 색. 연속 정답 보너스!</p></div>
           <div class="mg-stage col" id="mg-stroop-stage"><div class="mg-status" data-en="Your brain will try to trick you.">뇌가 자꾸 속이려고 할 거예요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-stroop-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-stroop-btn" data-en="Start">시작</button></div>
         </article>
         <article class="mg-card" data-cat="memory focus">
-          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🔢</span><span class="mg-tag">FOCUS</span></div>
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🔢</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="number" aria-haspopup="dialog" aria-label="숫자 찾기 TOP 10 보기" data-en-aria="View Number Hunt TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Number Hunt 1–25">숫자 찾기 1–25</h3><p data-en="Tap 1 to 25 in order, fast.">1부터 25까지 순서대로 빠르게 누르세요.</p></div>
           <div class="mg-stage col" id="mg-numbers-stage"><div class="mg-status" data-en="A fresh board every round.">판은 매번 새로 섞입니다.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-numbers-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-numbers-btn" data-en="Start">시작</button></div>
@@ -917,6 +979,19 @@
   </div>
 </section>
 
+<div class="arcade-modal" id="arcadeModal" hidden>
+  <div class="arcade-modal-backdrop" data-arcade-close></div>
+  <div class="arcade-modal-card" role="dialog" aria-modal="true" aria-labelledby="arcadeModalTitle">
+    <div class="arcade-modal-head">
+      <div><div class="arcade-modal-kicker">🕹 HALL OF FAME · TOP 10</div><h3 id="arcadeModalTitle">🏆 명예의 전당 TOP 10</h3></div>
+      <button type="button" class="arcade-modal-x" data-arcade-close aria-label="닫기">✕</button>
+    </div>
+    <div class="arcade-tabs" id="arcadeTabs" role="tablist" aria-label="게임 선택"></div>
+    <div class="arcade-modal-body" id="arcadeModalBody"></div>
+    <div class="arcade-modal-foot"><span class="arcade-blink">INSERT COIN</span><span id="arcadeModalHint"></span></div>
+  </div>
+</div>
+
 <script>
 (function(){
   var KEY = 'dxstudio.lang';
@@ -978,6 +1053,206 @@
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
 <script defer src="/assets/web-monetization.js?v=consent-no-jump-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=invite-ranking-1"></script>
+    <script>
+  (function(){
+    "use strict";
+    var API="/api/arcade", TOP=10;
+    var META={
+      reaction:{order:"asc",min:50,max:6000,dec:0,ico:"⚡",ko:"반응 속도 테스트",en:"Reaction Test",shortKo:"반응속도",shortEn:"Reaction",ruleKo:"평균 반응 시간 · 낮을수록 상위",ruleEn:"Average reaction time · lower is better",fmt:function(v){return Math.round(v)+"ms";}},
+      cat:{order:"desc",min:1,max:1000,dec:0,ico:"🐱",ko:"고양이 잡기",en:"Catch the Cat",shortKo:"고양이",shortEn:"Catch",ruleKo:"30초 점수 · 높을수록 상위",ruleEn:"30-second score · higher is better",fmt:function(v){return Math.round(v)+t("점"," pts");}},
+      memory:{order:"desc",min:1,max:500,dec:0,ico:"🧠",ko:"색깔 기억력",en:"Color Memory",shortKo:"색깔기억",shortEn:"Memory",ruleKo:"클리어 단계 · 높을수록 상위",ruleEn:"Levels cleared · higher is better",fmt:function(v){return Math.round(v)+t("단계"," levels");}},
+      click:{order:"desc",min:1,max:500,dec:0,ico:"👆",ko:"클릭 속도",en:"Click Speed",shortKo:"클릭",shortEn:"Click",ruleKo:"5초 클릭 수 · 높을수록 상위",ruleEn:"Clicks in 5 seconds · higher is better",fmt:function(v){return Math.round(v)+t("회"," clicks");}},
+      color:{order:"desc",min:1,max:2000,dec:0,ico:"🎨",ko:"색깔 맞히기",en:"Color Match",shortKo:"색깔맞히기",shortEn:"Color",ruleKo:"30초 점수 · 높을수록 상위",ruleEn:"30-second score · higher is better",fmt:function(v){return Math.round(v)+t("점"," pts");}},
+      number:{order:"asc",min:1,max:3600,dec:1,ico:"🔢",ko:"숫자 찾기 1–25",en:"Number Hunt 1–25",shortKo:"숫자찾기",shortEn:"Numbers",ruleKo:"완료 시간 · 낮을수록 상위",ruleEn:"Completion time · lower is better",fmt:function(v){return (Math.round(Number(v)*10)/10).toString()+t("초","s");}}
+    };
+    var ORDER=["reaction","cat","memory","click","color","number"];
+    function isEn(){return document.documentElement.lang==="en";}
+    function t(ko,en){return isEn()?en:ko;}
+    function $(id){return document.getElementById(id);}
+    function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    var state={boards:{},loaded:false,loading:null,error:false};
+    var pending={},redraws={},myIds={},currentGame=null,modal=null,modalBuilt=false;
+    try{myIds=JSON.parse(localStorage.getItem("dxarcade-mine")||"{}")||{};}catch(e){myIds={};}
+    function saveMine(){try{localStorage.setItem("dxarcade-mine",JSON.stringify(myIds));}catch(e){}}
+    function getCid(){
+      var k="dxarcade-cid",v=null;
+      try{v=localStorage.getItem(k);}catch(e){}
+      if(!v||!/^[A-Za-z0-9_-]{8,64}$/.test(v)){v="c"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem(k,v);}catch(e){}}
+      return v;
+    }
+    function normScore(game,v){
+      var m=META[game];if(!m)return null;
+      v=Number(v);if(!isFinite(v))return null;
+      v=m.dec?Math.round(v*10)/10:Math.round(v);
+      if(v<m.min||v>m.max)return null;
+      return v;
+    }
+    function localCutoff(game){
+      var b=state.boards[game]||[];
+      return b.length>=TOP?b[TOP-1].score:null;
+    }
+    function loadBoards(force){
+      if(state.loaded&&!force)return Promise.resolve(state.boards);
+      if(state.loading&&!force)return state.loading;
+      state.loading=fetch(API+"/scores",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(d&&d.ok&&d.boards){state.boards=d.boards;state.loaded=true;state.error=false;}else{state.error=true;}
+        state.loading=null;if(modalBuilt)renderModal();return state.boards;
+      }).catch(function(){
+        state.error=true;state.loading=null;if(modalBuilt)renderModal();return state.boards;
+      });
+      return state.loading;
+    }
+    function redrawSafe(game){try{if(redraws[game])redraws[game]();}catch(e){}}
+    function finish(game,raw,redraw){
+      if(!META[game])return;
+      redraws[game]=redraw;
+      var p={score:null,raw:raw,status:"checking",rank:null,cutoff:localCutoff(game),nick:"",err:"",id:null,nickname:"",submittedRank:null};
+      pending[game]=p;
+      var s=normScore(game,raw);
+      if(s===null){p.status="not";redrawSafe(game);return;}
+      p.score=s;
+      redrawSafe(game);
+      fetch(API+"/qualify?game="+encodeURIComponent(game)+"&score="+encodeURIComponent(String(s)),{cache:"no-store"})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          if(pending[game]!==p)return;
+          if(d&&d.ok){
+            if(d.qualifies){p.status="qualified";p.rank=d.rank;p.cutoff=d.cutoff;}
+            else{p.status="not";p.rank=d.rank;p.cutoff=d.cutoff;}
+          }else{p.status="offline";}
+          redrawSafe(game);
+        })
+        .catch(function(){if(pending[game]!==p)return;p.status="offline";redrawSafe(game);});
+    }
+    function panel(game){
+      var p=pending[game];if(!p)return "";
+      var m=META[game];
+      if(p.status==="checking")return '<div class="arcade-panel checking" data-game="'+game+'"><span class="arcade-blink">👾</span> '+t("TOP 10 확인 중…","Checking TOP 10…")+'</div>';
+      if(p.status==="offline")return '<div class="arcade-panel offline" data-game="'+game+'">'+t("랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.","Couldn’t reach the ranking server. Please try again shortly.")+'</div>';
+      if(p.status==="not"){
+        if(p.cutoff!=null)return '<div class="arcade-panel cut" data-game="'+game+'">'+t("10위 커트라인 ","10th place cutoff ")+'<b>'+esc(m.fmt(p.cutoff))+'</b></div>';
+        return '<div class="arcade-panel cut" data-game="'+game+'">'+t("아쉽지만 TOP 10 밖이에요.","Just outside the TOP 10.")+'</div>';
+      }
+      if(p.status==="qualified"||p.status==="submitting"){
+        var busy=p.status==="submitting";
+        var rankTxt=p.rank?("#"+p.rank+t("위","")):"";
+        return '<div class="arcade-panel hit'+(busy?" busy":"")+'" data-game="'+game+'">'
+          +'<div class="arcade-new">NEW RECORD! <span class="arcade-blink">TOP 10</span> '+t("진입","ENTERED")+' <em>'+rankTxt+'</em></div>'
+          +'<form class="arcade-form" data-game="'+game+'" autocomplete="off" novalidate>'
+          +'<input class="arcade-nick" type="text" name="nickname" maxlength="12" placeholder="'+t("닉네임 1~12자","Nickname (1–12)")+'" aria-label="'+t("닉네임","Nickname")+'" value="'+esc(p.nick)+'"'+(busy?" disabled":"")+'>'
+          +'<button type="submit" class="arcade-save"'+(busy?" disabled":"")+'>'+t(busy?"등록 중…":"등록",busy?"SAVING…":"SAVE")+'</button>'
+          +'</form>'
+          +(p.err?'<div class="arcade-err" role="alert">'+esc(p.err)+'</div>':'')
+          +'</div>';
+      }
+      if(p.status==="done"){
+        return '<div class="arcade-panel hit done" data-game="'+game+'">'
+          +'<div class="arcade-new">🏆 '+t("등록 완료!","REGISTERED!")+'</div>'
+          +'<div class="arcade-saved"><b>'+esc(p.nickname)+'</b> · TOP 10 #'+p.submittedRank+t("위","")+'</div>'
+          +'<button type="button" class="arcade-view" data-game="'+game+'">'+t("TOP 10 보드 보기","VIEW TOP 10 BOARD")+'</button>'
+          +'</div>';
+      }
+      return "";
+    }
+    function focusNick(game){
+      setTimeout(function(){
+        var inp=document.querySelector('.arcade-form[data-game="'+game+'"] .arcade-nick');
+        if(inp){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){}}
+      },0);
+    }
+    function renderModal(){
+      if(!modal||modal.hidden)return;
+      var m=META[currentGame];if(!m)return;
+      var title=$("arcadeModalTitle");
+      if(title)title.textContent="🏆 "+t("명예의 전당 TOP 10","HALL OF FAME TOP 10")+" — "+t(m.ko,m.en);
+      var x=modal.querySelector(".arcade-modal-x");if(x)x.setAttribute("aria-label",t("닫기","Close"));
+      var tabs=$("arcadeTabs");
+      if(tabs)tabs.innerHTML=ORDER.map(function(g){var mm=META[g];return '<button type="button" class="arcade-tab'+(g===currentGame?" on":"")+'" role="tab" aria-selected="'+(g===currentGame?"true":"false")+'" data-game="'+g+'">'+mm.ico+' '+esc(t(mm.shortKo,mm.shortEn))+'</button>';}).join("");
+      var hint=$("arcadeModalHint");
+      if(hint)hint.textContent=t("게임을 끝내고 10위 안에 들면 닉네임을 남길 수 있어요.","Finish a game in the top 10 to add your nickname.");
+      var body=$("arcadeModalBody");if(!body)return;
+      var head='<p class="arcade-rule">'+esc(t(m.ruleKo,m.ruleEn))+' · '+esc(t("1~10위","Rank 1–10"))+'</p>';
+      if(!state.loaded&&state.error&&!state.loading){
+        body.innerHTML=head+'<p class="arcade-loading">'+t("랭킹을 불러오지 못했어요.","Couldn’t load the rankings.")+' <button type="button" class="arcade-retry">'+t("다시 시도","Retry")+'</button></p>';
+        return;
+      }
+      if(!state.loaded){
+        body.innerHTML=head+'<p class="arcade-loading"><span class="arcade-blink">👾</span> '+t("랭킹 불러오는 중…","Loading rankings…")+'</p>';
+        return;
+      }
+      var entries=state.boards[currentGame]||[];
+      var mine=myIds[currentGame]&&myIds[currentGame].id;
+      var rowsHtml="";
+      for(var i=0;i<TOP;i++){
+        var e=entries[i];
+        if(!e){rowsHtml+='<li class="arcade-row empty"><span class="arcade-pos">'+(i+1)+'</span><span class="arcade-name">- - -</span><span class="arcade-val"></span></li>';continue;}
+        var isMine=e.id&&e.id===mine;
+        rowsHtml+='<li class="arcade-row r'+(i+1)+(isMine?" mine":"")+'"><span class="arcade-pos">'+(i+1)+'</span><span class="arcade-name">'+esc(e.nickname)+(isMine?' <em class="arcade-my">★ '+t("내 기록","MY")+'</em>':'')+'</span><span class="arcade-val">'+esc(m.fmt(e.score))+'</span></li>';
+      }
+      body.innerHTML=head+'<ol class="arcade-rows">'+rowsHtml+'</ol>'+(entries.length===0?'<p class="arcade-empty">'+t("아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!","No scores yet — be the first legend!")+'</p>':'');
+    }
+    function openModal(game){
+      if(!META[game])return;
+      currentGame=game;if(!modal)modal=$("arcadeModal");if(!modal)return;
+      modal.hidden=false;modalBuilt=true;document.documentElement.classList.add("arcade-open");
+      renderModal();
+      var x=modal.querySelector(".arcade-modal-x");if(x)x.focus();
+      if(!state.loaded)loadBoards();
+    }
+    function closeModal(){
+      if(!modal)return;
+      modal.hidden=true;document.documentElement.classList.remove("arcade-open");
+      var g=currentGame,back=g?document.querySelector('.mg-rank-btn[data-game="'+g+'"]'):null;
+      if(back)back.focus();
+    }
+    document.addEventListener("submit",function(e){
+      var f=e.target&&e.target.closest?e.target.closest(".arcade-form"):null;if(!f)return;
+      e.preventDefault();
+      var game=f.getAttribute("data-game"),p=pending[game];
+      if(!p||p.status!=="qualified")return;
+      var inp=f.querySelector(".arcade-nick"),nick=(inp?inp.value:"").trim();
+      if(Array.from(nick).length<1||Array.from(nick).length>12){p.err=t("닉네임은 1~12자로 입력해 주세요.","Enter a nickname of 1–12 characters.");redrawSafe(game);focusNick(game);return;}
+      p.nick=nick;p.err="";p.status="submitting";redrawSafe(game);
+      fetch(API+"/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game,score:p.score,nickname:nick,cid:getCid()})})
+        .then(function(r){return r.json().catch(function(){return null;}).then(function(d){return {status:r.status,ok:r.ok,d:d};});})
+        .then(function(res){
+          if(pending[game]!==p)return;
+          var d=res.d;
+          if(res.ok&&d&&d.ok){
+            p.status="done";p.id=d.id;p.nickname=d.nickname||nick;p.submittedRank=d.rank;p.cutoff=d.cutoff;
+            if(d.entries)state.boards[game]=d.entries;
+            state.loaded=true;
+            myIds[game]={id:d.id,nickname:p.nickname};saveMine();
+            redrawSafe(game);renderModal();
+            return;
+          }
+          if(res.status===409&&d&&d.error==="not_top10"){p.status="not";p.rank=d.rank;p.cutoff=d.cutoff;redrawSafe(game);return;}
+          if(d&&d.error==="bad_nickname"){p.status="qualified";p.err=t("사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.","That nickname can’t be used. Please try another.");redrawSafe(game);focusNick(game);return;}
+          p.status="qualified";p.err=t("등록에 실패했어요. 잠시 후 다시 시도해 주세요.","Couldn’t save your score. Please try again.");redrawSafe(game);
+        })
+        .catch(function(){if(pending[game]!==p)return;p.status="qualified";p.err=t("네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.","Network error — your score wasn’t saved. Please try again.");redrawSafe(game);});
+    });
+    document.addEventListener("input",function(e){
+      var i=e.target;if(!i||!i.classList||!i.classList.contains("arcade-nick"))return;
+      var f=i.closest(".arcade-form"),g=f?f.getAttribute("data-game"):null;
+      if(g&&pending[g]){pending[g].nick=i.value;var err=f.parentNode.querySelector(".arcade-err");if(err)err.textContent="";}
+    });
+    document.addEventListener("click",function(e){
+      var tgt=e.target;if(!tgt||!tgt.closest)return;
+      var rb=tgt.closest(".mg-rank-btn");if(rb){openModal(rb.getAttribute("data-game"));return;}
+      var vb=tgt.closest(".arcade-view");if(vb){openModal(vb.getAttribute("data-game"));return;}
+      if(tgt.closest("[data-arcade-close]")){closeModal();return;}
+      var tab=tgt.closest(".arcade-tab");if(tab){currentGame=tab.getAttribute("data-game");renderModal();return;}
+      if(tgt.closest(".arcade-retry")){state.error=false;state.loaded=false;renderModal();loadBoards(true);return;}
+    });
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal&&!modal.hidden)closeModal();});
+    if(window.MutationObserver){
+      new MutationObserver(function(){renderModal();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    }
+    loadBoards();
+    window.DXARCADE={finish:finish,panel:panel,openModal:openModal,loadBoards:loadBoards};
+  })();
+  </script>
     <script>
   (function(){
     "use strict";
@@ -1060,7 +1335,7 @@
       if(rState==="tooSoon"){rSet("", "<div class='mg-status'>"+t("너무 빨랐어요! 같은 라운드 재시도…","Too soon! Retrying this round…")+"</div>");return;}
       if(rState==="between"){rSet("", "<div><div class='mg-big'>"+rMs+"ms</div><div class='mg-status'>"+rDots()+t(" 다음 라운드 준비…"," Next round…")+"</div></div>");return;}
       if(rState==="done"){
-        rSet("", "<div><div class='mg-big'>"+t("평균 ","Avg ")+rAvg+"ms</div><div class='mg-status'>"+rResults.join(" · ")+"ms"+(rIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t("<br>클릭해 다시 하기","<br>Click to retry.")+"</div><span class='mg-grade'>GRADE "+rGrade+"</span>"+moreHtml()+"</div>");
+        rSet("", "<div><div class='mg-big'>"+t("평균 ","Avg ")+rAvg+"ms</div><div class='mg-status'>"+rResults.join(" · ")+"ms"+(rIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t("<br>클릭해 다시 하기","<br>Click to retry.")+"</div><span class='mg-grade'>GRADE "+rGrade+"</span>"+moreHtml()+(window.DXARCADE?window.DXARCADE.panel("reaction"):"")+"</div>");
         return;
       }
       rSet("", "<div class='mg-status'>"+t("시작을 누르고 초록색을 기다리세요.","Press start, then wait for green.")+"</div>");
@@ -1074,7 +1349,7 @@
     }
     function rBegin(){rResults=[];played();rRound();}
     function rTap(e){
-      if(e&&e.target&&e.target.closest&&e.target.closest("a"))return;
+      if(e&&e.target&&e.target.closest&&e.target.closest("a,.arcade-panel,input,button"))return;
       if(rState==="idle"||rState==="done"){rBegin();return;}
       if(rState==="between"||rState==="tooSoon")return;
       if(rState==="wait"){
@@ -1092,11 +1367,12 @@
       rAvg=Math.round((rResults[0]+rResults[1]+rResults[2])/3);
       rGrade=rAvg<180?"S":rAvg<220?"A":rAvg<270?"B":rAvg<340?"C":"D";
       rIsNew=updBest("reaction",rAvg,true);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("reaction",rAvg,rDraw);
       rDraw();
       jingle(true);if(rIsNew)celebrate(rStage);
     }
     rStage.addEventListener("click",rTap);
-    rStage.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("a"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();rTap();}});
+    rStage.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("a,input,button,.arcade-panel"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();rTap();}});
     el("mg-reaction-btn").addEventListener("click",rBegin);
     rDraw();
 
@@ -1106,7 +1382,7 @@
     function mDraw(){
       if(mRunning){mStatus();return;}
       if(mEnded){
-        mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(mIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+mGrade+"</span>"+moreHtml();
+        mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(mIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+mGrade+"</span>"+moreHtml()+(window.DXARCADE?window.DXARCADE.panel("cat"):"");
         return;
       }
       mStage.innerHTML="<div class='mg-status'>"+t("고양이가 숨어 있어요. 시작을 눌러 보세요!","The cat is hiding. Press start!")+"</div>";
@@ -1129,6 +1405,7 @@
       mRunning=false;mEnded=true;clearInterval(mTick);clearTimeout(mLoop);mActive=-1;
       mGrade=mScore>=38?"S":mScore>=30?"A":mScore>=22?"B":mScore>=14?"C":"D";
       mIsNew=updBest("mole",mScore,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("cat",mScore,mDraw);
       mDraw();
       jingle(mScore>=14);if(mIsNew)celebrate(mStage);
     }
@@ -1181,7 +1458,8 @@
         p.addEventListener("click",function(){sTap(Number(p.getAttribute("data-i")));});
       });
     }
-    function sMore(){var box=el("mg-simon-more");if(!box){box=document.createElement("div");box.id="mg-simon-more";box.style.width="100%";sStage.appendChild(box);}box.innerHTML=moreHtml();}
+    function sMore(){var box=el("mg-simon-more");if(!box){box=document.createElement("div");box.id="mg-simon-more";box.style.width="100%";sStage.appendChild(box);}box.innerHTML=moreHtml()+((sPhase==="over"&&window.DXARCADE)?window.DXARCADE.panel("memory"):"");}
+    function sArcadeRedraw(){if(sPhase==="over"){sSetStatus(sMsg());sMore();}}
     function sNext(gen){
       if(gen!==undefined&&gen!==sGen)return;
       sSeq.push(Math.floor(Math.random()*4));sInput=0;sAccept=false;sPhase="showing";
@@ -1200,6 +1478,7 @@
         sCleared=sSeq.length-1;
         sGrade=sCleared>=10?"S":sCleared>=7?"A":sCleared>=5?"B":sCleared>=3?"C":"D";
         sIsNew=updBest("simon",sCleared,false);refreshBests();
+        if(window.DXARCADE)window.DXARCADE.finish("memory",sCleared,sArcadeRedraw);
         sSetStatus(sMsg());sMore();
         jingle(false);if(sIsNew&&sCleared>0)celebrate(sStage);
         return;
@@ -1254,11 +1533,12 @@
       cCps=(cCount/5).toFixed(1);
       cGrade=cCount>=45?"S":cCount>=35?"A":cCount>=26?"B":cCount>=18?"C":"D";
       cIsNew=updBest("click",cCount,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("click",cCount,cArcadeRedraw);
       var circle=el("mg-click-circle");if(circle)circle.style.transform="";
       cStatus(cStatusMsg());
       var more=el("mg-click-more");
       if(!more){more=document.createElement("div");more.id="mg-click-more";more.style.width="100%";cStage.appendChild(more);}
-      more.innerHTML=moreHtml();
+      more.innerHTML=moreHtml()+(window.DXARCADE?window.DXARCADE.panel("click"):"");
       jingle(cCount>=18);if(cIsNew)celebrate(cStage);
     }
     function cTap(){
@@ -1281,12 +1561,13 @@
       circle.style.transform="scale("+(1+Math.min(cCount,45)*0.003)+")";
       if(cCount%10===0)tone(600+cCount*4,0.08,0);
     }
+    function cArcadeRedraw(){if(cState==="done"){cStatus(cStatusMsg());var more=el("mg-click-more");if(more)more.innerHTML=moreHtml()+(window.DXARCADE?window.DXARCADE.panel("click"):"");}}
     function cReset(){clearInterval(cTick);clearTimeout(cTimer);cState="idle";cCount=0;cRender(cStatusMsg(),cCircleText());}
     function cOnLang(){
       if(cState==="idle"){cReset();return;}
       if(cState==="running"){cStatus(cStatusMsg());var circle=el("mg-click-circle");if(circle)circle.textContent=cCount;return;}
       cStatus(cStatusMsg());
-      var more=el("mg-click-more");if(more)more.innerHTML=moreHtml();
+      var more=el("mg-click-more");if(more)more.innerHTML=moreHtml()+(cState==="done"&&window.DXARCADE?window.DXARCADE.panel("click"):"");
     }
     cReset();
     el("mg-click-btn").addEventListener("click",cReset);
@@ -1297,7 +1578,7 @@
     function stStatus(){var s=el("mg-stroop-status");if(s)s.textContent=t("점수 ","Score ")+stScore+t("점 · 연속 "," · streak ")+stStreak+" · "+stTime+t("초","s");var bar=el("mg-stroop-bar");if(bar)bar.style.width=Math.max(0,stTime/30*100)+"%";}
     function stDraw(){
       if(stEnded){
-        stStage.innerHTML="<div class='mg-big'>"+stScore+t("점"," pts")+"</div><div class='mg-status'>"+(stIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+stGrade+"</span>"+moreHtml();
+        stStage.innerHTML="<div class='mg-big'>"+stScore+t("점"," pts")+"</div><div class='mg-status'>"+(stIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+stGrade+"</span>"+moreHtml()+(window.DXARCADE?window.DXARCADE.panel("color"):"");
         return;
       }
       if(stRunning){
@@ -1335,6 +1616,7 @@
       clearInterval(stTick);stRunning=false;stEnded=true;
       stGrade=stScore>=34?"S":stScore>=27?"A":stScore>=20?"B":stScore>=13?"C":"D";
       stIsNew=updBest("stroop",stScore,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("color",stScore,stDraw);
       stDraw();
       jingle(stScore>=13);if(stIsNew)celebrate(stStage);
     }
@@ -1388,8 +1670,9 @@
               nSecs=Math.round(nElapsed()*10)/10;
               nGrade=nSecs<=18?"S":nSecs<=26?"A":nSecs<=38?"B":nSecs<=55?"C":"D";
               nIsNew=updBest("numbers",nSecs,true);refreshBests();
+              if(window.DXARCADE)window.DXARCADE.finish("number",nSecs,nArcadeRedraw);
               nDrawStatus();
-              var more=document.createElement("div");more.id="mg-numbers-more";more.style.width="100%";more.innerHTML=moreHtml();nStage.appendChild(more);
+              var more=document.createElement("div");more.id="mg-numbers-more";more.style.width="100%";more.innerHTML=moreHtml()+(window.DXARCADE?window.DXARCADE.panel("number"):"");nStage.appendChild(more);
               jingle(true);if(nIsNew)celebrate(nStage);
             }else{nDrawStatus();}
           }else{
@@ -1400,10 +1683,11 @@
         });
       });
     }
+    function nArcadeRedraw(){if(nPhase==="done"){nDrawStatus();var more=el("mg-numbers-more");if(more)more.innerHTML=moreHtml()+(window.DXARCADE?window.DXARCADE.panel("number"):"");}}
     function nOnLang(){
       if(nPhase==="idle"||nPhase==="running"||nPhase==="done"){
         nDrawStatus();
-        if(nPhase==="done"){var more=el("mg-numbers-more");if(more)more.innerHTML=moreHtml();}
+        if(nPhase==="done"){var more=el("mg-numbers-more");if(more)more.innerHTML=moreHtml()+(window.DXARCADE?window.DXARCADE.panel("number"):"");}
       }
     }
     nReset();
