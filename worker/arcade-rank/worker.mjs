@@ -7,7 +7,7 @@
  * GET  /api/arcade/scores                 -> all six boards
  * GET  /api/arcade/scores?game=cat        -> one board
  * GET  /api/arcade/qualify?game=&score=   -> would this score enter the TOP 10?
- * POST /api/arcade/scores  {game, score, nickname, cid?}
+ * POST /api/arcade/scores  {game, score, nickname, link?, cid?} link=선택 홍보 링크
  */
 
 const GAMES = {
@@ -123,7 +123,7 @@ async function handleGetAll(env) {
   const boards = {};
   GAME_KEYS.forEach((g, i) => {
     const rows = (results[i] && results[i].results) || [];
-    boards[g] = rows.map((r, idx) => ({ rank: idx + 1, link: link || null, id: r.id, nickname: r.nickname, link: r.link || null, score: r.score }));
+    boards[g] = rows.map((r, idx) => ({ rank: idx + 1, link: r.link || null, id: r.id, nickname: r.nickname, link: r.link || null, score: r.score }));
   });
   return json({ ok: true, games: GAME_KEYS, boards });
 }
