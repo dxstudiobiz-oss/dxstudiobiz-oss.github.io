@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 · 데이터 삭제 안내 · Data Deletion — DX STUDIO</title>
+<meta name="description" content="DX STUDIO 앱·게임·토스 미니앱의 계정 및 데이터 삭제 방법을 앱별로 안내합니다.">
+<meta name="theme-color" content="#050912">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dxstudio.dev/delete.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="개인정보처리방침 · Privacy Policy — DX STUDIO">
+<meta property="og:description" content="DX STUDIO 앱·게임·토스 미니앱의 계정 및 데이터 삭제 방법을 앱별로 안내합니다.">
+<meta property="og:url" content="https://dxstudio.dev/delete.html">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:image:alt" content="DX STUDIO — independent software studio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보처리방침 · Privacy Policy — DX STUDIO">
+<meta name="twitter:description" content="DX STUDIO 앱·게임의 계정 및 데이터 삭제 안내.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta name="twitter:image:alt" content="DX STUDIO — independent software studio">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c18'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#050912;--panel:rgba(255,255,255,.04);--line:rgba(148,170,205,.16);
+    --text:#eef2f9;--muted:#a3b0c5;--dim:#71809a;--gold:#f0c674;--emerald:#3ee0b0;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.85;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top{position:sticky;top:0;z-index:10;background:rgba(5,9,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-in{width:min(1080px,calc(100% - 40px));margin:auto;height:64px;display:flex;align-items:center;gap:12px}
+  .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0f1b;background:linear-gradient(150deg,#ffd98e,#e0a83f)}
+  .top b{font-size:14px;letter-spacing:.02em}
+  .top .chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .top-links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12.5px}
+  .top-links a{color:var(--muted)}
+  .top-links a:hover{color:var(--gold);text-decoration:none}
+  .top-links a.now{color:var(--gold)}
+  .layout{width:min(1080px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:56px;padding:56px 0 80px;align-items:start}
+  .toc{position:sticky;top:92px;font-size:12.5px}
+  .toc h4{font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin:0 0 12px;font-weight:700}
+  .toc a{display:block;color:var(--muted);padding:5px 0;line-height:1.5}
+  .toc a:hover{color:var(--gold);text-decoration:none}
+  .toc .sub{margin-top:18px}
+  article{min-width:0}
+  .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:0}
+  h1{font-size:clamp(30px,4.4vw,44px);line-height:1.2;letter-spacing:-.04em;margin:14px 0 0;font-weight:800}
+  .lead{color:var(--muted);font-size:15px;margin:16px 0 0;word-break:keep-all}
+  .stamp{display:inline-flex;gap:8px;margin-top:18px;font-size:11.5px;color:var(--dim);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+  .summary{margin:32px 0 8px;padding:22px 24px;border-radius:18px;border:1px solid rgba(62,224,176,.28);background:linear-gradient(150deg,rgba(62,224,176,.08),rgba(255,255,255,.02))}
+  .summary h3{margin:0 0 10px;font-size:14px;color:#9ff0d8;letter-spacing:.02em}
+  .summary ul{margin:0;padding-left:18px;font-size:13.5px;color:#c8d5e6;line-height:1.9}
+  h2{font-size:22px;letter-spacing:-.03em;margin:52px 0 16px;padding-top:18px;border-top:1px solid var(--line);font-weight:800}
+  h3{font-size:15.5px;margin:28px 0 8px;letter-spacing:-.02em}
+  h4{font-size:13.5px;margin:20px 0 6px;color:var(--text)}
+  p,li{font-size:14px;color:var(--muted);word-break:keep-all}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin-bottom:5px}
+  strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(148,170,205,.12);vertical-align:top;color:var(--muted)}
+  th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.02em;white-space:nowrap;width:120px;background:rgba(255,255,255,.02)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .app{scroll-margin-top:88px;margin-top:34px;padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+  .app h3{margin:0 0 2px;font-size:16px}
+  .app .meta{font-size:11.5px;color:var(--dim);letter-spacing:.04em;margin-bottom:10px}
+  .app p,.app li{font-size:13.5px}
+  .contact-box{padding:24px;border-radius:16px;border:1px solid rgba(240,198,116,.3);background:rgba(240,198,116,.07);margin-top:14px}
+  .contact-box b{display:block;font-size:15px;color:#ffe3ad;margin-bottom:4px}
+  .contact-box span{font-size:13px;color:var(--muted)}
+  .en{border-radius:16px;border:1px solid var(--line);padding:24px;background:rgba(255,255,255,.02);margin-top:18px}
+  .en p,.en li{font-size:13px;color:var(--muted)}
+  .en h3{font-size:14.5px;margin-top:18px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12px;color:var(--dim)}
+  footer .in{width:min(1080px,calc(100% - 40px));margin:auto}
+  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .fnav{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}
+  footer .biz{margin-top:14px;line-height:1.8;font-size:11.5px;color:#65738c}
+  footer .biz b{color:#8a98b0;font-weight:700}
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:36px}
+    .toc{position:static;margin-bottom:28px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .toc a{display:inline-block;margin-right:14px}
+    .toc .sub{margin-top:8px}
+    .app{padding:18px}
+    .top-links{gap:12px;font-size:12px}
+    .top-links a.opt{display:none}
+  }
+  ol{padding-left:22px;margin:8px 0}
+  ol li{font-size:13.5px;color:var(--muted);word-break:keep-all;margin-bottom:5px}
+  h2[id],h3[id]{scroll-margin-top:88px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <span class="mark">DX</span>
+    <b>DX STUDIO</b>
+    <span class="chip">DATA DELETION</span>
+    <nav class="top-links" aria-label="관련 페이지">
+      <a href="/">스튜디오</a>
+      <a class="opt" href="/games/">게임 · 앱 라운지</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>APPS</h4>
+    <a href="#cattower">탑 쌓는 고양이</a>
+    <a href="#ssumday">썸데이 SSUMDAY</a>
+    <a href="#secondlife">SECOND LIFE</a>
+    <a href="#dugout">히든 더그아웃</a>
+    <a href="#starlight">별빛 마법사 키우기</a>
+    <a href="#damgeumjil">담금질 키우기</a>
+    <a href="#skypost">하늘우체국</a>
+    <a href="#toss">토스 미니앱 3종</a>
+    <div class="sub">
+      <h4>LINKS</h4>
+      <a href="#common">공통 안내</a>
+      <a href="#english">English</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/privacy.html#support">고객지원</a>
+      <a href="/terms.html">이용약관</a>
+    </div>
+  </aside>
+
+  <article>
+    <p class="eyebrow">ACCOUNT &amp; DATA DELETION</p>
+    <h1>계정 · 데이터 삭제 안내</h1>
+    <p class="lead">DX Studio가 제공하는 앱·게임과 토스 미니앱의 계정 및 데이터 삭제 방법을 앱별로 안내합니다. 개발자: DX Studio</p>
+    <div class="stamp">최종 수정 2026년 12월 16일</div>
+
+    <div class="summary" id="common">
+      <h3>공통 안내</h3>
+      <ul>
+        <li>앱의 플레이 기록과 설정이 기기 안에 저장된 경우, <strong>앱을 삭제하면 함께 삭제</strong>됩니다.</li>
+        <li>광고 식별자는 기기 설정에서 재설정하거나 삭제할 수 있습니다.</li>
+        <li>그 밖의 열람·정정·삭제·처리 정지 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요. 요청할 때 앱 이름을 함께 적어 주시면 더 빠르게 확인할 수 있습니다.</li>
+        <li>카드번호 등 결제수단 정보는 Apple·Google·토스가 처리하며 스튜디오에 전달되지 않습니다.</li>
+        <li>앱별 개인정보 처리 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고하세요.</li>
+      </ul>
+    </div>
+
+    <h2>앱별 삭제 방법</h2>
+
+    <div class="app" id="cattower">
+      <h3>탑 쌓는 고양이 (Cat Tower)</h3>
+      <p class="meta">iOS · Android · com.dxstudio.cattower · 서버(온라인 랭킹·클라우드 저장)에 데이터 저장</p>
+      <p>이 게임은 회원가입 없이 게스트 닉네임으로 온라인 랭킹을 이용합니다. 서버에 저장된 내 데이터는 두 가지 방법으로 지울 수 있습니다.</p>
+      <h4>방법 1. 앱에서 바로 삭제 (권장, 즉시)</h4>
+      <ol>
+        <li>게임 첫 화면에서 <strong>설정</strong>(톱니바퀴)을 누릅니다.</li>
+        <li><strong>내 랭킹 데이터 삭제</strong>를 누릅니다.</li>
+        <li>안내를 확인하고 <strong>삭제하기</strong>를 누릅니다. 인터넷 연결이 필요합니다.</li>
+      </ol>
+      <p>서버에 저장된 닉네임, 플레이어 ID, 랭킹 기록, 클라우드 저장, 친구 관계·대결 기록, 계정 연결, 구매 확인 기록이 바로 삭제되고 랭킹에서 사라집니다. 기기에 있는 생선, 고양이, 꾸미기 아이템, 최고 기록, 사운드 설정은 남으며, 다시 랭킹에 참여하려면 새 닉네임으로 시작합니다.</p>
+      <h4>방법 2. 이메일로 요청 (앱을 이미 지운 경우 등)</h4>
+      <ol>
+        <li><a href="mailto:dxstudio.biz@gmail.com?subject=%5B%ED%83%91%20%EC%8C%93%EB%8A%94%20%EA%B3%A0%EC%96%91%EC%9D%B4%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">dxstudio.biz@gmail.com</a>으로 제목 "[탑 쌓는 고양이] 데이터 삭제 요청" 메일을 보냅니다.</li>
+        <li>본문에 설정의 <strong>플레이어 코드</strong>(8자리)와 <strong>닉네임</strong>을 적습니다. 플레이어 코드를 모르면 닉네임, 대략적인 최고 기록, 마지막으로 플레이한 날짜를 적습니다.</li>
+        <li>본인 기록임을 확인한 뒤 <strong>늦어도 30일 안에</strong> 삭제하고 회신합니다.</li>
+      </ol>
+      <h4>삭제되는 데이터와 자동 삭제되는 데이터</h4>
+      <ul>
+        <li><strong>삭제되는 데이터:</strong> 닉네임, 플레이어 ID와 설치 ID, 고양이 품종·꾸미기 정보, 전체·주간 랭킹 기록, 기록 제출 내역, 부정 이용 방지용 값. (개인정보처리방침 기준: 클라우드 저장, 친구 관계·대결 기록, 계정 연결, 구매 확인 기록도 삭제 대상입니다.)</li>
+        <li><strong>요청이 없어도 자동 삭제되는 데이터:</strong> 주간·일일 기록과 기록 제출 내역(90일), 부정 이용 방지용 IP·요청 기록(최대 약 2시간), 서버 요청 로그(30일), 비정상 종료 보고(90일).</li>
+        <li>플레이어 정보, 클라우드 저장, 전체 랭킹, 친구 관계·대결 기록은 이용자가 삭제하거나 서비스를 종료할 때까지 보관합니다. 구매 확인 기록은 지급·복원·분쟁 대응에 필요한 기간 동안 보관합니다.</li>
+        <li><strong>광고 ID:</strong> Google AdMob 광고를 위해 iOS에서는 추적 허용 시 IDFA를, Android에서는 광고 ID(AAID)를 쓸 수 있습니다. iOS 설정 → 개인정보 보호 및 보안 → 추적, Android 설정 → Google → 광고에서 제한하거나 삭제할 수 있습니다.</li>
+        <li><strong>기기 데이터:</strong> 앱을 삭제하거나 Android 설정 → 앱 → 탑 쌓는 고양이 → 저장공간 → 데이터 삭제.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#cattower">개인정보처리방침 · 탑 쌓는 고양이</a></p>
+    </div>
+
+    <div class="app" id="ssumday">
+      <h3>썸데이 SSUMDAY</h3>
+      <p class="meta">iOS · Android · 회원가입 없음 · 기기에 저장</p>
+      <ul>
+        <li>진행 상황과 설정, 구매 플래그·거래 ID는 기기에 저장되며, <strong>앱을 삭제하면 함께 삭제</strong>됩니다.</li>
+        <li>광고 ID는 기기 설정에서 재설정·삭제할 수 있습니다. 동의 지역(EEA 등)에서는 설정의 "광고 개인정보 옵션"에서 광고 동의를 다시 고를 수 있습니다.</li>
+        <li>그 밖의 열람·정정·삭제·처리 정지 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+        <li>광고 네트워크가 이미 처리한 식별자는 개발자가 모두 삭제하지 못할 수 있습니다.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#ssumday">개인정보처리방침 · SSUMDAY</a></p>
+    </div>
+
+    <div class="app" id="secondlife">
+      <h3>SECOND LIFE</h3>
+      <p class="meta">Android · 인생·자본 시뮬레이션</p>
+      <ul>
+        <li>플레이 기록은 기본적으로 기기에 저장되며, 지원 기기에서는 Apple/Google 계정으로 기기 내 인생을 연결할 수 있습니다.</li>
+        <li>기기에 저장된 데이터는 <strong>앱을 삭제하면 함께 삭제</strong>됩니다.</li>
+        <li>광고 식별자는 기기 설정에서 재설정하거나 삭제할 수 있습니다.</li>
+        <li>인앱 상점 결제는 스토어가 처리합니다.</li>
+        <li>그 밖의 삭제 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#secondlife">개인정보처리방침 · SECOND LIFE</a></p>
+    </div>
+
+    <div class="app" id="dugout">
+      <h3>히든 더그아웃 : 초능력 감독 (Hidden Dugout)</h3>
+      <p class="meta">Android · 회원가입·로그인 없음 · 기기에만 저장</p>
+      <ul>
+        <li>게임 진행 데이터(시즌 진행, 선수단, 경기 기록, 설정 등)는 이용자 기기 안에만 저장되며 개발자 서버로 보내지 않습니다. 개발자는 게임용 서버를 운영하지 않습니다. <strong>앱을 삭제하면 이 데이터도 함께 삭제</strong>됩니다.</li>
+        <li>인앱결제가 없습니다.</li>
+        <li>광고 식별자는 기기 설정에서 재설정하거나 맞춤 광고를 끌 수 있습니다.</li>
+        <li>그 밖의 삭제 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#dugout">개인정보처리방침 · 히든 더그아웃</a></p>
+    </div>
+
+    <div class="app" id="starlight">
+      <h3>별빛 마법사 키우기 (Starlight Wizard)</h3>
+      <p class="meta">Android · iOS · 회원가입·로그인 없음 · 랭킹·아레나 이용 시 익명 계정</p>
+      <ul>
+        <li><strong>기기 데이터:</strong> 기기에 저장된 기록은 <strong>‘세이브 초기화’, 앱 데이터 삭제, 앱 삭제</strong>로 지워집니다.</li>
+        <li><strong>서버 데이터(랭킹·아레나):</strong> 서버에 저장된 랭킹·아레나 기록(닉네임, 점수, 전투력)과 익명 계정은 랭킹 화면의 <strong>「내 기록 삭제」</strong>를 누르면 서버에서 바로 삭제됩니다. 바로 삭제되지 않는 경우에는 삭제 요청이 접수되어 확인 후 삭제합니다.</li>
+        <li><strong>결제 거래 ID:</strong> 중복 지급 방지를 위해 서버(Firestore)에 저장된 결제 거래 ID는 <a href="/privacy.html#support">고객지원</a>(dxstudio.biz@gmail.com)으로 요청하면 확인 후 삭제합니다.</li>
+        <li>결제 기록과 광고 관련 정보는 Google·Apple·RevenueCat이 각자의 방침에 따라 보관·처리합니다.</li>
+        <li>광고 식별자는 기기 설정에서 재설정하거나 제한할 수 있습니다.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#starlight">개인정보처리방침 · 별빛 마법사 키우기</a></p>
+    </div>
+
+    <div class="app" id="damgeumjil">
+      <h3>담금질 키우기 : 방치형 대장간 (Damgeumjil: Idle Forge)</h3>
+      <p class="meta">Android · iOS · 회원가입·로그인 없음 · 기기에만 저장</p>
+      <ul>
+        <li>게임 진행 정보와 중복 지급을 막기 위한 거래 기록은 기기 안에만 저장되며 개발자 서버로 전송되지 않습니다. 개발자 서버에는 사본이 없습니다.</li>
+        <li>이 데이터는 게임 설정의 <strong>「저장 초기화」</strong>, 앱 데이터 삭제 또는 <strong>앱 삭제</strong>로 지워집니다.</li>
+        <li>구매 확인·복원과 영수증 검증은 RevenueCat이 익명 앱 사용자 ID로 처리하며, 결제 정보는 Google Play 또는 Apple App Store가 처리합니다.</li>
+        <li>광고 식별자는 기기 설정에서 재설정하거나 삭제할 수 있습니다(Android: 기기 설정 &gt; Google &gt; 광고).</li>
+        <li>그 밖의 열람·정정·삭제·처리 정지 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#damgeumjil">개인정보처리방침 · 담금질 키우기</a></p>
+    </div>
+
+    <div class="app" id="skypost">
+      <h3>하늘우체국 (Sky Post)</h3>
+      <p class="meta">Android · com.dxstudio.paperplane · 하늘우체국: 종이비행기 익명 편지 보내기 · 서버에 계정·편지 데이터 저장</p>
+      <p>앱 안의 설정에서 로그인 계정과 사용자 프로필을 직접 삭제할 수 있습니다. 보낸 편지, 답장 등 서버에 남은 데이터까지 지우려면 이메일로 요청해 주세요. 앱을 이미 지운 경우에도 이메일로 요청할 수 있습니다.</p>
+      <h4>방법 1. 앱에서 삭제하기</h4>
+      <ol>
+        <li>하늘우체국 앱의 홈 화면에서 <strong>설정 아이콘</strong>(조절 슬라이더 모양)을 눌러 설정 화면으로 이동합니다.</li>
+        <li>설정 화면 아래쪽의 <strong>계정 삭제</strong>를 누릅니다.</li>
+        <li>확인 창에서 <strong>삭제</strong>를 누릅니다.</li>
+      </ol>
+      <p>앱에서 계정 삭제를 하면 <strong>로그인 계정</strong>(Google 또는 Apple 로그인으로 만든 계정, Firebase 인증 계정)과 <strong>사용자 프로필</strong>(프로필 정보, 알림 설정, 차단 목록, 보유 편지지 등 사용자 문서)이 삭제되며, 삭제한 계정으로는 다시 로그인할 수 없습니다. 이 작업은 되돌릴 수 없습니다.</p>
+      <p>앱에서 삭제한 뒤에도 서버에는 <strong>보낸 편지, 답장, 구매 기록, 알림 토큰</strong> 데이터가 남습니다. 이 데이터까지 지우려면 아래 이메일로 요청해 주세요.</p>
+      <h4>방법 2. 이메일로 삭제 요청하기</h4>
+      <ol>
+        <li><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 제목 "[하늘우체국] 계정 삭제 요청" 메일을 보냅니다.</li>
+        <li>본문에 로그인에 사용한 방법(Google 또는 Apple)과 로그인 이메일(또는 닉네임) 등 본인 계정인지 확인할 수 있는 정보를 적어 주세요.</li>
+        <li>본인 확인 후 <strong>30일 이내</strong>에 삭제하고 회신합니다.</li>
+      </ol>
+      <h4>삭제되는 데이터와 보관되는 데이터</h4>
+      <ul>
+        <li><strong>삭제되는 데이터:</strong> 로그인 계정과 인증 정보, 사용자 프로필(설정·차단 목록·보유 편지지 등), 보낸 편지와 편지 내용, 주고받은 답장, 주운 비행기 기록, 알림(푸시) 토큰 등 서버에 저장된 계정 관련 데이터</li>
+        <li><strong>보관될 수 있는 데이터:</strong> 구매 확인·중복 지급 방지를 위한 구매 기록은 관계 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관될 수 있으며, 기간이 지나면 삭제합니다. 결제 기록 자체는 결제 처리자(Google Play, v1.2.9부터 RevenueCat, Apple App Store)가 각자의 방침에 따라 보관합니다.</li>
+        <li><strong>기기 데이터:</strong> 기기에 저장된 설정과 기록은 앱을 삭제하거나 Android 설정 → 앱 → 하늘우체국 → 저장공간 → 데이터 삭제로 지울 수 있습니다.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#skypost">개인정보처리방침 · 하늘우체국</a></p>
+    </div>
+
+    <div class="app" id="toss">
+      <h3>토스 미니앱 3종 (식비 수비대 · 순례길 · 다락방 카페)</h3>
+      <p class="meta">토스 앱 내 미니앱</p>
+      <ul>
+        <li>미니앱은 토스 앱 안에서 실행되며, 토스 계정·본인확인·결제 정보는 토스(비바리퍼블리카)가 처리합니다. 스튜디오는 토스 계정 정보를 직접 보관하지 않습니다.</li>
+        <li>스튜디오는 미니앱 이용 기록과 문의 내용을 서비스 개선 목적으로만 처리합니다.</li>
+        <li>스튜디오가 처리한 이용 기록·문의 내용의 삭제 요청은 <strong>dxstudio.biz@gmail.com</strong>으로 보내 주세요.</li>
+      </ul>
+      <p>자세한 개인정보 안내: <a href="/privacy.html#toss">개인정보처리방침 · 토스 미니앱</a></p>
+    </div>
+
+    <h2 id="english">English Summary</h2>
+    <div class="en" lang="en">
+      <p>This page explains how to delete your account and data for apps made by DX Studio. For any other request, email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a> and include the app name. See the <a href="/privacy.html#english">Privacy Policy</a> for details.</p>
+      <ul>
+        <li><strong><a href="#cattower">Cat Tower</a>:</strong> In the app, go to Settings → "Delete my ranking data" to delete your server data immediately. If you already uninstalled the app, email us with your 8-character player code (shown in Settings) and nickname; we delete it and reply within 30 days at the latest.</li>
+        <li><strong><a href="#ssumday">Ssumday</a>:</strong> Progress stays on your device and is deleted when you uninstall the app. Reset your advertising ID in device settings.</li>
+        <li><strong><a href="#secondlife">SECOND LIFE</a>:</strong> Play records are stored on your device by default and are deleted when you uninstall the app.</li>
+        <li><strong><a href="#dugout">Hidden Dugout</a>:</strong> Game data is stored only on your device and is deleted when you uninstall the app. No in-app purchases.</li>
+        <li><strong><a href="#starlight">Starlight Wizard</a>:</strong> Local records are deleted by "Reset save", clearing app data or uninstalling. Leaderboard/arena records and the anonymous account are deleted immediately with "Delete my records" on the leaderboard screen. Payment transaction IDs stored for duplicate-grant prevention are deleted on request via Support.</li>
+        <li><strong><a href="#damgeumjil">Damgeumjil: Idle Forge</a>:</strong> Game data stays on your device and is deleted by "Reset save" in game settings, clearing app data or uninstalling.</li>
+        <li><strong><a href="#skypost">Sky Post</a>:</strong> Home screen settings icon (sliders) → Settings → "계정 삭제" (Delete account) → "삭제" (Delete). This deletes your login account and user profile. Letters you sent, replies, purchase records and notification tokens remain on the server; request their deletion by email, and we process it within 30 days after confirming the account is yours.</li>
+        <li><strong><a href="#toss">Toss mini apps</a>:</strong> Toss account, identity verification and payment data are handled by Toss. Requests about usage records or inquiries processed by DX Studio go to the email above.</li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      <b>dxstudio.biz@gmail.com</b>
+      <span>삭제 요청과 개인정보 문의를 이메일로만 받습니다.</span>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="row">
+      <span>© 2026 DX STUDIO. All rights reserved.</span>
+      <span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></span>
+    </div>
+    <div class="fnav">
+      <a href="/">스튜디오 메인</a>
+      <a href="/games/">게임 · 앱 라운지</a>
+      <a href="/launchdesk/">LaunchDesk</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/delete.html">계정·데이터 삭제 안내</a>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자)</p>
+  </div>
+</footer>
+</body>
+</html>
