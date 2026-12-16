@@ -1308,7 +1308,7 @@
     function moreHtml(){return "<div class='mg-result-more'><span>"+t("더 크게 놀기","Play more")+"</span><a href='/games/#app-cattower'>"+t("탑 쌓는 고양이","Cat Tower")+"</a><a href='/games/'>"+t("게임 라운지","Game lounge")+"</a></div>";}
     var langHooks=[];
     function onLang(fn){langHooks.push(fn);}
-    window.DXMG={el:el,t:t,updBest:updBest,refreshBests:refreshBests,tone:tone,jingle:jingle,celebrate:celebrate,flash:flash,played:played,moreHtml:moreHtml,onLang:onLang};
+    window.DXMG={el:el,t:t,updBest:updBest,refreshBests:refreshBests,tone:tone,jingle:jingle,celebrate:celebrate,flash:flash,played:played,moreHtml:moreHtml,onLang:onLang,buzz:buzz,onPress:onPress,shareBtn:shareBtn};
     refreshBests();refreshPlays();refreshSound();
     new MutationObserver(function(){
       refreshBests();refreshPlays();refreshSound();
@@ -1335,7 +1335,7 @@
       if(rState==="tooSoon"){rSet("", "<div class='mg-status'>"+t("너무 빨랐어요! 같은 라운드 재시도…","Too soon! Retrying this round…")+"</div>");return;}
       if(rState==="between"){rSet("", "<div><div class='mg-big'>"+rMs+"ms</div><div class='mg-status'>"+rDots()+t(" 다음 라운드 준비…"," Next round…")+"</div></div>");return;}
       if(rState==="done"){
-        rSet("", "<div><div class='mg-big'>"+t("평균 ","Avg ")+rAvg+"ms</div><div class='mg-status'>"+rResults.join(" · ")+"ms"+(rIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t("<br>클릭해 다시 하기","<br>Click to retry.")+"</div><span class='mg-grade'>GRADE "+rGrade+"</span>"+moreHtml()+(window.DXARCADE?window.DXARCADE.panel("reaction"):"")+"</div>");
+        rSet("", "<div><div class='mg-big'>"+t("평균 ","Avg ")+rAvg+"ms</div><div class='mg-status'>"+rResults.join(" · ")+"ms"+(rIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t("<br>클릭해 다시 하기","<br>Click to retry.")+"</div><span class='mg-grade'>GRADE "+rGrade+"</span>"+moreHtml()+shareBtn(t("⚡ 반응속도 최고 ","⚡ Reaction best ")+Math.min.apply(null,rResults)+"ms · DX STUDIO 미니게임에서 도전해 보세요")+(window.DXARCADE?window.DXARCADE.panel("reaction"):"")+"</div>");
         return;
       }
       rSet("", "<div class='mg-status'>"+t("시작을 누르고 초록색을 기다리세요.","Press start, then wait for green.")+"</div>");
@@ -1357,7 +1357,7 @@
         rTimer=setTimeout(rRound,950);return;
       }
       if(rState!=="ready")return;
-      var ms=Math.round(performance.now()-rStart);
+      var ms=Math.max(0,Math.round(((e&&e.timeStamp)||performance.now())-rStart));buzz(15);
       rResults.push(ms);tone(720,0.1,0);
       if(rResults.length<3){
         rState="between";rMs=ms;rDraw();
@@ -1371,18 +1371,18 @@
       rDraw();
       jingle(true);if(rIsNew)celebrate(rStage);
     }
-    rStage.addEventListener("click",rTap);
+    onPress(rStage,rTap);
     rStage.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("a,input,button,.arcade-panel"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();rTap();}});
     el("mg-reaction-btn").addEventListener("click",rBegin);
     rDraw();
 
     /* ---- Catch the Cat ---- */
-    var mStage=el("mg-mole-stage"),mScore=0,mCombo=0,mTime=0,mTick=null,mLoop=null,mActive=-1,mGold=false,mRunning=false,mEnded=false,mHoles=[],mGrade="",mIsNew=false;
+    var mStage=el("mg-mole-stage"),mScore=0,mCombo=0,mHits=0,mMisses=0,mMaxCombo=0,mTime=0,mTick=null,mLoop=null,mActive=-1,mGold=false,mRunning=false,mEnded=false,mHoles=[],mGrade="",mIsNew=false;
     function mStatus(){var s=el("mg-mole-status");if(s)s.textContent=t("점수 ","Score ")+mScore+t("점 · 콤보 "," · combo ")+"x"+mCombo+" · "+mTime+t("초","s");var bar=el("mg-mole-bar");if(bar)bar.style.width=Math.max(0,mTime/30*100)+"%";}
     function mDraw(){
       if(mRunning){mStatus();return;}
       if(mEnded){
-        mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(mIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+mGrade+"</span>"+moreHtml()+(window.DXARCADE?window.DXARCADE.panel("cat"):"");
+        mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(mIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+mGrade+"</span>"+moreHtml()+shareBtn(t("🐱 고양이 잡기 ","🐱 Cat catch ")+mScore+t("점 · 정확도 "," pts · accuracy ")+((mHits+mMisses)?Math.round(mHits*100/(mHits+mMisses)):100)+"% · "+t("최대 콤보 ","max combo ")+mMaxCombo)+"<div class=\"mg-rounds\"><span>"+t("적중 ","Hits ")+mHits+"</span><span>"+t("정확도 ","Accuracy ")+((mHits+mMisses)?Math.round(mHits*100/(mHits+mMisses)):100)+"%</span><span>"+t("최대 콤보 ","Max combo ")+mMaxCombo+"</span></div>"+(window.DXARCADE?window.DXARCADE.panel("cat"):"");
         return;
       }
       mStage.innerHTML="<div class='mg-status'>"+t("고양이가 숨어 있어요. 시작을 눌러 보세요!","The cat is hiding. Press start!")+"</div>";
@@ -1410,7 +1410,7 @@
       jingle(mScore>=14);if(mIsNew)celebrate(mStage);
     }
     function mStart(){
-      clearInterval(mTick);clearTimeout(mLoop);mScore=0;mCombo=0;mTime=30;mRunning=true;mEnded=false;mHoles=[];played();
+      clearInterval(mTick);clearTimeout(mLoop);mScore=0;mCombo=0;mHits=0;mMisses=0;mMaxCombo=0;mTime=30;mRunning=true;mEnded=false;mHoles=[];played();
       var html="<div class='mg-status' id='mg-mole-status'></div><div class='mg-bar'><i id='mg-mole-bar'></i></div><div class='mg-moles'>";
       for(var i=0;i<9;i++)html+="<button type='button' class='mg-hole' data-i='"+i+"' aria-label='"+(i+1)+"'></button>";
       mStage.innerHTML=html+"</div>";
@@ -1425,7 +1425,7 @@
             if(mGold)flash(mStage,"good");
             mStatus();mPop();
           }else{
-            mCombo=0;flash(mStage,"bad");tone(190,0.12,0);mStatus();
+            mCombo=0;mMisses++;buzz(50);flash(mStage,"bad");tone(190,0.12,0);mStatus();
           }
         });
       });
@@ -1510,7 +1510,7 @@
     if(!window.DXMG)return;
     var el=window.DXMG.el,t=window.DXMG.t,updBest=window.DXMG.updBest,refreshBests=window.DXMG.refreshBests;
     var tone=window.DXMG.tone,jingle=window.DXMG.jingle,celebrate=window.DXMG.celebrate,flash=window.DXMG.flash,played=window.DXMG.played;
-    var moreHtml=window.DXMG.moreHtml,onLang=window.DXMG.onLang;
+    var moreHtml=window.DXMG.moreHtml,onLang=window.DXMG.onLang,buzz=window.DXMG.buzz,onPress=window.DXMG.onPress,shareBtn=window.DXMG.shareBtn;
 
     /* ---- Click Speed ---- */
     var cStage=el("mg-click-stage"),cState="idle",cCount=0,cTick=null,cTimer=null,cStart=0,cEndedAt=0,cCps="0.0",cGrade="",cIsNew=false;
