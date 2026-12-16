@@ -1543,7 +1543,7 @@
     }
     function cTap(){
       if(cState==="done"&&performance.now()-cEndedAt<1500)return;if(cState!=="running"){
-        cState="running";cCount=1;cStart=performance.now();played();
+        cState="running";cCount=1;cTimes=[0];cStart=performance.now();played();
         cRender(t("남은 시간 5.0초","5.0s left"),"1");
         clearInterval(cTick);clearTimeout(cTimer);
         cTick=setInterval(function(){
@@ -1584,7 +1584,7 @@
       if(stRunning){
         var word=stStage.querySelector(".mg-word"),btns=stStage.querySelectorAll(".mg-color");
         if(word){word.textContent=t(stColors[stWord].ko,stColors[stWord].en);word.style.color=stColors[stInk].css;}
-        btns.forEach(function(b,i){b.textContent=t(stColors[i].ko,stColors[i].en);});
+        btns.forEach(function(b){var i=Number(b.getAttribute("data-i"));b.textContent=t(stColors[i].ko,stColors[i].en);});
         stStatus();
         return;
       }
@@ -1627,7 +1627,7 @@
     });
 
     /* ---- Number Hunt 1-25 ---- */
-    var nStage=el("mg-numbers-stage"),nNext=1,nStart=0,nTick=null,nLastHit=0,nBtns=[],nPhase="idle",nSecs=0,nGrade="",nIsNew=false;
+    var nStage=el("mg-numbers-stage"),nNext=1,nMiss=0,nStart=0,nTick=null,nLastHit=0,nBtns=[],nPhase="idle",nSecs=0,nGrade="",nIsNew=false;
     function nElapsed(){return (performance.now()-nStart)/1000;}
     function nStatusMsg(){
       if(nPhase==="done")return t("완료! ","Done! ")+nSecs+t("초","s")+(nIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 시작을 눌러 다시 하기"," Press start to retry.")+" ["+nGrade+"]";
