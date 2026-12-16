@@ -1,0 +1,22 @@
+name: check
+on: [push, pull_request]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline scripts and worker
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          html = pathlib.Path('index.html').read_text()
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          for i, s in enumerate(scripts):
+              pathlib.Path(f'/tmp/script{i}.js').write_text(s)
+          print(len(scripts), 'inline scripts')
+          PY
+          for f in /tmp/script*.js; do echo "== $f"; node --check "$f"; done
+          node --check worker/arcade-rank/worker.mjs
