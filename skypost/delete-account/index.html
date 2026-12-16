@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 삭제 · Delete your account — 하늘우체국: 종이비행기 익명 편지 보내기 (DX Studio)</title>
+<meta name="description" content="DX Studio가 개발한 하늘우체국: 종이비행기 익명 편지 보내기 앱의 계정 및 데이터 삭제 안내입니다. How to delete your 하늘우체국 (Sky Post) account and data.">
+<meta name="theme-color" content="#050912">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dxstudio.dev/skypost/delete-account/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="계정 삭제 · Delete your account — 하늘우체국: 종이비행기 익명 편지 보내기 (DX Studio)">
+<meta property="og:description" content="DX Studio가 개발한 하늘우체국: 종이비행기 익명 편지 보내기 앱의 계정 및 데이터 삭제 안내입니다. How to delete your 하늘우체국 (Sky Post) account and data.">
+<meta property="og:url" content="https://dxstudio.dev/skypost/delete-account/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c18'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#050912;--panel:rgba(255,255,255,.04);--line:rgba(148,170,205,.16);
+    --text:#eef2f9;--muted:#a3b0c5;--dim:#71809a;--gold:#f0c674;--emerald:#3ee0b0;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.85;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top{position:sticky;top:0;z-index:10;background:rgba(5,9,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-in{width:min(1080px,calc(100% - 40px));margin:auto;height:64px;display:flex;align-items:center;gap:12px}
+  .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0f1b;background:linear-gradient(150deg,#ffd98e,#e0a83f)}
+  .top b{font-size:14px;letter-spacing:.02em}
+  .top .chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .top-links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12.5px}
+  .top-links a{color:var(--muted)}
+  .top-links a:hover{color:var(--gold);text-decoration:none}
+  .top-links a.now{color:var(--gold)}
+  .layout{width:min(1080px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:56px;padding:56px 0 80px;align-items:start}
+  .toc{position:sticky;top:92px;font-size:12.5px}
+  .toc h4{font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin:0 0 12px;font-weight:700}
+  .toc a{display:block;color:var(--muted);padding:5px 0;line-height:1.5}
+  .toc a:hover{color:var(--gold);text-decoration:none}
+  .toc .sub{margin-top:18px}
+  article{min-width:0}
+  .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:0}
+  h1{font-size:clamp(30px,4.4vw,44px);line-height:1.2;letter-spacing:-.04em;margin:14px 0 0;font-weight:800}
+  .lead{color:var(--muted);font-size:15px;margin:16px 0 0;word-break:keep-all}
+  .stamp{display:inline-flex;gap:8px;margin-top:18px;font-size:11.5px;color:var(--dim);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+  .summary{margin:32px 0 8px;padding:22px 24px;border-radius:18px;border:1px solid rgba(62,224,176,.28);background:linear-gradient(150deg,rgba(62,224,176,.08),rgba(255,255,255,.02))}
+  .summary h3{margin:0 0 10px;font-size:14px;color:#9ff0d8;letter-spacing:.02em}
+  .summary ul{margin:0;padding-left:18px;font-size:13.5px;color:#c8d5e6;line-height:1.9}
+  h2{font-size:22px;letter-spacing:-.03em;margin:52px 0 16px;padding-top:18px;border-top:1px solid var(--line);font-weight:800}
+  h3{font-size:15.5px;margin:28px 0 8px;letter-spacing:-.02em}
+  h4{font-size:13.5px;margin:20px 0 6px;color:var(--text)}
+  p,li{font-size:14px;color:var(--muted);word-break:keep-all}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin-bottom:5px}
+  strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(148,170,205,.12);vertical-align:top;color:var(--muted)}
+  th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.02em;white-space:nowrap;width:120px;background:rgba(255,255,255,.02)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .app{scroll-margin-top:88px;margin-top:34px;padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+  .app h3{margin:0 0 2px;font-size:16px}
+  .app .meta{font-size:11.5px;color:var(--dim);letter-spacing:.04em;margin-bottom:10px}
+  .app p,.app li{font-size:13.5px}
+  .contact-box{padding:24px;border-radius:16px;border:1px solid rgba(240,198,116,.3);background:rgba(240,198,116,.07);margin-top:14px}
+  .contact-box b{display:block;font-size:15px;color:#ffe3ad;margin-bottom:4px}
+  .contact-box span{font-size:13px;color:var(--muted)}
+  .en{border-radius:16px;border:1px solid var(--line);padding:24px;background:rgba(255,255,255,.02);margin-top:18px}
+  .en p,.en li{font-size:13px;color:var(--muted)}
+  .en h3{font-size:14.5px;margin-top:18px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12px;color:var(--dim)}
+  footer .in{width:min(1080px,calc(100% - 40px));margin:auto}
+  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .fnav{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}
+  footer .biz{margin-top:14px;line-height:1.8;font-size:11.5px;color:#65738c}
+  footer .biz b{color:#8a98b0;font-weight:700}
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:36px}
+    .toc{position:static;margin-bottom:28px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .toc a{display:inline-block;margin-right:14px}
+    .toc .sub{margin-top:8px}
+    .app{padding:18px}
+    .top-links{gap:12px;font-size:12px}
+    .top-links a.opt{display:none}
+  }
+</style>
+<style>
+  ol{padding-left:22px;margin:8px 0}
+  ol li{font-size:14px;color:var(--muted);word-break:keep-all;margin-bottom:5px}
+  .en ol li{font-size:13px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <span class="mark">DX</span>
+    <b>DX STUDIO</b>
+    <span class="chip">ACCOUNT DELETION</span>
+    <nav class="top-links" aria-label="관련 페이지">
+      <a href="/">스튜디오</a>
+      <a class="opt" href="/games/">게임 · 앱 라운지</a>
+      <a href="/privacy.html#skypost">개인정보처리방침</a>
+    </nav>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>CONTENTS</h4>
+    <a href="#in-app">앱에서 삭제하기</a>
+    <a href="#email">이메일로 삭제 요청</a>
+    <a href="#data">삭제되는 데이터와 보관되는 데이터</a>
+    <a href="#english">English</a>
+    <div class="sub">
+      <h4>LINKS</h4>
+      <a href="/privacy.html#skypost">하늘우체국 개인정보 안내</a>
+      <a href="/privacy.html#support">고객지원</a>
+      <a href="/terms.html">이용약관</a>
+    </div>
+  </aside>
+
+  <article>
+    <p class="eyebrow">ACCOUNT &amp; DATA DELETION</p>
+    <h1>계정 삭제 안내</h1>
+    <p class="lead"><strong>앱 이름: 하늘우체국: 종이비행기 익명 편지 보내기</strong><br><strong>개발자: DX Studio</strong></p>
+    <span class="stamp">패키지 com.dxstudio.paperplane · 최종 수정 2026년 12월 16일</span>
+
+    <div class="summary">
+      <h3>한눈에 보기</h3>
+      <ul>
+        <li>이 페이지는 <strong>DX Studio</strong>가 개발·운영하는 <strong>하늘우체국: 종이비행기 익명 편지 보내기</strong> 앱의 계정 삭제 안내입니다.</li>
+        <li>앱 안의 설정에서 로그인 계정과 사용자 프로필을 직접 삭제할 수 있습니다.</li>
+        <li>보낸 편지, 답장 등 서버에 남은 데이터까지 모두 지우려면 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 요청해 주세요. 앱을 이미 지운 경우에도 이메일로 요청할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h2 id="in-app">1. 앱에서 삭제하기</h2>
+    <ol>
+      <li>하늘우체국 앱의 홈 화면에서 <strong>설정 아이콘</strong>(조절 슬라이더 모양)을 눌러 <strong>설정</strong> 화면으로 이동합니다.</li>
+      <li>설정 화면 아래쪽의 <strong>계정 삭제</strong>를 누릅니다.</li>
+      <li>확인 창에서 <strong>삭제</strong>를 누릅니다.</li>
+    </ol>
+    <p>앱에서 계정 삭제를 하면 <strong>로그인 계정</strong>(Google 또는 Apple 로그인으로 만든 계정)과 <strong>사용자 프로필</strong>(프로필 정보, 알림 설정, 차단 목록, 보유 편지지 등 사용자 문서)이 삭제되며, 삭제한 계정으로는 다시 로그인할 수 없습니다. 이 작업은 되돌릴 수 없습니다.</p>
+    <p>앱에서 삭제한 뒤에도 서버에는 보낸 편지, 답장, 알림 토큰 같은 데이터가 남을 수 있습니다. 이 데이터까지 지우려면 아래 이메일로 요청해 주세요.</p>
+
+    <h2 id="email">2. 이메일로 삭제 요청하기</h2>
+    <ol>
+      <li><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 제목 "[하늘우체국] 계정 삭제 요청" 메일을 보냅니다.</li>
+      <li>본문에 로그인에 사용한 방법(Google 또는 Apple)과 로그인 이메일 등 본인 계정인지 확인할 수 있는 정보를 적어 주세요.</li>
+      <li>본인 계정임을 확인한 뒤 늦어도 30일 이내에 삭제하고 회신합니다.</li>
+    </ol>
+
+    <h2 id="data">3. 삭제되는 데이터와 보관되는 데이터</h2>
+    <table>
+      <tr><th>삭제되는 데이터</th><td>로그인 계정과 인증 정보, 사용자 프로필(설정·차단 목록·보유 편지지 등), 보낸 편지와 편지 내용, 주고받은 답장, 주운 비행기 기록, 알림(푸시) 토큰 등 서버에 저장된 계정 관련 데이터</td></tr>
+      <tr><th>보관될 수 있는 데이터</th><td>구매 확인·중복 지급 방지를 위한 구매 기록은 관계 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관될 수 있으며, 기간이 지나면 삭제합니다. 결제 기록 자체는 Google Play와 Apple App Store가 각자의 방침에 따라 보관합니다.</td></tr>
+      <tr><th>기기 데이터</th><td>기기에 저장된 설정과 기록은 앱을 삭제하거나 Android 설정 → 앱 → 하늘우체국 → 저장공간 → 데이터 삭제로 지울 수 있습니다.</td></tr>
+    </table>
+
+    <h2 id="english">4. English</h2>
+    <div class="en" lang="en">
+      <p><strong>App:</strong> 하늘우체국: 종이비행기 익명 편지 보내기 (Sky Post: send anonymous letters by paper plane)<br><strong>Developer:</strong> DX Studio<br>Package: com.dxstudio.paperplane</p>
+      <p>This page explains how to delete your account and data for the app <strong>하늘우체국: 종이비행기 익명 편지 보내기</strong>, developed by <strong>DX Studio</strong>. You can delete your account in two ways.</p>
+      <h3>Option 1. Delete in the app</h3>
+      <ol>
+        <li>On the home screen of the app, tap the <strong>settings icon</strong> (slider icon) to open <strong>Settings</strong>.</li>
+        <li>Tap <strong>계정 삭제</strong> (Delete account) near the bottom of Settings.</li>
+        <li>Tap <strong>삭제</strong> (Delete) in the confirmation dialog.</li>
+      </ol>
+      <p>Deleting in the app deletes your <strong>login account</strong> (created with Google or Apple sign-in) and your <strong>user profile</strong> (profile details, notification settings, block list, owned letter paper and other user data). You cannot sign in with the deleted account again, and this cannot be undone.</p>
+      <p>Other data may remain on our server after in-app deletion, such as letters you sent, replies and notification tokens. To have this remaining data deleted as well, send an email request as described below.</p>
+      <h3>Option 2. Request deletion by email</h3>
+      <ol>
+        <li>Email <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a> with the subject "[하늘우체국] Account deletion request".</li>
+        <li>Include the sign-in method you used (Google or Apple) and your sign-in email, or other information that helps us confirm the account is yours.</li>
+        <li>After confirming the account is yours, we delete the data and reply within 30 days at the latest. You can also use this option if you have already uninstalled the app.</li>
+      </ol>
+      <h3>Data deleted and data retained</h3>
+      <ul>
+        <li><strong>Deleted:</strong> login account and authentication data, user profile (settings, block list, owned letter paper, etc.), letters you sent and their contents, replies sent and received, records of planes you picked up, push notification tokens and other account-related data stored on our server.</li>
+        <li><strong>May be retained:</strong> purchase records used to verify purchases and prevent duplicate grants may be kept for the period required by applicable law, and are deleted afterwards. Payment records themselves are kept by Google Play and the Apple App Store under their own policies.</li>
+        <li><strong>On your device:</strong> uninstall the app, or go to Android Settings → Apps → 하늘우체국 → Storage → Clear data.</li>
+      </ul>
+      <p>Privacy policy: <a href="/privacy.html#skypost">dxstudio.dev/privacy.html#skypost</a></p>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="row">
+      <span>© 2026 DX STUDIO. All rights reserved.</span>
+      <span><a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></span>
+    </div>
+    <div class="fnav">
+      <a href="/">스튜디오 메인</a>
+      <a href="/games/">게임 · 앱 라운지</a>
+      <a href="/launchdesk/">LaunchDesk</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자)</p>
+  </div>
+</footer>
+</body>
+</html>
