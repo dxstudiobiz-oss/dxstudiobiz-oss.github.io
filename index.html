@@ -1213,7 +1213,7 @@
       var inp=f.querySelector(".arcade-nick"),nick=(inp?inp.value:"").trim();
       if(Array.from(nick).length<1||Array.from(nick).length>12){p.err=t("닉네임은 1~12자로 입력해 주세요.","Enter a nickname of 1–12 characters.");redrawSafe(game);focusNick(game);return;}
       var linkInp=f.querySelector(".arcade-link"),linkRaw=(linkInp?linkInp.value:"").trim(),link=cleanLink(linkRaw);if(link===null){p.link=linkRaw;p.err=t("링크 형식을 확인해 주세요. 예: x.com/아이디","Check the link format, e.g. x.com/you");redrawSafe(game);return;}p.nick=nick;p.link=link;p.err="";p.status="submitting";redrawSafe(game);
-      fetch(API+"/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game,score:p.score,nickname:nick,cid:getCid()})})
+      fetch(API+"/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game,score:p.score,nickname:nick,link:link,cid:getCid()})})
         .then(function(r){return r.json().catch(function(){return null;}).then(function(d){return {status:r.status,ok:r.ok,d:d};});})
         .then(function(res){
           if(pending[game]!==p)return;
