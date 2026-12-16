@@ -47,7 +47,7 @@ function cleanNickname(raw) {
   return chars.join("");
 }
 
-function cleanCid(raw) {
+function cleanLink(raw) { if (raw === undefined || raw === null) return ""; if (typeof raw !== "string") return null; let v = raw.trim(); if (!v) return ""; if (v.length > 200) return null; if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = "https://" + v; let u; try { u = new URL(v); } catch (e) { return null; } if (u.protocol !== "https:" && u.protocol !== "http:") return null; if (u.username || u.password) return null; const h = u.hostname.toLowerCase(); if (!h.includes(".") || h === "localhost" || h.endsWith(".local") || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(":")) return null; return u.href; } function cleanCid(raw) {
   if (typeof raw !== "string") return null;
   const s = raw.trim();
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(s)) return null;
@@ -76,7 +76,7 @@ function isBetter(game, a, b) {
 }
 
 async function topRows(env, game) {
-  const sql = `SELECT id, nickname, score, created_at FROM arcade_scores
+  const sql = `SELECT id, nickname, score, link, created_at FROM arcade_scores
                WHERE game = ? ORDER BY score ${sortDir(game)}, created_at ASC, id ASC LIMIT ?`;
   const res = await env.DB.prepare(sql).bind(game, TOP_N).all();
   return res.results || [];
@@ -86,15 +86,15 @@ function formatRows(rows) {
   const out = [];
   for (let i = 0; i < TOP_N; i++) {
     const r = rows[i];
-    if (!r) { out.push({ rank: i + 1, id: null, nickname: null, score: null }); continue; }
-    out.push({ rank: i + 1, id: r.id, nickname: r.nickname, score: r.score });
+    if (!r) { out.push({ rank: i + 1, id: null, nickname: null, link: null, score: null }); continue; }
+    out.push({ rank: i + 1, id: r.id, nickname: r.nickname, link: r.link || null, score: r.score });
   }
   return out;
 }
 
 function boardFor(rows) {
   // compact list without empty slots for API consumers that only need entries
-  return rows.map((r, i) => ({ rank: i + 1, id: r.id, nickname: r.nickname, score: r.score }));
+  return rows.map((r, i) => ({ rank: i + 1, id: r.id, nickname: r.nickname, link: r.link || null, score: r.score }));
 }
 
 function classify(game, score, rows) {
@@ -117,13 +117,13 @@ function originAllowed(request) {
 
 async function handleGetAll(env) {
   const stmts = GAME_KEYS.map((g) =>
-    env.DB.prepare(`SELECT id, nickname, score FROM arcade_scores WHERE game = ? ORDER BY score ${sortDir(g)}, created_at ASC, id ASC LIMIT ?`).bind(g, TOP_N)
+    env.DB.prepare(`SELECT id, nickname, score, link FROM arcade_scores WHERE game = ? ORDER BY score ${sortDir(g)}, created_at ASC, id ASC LIMIT ?`).bind(g, TOP_N)
   );
   const results = await env.DB.batch(stmts);
   const boards = {};
   GAME_KEYS.forEach((g, i) => {
     const rows = (results[i] && results[i].results) || [];
-    boards[g] = rows.map((r, idx) => ({ rank: idx + 1, id: r.id, nickname: r.nickname, score: r.score }));
+    boards[g] = rows.map((r, idx) => ({ rank: idx + 1, link: link || null, id: r.id, nickname: r.nickname, link: r.link || null, score: r.score }));
   });
   return json({ ok: true, games: GAME_KEYS, boards });
 }
@@ -163,7 +163,7 @@ async function handlePost(request, env) {
   if (typeof game !== "string" || !GAMES[game]) return json({ ok: false, error: "bad_game" }, 400);
   const score = normalizeScore(game, body.score);
   if (score === null) return json({ ok: false, error: "bad_score" }, 400);
-  const nickname = cleanNickname(body.nickname);
+  const nickname = cleanNickname(body.nickname); const link = cleanLink(body.link); if (link === null) return json({ ok: false, error: "bad_link" }, 400);
   if (nickname === null) return json({ ok: false, error: "bad_nickname" }, 400);
   const cid = cleanCid(body.cid);
 
@@ -171,13 +171,13 @@ async function handlePost(request, env) {
 
   // idempotent retry: the same browser already saved this exact score
   if (cid) {
-    const existing = await env.DB.prepare("SELECT id, nickname, score FROM arcade_scores WHERE game = ? AND cid = ? AND score = ? LIMIT 1")
+    const existing = await env.DB.prepare("SELECT id, nickname, score, link FROM arcade_scores WHERE game = ? AND cid = ? AND score = ? LIMIT 1")
       .bind(game, cid, score).first();
-    if (existing) {
+    if (existing) { if (link && link !== (existing.link || "")) { await env.DB.prepare("UPDATE arcade_scores SET link = ? WHERE id = ?").bind(link, existing.id).run(); existing.link = link; }
       const rank = rowsBefore.findIndex((r) => r.id === existing.id) + 1;
       if (rank > 0) {
         return json({
-          ok: true, duplicate: true, game, id: existing.id, rank, nickname: existing.nickname, score: existing.score,
+          ok: true, duplicate: true, game, id: existing.id, rank, nickname: existing.nickname, link: existing.link || null, score: existing.score,
           entries: boardFor(rowsBefore), cutoff: rowsBefore.length >= TOP_N ? rowsBefore[TOP_N - 1].score : null,
         });
       }
@@ -193,8 +193,8 @@ async function handlePost(request, env) {
   const createdAt = Date.now();
   const dir = GAMES[game].dir;
   const insert = env.DB.prepare(
-    "INSERT INTO arcade_scores (id, game, nickname, score, cid, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  ).bind(id, game, nickname, score, cid || null, createdAt);
+    "INSERT INTO arcade_scores (id, game, nickname, link, score, cid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, game, nickname, link || null, score, cid || null, createdAt);
   const prune = env.DB.prepare(
     `DELETE FROM arcade_scores WHERE game = ? AND id NOT IN (
        SELECT id FROM arcade_scores WHERE game = ? ORDER BY score ${dir}, created_at ASC, id ASC LIMIT ?
@@ -211,7 +211,7 @@ async function handlePost(request, env) {
     ok: true,
     game,
     id,
-    rank: idx + 1,
+    rank: idx + 1, link: link || null,
     nickname,
     score,
     entries: boardFor(rowsAfter),
