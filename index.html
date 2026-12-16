@@ -1513,7 +1513,7 @@
     var moreHtml=window.DXMG.moreHtml,onLang=window.DXMG.onLang;
 
     /* ---- Click Speed ---- */
-    var cStage=el("mg-click-stage"),cState="idle",cCount=0,cTick=null,cTimer=null,cStart=0,cCps="0.0",cGrade="",cIsNew=false;
+    var cStage=el("mg-click-stage"),cState="idle",cCount=0,cTick=null,cTimer=null,cStart=0,cEndedAt=0,cCps="0.0",cGrade="",cIsNew=false;
     function cStatusMsg(){
       if(cState==="idle")return t("동그라미를 누르면 바로 시작됩니다.","Click the circle to begin.");
       if(cState==="running"){
@@ -1529,7 +1529,7 @@
     }
     function cStatus(msg){var s=el("mg-click-status");if(s)s.textContent=msg;}
     function cEnd(){
-      clearInterval(cTick);cState="done";
+      clearInterval(cTick);cState="done";cEndedAt=performance.now();
       cCps=(cCount/5).toFixed(1);
       cGrade=cCount>=45?"S":cCount>=35?"A":cCount>=26?"B":cCount>=18?"C":"D";
       cIsNew=updBest("click",cCount,false);refreshBests();
@@ -1542,7 +1542,7 @@
       jingle(cCount>=18);if(cIsNew)celebrate(cStage);
     }
     function cTap(){
-      if(cState!=="running"){
+      if(cState==="done"&&performance.now()-cEndedAt<1500)return;if(cState!=="running"){
         cState="running";cCount=1;cStart=performance.now();played();
         cRender(t("남은 시간 5.0초","5.0s left"),"1");
         clearInterval(cTick);clearTimeout(cTimer);
