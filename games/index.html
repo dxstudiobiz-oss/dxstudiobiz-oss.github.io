@@ -128,6 +128,8 @@
   .hero-split{margin:-4px 0 22px;font-size:12.5px;line-height:1.75;color:var(--dim);word-break:keep-all}
   .hero-split b{color:var(--gold);font-weight:700;margin-right:6px}
   .hero-split span{color:var(--line-strong);margin:0 7px}
+  .hero-split .hs-g{color:inherit;margin:0}
+  @media (max-width:720px){ .hero-split .hs-g{display:block} .hero-split .hs-sep{display:none} }
 
   /* ---------- quick lounge / board bar ---------- */
   .quickbar{margin:16px 0 4px}
@@ -566,7 +568,7 @@
           <span class="qb-label">게시판</span>
           <div class="qb-scroll">
             <a class="qb" href="#app-dugout" data-app="dugout"><span class="d soon"></span>히든 더그아웃</a>
-            <a class="qb" href="#app-damgeumjil" data-app="damgeumjil"><span class="d soon"></span>담금질 키우기</a>
+            <a class="qb" href="#app-damgeumjil" data-app="damgeumjil"><span class="d"></span>담금질 키우기</a>
             <a class="qb" href="#app-ssumday" data-app="ssumday"><span class="d"></span>썸데이</a>
             <a class="qb" href="#app-cattower" data-app="cattower"><span class="d"></span>탑 쌓는 고양이</a>
             <a class="qb" href="#app-skypost" data-app="skypost"><span class="d"></span>하늘우체국</a>
@@ -591,7 +593,7 @@
         </ul>
       </div>
 
-      <p class="hero-split"><b>출시 완료 4종</b>탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE <span aria-hidden="true">/</span> <b>개발·심사 중 3종</b>히든 더그아웃 · 별빛 마법사 키우기 · 담금질 키우기</p>
+      <p class="hero-split"><span class="hs-g"><b>출시 완료 5종</b>탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE · 담금질 키우기</span> <span class="hs-sep" aria-hidden="true">/</span> <span class="hs-g"><b>개발·심사 중 2종</b>히든 더그아웃 · 별빛 마법사 키우기</span></p>
 
       <div class="carousel" id="carousel" aria-roledescription="캐러셀" aria-label="피처드 작품">
         <div class="car-track" id="carTrack" tabindex="0" aria-live="off">
@@ -677,7 +679,7 @@
           <article class="slide" data-app="damgeumjil" aria-roledescription="슬라이드" aria-label="담금질 키우기 : 방치형 대장간">
             <div class="slide-media media-wide" style="background-image:url('assets/banner-damgeumjil.jpg')"></div>
             <div class="slide-copy">
-              <div class="slide-tags"><span class="s-badge beta"><span class="bd"></span>개발·심사 중</span><span class="s-genre">방치형 대장간 RPG</span></div>
+              <div class="slide-tags"><span class="s-badge live"><span class="bd"></span>출시</span><span class="s-genre">방치형 대장간 RPG</span></div>
               <h2>담금질 키우기</h2>
               <p>장비를 담금질해 강화하는 방치형 대장간 RPG. 꺼 둔 시간은 오프라인 보상으로 돌아옵니다.</p>
               <div class="slide-actions">
@@ -788,13 +790,13 @@
               <span class="icon"><img src="assets/skypost.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>하늘우체국</h3><span class="en">Sky Post</span></span>
             </div>
-            <span class="badge live"><span class="bd"></span>출시 · Android</span>
+            <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
             <p class="tagline">종이비행기에 마음을 담아 모르는 누군가에게. 익명으로 한 통, 답장도 한 통.</p>
             <div class="chips"><span class="chip">익명 편지</span><span class="chip">12세 이상</span><span class="chip">감성</span></div>
           </a>
           <div class="store-row">
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.paperplane" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
-            <span class="store soon">iOS 준비 중</span>
+            <a class="store" href="https://apps.apple.com/kr/app/id6771203992" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
           <div class="card-foot"><a href="#app-skypost" data-app="skypost">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
@@ -854,13 +856,13 @@
               <span class="icon"><img src="assets/damgeumjil.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>담금질 키우기 : 방치형 대장간</h3><span class="en">Idle Forge</span></span>
             </div>
-            <span class="badge beta"><span class="bd"></span>개발·심사 중 · 비공개 테스트</span>
-            <p class="tagline">장비를 담금질해 강화하는 방치형 대장간 RPG. Google Play 비공개 테스트 v0.4.4, iOS는 출시 준비 중.</p>
+            <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
+            <p class="tagline">장비를 담금질해 강화하는 방치형 대장간 RPG. 꺼 둔 시간은 오프라인 보상으로 돌아옵니다.</p>
             <div class="chips"><span class="chip">방치형 대장간</span><span class="chip">재련·각성</span><span class="chip">Android · iOS</span></div>
           </a>
           <div class="store-row">
-            <span class="store soon">비공개 테스트 중</span>
-            <span class="store soon">iOS 준비 중</span>
+            <span class="store soon">Google Play</span>
+            <span class="store soon">App Store</span>
           </div>
           <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
@@ -1020,7 +1022,7 @@
             <div class="tl"><b>2025.12</b>DX STUDIO 설립</div>
             <div class="tl"><b>2026.10</b>토스 미니앱 3종 출시</div>
             <div class="tl"><b>2026.11</b>탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</div>
-            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비 · 담금질 키우기 비공개 테스트 · 냥냥 블록 퍼즐 CrazyGames 제출</div>
+            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비 · 담금질 키우기 출시 · 냥냥 블록 퍼즐 CrazyGames 제출</div>
           </div>
         </div>
         <div>
@@ -1288,9 +1290,9 @@
       genre: "익명 편지 · 감성 메신저",
       tagline: "종이비행기에 마음을 담아, 모르는 누군가에게.",
       icon: { img: "assets/skypost.png" },
-      status: { cls: "live", label: "출시 · Android" },
+      status: { cls: "live", label: "출시 · iOS / Android" },
       art: null,
-      stats: [["장르", "익명 편지"], ["플랫폼", "Android"], ["이용 등급", "12세 이상"], ["소통", "편지 1통 · 답장 1통"]],
+      stats: [["장르", "익명 편지"], ["플랫폼", "iOS · Android"], ["이용 등급", "12세 이상"], ["소통", "편지 1통 · 답장 1통"]],
       lead: "말 못 한 마음, 익명 편지로 날려 보내세요. 종이비행기에 담은 편지를 원하는 방향으로 멀리 날리면, 그곳에 있는 누군가가 주워 읽고 한 번 답장할 수 있습니다.",
       intro: [
         "메시지가 전송되는 대신 종이비행기가 되어 날아가는 인터랙션을 중심에 두었습니다. 방향을 정해 날리고, 주운 사람은 한 번 답장합니다.",
@@ -1318,7 +1320,7 @@
       posts: [
         { d: "2026.12.07", cat: "notice", pin: true, title: "하늘우체국 공식 라운지가 열렸습니다", sum: "익명 편지의 원칙과 이용 안내를 정리했습니다.",
           body: ["하늘우체국의 공식 라운지가 열렸습니다. 익명 편지 서비스인 만큼, 운영 원칙과 개인정보 안내를 게시판에 함께 남깁니다.", "편지의 내용과 편지함 정보는 전달·보관·답장을 위해 서버에 저장됩니다. 실명·전화번호·주소는 요구하지 않습니다."] },
-        { d: "스토어 심사 중 · 곧 반영", cat: "update", title: "v1.2.9 업데이트", sum: "스토어 심사 중 · 곧 반영 · Android · iOS",
+        { d: "2026.12.16", cat: "update", title: "v1.2.9 업데이트", sum: "2026.12.16 · Android · iOS",
           body: ["계정을 삭제하면 남아 있던 데이터까지 모두 정리돼요.", "결제와 구독이 더 안정적으로 처리돼요.", "시스템 글씨를 키웠거나 화면이 좁은 폰에서 첫 화면 글씨가 잘리던 문제를 고쳤어요.", "앱을 처음 켤 때 로딩 화면이 나오고, 끊김을 줄였어요.", "비행기를 날린 직후 검은 화면이 뜨던 문제를 고쳤어요.", "뒤로 갈 때 로딩 표시가 나오던 문제를 고쳤어요.", "거리가 0km로 표시되던 문제를 고쳤어요.", "비행기를 날린 뒤 지도를 확대·축소할 때 비행기 크기가 반대로 바뀌던 문제를 고쳤어요.", "편지를 처음 주웠을 때 보상 팝업이 연달아 뜨던 것을 정리했어요.", "종이 접기 튜토리얼은 한 번만 보여 줘요.", "알림 권한을 묻는 시점을 조정했어요.", "비행기를 주울 때 나뭇가지, 보도블록, 흙바닥처럼 여러 장소 중 한 곳에 떨어진 장면을 보여 줘요."] },
         { d: "2026.11.17", cat: "update", title: "업데이트 — 비행기 디자인과 결제 안정성", sum: "비행 효과를 다듬고 우표 획득 범위를 조정했습니다.",
           body: ["결제 안정성을 개선했습니다.", "비행기 디자인과 비행 효과를 다듬고, 우표 획득 범위를 조정했습니다."] },
@@ -1328,11 +1330,12 @@
           body: ["메시지가 즉시 도착하는 앱은 이미 많습니다. 하늘우체국은 보내는 순간을 조금 느리게 만들었습니다. 방향을 정하고, 비행기가 날아가는 것을 보고, 답장을 기다립니다.", "이 느린 구간이 이 앱의 성격을 만든다고 생각합니다."] }
       ],
       links: [
-        { t: "Google Play", s: "Android · 지금 설치", u: "https://play.google.com/store/apps/details?id=com.dxstudio.paperplane", i: "▶" }
+        { t: "Google Play", s: "Android · 지금 설치", u: "https://play.google.com/store/apps/details?id=com.dxstudio.paperplane", i: "▶" },
+        { t: "App Store", s: "iPhone · iPad", u: "https://apps.apple.com/kr/app/id6771203992", i: "⌘" }
       ],
       privacy: "익명 편지의 내용과 편지함 정보는 서비스 제공을 위해 서버에 저장됩니다. 실명·연락처를 요구하지 않습니다.",
       anchor: "skypost",
-      meta: [["장르", "익명 편지 · 감성 메신저"], ["플랫폼", "Android"], ["이용 등급", "12세 이상"], ["소통 방식", "익명 · 편지 1통에 답장 1통"], ["지원 언어", "한국어"]]
+      meta: [["장르", "익명 편지 · 감성 메신저"], ["플랫폼", "iOS · Android"], ["이용 등급", "12세 이상"], ["소통 방식", "익명 · 편지 1통에 답장 1통"], ["지원 언어", "한국어"]]
     },
 
     /* ================= SECOND LIFE ================= */
@@ -1371,7 +1374,7 @@
       posts: [
         { d: "2026.12.07", cat: "notice", pin: true, title: "SECOND LIFE 공식 라운지가 열렸습니다", sum: "게임 소개와 업데이트 이력을 정리했습니다.",
           body: ["SECOND LIFE의 공식 라운지가 열렸습니다.", "이 게임은 싱글 플레이 시뮬레이션이며 실제 금융 거래가 아닙니다. 게임 안의 투자와 수익은 실제 자산과 연결되지 않습니다."] },
-        { d: "스토어 심사 중 · 곧 반영", cat: "update", title: "v1.0.2 업데이트", sum: "스토어 심사 중 · 곧 반영 · Android · iOS",
+        { d: "2026.12.15", cat: "update", title: "v1.0.2 업데이트", sum: "2026.12.15 · Android · iOS",
           body: ["'다시 시작(새 인생)'을 광고 시청 대신 1회 구매(1,100원)로 이용할 수 있어요.", "미니홈피가 추가됐어요. 스킨으로 내 홈피를 꾸밀 수 있어요.", "거래 보험이 추가됐어요. 다음 판매에서 손해를 보면 손해의 일부를 돌려받을 수 있어요.", "자동근무 1년권을 가지고 있으면 자동 수입 강화를 이용할 수 있어요.", "Android에서 광고가 더 안정적으로 표시되도록 개선했어요."] },
         { d: "2026.12.02", cat: "update", title: "업데이트 — 인앱 상점과 로그인 수정", sum: "골드팩·배너 광고 제거·월간 패스 추가.",
           body: ["인앱 상점을 열었습니다(골드팩·배너 광고 제거·월간 패스).", "구글 로그인 오류, 포지션 종료 결과 표시, 일하기 수익 표시 잔상을 수정하고 불필요한 권한을 제거했습니다."] },
@@ -1563,16 +1566,16 @@
       name: "담금질 키우기 : 방치형 대장간",
       en: "Idle Forge",
       genre: "방치형 대장간 RPG",
-      tagline: "장비를 담금질해 강화하는 방치형 대장간 RPG. 지금 Google Play 비공개 테스트 중입니다.",
+      tagline: "장비를 담금질해 강화하는 방치형 대장간 RPG. 꺼 둔 시간은 오프라인 보상으로 돌아옵니다.",
       icon: { img: "assets/damgeumjil.png" },
-      status: { cls: "beta", label: "개발·심사 중 · 비공개 테스트" },
+      status: { cls: "live", label: "출시 · iOS / Android" },
       art: "assets/banner-damgeumjil.jpg",
       cover: null,
-      stats: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["Android", "비공개 테스트 v0.4.4"], ["iOS", "출시 준비 중"]],
-      lead: "장비를 만들고 담금질해 강화하는 방치형 대장간 RPG입니다. 지금은 Google Play 비공개 테스트 단계이고, iOS 버전은 출시를 준비하고 있습니다.",
+      stats: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["Android", "출시 · v0.5.1"], ["iOS", "출시 · v0.5.1"]],
+      lead: "장비를 만들고 담금질해 강화하는 방치형 대장간 RPG입니다. Google Play와 App Store에서 만나 보세요.",
       intro: [
         "스테이지가 진행되면 대장간 레벨이 오르고, 무기와 강화 단계, 재련·각성 기록이 차곡차곡 쌓입니다. 앱을 꺼 둔 동안에도 오프라인 보상을 받을 수 있습니다.",
-        "게임 진행 데이터는 기기 안에만 저장되고 회원가입이나 로그인은 없습니다. 비공개 테스트 기간에는 스토어에서 일반 설치가 제한됩니다."
+        "게임 진행 데이터는 기기 안에만 저장되고 회원가입이나 로그인은 없습니다."
       ],
       story: [
         "담금질은 쇠를 불에 달구고, 두드리고, 다시 달구는 일입니다. 이 게임은 그 반복을 손끝이 아니라 시간에 맡깁니다. 접속하지 않은 동안에도 대장간은 멈추지 않습니다.",
@@ -1593,9 +1596,9 @@
         { name: "오프라인 보상", role: "복귀 보상", initial: "🎁", c1: "#ffe3a8", c2: "#7a5a12", desc: "앱을 꺼 둔 시간에 쌓인 보상을 받습니다." }
       ],
       posts: [
-        { d: "2026.12.08", cat: "notice", pin: true, title: "담금질 키우기 공식 라운지가 열렸습니다", sum: "개발·심사 중인 작품의 소개와 스토어 안내를 한곳에 모았습니다.",
-          body: ["DX STUDIO 공식 홈페이지에 담금질 키우기 : 방치형 대장간 라운지가 문을 열었습니다.", "지금은 Google Play 비공개 테스트 단계로 일반 설치가 제한됩니다. iOS 버전은 출시를 준비하고 있습니다. 정식 출시 소식과 테스트 참여 안내는 이 게시판과 X(@kivo_ix)에 올립니다."] },
-        { d: "스토어 심사 중 · 곧 반영", cat: "update", title: "v0.5.1 업데이트", sum: "스토어 심사 중 · 곧 반영 · Android · iOS",
+        { d: "2026.12.08", cat: "notice", pin: true, title: "담금질 키우기 공식 라운지가 열렸습니다", sum: "작품 소개와 스토어 안내를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 담금질 키우기 : 방치형 대장간 라운지가 문을 열었습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
+        { d: "2026.12.16", cat: "update", title: "v0.5.1 업데이트", sum: "2026.12.16 · Android · iOS",
           body: ["결제, 저장, 광고 관련 문제를 점검해 고쳤습니다.", "보류 중이던 구매가 중복으로 지급되지 않도록 수정했습니다.", "월정액 보상이 중복으로 지급되지 않도록 수정했습니다.", "저장 안정성을 개선했습니다."] },
         { d: "2026.12.03", cat: "update", title: "Google Play 비공개 테스트 v0.4.4", sum: "비공개 테스트 트랙에 0.4.4 버전을 올렸습니다.",
           body: ["Google Play 비공개 테스트 트랙에 0.4.4 버전을 올렸습니다.", "비공개 테스트 기간에는 테스트 참여자만 설치할 수 있고, 화면과 수치가 바뀔 수 있습니다."] },
@@ -1603,13 +1606,14 @@
           body: ["유료 상품은 광고 제거 5,500원, 장인 월정액 4,400원(30일, 자동 갱신 아님), 패키지, 불씨정수입니다.", "결제는 Google Play 또는 App Store가 처리하며, 개발자는 카드 번호 등 결제 정보를 받지 않습니다."] }
       ],
       links: [
-        { t: "Google Play", s: "Android · 비공개 테스트", i: "▶" },
+        { t: "Google Play", s: "Android", i: "▶" },
+        { t: "App Store", s: "iPhone · iPad", i: "⌘" },
         { t: "고객지원", s: "문의 · 버그 제보", u: "https://damgeumjil-dx.web.app/support/", i: "✉" }
       ],
-      storeNote: "Google Play 비공개 테스트 기간이라 스토어에서 일반 설치가 제한됩니다. iOS 버전은 출시 준비 중이며, 출시되면 이 자리에 App Store 버튼이 추가됩니다.",
+      storeNote: "스토어 바로가기 링크는 스토어 페이지가 열리는 대로 연결됩니다.",
       privacy: "회원가입·로그인이 없고 실명·이메일·전화번호·위치·주소록·사진을 수집하지 않습니다. 게임 진행 데이터는 기기 안에만 저장되며 개발자 서버로 보내지 않습니다. 결제는 Google Play·App Store가 처리하고, 보상형 광고는 Google AdMob이 제공하되 맞춤형 광고는 요청하지 않습니다.",
       anchor: "damgeumjil",
-      meta: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["패키지", "com.dxstudio.damgeumjil"], ["Android", "비공개 테스트 v0.4.4"], ["iOS", "출시 준비 중"], ["인앱결제", "광고 제거 5,500원 · 장인 월정액 4,400원(30일) · 패키지 · 불씨정수"]]
+      meta: [["장르", "방치형 대장간 RPG"], ["플랫폼", "Android · iOS"], ["패키지", "com.dxstudio.damgeumjil"], ["Android", "출시 · v0.5.1"], ["iOS", "출시 · v0.5.1"], ["인앱결제", "광고 제거 5,500원 · 장인 월정액 4,400원(30일) · 패키지 · 불씨정수"]]
     },
 
     /* ================= 온누리 ================= */
