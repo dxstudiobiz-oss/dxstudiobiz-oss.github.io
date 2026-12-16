@@ -129,7 +129,10 @@
   .hero-split b{color:var(--gold);font-weight:700;margin-right:6px}
   .hero-split span{color:var(--line-strong);margin:0 7px}
   .hero-split .hs-g{color:inherit;margin:0}
-  @media (max-width:720px){ .hero-split .hs-g{display:block} .hero-split .hs-sep{display:none} }
+  .hero-split .hs-n,.hero-split .hs-l{color:inherit;margin:0}
+  .hero-split .hs-n{white-space:nowrap}
+  .hero-split .hs-d{margin:0 5px}
+  @media (max-width:720px){ .hero-split .hs-g{display:block} .hero-split .hs-sep{display:none} .hero-split .hs-l{display:block;padding-left:1px} .hero-split .hs-join{display:none} }
 
   /* ---------- quick lounge / board bar ---------- */
   .quickbar{margin:16px 0 4px}
@@ -392,15 +395,15 @@
   .pc-update{color:#8ff2d6;background:rgba(62,224,176,.12);border:1px solid rgba(62,224,176,.3)}
   .pc-dev{color:#a8ddff;background:rgba(99,201,255,.12);border:1px solid rgba(99,201,255,.3)}
   .post-main{min-width:0;flex:1}
-  .post-main b{display:block;font-size:13.5px;line-height:1.45;letter-spacing:-.02em}
-  .post-main .sum{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .post-main b{display:block;font-size:13.5px;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .post-main .sum{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
   .m-date{display:none}
   .post-date{flex-shrink:0;font-size:11px;color:var(--dim);letter-spacing:.03em;margin-top:3px;white-space:nowrap}
   .post-caret{flex-shrink:0;margin-top:2px;color:var(--dim);transition:transform .25s;font-size:12px}
   .post.open .post-caret{transform:rotate(180deg)}
   .post-body{display:none;padding:2px 16px 16px;border-top:1px solid rgba(148,170,205,.1);margin-top:2px}
   .post.open .post-body{display:block;animation:fade .2s ease}
-  .post-body p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:10px}
+  .post-body p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:10px;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
   .post-body p:first-child{margin-top:12px}
   .post.pin .post-main b::before{content:"📌 ";font-size:11px}
   .link-row{display:grid;gap:9px}
@@ -573,7 +576,7 @@
             <a class="qb" href="#app-cattower" data-app="cattower"><span class="d"></span>탑 쌓는 고양이</a>
             <a class="qb" href="#app-skypost" data-app="skypost"><span class="d"></span>하늘우체국</a>
             <a class="qb" href="#app-secondlife" data-app="secondlife"><span class="d"></span>SECOND LIFE</a>
-            <a class="qb" href="#app-starlight" data-app="starlight"><span class="d soon"></span>별빛 마법사</a>
+            <a class="qb" href="#app-starlight" data-app="starlight"><span class="d"></span>별빛 마법사</a>
             <a class="qb" href="#app-toss" data-app="toss"><span class="d"></span>토스 미니앱</a>
             <a class="qb" href="#app-onnuri" data-app="onnuri"><span class="d web"></span>온누리</a>
           </div>
@@ -593,7 +596,7 @@
         </ul>
       </div>
 
-      <p class="hero-split"><span class="hs-g"><b>출시 완료 5종</b>탑 쌓는 고양이 · 썸데이 · 하늘우체국 · SECOND LIFE · 담금질 키우기</span> <span class="hs-sep" aria-hidden="true">/</span> <span class="hs-g"><b>개발·심사 중 2종</b>히든 더그아웃 · 별빛 마법사 키우기</span></p>
+      <p class="hero-split"><span class="hs-g"><b>출시 완료 6종</b><span class="hs-l"><span class="hs-n">탑 쌓는 고양이</span> <span class="hs-d">·</span> <span class="hs-n">썸데이</span> <span class="hs-d">·</span> <span class="hs-n">하늘우체국</span></span> <span class="hs-d hs-join">·</span> <span class="hs-l"><span class="hs-n">SECOND LIFE</span> <span class="hs-d">·</span> <span class="hs-n">담금질 키우기</span> <span class="hs-d">·</span> <span class="hs-n">별빛 마법사 키우기</span></span></span> <span class="hs-sep" aria-hidden="true">/</span> <span class="hs-g"><b>개발·심사 중 1종</b><span class="hs-l"><span class="hs-n">히든 더그아웃</span></span></span></p>
 
       <div class="carousel" id="carousel" aria-roledescription="캐러셀" aria-label="피처드 작품">
         <div class="car-track" id="carTrack" tabindex="0" aria-live="off">
@@ -666,12 +669,12 @@
           <article class="slide" data-app="starlight" aria-roledescription="슬라이드" aria-label="별빛 마법사 키우기">
             <div class="slide-media media-wide" style="background-image:url('assets/banner-starlight.jpg')"></div>
             <div class="slide-copy">
-              <div class="slide-tags"><span class="s-badge beta"><span class="bd"></span>사전 공개</span><span class="s-genre">방치형 RPG</span></div>
+              <div class="slide-tags"><span class="s-badge live"><span class="bd"></span>출시</span><span class="s-genre">방치형 RPG</span></div>
               <h2>별빛 마법사 키우기</h2>
-              <p>앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG, 지금 테스트 중.</p>
+              <p>앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG.</p>
               <div class="slide-actions">
                 <a class="btn btn-primary" href="#app-starlight" data-app="starlight">라운지 입장 <span aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost" href="#board-starlight" data-app="starlight" data-tab="board">테스트 소식</a>
+                <a class="btn btn-ghost" href="#board-starlight" data-app="starlight" data-tab="board">업데이트 소식</a>
               </div>
             </div>
           </article>
@@ -840,12 +843,12 @@
               <span class="icon ph" style="--c1:#c9b6ff;--c2:#5f7bff">★</span>
               <span class="titles"><h3>별빛 마법사 키우기</h3><span class="en">Starlight Wizard</span></span>
             </div>
-            <span class="badge beta"><span class="bd"></span>사전 공개 · TestFlight</span>
-            <p class="tagline">앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG, 지금 테스트 중.</p>
-            <div class="chips"><span class="chip">방치형 RPG</span><span class="chip">iOS</span></div>
+            <span class="badge live"><span class="bd"></span>출시 · Android</span>
+            <p class="tagline">앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG.</p>
+            <div class="chips"><span class="chip">방치형 RPG</span><span class="chip">Android</span></div>
           </a>
           <div class="store-row">
-            <span class="store soon">출시 준비 중</span>
+            <span class="store soon">Google Play</span>
           </div>
           <div class="card-foot"><a href="#app-starlight" data-app="starlight">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
@@ -1079,7 +1082,7 @@
           <a href="#app-secondlife" data-app="secondlife">SECOND LIFE</a>
         </div>
         <div class="fcol">
-          <b>&nbsp;</b>
+          <b> </b>
           <a href="#app-dugout" data-app="dugout">히든 더그아웃</a>
           <a href="#app-starlight" data-app="starlight">별빛 마법사 키우기</a>
           <a href="#app-damgeumjil" data-app="damgeumjil">담금질 키우기</a>
@@ -1375,7 +1378,7 @@
         { d: "2026.12.07", cat: "notice", pin: true, title: "SECOND LIFE 공식 라운지가 열렸습니다", sum: "게임 소개와 업데이트 이력을 정리했습니다.",
           body: ["SECOND LIFE의 공식 라운지가 열렸습니다.", "이 게임은 싱글 플레이 시뮬레이션이며 실제 금융 거래가 아닙니다. 게임 안의 투자와 수익은 실제 자산과 연결되지 않습니다."] },
         { d: "2026.12.15", cat: "update", title: "v1.0.2 업데이트", sum: "2026.12.15 · Android · iOS",
-          body: ["'다시 시작(새 인생)'을 광고 시청 대신 1회 구매(1,100원)로 이용할 수 있어요.", "미니홈피가 추가됐어요. 스킨으로 내 홈피를 꾸밀 수 있어요.", "거래 보험이 추가됐어요. 다음 판매에서 손해를 보면 손해의 일부를 돌려받을 수 있어요.", "자동근무 1년권을 가지고 있으면 자동 수입 강화를 이용할 수 있어요.", "Android에서 광고가 더 안정적으로 표시되도록 개선했어요."] },
+          body: ["'다시 시작(새 인생)'을 광고 시청 대신 1회 구매(1,100원)로 이용할 수 있어요.", "미니홈피가 추가됐어요. 스킨으로 내 홈피를 꾸밀 수 있어요.", "거래 보험이 추가됐어요. 다음 판매에서 손해를 보면 손해의 일부를 돌려받을 수 있어요.", "자동근무 1년권을 가지고 있으면 자동 수입 강화를 이용할 수 있어요.", "Android에서 광고가 더 안정적으로 표시되도록 개선했어요."] },
         { d: "2026.12.02", cat: "update", title: "업데이트 — 인앱 상점과 로그인 수정", sum: "골드팩·배너 광고 제거·월간 패스 추가.",
           body: ["인앱 상점을 열었습니다(골드팩·배너 광고 제거·월간 패스).", "구글 로그인 오류, 포지션 종료 결과 표시, 일하기 수익 표시 잔상을 수정하고 불필요한 권한을 제거했습니다."] },
         { d: "2026.11.30", cat: "notice", title: "Google Play 정식 출시", sum: "Android 프로덕션에 출시했습니다.",
@@ -1517,13 +1520,13 @@
       genre: "방치형 RPG",
       tagline: "앱을 꺼 두어도 마법사는 자랍니다. 별빛을 모아 키우는 방치형 RPG.",
       icon: { ph: ["#c9b6ff", "#5f7bff"], txt: "★" },
-      status: { cls: "beta", label: "사전 공개 · TestFlight" },
+      status: { cls: "live", label: "출시 · Android" },
       art: null,
-      stats: [["장르", "방치형 RPG"], ["플랫폼", "iOS (TestFlight)"], ["빌드", "4.0.5 (2008)"], ["상태", "출시 전 테스트"]],
-      lead: "앱을 꺼 두어도 마법사는 자랍니다. 별빛을 모아 마법사를 키우는 방치형 RPG로, 지금 TestFlight에서 테스트 중입니다.",
+      stats: [["장르", "방치형 RPG"], ["플랫폼", "Android"], ["버전", "4.0.6"], ["상태", "출시"]],
+      lead: "앱을 꺼 두어도 마법사는 자랍니다. 별빛을 모아 마법사를 키우는 방치형 RPG입니다.",
       intro: [
         "방치형 RPG는 접속하지 않는 시간도 성장으로 바꿉니다. 별빛을 모으고, 마법사를 키우고, 다시 돌아왔을 때 얼마나 자랐는지 확인하는 흐름입니다.",
-        "정식 출시 전 테스트 빌드이므로 화면과 수치가 바뀔 수 있습니다. 테스트 참여는 X(@kivo_ix)에서 안내합니다."
+        "새 소식과 업데이트는 게시판과 X(@kivo_ix)에 올립니다."
       ],
       story: [
         "별빛이 흐르는 밤, 마법사는 조용히 자랍니다. 화면을 보고 있지 않아도 시간은 쌓이고, 쌓인 시간은 별빛이 됩니다.",
@@ -1533,7 +1536,7 @@
         { i: "🌙", t: "오프라인 성장", d: "앱을 꺼 둔 시간에도 마법사는 자랍니다." },
         { i: "✦", t: "별빛 수집", d: "별빛을 모아 마법사의 성장에 사용합니다." },
         { i: "🧙", t: "마법사 육성", d: "모은 별빛으로 마법사를 키웁니다." },
-        { i: "🧪", t: "TestFlight", d: "정식 출시 전 iOS 테스트 빌드로 먼저 만나볼 수 있습니다." }
+        { i: "🛒", t: "Google Play", d: "Android에서 만나볼 수 있습니다." }
       ],
       castTitle: "무엇을 키우나요",
       castLead: "이 게임의 중심에는 마법사 한 명과, 그를 자라게 하는 별빛이 있습니다.",
@@ -1541,11 +1544,13 @@
         { img: "assets/cast/star-1.jpg", name: "별빛 마법사", role: "주인공", c1: "#c9b6ff", c2: "#3d46a8", desc: "앱을 꺼 둔 사이에도 자라는 주인공입니다." },
         { img: "assets/cast/star-2.jpg", name: "별빛", role: "성장 재화", c1: "#ffe3a8", c2: "#7a5a12", desc: "마법사의 성장에 쓰이는 별빛. 시간이 흐르면 모입니다." },
         { img: "assets/cast/star-3.jpg", name: "방치 성장", role: "핵심 방식", c1: "#a9d8ff", c2: "#1f4d6b", desc: "접속하지 않아도 시간이 흐르면 성장합니다." },
-        { img: "assets/cast/star-4.jpg", name: "TestFlight", role: "테스트", c1: "#d8d2ea", c2: "#4a4268", desc: "iOS 테스트 빌드로 정식 출시 전에 먼저 만나볼 수 있습니다." }
+        { img: "assets/cast/star-4.jpg", name: "Google Play", role: "Android", c1: "#d8d2ea", c2: "#4a4268", desc: "Android에서 만나볼 수 있습니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "별빛 마법사 키우기 공식 라운지가 열렸습니다", sum: "출시 전 테스트 빌드의 소개와 안내.",
-          body: ["출시 준비 중인 별빛 마법사 키우기의 공식 라운지가 열렸습니다.", "정식 출시 전까지 화면과 수치가 바뀔 수 있으며, 테스트 참여는 X(@kivo_ix)에서 안내합니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "별빛 마법사 키우기 공식 라운지가 열렸습니다", sum: "게임 소개와 안내를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 별빛 마법사 키우기 공식 라운지가 열렸습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
+        { d: "2026.12.16", cat: "update", title: "v4.0.6 업데이트", sum: "2026.12.16 · Android",
+          body: ["결제 시스템을 새로 정비했어요.", "상점에 결제 및 환불 안내를 추가했어요.", "배틀패스 신규 코스튬 '초겨울의 별빛 예복'이 추가됐어요.", "스토어 이미지와 안정성을 개선했어요."] },
         { d: "2026.11", cat: "update", title: "TestFlight 4.0.5 (2008) 빌드", sum: "App Store Connect에 새 테스트 빌드를 올렸습니다.",
           body: ["iOS TestFlight 테스트 빌드 4.0.5(2008)를 App Store Connect에 올렸습니다.", "테스트 참여자에게는 TestFlight 초대가 발송됩니다."] },
         { d: "2026.11", cat: "dev", title: "개발노트 — 방치형은 무엇을 자동으로 하나", sum: "접속하지 않는 시간을 성장으로 바꾸는 설계.",
@@ -1554,11 +1559,13 @@
           body: ["정식 출시 전 테스트는 iOS TestFlight로 진행합니다.", "참여 방법과 초대는 X(@kivo_ix)에서 안내합니다. 테스트 빌드에는 정식 출시와 다른 화면이 포함될 수 있습니다."] }
       ],
       links: [
-        { t: "X에서 테스트 소식 받기", s: "@kivo_ix", u: X, i: "X" }
+        { t: "Google Play", s: "Android", i: "▶" },
+        { t: "X", s: "@kivo_ix · 새 소식", u: X, i: "X" }
       ],
-      privacy: "출시 전 작품입니다. 정식 출시 시점에 본 개인정보처리방침이 적용되며, 테스트 참여자에게는 별도로 안내합니다.",
+      storeNote: "스토어 바로가기 링크는 스토어 페이지가 열리는 대로 연결됩니다.",
+      privacy: "자세한 내용은 아래 개인정보처리방침에서 확인할 수 있습니다.",
       anchor: "starlight",
-      meta: [["장르", "방치형 RPG"], ["플랫폼", "iOS (TestFlight)"], ["빌드", "4.0.5 (2008)"], ["상태", "출시 전 테스트"]]
+      meta: [["장르", "방치형 RPG"], ["플랫폼", "Android"], ["버전", "4.0.6"], ["상태", "출시"]]
     },
 
     /* ================= 담금질 키우기 ================= */
@@ -1788,7 +1795,7 @@
     if(app.storeNote){
       out += '<div class="note">' + esc(app.storeNote) + "</div>";
     }
-    if(app.anchor === "dugout" || app.anchor === "starlight"){
+    if(app.anchor === "dugout"){
       out += '<div class="note">출시 전이라 스토어 링크가 아직 없습니다. 출시되면 이 자리에 스토어 버튼이 추가됩니다.</div>';
     }
     out += "<h4>개인정보 안내</h4><p>" + esc(app.privacy) + "</p>";
