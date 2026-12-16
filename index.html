@@ -1148,7 +1148,7 @@
       if(p.status==="done"){
         return '<div class="arcade-panel hit done" data-game="'+game+'">'
           +'<div class="arcade-new">🏆 '+t("등록 완료!","REGISTERED!")+'</div>'
-          +'<div class="arcade-saved"><b>'+esc(p.nickname)+'</b>'+linkHtml(p.link,p.nickname) · TOP 10 #'+p.submittedRank+t("위","")+'</div>'
+          +'<div class="arcade-saved"><b>'+esc(p.nickname)+'</b>'+linkHtml(p.link,p.nickname)+' · TOP 10 #'+p.submittedRank+t("위","")+'</div>'
           +'<button type="button" class="arcade-view" data-game="'+game+'">'+t("TOP 10 보드 보기","VIEW TOP 10 BOARD")+'</button>'
           +'</div>';
       }
