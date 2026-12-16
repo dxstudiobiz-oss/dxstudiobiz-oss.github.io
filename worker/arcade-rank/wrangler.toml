@@ -1,0 +1,11 @@
+name = "dxstudio-arcade"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "dxstudio.dev/api/arcade/*", zone_name = "dxstudio.dev" }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dxstudio-arcade"
+database_id = "a1ea0df8-9d5a-4dc7-92b3-33c5405cd5ca"
