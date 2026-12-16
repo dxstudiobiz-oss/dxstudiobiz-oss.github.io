@@ -529,7 +529,7 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="DX STUDIO 홈">
       <span class="brand-mark">DX</span>
-      <span class="brand-text">DX STUDIO<small>GAME & APP LOUNGE</small></span>
+      <span class="brand-text">DX STUDIO<small>GAME &amp; APP LOUNGE</small></span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#lineup">라인업</a>
@@ -1017,7 +1017,7 @@
       <div class="foot-brand">
         <a class="brand" href="#top">
           <span class="brand-mark">DX</span>
-          <span class="brand-text">DX STUDIO<small>GAME & APP LOUNGE</small></span>
+          <span class="brand-text">DX STUDIO<small>GAME &amp; APP LOUNGE</small></span>
         </a>
         <p>모바일 게임과 앱을 만드는 게임·앱 스튜디오.<br>대한민국 · dxstudio.biz@gmail.com</p>
       </div>
@@ -1610,7 +1610,7 @@
   /* =========================================================
      helpers
      ========================================================= */
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,"""); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"""); }
   function iconHTML(app, cls){
     if(app.icon.img) return '<span class="icon ' + (cls||"") + '"><img src="' + app.icon.img + '" alt="" width="76" height="76"></span>';
     return '<span class="icon ph ' + (cls||"") + '" style="--c1:' + app.icon.ph[0] + ';--c2:' + app.icon.ph[1] + '">' + app.icon.txt + "</span>";
