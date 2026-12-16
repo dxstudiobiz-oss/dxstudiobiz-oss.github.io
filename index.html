@@ -7,7 +7,7 @@
 <meta name="google-site-verification" content="3T982h3YrIvX5kfssqs7-0yEINQkhg5jv3m7vALWijk">
 <meta name="toolfound-verify" content="887f4ff31864dd7886c393c959ef8e25c5a8bf6040fdb481">
 <title>DX STUDIO — 앱 · 웹 프로젝트 스튜디오</title>
-<meta name="description" content="DX STUDIO는 iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 기획하고 개발해 출시·운영하는 독립 소프트웨어 스튜디오입니다.">
+<meta name="description" content="DX STUDIO는 iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 기획하고 개발해 출시·운영하는 독립 소프트웨어 스튜디오입니다. 설치 없이 즐기는 무료 미니게임도 제공합니다.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="author" content="DX STUDIO">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DX STUDIO">
 <meta property="og:title" content="DX STUDIO — 앱 · 웹 프로젝트 스튜디오">
-<meta property="og:description" content="iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 만들고 운영합니다.">
+<meta property="og:description" content="iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 만들고 운영합니다. 설치 없이 즐기는 무료 미니게임도 제공합니다.">
 <meta property="og:url" content="https://dxstudio.dev/">
 <meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
 <meta property="og:image:alt" content="DX STUDIO — independent software studio">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kivo_ix">
 <meta name="twitter:title" content="DX STUDIO — 앱 · 웹 프로젝트 스튜디오">
-<meta name="twitter:description" content="iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 만들고 운영합니다.">
+<meta name="twitter:description" content="iOS·Android 앱, 토스 미니앱, AI·웹 자동화 프로젝트를 직접 만들고 운영합니다. 설치 없이 즐기는 무료 미니게임도 제공합니다.">
 <meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
 <meta name="twitter:image:alt" content="DX STUDIO — independent software studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
@@ -338,7 +338,52 @@
     .brand-t b{font-size:12.5px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style>
+    /* mini games board */
+    .mg-board{background:linear-gradient(180deg,#f6f8ff,#fff);border-block:1px solid var(--line)}
+    .mg-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .mg-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+    .mg-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .mg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .mg-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(13,17,23,.05)}
+    .mg-card[hidden]{display:none}
+    .mg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .mg-ico{font-size:30px;line-height:1.1}
+    .mg-tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent);background:#eaf0ff;border-radius:999px;padding:4px 9px;white-space:nowrap}
+    .mg-card h3{margin:2px 0 4px;font-size:19px;letter-spacing:-.01em}
+    .mg-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;min-height:43px}
+    .mg-stage{position:relative;min-height:204px;border:1px dashed #c9d4ea;border-radius:14px;background:#f8faff;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    .mg-stage.col{flex-direction:column;gap:12px}
+    .mg-stage.wait{background:#ffe9e9;border-color:#ffb3b3}
+    .mg-stage.ready{background:#dcffe4;border-color:#7ee2a0}
+    .mg-big{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+    .mg-status{font-size:15px;font-weight:700;line-height:1.55;white-space:pre-line}
+    .mg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+    .mg-best{font-size:13px;color:var(--muted);font-weight:700}
+    .mg-btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:10px 18px;cursor:pointer}
+    .mg-btn:active{transform:scale(.96)}
+    .mg-moles{display:grid;grid-template-columns:repeat(3,58px);gap:8px}
+    .mg-hole{width:58px;height:52px;border:1px solid var(--line);border-radius:14px;background:#e8eefc;font-size:30px;cursor:pointer;padding:0;line-height:1}
+    .mg-hole.on{background:#fff3c4;border-color:#f2c94c;transform:scale(1.06)}
+    .mg-pads{display:grid;grid-template-columns:repeat(2,78px);gap:10px}
+    .mg-pad{height:62px;border:0;border-radius:16px;opacity:.4;cursor:pointer;padding:0}
+    .mg-pad.on{opacity:1;transform:scale(1.05)}
+    .mg-pad.c0{background:#e03131}.mg-pad.c1{background:#1971c2}.mg-pad.c2{background:#2f9e44}.mg-pad.c3{background:#f2b705}
+    .mg-click{width:148px;height:148px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#5b8cff,var(--accent));color:#fff;font:inherit;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 14px 28px rgba(31,79,216,.3)}
+    .mg-click:active{transform:scale(.94)}
+    .mg-word{font-size:44px;font-weight:900;line-height:1.1}
+    .mg-colors{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+    .mg-color{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 6px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+    .mg-color:active{transform:scale(.96)}
+    .mg-nums{display:grid;grid-template-columns:repeat(5,50px);gap:6px}
+    .mg-num{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:0}
+    .mg-num.done{opacity:.22}
+    .mg-num.wrong{background:#ffe9e9;border-color:#ff8787}
+    .mg-note{margin:18px 0 0;color:var(--muted);font-size:14px;text-align:center}
+    .mg-note a{color:var(--accent);font-weight:800}
+    .mg-chip:focus-visible,.mg-btn:focus-visible,.mg-stage:focus-visible,.mg-hole:focus-visible,.mg-pad:focus-visible,.mg-click:focus-visible,.mg-color:focus-visible,.mg-num:focus-visible{outline:3px solid rgba(31,79,216,.45);outline-offset:2px}
+    @media(max-width:980px){.mg-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.mg-grid{grid-template-columns:1fr}.mg-card p{min-height:0}.mg-nums{grid-template-columns:repeat(5,46px)}}
+  </style>
 <link rel="stylesheet" href="/assets/web-monetization.css?v=20261209a">
 <link rel="stylesheet" href="/assets/app-exchange/spotlight.css?v=free10-2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DX STUDIO","url":"https://dxstudio.dev/","inLanguage":["ko","en"],"publisher":{"@type":"Organization","name":"DX STUDIO","url":"https://dxstudio.dev/"}}</script>
@@ -356,6 +401,7 @@
       <a href="#products" data-en="Projects">프로젝트</a>
       <a href="/launchdesk/" data-en="LaunchDesk">LaunchDesk</a>
       <a href="/games/" data-en="Game lounge">게임라운지</a>
+        <a href="#minigames" data-en="Mini Games">미니게임</a>
       <a href="/app-exchange/" data-exchange-nav hidden data-en="App exchange">앱 품앗이</a>
       <a href="#process" data-en="Process">작업 방식</a>
       <a href="/quote/" data-en="Quote request">견적 신청</a>
@@ -500,7 +546,65 @@
     </div>
   </section>
 
-  <!-- GAMES & APPS -->
+  <!-- MINI GAMES -->
+  <section class="section mg-board" id="minigames">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-en="MINI GAMES">미니게임 게시판</p>
+          <h2 data-en="Free mini games, right here. No install.">설치 없이, 여기서 바로 미니게임.</h2>
+          <p data-en="Six quick games for your reflexes, memory and focus. Best scores are saved in this browser, so come back and beat them.">반응 속도·기억력·집중력을 겨루는 짧은 게임 6종입니다. 최고 기록은 이 브라우저에 저장되니, 다음에 와서 기록을 깨 보세요.</p>
+        </div>
+        <span class="sec-num">PLAY</span>
+      </div>
+      <div class="mg-tools" role="group" aria-label="미니게임 분류">
+        <button type="button" class="mg-chip" data-filter="all" aria-pressed="true" data-en="All games">전체</button>
+        <button type="button" class="mg-chip" data-filter="speed" aria-pressed="false" data-en="Speed">속도</button>
+        <button type="button" class="mg-chip" data-filter="memory" aria-pressed="false" data-en="Memory">기억력</button>
+        <button type="button" class="mg-chip" data-filter="focus" aria-pressed="false" data-en="Focus">집중력</button>
+      </div>
+      <div class="mg-grid">
+        <article class="mg-card" data-cat="speed">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">⚡</span><span class="mg-tag">SPEED</span></div>
+          <div><h3 data-en="Reaction Test">반응 속도 테스트</h3><p data-en="Click the moment the box turns green. How fast are you, in milliseconds?">상자가 초록색으로 바뀌는 순간 클릭하세요. 몇 ms까지 줄일 수 있나요?</p></div>
+          <div class="mg-stage" id="mg-reaction-stage" role="button" tabindex="0" aria-label="반응 속도 테스트 영역"><div class="mg-status" data-en="Press start, then wait for green.">시작을 누르고 초록색을 기다리세요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-reaction-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-reaction-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="speed focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🐱</span><span class="mg-tag">SPEED</span></div>
+          <div><h3 data-en="Catch the Cat">고양이 잡기</h3><p data-en="Tap the cat every time it pops up. 30 seconds on the clock.">여기저기 튀어나오는 고양이를 30초 동안 최대한 많이 잡으세요.</p></div>
+          <div class="mg-stage col" id="mg-mole-stage"><div class="mg-status" data-en="The cat is hiding. Press start!">고양이가 숨어 있어요. 시작을 눌러 보세요!</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-mole-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-mole-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="memory">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🧠</span><span class="mg-tag">MEMORY</span></div>
+          <div><h3 data-en="Color Memory">색깔 기억력</h3><p data-en="Watch the flashing colors, then repeat the sequence. It grows every round.">빛나는 색의 순서를 외워 그대로 따라 누르세요. 단계마다 길어집니다.</p></div>
+          <div class="mg-stage col" id="mg-simon-stage"><div class="mg-status" data-en="Press start and watch the colors.">시작을 누르고 색의 순서를 보세요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-simon-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-simon-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="speed">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">👆</span><span class="mg-tag">SPEED</span></div>
+          <div><h3 data-en="Click Speed">클릭 속도</h3><p data-en="How many clicks can you land in 5 seconds? Warm up that finger.">5초 동안 몇 번 클릭할 수 있나요? 손가락을 풀고 도전하세요.</p></div>
+          <div class="mg-stage col" id="mg-click-stage"><div class="mg-status" data-en="Click the circle to begin.">동그라미를 누르면 바로 시작됩니다.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-click-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-click-btn" data-en="Reset">다시 하기</button></div>
+        </article>
+        <article class="mg-card" data-cat="focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🎨</span><span class="mg-tag">FOCUS</span></div>
+          <div><h3 data-en="Color Match">색깔 맞히기</h3><p data-en="Ignore the word, pick the ink color. 30 seconds, plus and minus points.">글자가 아니라 글자의 색을 고르세요. 30초 동안 맞히면 +, 틀리면 −1점.</p></div>
+          <div class="mg-stage col" id="mg-stroop-stage"><div class="mg-status" data-en="Your brain will try to trick you.">뇌가 자꾸 속이려고 할 거예요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-stroop-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-stroop-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="memory focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🔢</span><span class="mg-tag">FOCUS</span></div>
+          <div><h3 data-en="Number Hunt 1–25">숫자 순서 찾기 1–25</h3><p data-en="Tap the numbers in order, 1 to 25, as fast as you can.">흩어진 숫자를 1부터 25까지 순서대로 빠르게 눌러 보세요.</p></div>
+          <div class="mg-stage col" id="mg-numbers-stage"><div class="mg-status" data-en="A fresh board every round.">판은 매번 새로 섞입니다.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-numbers-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-numbers-btn" data-en="Start">시작</button></div>
+        </article>
+      </div>
+      <p class="mg-note" data-en="Want a bigger game? Meet our mobile titles in the <a href='/games/'>game lounge</a>.">더 큰 게임이 궁금하다면 <a href="/games/">게임 라운지</a>에서 모바일 작품들을 만나 보세요.</p>
+    </div>
+  </section>
+<!-- GAMES & APPS -->
   <section class="section" id="apps">
     <div class="wrap">
       <div class="sec-head">
@@ -821,5 +925,202 @@
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
 <script defer src="/assets/web-monetization.js?v=consent-no-jump-1"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=invite-ranking-1"></script>
+  <script>
+  (function(){
+    "use strict";
+    function el(id){return document.getElementById(id);}
+    function isEn(){return document.documentElement.lang==="en";}
+    function t(ko,en){return isEn()?en:ko;}
+    function getBest(k){try{return localStorage.getItem("dxmg-"+k);}catch(e){return null;}}
+    function updBest(k,v,lower){var c=getBest(k);if(c===null||(lower?v<parseFloat(c):v>parseFloat(c))){try{localStorage.setItem("dxmg-"+k,String(v));}catch(e){}return true;}return false;}
+    function bestText(k,unitKo,unitEn){var v=getBest(k);return t("최고 기록 ","Best ")+(v===null?"—":v+t(unitKo,unitEn));}
+    function refreshBests(){
+      el("mg-reaction-best").textContent=bestText("reaction","ms","ms");
+      el("mg-mole-best").textContent=bestText("mole","점"," pts");
+      el("mg-simon-best").textContent=bestText("simon","단계"," levels");
+      el("mg-click-best").textContent=bestText("click","회"," clicks");
+      el("mg-stroop-best").textContent=bestText("stroop","점"," pts");
+      el("mg-numbers-best").textContent=bestText("numbers","초","s");
+    }
+    if(!el("mg-reaction-stage"))return;
+    window.DXMG={el:el,t:t,updBest:updBest,refreshBests:refreshBests};
+    refreshBests();
+    new MutationObserver(refreshBests).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    document.querySelectorAll(".mg-chip").forEach(function(chip){
+      chip.addEventListener("click",function(){
+        document.querySelectorAll(".mg-chip").forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+        var f=chip.getAttribute("data-filter");
+        document.querySelectorAll(".mg-card").forEach(function(card){card.hidden=f!=="all"&&card.getAttribute("data-cat").split(" ").indexOf(f)<0;});
+      });
+    });
+    var rStage=el("mg-reaction-stage"),rState="idle",rTimer=null,rStart=0;
+    function rSet(cls,html){rStage.className="mg-stage"+cls;rStage.innerHTML=html;}
+    function rBegin(){
+      rState="wait";clearTimeout(rTimer);
+      rSet(" wait","<div class='mg-status'>"+t("초록색이 되면 바로 클릭하세요…","Wait for green, then click…")+"</div>");
+      rTimer=setTimeout(function(){rState="ready";rStart=performance.now();rSet(" ready","<div class='mg-big'>"+t("지금 클릭!","Click!")+"</div>");},1200+Math.random()*2300);
+    }
+    function rTap(){
+      if(rState==="idle"){rBegin();return;}
+      if(rState==="wait"){clearTimeout(rTimer);rState="idle";rSet("","<div class='mg-status'>"+t("너무 빨랐어요!<br>다시 클릭해 재도전하세요.","Too soon!<br>Click to try again.")+"</div>");return;}
+      var ms=Math.round(performance.now()-rStart);rState="idle";
+      var rank=ms<180?t("프로게이머급이에요!","Pro level!"):ms<230?t("아주 빨라요!","Very fast!"):ms<300?t("평균보다 빨라요.","Above average."):t("한 번 더 해볼까요?","Try once more?");
+      var isNew=updBest("reaction",ms,true);refreshBests();
+      rSet("","<div><div class='mg-big'>"+ms+"ms</div><div class='mg-status'>"+rank+(isNew?t(" 새 최고 기록!"," New best!"):"")+t("<br>클릭하면 다시 시작합니다.","<br>Click to play again.")+"</div></div>");
+    }
+    rStage.addEventListener("click",rTap);
+    rStage.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();rTap();}});
+    el("mg-reaction-btn").addEventListener("click",rBegin);
+    var mStage=el("mg-mole-stage"),mScore=0,mTime=0,mMove=null,mTick=null,mActive=-1,mHoles=[];
+    function mStatus(){var s=el("mg-mole-status");if(s)s.textContent=t("점수 ","Score ")+mScore+t("점 · 남은 시간 "," · ")+mTime+t("초","s left");}
+    function mPop(){
+      mHoles.forEach(function(h){h.classList.remove("on");h.textContent="";});
+      mActive=Math.floor(Math.random()*9);
+      mHoles[mActive].classList.add("on");mHoles[mActive].textContent="🐱";
+    }
+    function mEnd(){
+      clearInterval(mMove);clearInterval(mTick);mActive=-1;
+      var isNew=updBest("mole",mScore,false);refreshBests();
+      mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(isNew?t("새 최고 기록이에요! ","New best! "):"")+t("시작을 눌러 다시 도전하세요.","Press start to play again.")+"</div>";
+    }
+    function mStart(){
+      clearInterval(mMove);clearInterval(mTick);mScore=0;mTime=30;mHoles=[];
+      var html="<div class='mg-status' id='mg-mole-status'></div><div class='mg-moles'>";
+      for(var i=0;i<9;i++)html+="<button type='button' class='mg-hole' data-i='"+i+"' aria-label='"+(i+1)+"'></button>";
+      mStage.innerHTML=html+"</div>";
+      mStage.querySelectorAll(".mg-hole").forEach(function(h){
+        mHoles.push(h);
+        h.addEventListener("click",function(){if(Number(h.getAttribute("data-i"))===mActive){mScore++;mStatus();mPop();}});
+      });
+      mStatus();mPop();
+      mMove=setInterval(mPop,760);
+      mTick=setInterval(function(){mTime--;if(mTime<=0)mEnd();else mStatus();},1000);
+    }
+    el("mg-mole-btn").addEventListener("click",mStart);
+    var sStage=el("mg-simon-stage"),sSeq=[],sInput=0,sAccept=false,sPads=[];
+    function sStatus(msg){var s=el("mg-simon-status");if(s)s.textContent=msg;}
+    function sFlash(i){var p=sPads[i];if(!p)return;p.classList.add("on");setTimeout(function(){p.classList.remove("on");},330);}
+    function sRender(msg){
+      var html="<div class='mg-status' id='mg-simon-status'>"+msg+"</div><div class='mg-pads'>";
+      for(var i=0;i<4;i++)html+="<button type='button' class='mg-pad c"+i+"' data-i='"+i+"' aria-label='"+(i+1)+"'></button>";
+      sStage.innerHTML=html+"</div>";sPads=[];
+      sStage.querySelectorAll(".mg-pad").forEach(function(p){
+        sPads.push(p);
+        p.addEventListener("click",function(){sTap(Number(p.getAttribute("data-i")));});
+      });
+    }
+    function sNext(){
+      sSeq.push(Math.floor(Math.random()*4));sInput=0;sAccept=false;
+      sStatus(t("단계 ","Level ")+sSeq.length+t(" · 순서를 보세요"," · watch the sequence"));
+      sSeq.forEach(function(v,idx){setTimeout(function(){sFlash(v);},550+idx*540);});
+      setTimeout(function(){sAccept=true;sStatus(t("단계 ","Level ")+sSeq.length+t(" · 그대로 따라 누르세요"," · your turn"));},550+sSeq.length*540);
+    }
+    function sTap(i){
+      if(!sAccept)return;sFlash(i);
+      if(i!==sSeq[sInput]){
+        sAccept=false;var cleared=sSeq.length-1;
+        var isNew=updBest("simon",cleared,false);refreshBests();
+        sStatus(t("아쉬워요! ","Game over! ")+cleared+t("단계까지 성공"," levels cleared")+(isNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 시작을 눌러 재도전하세요."," Press start to retry."));
+        return;
+      }
+      sInput++;
+      if(sInput>=sSeq.length){sAccept=false;sStatus(t("성공! 다음 단계로…","Nice! Next level…"));setTimeout(sNext,750);}
+    }
+    sRender(t("시작을 누르고 색의 순서를 보세요.","Press start and watch the colors."));
+    el("mg-simon-btn").addEventListener("click",function(){sSeq=[];sRender(t("준비하세요…","Get ready…"));setTimeout(sNext,450);});
+  })();
+  </script>
+  <script>
+  (function(){
+    "use strict";
+    if(!window.DXMG)return;
+    var el=window.DXMG.el,t=window.DXMG.t,updBest=window.DXMG.updBest,refreshBests=window.DXMG.refreshBests;
+    var cStage=el("mg-click-stage"),cState="idle",cCount=0,cTick=null,cTimer=null,cStart=0;
+    function cRender(status,circle){
+      cStage.innerHTML="<div class='mg-status' id='mg-click-status'>"+status+"</div><button type='button' class='mg-click' id='mg-click-circle'>"+circle+"</button>";
+      el("mg-click-circle").addEventListener("click",cTap);
+    }
+    function cStatus(msg){var s=el("mg-click-status");if(s)s.textContent=msg;}
+    function cEnd(){
+      clearInterval(cTick);cState="done";
+      var cps=(cCount/5).toFixed(1);
+      var isNew=updBest("click",cCount,false);refreshBests();
+      cStatus(cCount+t("회 · 초당 "," clicks · ")+cps+t("회","/s")+(isNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 동그라미를 누르면 다시 시작합니다."," Tap the circle to go again."));
+    }
+    function cTap(){
+      if(cState!=="running"){
+        cState="running";cCount=1;cStart=performance.now();
+        cRender(t("남은 시간 5.0초","5.0s left"),"1");
+        clearInterval(cTick);clearTimeout(cTimer);
+        cTick=setInterval(function(){var left=Math.max(0,5-(performance.now()-cStart)/1000);cStatus(t("남은 시간 ","")+left.toFixed(1)+t("초","s left"));},100);
+        cTimer=setTimeout(cEnd,5000);
+        return;
+      }
+      cCount++;el("mg-click-circle").textContent=cCount;
+    }
+    function cReset(){clearInterval(cTick);clearTimeout(cTimer);cState="idle";cCount=0;cRender(t("동그라미를 누르면 바로 시작됩니다.","Click the circle to begin."),t("클릭!","Click!"));}
+    cReset();
+    el("mg-click-btn").addEventListener("click",cReset);
+    var stStage=el("mg-stroop-stage"),stScore=0,stTime=0,stTick=null,stInk=-1,stRunning=false;
+    var stColors=[{ko:"빨강",en:"RED",css:"#e03131"},{ko:"파랑",en:"BLUE",css:"#1971c2"},{ko:"초록",en:"GREEN",css:"#2f9e44"},{ko:"노랑",en:"YELLOW",css:"#e8a100"}];
+    function stStatus(){var s=el("mg-stroop-status");if(s)s.textContent=t("점수 ","Score ")+stScore+t("점 · 남은 시간 "," · ")+stTime+t("초","s left");}
+    function stQuestion(){
+      var word=Math.floor(Math.random()*4);
+      do{stInk=Math.floor(Math.random()*4);}while(stInk===word);
+      var html="<div class='mg-status' id='mg-stroop-status'></div>";
+      html+="<div class='mg-word' style='color:"+stColors[stInk].css+"'>"+t(stColors[word].ko,stColors[word].en)+"</div><div class='mg-colors'>";
+      stColors.forEach(function(c,i){html+="<button type='button' class='mg-color' data-i='"+i+"'>"+t(c.ko,c.en)+"</button>";});
+      stStage.innerHTML=html+"</div>";stStatus();
+      stStage.querySelectorAll(".mg-color").forEach(function(b){
+        b.addEventListener("click",function(){
+          if(!stRunning)return;
+          if(Number(b.getAttribute("data-i"))===stInk)stScore++;else stScore--;
+          stQuestion();
+        });
+      });
+    }
+    function stEnd(){
+      clearInterval(stTick);stRunning=false;
+      var isNew=updBest("stroop",stScore,false);refreshBests();
+      stStage.innerHTML="<div class='mg-big'>"+stScore+t("점"," pts")+"</div><div class='mg-status'>"+(isNew?t("새 최고 기록이에요! ","New best! "):"")+t("시작을 눌러 다시 도전하세요.","Press start to play again.")+"</div>";
+    }
+    el("mg-stroop-btn").addEventListener("click",function(){
+      clearInterval(stTick);stScore=0;stTime=30;stRunning=true;stQuestion();
+      stTick=setInterval(function(){stTime--;if(stTime<=0)stEnd();else stStatus();},1000);
+    });
+    var nStage=el("mg-numbers-stage"),nNext=1,nStart=0,nTick=null;
+    function nStatus(msg){var s=el("mg-numbers-status");if(s)s.textContent=msg;}
+    function nElapsed(){return (performance.now()-nStart)/1000;}
+    function nStartGame(){
+      clearInterval(nTick);nNext=1;
+      var nums=[];for(var i=1;i<=25;i++)nums.push(i);
+      for(var j=nums.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=nums[j];nums[j]=nums[k];nums[k]=tmp;}
+      var html="<div class='mg-status' id='mg-numbers-status'></div><div class='mg-nums'>";
+      nums.forEach(function(n){html+="<button type='button' class='mg-num' data-n='"+n+"'>"+n+"</button>";});
+      nStage.innerHTML=html+"</div>";
+      nStart=performance.now();
+      nStatus(t("다음 숫자 1 · 0.0초","Find 1 · 0.0s"));
+      nTick=setInterval(function(){nStatus(t("다음 숫자 ","Find ")+nNext+" · "+nElapsed().toFixed(1)+t("초","s"));},100);
+      nStage.querySelectorAll(".mg-num").forEach(function(b){
+        b.addEventListener("click",function(){
+          var n=Number(b.getAttribute("data-n"));
+          if(n===nNext){
+            b.classList.add("done");b.disabled=true;nNext++;
+            if(nNext>25){
+              clearInterval(nTick);
+              var secs=Math.round(nElapsed()*10)/10;
+              var isNew=updBest("numbers",secs,true);refreshBests();
+              nStatus(t("완료! ","Done! ")+secs+t("초","s")+(isNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 시작을 눌러 다시 도전하세요."," Press start to play again."));
+            }
+          }else{
+            b.classList.add("wrong");
+            setTimeout(function(){b.classList.remove("wrong");},300);
+          }
+        });
+      });
+    }
+    el("mg-numbers-btn").addEventListener("click",nStartGame);
+  })();
+  </script>
 </body>
 </html>
