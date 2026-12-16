@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS arcade_scores (
   id TEXT PRIMARY KEY,
   game TEXT NOT NULL,
-  nickname TEXT NOT NULL,
+  nickname TEXT NOT NULL,  link TEXT,
   score REAL NOT NULL,
   cid TEXT,
   created_at INTEGER NOT NULL
