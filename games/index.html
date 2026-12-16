@@ -320,13 +320,13 @@
   .l-title .en{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--dim);font-weight:700;text-transform:uppercase;margin-top:5px}
   .l-actions{display:flex;gap:8px;align-items:center;padding-bottom:6px}
   .l-tagline{padding:10px 26px 0;font-size:13.5px;color:var(--muted);word-break:keep-all;flex-shrink:0}
-  .tabs{display:flex;gap:2px;padding:0 20px;margin-top:12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+  .tabs{display:flex;gap:2px;padding:0 20px;margin-top:12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0;position:relative;z-index:3;background:#0a1120}
   .tabs::-webkit-scrollbar{display:none}
   .tab{position:relative;padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--dim);white-space:nowrap;transition:color .2s}
   .tab:hover{color:var(--muted)}
   .tab[aria-selected="true"]{color:var(--gold)}
   .tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--gold);border-radius:2px}
-  .m-body{padding:0;overflow-y:auto;overscroll-behavior:contain;flex:1}
+  .m-body{padding:0;scroll-padding-top:12px;overflow-y:auto;overscroll-behavior:contain;flex:1}
   .m-body::-webkit-scrollbar{width:8px}
   .m-body::-webkit-scrollbar-thumb{background:rgba(148,170,205,.25);border-radius:8px}
   .panel{display:none;padding:26px 26px 30px;animation:fade .25s ease}
@@ -381,7 +381,7 @@
   .bchip[aria-pressed="true"]{color:#ffe3ad;border-color:rgba(240,198,116,.5);background:rgba(240,198,116,.12)}
   .bchip i{font-style:normal;color:var(--dim);margin-left:4px;font-size:11px}
   .posts{display:grid;gap:9px}
-  .post{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.028);overflow:hidden;transition:border-color .2s,background .2s}
+  .post{scroll-margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.028);overflow:hidden;transition:border-color .2s,background .2s}
   .post:hover{border-color:var(--line-strong)}
   .post.pin{border-color:rgba(240,198,116,.34);background:linear-gradient(150deg,rgba(240,198,116,.07),rgba(255,255,255,.02))}
   .post-head{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 16px;text-align:left}
@@ -392,6 +392,7 @@
   .post-main{min-width:0;flex:1}
   .post-main b{display:block;font-size:13.5px;line-height:1.45;letter-spacing:-.02em}
   .post-main .sum{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-date{display:none}
   .post-date{flex-shrink:0;font-size:11px;color:var(--dim);letter-spacing:.03em;margin-top:3px;white-space:nowrap}
   .post-caret{flex-shrink:0;margin-top:2px;color:var(--dim);transition:transform .25s;font-size:12px}
   .post.open .post-caret{transform:rotate(180deg)}
@@ -520,6 +521,7 @@
     .l-stats{grid-template-columns:1fr 1fr}
     .post-head{padding:12px 13px;gap:9px}
     .post-date{display:none}
+    .m-date{display:inline}
     .post-main .sum{white-space:normal}
     .post-body{padding:2px 13px 14px}
   }
@@ -1255,9 +1257,9 @@
           body: ["하린과 채아가 이름을 불러 줘요. 설정에서 언제든 바꿀 수 있어요.", "집을 둘러보는 방 탐색과 방문 장면이 추가됐어요. 상황별 그림도 더 다양해졌어요.", "외출 중 깜짝 이벤트와 집 꾸미기 반응이 생겼어요.", "하린의 클로즈업 그림을 새롭게 그렸어요.", "출근 중 작은 이벤트와 점심시간 미니게임이 추가됐어요. 초반 에너지도 조금 더 여유로워졌어요.", "매일 알람, 음성 인사, 터치 진동을 설정에서 켤 수 있어요.", "특별 집옷 돌핀팬츠가 추가됐어요.", "잠든 모습 장면을 가까이에서 보도록 다시 그렸어요.", "안내 화면을 더 짧게 정리하고, 욕실 문에서 위치가 갑자기 바뀌던 문제를 고쳤어요.", "광고를 보지 못하는 경우에도 보상을 바로 받을 수 있어요."] },
         { d: "2026.11.25", cat: "update", title: "v1.0.9 업데이트", sum: "2026.11.25 · iOS",
           body: ["근무 시작 화면이 비어 보이던 문제를 고쳤어요. 이제 할 일, 골드, 버튼이 모두 정상으로 보여요.", "작은 화면에서도 근무 화면이 잘리지 않도록 다듬었어요.", "출근 안내 버튼 아이콘을 고쳤어요."] },
-        { d: "iOS 2026.11.21 · Android 2026.11.24", cat: "update", title: "v1.0.8 업데이트", sum: "iOS 2026.11.21 · Android 2026.11.24 · iOS · Android",
+        { d: "2026.11.21", cat: "update", title: "v1.0.8 업데이트", sum: "2026.11.21 · iOS · Android(11.24)",
           body: ["일부 기기에서 실행하자마자 종료되던 문제를 고쳤어요.", "평일 출근 시스템이 추가됐어요. 평일 낮에는 직장에서 일하며 탭으로 골드를 벌 수 있어요. 저녁과 주말은 자유 시간이에요!", "채아 집에서 방으로 들어가는 장면을 자연스럽게 다듬었어요.", "시작 화면 진행 순서 오류를 고쳤어요.", "설정에 DX Studio의 다른 앱 소개를 추가했어요."] },
-        { d: "Android 2026.11.18 · iOS 2026.11.19", cat: "update", title: "v1.0.7 업데이트", sum: "Android 2026.11.18 · iOS 2026.11.19 · iOS · Android",
+        { d: "2026.11.18", cat: "update", title: "v1.0.7 업데이트", sum: "2026.11.18 · Android · iOS(11.19)",
           body: ["처음 시작하는 분을 위한 게임 안내가 생겼어요. 설정에서 다시 볼 수 있어요.", "함께한 지 30일이 되면 관계에 따라 하린·채아 각각 4가지 기념일 엔딩을 볼 수 있어요.", "채아와의 새 장면 4가지가 추가됐어요. 비 오는 날 우산, 같이 요리, 베란다의 밤, 담요 영화예요.", "채아의 대사가 훨씬 많아졌어요. 데이트 장소마다 새로운 이야기를 들려줘요.", "하린 앨범 '동피랑의 밤' 사진과 영상, 욕실·밤바다 장면을 통영 집과 바다로 새로 그렸어요.", "하린 집에 밤이 오면 창밖 항구 불빛과 실내 조명이 켜져요.", "다이아를 무료로 더 많이 모을 수 있어요.", "옷장 썸네일 화질을 개선했어요."] },
         { d: "2026.11.18 (iOS 기준 날짜)", cat: "update", title: "v1.0.6 업데이트", sum: "2026.11.18 (iOS 기준 날짜) · iOS · Android",
           body: ["집에서 그녀가 더 자주 돌아다녀요.", "방 이동을 목록으로 바꿨고, 가까이 보기에서는 접히도록 했어요.", "새 추억이 열리면 알려 주는 카드를 추가했어요.", "잠자기와 하루 흐름을 다듬었어요.", "상점 버튼을 찾기 쉽게 했어요.", "채아가 집 안에서 걷는 동작이 더 자연스럽게 이어져요.", "버그를 수정하고 안정성을 높였어요."] },
@@ -1677,6 +1679,11 @@
   function badgeHTML(app){
     return '<span class="s-badge ' + app.status.cls + '"><span class="bd"></span>' + esc(app.status.label) + "</span>";
   }
+  function sumHtml(p){
+    var sm = String(p.sum == null ? "" : p.sum), d = String(p.d == null ? "" : p.d);
+    if(d && sm.indexOf(d + " · ") === 0) return '<span class="m-date">' + esc(d) + " · </span>" + esc(sm.slice(d.length + 3));
+    return esc(sm);
+  }
   function catName(c){ return c === "notice" ? "공지사항" : c === "update" ? "업데이트" : "개발노트"; }
   function catClass(c){ return c === "notice" ? "pc-notice" : c === "update" ? "pc-update" : "pc-dev"; }
 
@@ -1751,7 +1758,7 @@
       out += '<article class="post' + (p.pin ? " pin" : "") + '" data-cat="' + p.cat + '" id="post-' + currentApp + "-" + i + '">' +
         '<button type="button" class="post-head" aria-expanded="false" aria-controls="pbody-' + currentApp + "-" + i + '">' +
         '<span class="post-cat ' + catClass(p.cat) + '">' + catName(p.cat) + "</span>" +
-        '<span class="post-main"><b>' + esc(p.title) + '</b><span class="sum">' + esc(p.sum) + "</span></span>" +
+        '<span class="post-main"><b>' + esc(p.title) + '</b><span class="sum">' + sumHtml(p) + "</span></span>" +
         '<span class="post-date">' + esc(p.d) + '</span><span class="post-caret" aria-hidden="true">▾</span></button>' +
         '<div class="post-body" id="pbody-' + currentApp + "-" + i + '">' + p.body.map(function(b){ return "<p>" + esc(b) + "</p>"; }).join("") + "</div></article>";
     });
