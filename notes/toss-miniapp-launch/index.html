@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>토스 미니앱 3종을 출시하며 챙긴 것들 — 앱인토스 준비 노트 — DX STUDIO 노트</title>
+<meta name="description" content="식비 수비대·순례길·다락방 카페. 토스 미니앱 3종을 기획하고 앱인토스 콘솔에 올리며 확인한 것과 광고 오류 처리에 대해 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/toss-miniapp-launch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="토스 미니앱 3종을 출시하며 챙긴 것들 — 앱인토스 준비 노트">
+<meta property="og:description" content="미니앱을 만들고 콘솔에 올리며 확인한 것과 광고 오류 처리.">
+<meta property="og:url" content="https://dxstudio.dev/notes/toss-miniapp-launch/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/notes/notes.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "토스 미니앱 3종을 출시하며 챙긴 것들 — 앱인토스 준비 노트",
+  "description": "식비 수비대·순례길·다락방 카페. 토스 미니앱 3종을 기획하고 앱인토스 콘솔에 올리며 확인한 것과 광고 오류 처리.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/" },
+  "publisher": { "@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/", "logo": { "@type": "ImageObject", "url": "https://dxstudio.dev/assets/logo-512.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://dxstudio.dev/notes/toss-miniapp-launch/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"홈","item":"https://dxstudio.dev/"},
+{"@type":"ListItem","position":2,"name":"노트","item":"https://dxstudio.dev/notes/"},
+{"@type":"ListItem","position":3,"name":"토스 미니앱 3종을 출시하며 챙긴 것들","item":"https://dxstudio.dev/notes/toss-miniapp-launch/"}]}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="DX STUDIO 홈">
+      <span class="mark">DX</span>
+      <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#studio">스튜디오</a>
+      <a href="/#products">프로젝트</a>
+      <a href="/games/">게임 라운지</a>
+      <a href="/notes/" aria-current="page">노트</a>
+      <a href="/quote/">견적 신청</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-dark btn-sm" href="/games/">게임라운지 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">출시 노트</p>
+    <h1>토스 미니앱 3종을 출시하며 챙긴 것들</h1>
+    <p class="lede">식비 수비대, 순례길, 다락방 카페. 2026년 10월 31일 토스 앱 안에 세 개의 미니앱을 올렸습니다. 앱인토스 콘솔에 등록하고 검수를 받으면서 확인한 것들을 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-17">2026년 12월 17일</time></span>
+      <span>약 7분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">노트</a><span>/</span><span aria-current="page">토스 미니앱 3종을 출시하며 챙긴 것들</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+    <p>토스 미니앱은 토스 앱 안에서 <strong>설치 없이 바로 실행되는 작은 앱</strong>입니다. 사용자는 토스 앱 → 전체 → 미니앱에서 이름을 찾거나, <code>tossminiapp.com</code> 링크를 눌러 바로 들어옵니다. 별도 앱을 설치받을 필요가 없다는 점이 가장 큰 장점입니다.</p>
+
+    <h2>출시한 미니앱 3종</h2>
+    <ul>
+      <li><strong>식비 수비대</strong> — 내 주변 5천 원대 한 끼를 지도에서 찾고, 수비대 랭킹으로 식비 관리 실력을 겨룹니다.</li>
+      <li><strong>순례길</strong> — 다섯 성소를 3D로 걸으며 소원을 남깁니다. 같은 길을 걷는 사람들이 화면에 함께 보입니다.</li>
+      <li><strong>다락방 카페</strong> — 빗소리와 LP 재즈가 흐르는 다락방에서 25분 집중 타이머를 돌리고, 따뜻한 한 잔을 주문합니다.</li>
+    </ul>
+    <p>세 개 모두 '한 가지 일을 바로 해 주는' 쪽으로 잡았습니다. 점심값 찾기, 산책·소원 남기기, 집중 타이머. 기능을 늘리기보다 첫 화면에서 무엇을 하는 앱인지 3초 안에 보이게 하는 데 집중했습니다.</p>
+
+    <h2>만들 때 신경 쓴 것</h2>
+    <h3>한 화면에 하나</h3>
+    <p>미니앱은 토스 앱이라는 큰 틀 안에 들어갑니다. 화면이 복잡하면 금방 나가게 됩니다. 첫 화면에 핵심 동작 하나만 두고, 나머지는 아래로 내렸습니다.</p>
+    <h3>진입 경로를 여러 개로</h3>
+    <p>토스 앱 안의 미니앱 목록 외에도 공유 링크를 함께 열어 두었습니다. 소개 글에 링크를 붙이면 설치 없이 바로 열립니다. 각 미니앱 링크는 게임 · 앱 라운지의 토스 미니앱 카드에서도 연결됩니다.</p>
+    <h3>권한은 쓰는 만큼만</h3>
+    <p>위치나 알림 같은 권한은 기능에 정말 필요할 때만 요청합니다. 거부해도 미니앱이 멈추지 않도록 기본값을 두었습니다.</p>
+
+    <h2>앱인토스 콘솔에서 확인한 것</h2>
+    <ul>
+      <li>미니앱 이름, 아이콘, 한 줄 소개, 카테고리.</li>
+      <li>빌드(번들) 업로드와 버전 관리 — 수정하면 새 버전을 올리고 다시 검수를 받습니다.</li>
+      <li>검수 일정 — 연말에는 검수가 밀릴 수 있다는 공지를 확인했습니다. 12월 25일부터 1월 1일까지는 검수 지연과 상담 휴무 안내가 있었습니다.</li>
+      <li>인앱 광고 설정과 정산 내역.</li>
+    </ul>
+
+    <h2>광고는 '없어도 돌아가게'</h2>
+    <p>앱인토스는 광고 정책을 예고 없이 바꾸지 않고 공지로 알려 줍니다. 2026년 12월 공지에서는 <strong>'12월 26일부터 광고가 제한된 미니앱은 광고를 요청할 때 에러가 난다'</strong>는 내용이 있었습니다. 이에 대한 안내는 "광고 없이도 미니앱이 돌아가게 에러 처리를 점검하라"는 것이었습니다.</p>
+    <div class="callout"><b>처리 방법</b>광고 요청을 try/catch로 감싸고, 광고가 없거나 실패하면 광고 영역을 숨긴 채 기능이 그대로 동작하게 만들었습니다. 광고 호출이 실패해도 앱이 멈추지 않게 하는 것이 기본입니다.</div>
+    <p>게임 미니앱에는 별도 기준도 예고되어 있습니다. 2027년 1월 3일부터는 게임 미니앱도 자연 유입 방문자 500명 요건을 맞춰야 한다는 안내를 받았습니다. 출시 전에 카테고리와 유입 계획을 함께 보는 편이 좋습니다.</p>
+
+    <h2>출시 후에 확인하는 것</h2>
+    <ul>
+      <li>토스 앱 안에서 이름으로 검색되는지, 링크로 바로 열리는지.</li>
+      <li>미니앱 목록의 카테고리와 소개 문구가 실제와 맞는지.</li>
+      <li>업데이트할 때는 새 버전을 올리고 검수 상태를 확인.</li>
+      <li>정산 내역에 제외 사유나 지급 실패가 없는지.</li>
+    </ul>
+
+    <h2>정리</h2>
+    <p>토스 미니앱은 '설치 없이 바로 쓴다'는 점 하나로 사용자의 진입 장벽을 크게 낮춥니다. 대신 화면과 기능을 최대한 단순하게 잡고, 광고나 권한이 실패해도 앱이 멈추지 않게 만드는 것이 중요했습니다. 세 미니앱은 모두 토스 앱에서 지금도 열 수 있습니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/directory-submission-guide/">← 이전 글: 해외 스타트업 디렉터리 등록</a>
+      <a href="/notes/onnuri-3d-map/">다음 글: 온누리 3D 지도 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <span class="mark">DX</span>
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/#studio">스튜디오</a>
+        <a href="/games/">게임 · 앱 라운지</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">노트</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
