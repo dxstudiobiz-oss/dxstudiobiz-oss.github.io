@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="style.css?v=dx4">
+
+<link rel="stylesheet" href="/prompts/analytics.css?v=20261218a">
 </head>
 <body>
 <header class="topbar">
@@ -57,7 +59,7 @@
     <div class="grid" id="grid" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
     <div id="empty" class="empty" hidden><div class="empty-icon">⌕</div><h3 id="emptyTitle">검색 결과가 없습니다.</h3><p id="emptyText">검색어 또는 필터를 변경해 보세요.</p><a id="emptyGuide" class="empty-guide" href="https://github.com/museaigen/awesome-muse-prompts" target="_blank" rel="noopener noreferrer" hidden>공식 모델 안내</a><button class="primary" id="emptyReset">필터 초기화</button></div>
     <div id="pagination" class="pagination"></div>
-    <footer><span>MotionPrompt · DX STUDIO</span><a href="studio/" id="footerStudio">프롬프트 편집 도구</a><a href="/privacy.html" id="footerPrivacy">개인정보처리방침</a><a href="mailto:dxstudio.biz@gmail.com?subject=MotionPrompt%20content%20report" id="reportLink">콘텐츠 신고</a><button id="footerAbout" class="plain-btn">출처 및 라이선스</button></footer>
+    <footer><span>MotionPrompt · DX STUDIO</span><a href="studio/" id="footerStudio">프롬프트 편집 도구</a><a href="/privacy.html" id="footerPrivacy">개인정보처리방침</a><a href="mailto:dxstudio.biz@gmail.com?subject=MotionPrompt%20content%20report" id="reportLink">콘텐츠 신고</a><button id="footerAbout" class="plain-btn">출처 및 라이선스</button><button type="button" id="mp-analytics-settings" aria-controls="mp-analytics-panel" aria-expanded="false" data-ko="개인정보 설정" data-en="Privacy choices" hidden>개인정보 설정</button></footer>
   </main>
 </div>
 <div id="shade" class="shade" hidden></div>
@@ -72,4 +74,15 @@
 <dialog id="about" aria-label="데이터 출처 및 라이선스"><div class="about-inner"><div class="detail-top"><span class="eyebrow">DATA & CREDITS</span><button id="closeAbout" class="close" aria-label="닫기">×</button></div><h2>데이터 출처 및 사용 기준</h2><p>MotionPrompt는 공개된 AI 영상과 원본 프롬프트를 찾아보는 비상업적 자료 갤러리입니다. 영상은 외부 원본 주소 또는 X 공식 게시물 임베드에서 재생되며 이 사이트에서 새로 생성하지 않습니다. X 게시물 불러오기를 누르면 X에 접속 정보가 전달될 수 있습니다.</p><div id="sourceStats"></div><h3>검색 데이터 안내</h3><p>영상 길이, 화면 비율, 해상도는 공개 데이터셋의 명시된 정보 및 실제 파일에서 읽은 값에 기반합니다. 확인 전에는 미확인으로 표시합니다. 원문과 출처가 제공한 영어 번역을 구분하며, 이 사이트에서 번역·재생성하지 않습니다. 동일한 프롬프트를 여러 모델로 생성한 영상은 모델 비교용으로 별도 등록합니다.</p><p>APIModels에서 가져온 Muse 자료는 공개 원문과 직접 영상 링크를 제공하며, 데이터셋의 분류·메타데이터는 CC BY 4.0에 따릅니다. 각 프롬프트·영상 자체의 권리는 원작자에게 있습니다. 개별 영상의 저작권과 상업 이용 권한이 모두 확인된 것은 아닙니다. 출처와 원작자의 이용 조건을 확인해 주세요. 권리 침해 또는 삭제 요청은 하단 콘텐츠 신고로 접수할 수 있습니다. 원본이 삭제되거나 재생을 제한하면 갤러리에서도 재생되지 않을 수 있습니다.</p><button class="secondary" id="closeAboutBottom">닫기</button></div></dialog>
 <dialog id="compareDialog" aria-label="Same prompt across models"><div class="about-inner"><div class="detail-top"><h2>같은 프롬프트 · Same prompt</h2><button id="closeCompare" class="close" aria-label="Close">×</button></div><div id="compareList"></div></div></dialog><div id="toast" class="toast" hidden role="status"></div>
 <script src="app.js?v=dx4" defer></script>
-<script src="pwa.js" defer></script></body></html>
+<script src="pwa.js" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
+  <h2 id="mp-analytics-title" data-ko="방문 통계" data-en="Website analytics">방문 통계</h2>
+  <p data-ko="MotionPrompt 개선을 위해 Google Analytics 사용을 허용하시겠습니까? 거부해도 모든 기능을 이용할 수 있습니다." data-en="Allow Google Analytics to help improve MotionPrompt? All features remain available if you decline.">MotionPrompt 개선을 위해 Google Analytics 사용을 허용하시겠습니까? 거부해도 모든 기능을 이용할 수 있습니다.</p>
+  <a href="/privacy.html#website" data-ko="개인정보처리방침" data-en="Privacy policy">개인정보처리방침</a>
+  <div class="mp-analytics-actions">
+    <button type="button" id="mp-analytics-deny" data-ko="거부" data-en="Decline">거부</button>
+    <button type="button" id="mp-analytics-allow" data-ko="허용" data-en="Allow">허용</button>
+  </div>
+</section>
+<script src="/assets/web-monetization-config.js?v=20261209a" defer></script>
+<script src="/prompts/analytics.js?v=20261218a" defer></script>
+</body></html>
