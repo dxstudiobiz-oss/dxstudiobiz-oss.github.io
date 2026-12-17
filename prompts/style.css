@@ -100,3 +100,14 @@ footer{flex-wrap:wrap;justify-content:flex-start;gap:14px 20px}
  .card-bottom{padding-top:8px}.card-bottom span{font-size:.67rem}.copy-card{font-size:.69rem}
 }
 @media(max-width:370px){.brand{font-size:1.02rem}.brand-icon{width:24px;height:24px}.nav-btn{font-size:.77rem;padding-inline:6px}.intro h1{font-size:1.65rem}.subline{font-size:.85rem}main{padding-inline:12px}}
+
+/* The parent website remains directly accessible on small screens. */
+.mobile-home-link{display:none}
+.dx-footer-link{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){
+ .intro-copy{width:100%}
+ .intro-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .mobile-home-link{display:inline-flex;align-items:center;flex:none;min-height:36px;padding:6px 0 6px 6px;color:var(--muted);font-size:.76rem;font-weight:650;white-space:nowrap;letter-spacing:0}
+ .mobile-home-link:hover{color:var(--text)}
+}
+@media(max-width:370px){.intro-title-row{gap:6px}.intro-title-row h1{font-size:1.55rem}.mobile-home-link{font-size:.7rem}}
