@@ -9,13 +9,13 @@
 <meta name="google-adsense-account" content="ca-pub-1186027996487922">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MotionPrompt — AI Video Prompt Library">
-<meta property="og:description" content="Search and compare 21,113 AI video outputs and prompts across 25 models.">
+<meta property="og:description" content="Search and compare 21,206 AI video outputs and prompts across 25 models.">
 <meta property="og:url" content="https://dxstudio.dev/prompts/">
 <meta property="og:image" content="https://dxstudio.dev/prompts/share.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=dx1">
+<link rel="stylesheet" href="style.css?v=dx2">
 </head>
 <body>
 <header class="topbar">
@@ -37,7 +37,7 @@
     </section>
     <section class="filter-group"><label for="ratio" id="ratioLabel">화면 비율</label><select id="ratio"><option value="">전체 비율</option><option>9:16</option><option>16:9</option><option>1:1</option><option>4:3</option><option>3:4</option><option>21:9</option><option value="unknown">미확인</option></select></section>
     <section class="filter-group"><label for="method" id="methodLabel">제작 방식</label><select id="method"><option value="">전체 방식</option><option value="text-to-video">텍스트 → 영상</option><option value="image-to-video">이미지 → 영상</option><option value="video-to-video">영상 → 영상</option><option value="unknown">미확인</option></select></section>
-    <section class="filter-group"><label for="source" id="sourceLabel">데이터 출처</label><select id="source"><option value="">전체 출처</option><option value="muse">Awesome Muse Prompts</option><option value="seedance">YouMind OpenLab</option><option value="av">Microsoft AVGen-Bench</option><option value="goku">Goku OpenLab</option><option value="film">FilmBench</option></select></section>
+    <section class="filter-group"><label for="source" id="sourceLabel">데이터 출처</label><select id="source"><option value="">전체 출처</option><option value="muse">Awesome Muse Prompts</option><option value="musecommunity">APIModels Muse Prompts</option><option value="seedance">YouMind OpenLab</option><option value="av">Microsoft AVGen-Bench</option><option value="goku">Goku OpenLab</option><option value="film">FilmBench</option></select></section>
     <section class="filter-group"><label for="resolution" id="resolutionLabel">해상도</label><select id="resolution"><option value="">전체 해상도</option><option value="480">480p 이하</option><option value="720">481–720p</option><option value="1080">721–1080p</option><option value="2160">1080p 초과</option><option value="unknown">미확인</option></select></section>
     <div class="aside-footer"><span class="green-dot"></span><span id="freeNote">무료 · 광고 없는 자료 갤러리</span></div>
   </aside>
@@ -48,7 +48,7 @@
     </section>
     <section class="search-area">
       <div class="search-row"><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="제목, 프롬프트, 태그, 모델 검색..." autocomplete="off"><kbd>/</kbd></div><button id="filterMobile" class="mobile-only filter-trigger">☷ 필터</button></div>
-      <div class="search-extra"><label class="check-label"><input id="fullSearch" type="checkbox"><span id="fullSearchLabel">프롬프트 본문 전체 검색</span></label><span id="fullSearchStatus" role="status"></span></div><div class="category-strip" id="categories" role="group" aria-label="카테고리"></div>
+      <div class="model-quick-group"><div class="model-quick-label" id="quickModelLabel">AI 모델</div><div id="modelQuick" class="model-quick-strip" role="group" aria-label="AI models"></div></div><div class="search-extra"><label class="check-label"><input id="fullSearch" type="checkbox"><span id="fullSearchLabel">프롬프트 본문 전체 검색</span></label><span id="fullSearchStatus" role="status"></span></div><div class="category-strip" id="categories" role="group" aria-label="카테고리"></div>
     </section>
     <div class="results-toolbar"><div><h2 id="resultsHeading">영상 둘러보기</h2><span id="matchCount" role="status">데이터 불러오는 중...</span></div><div class="sort-row"><label for="sort" id="sortLabel">정렬</label><select id="sort"><option value="featured">추천순</option><option value="latest">최신 등록순</option><option value="title">제목순</option><option value="short">짧은 영상순</option><option value="long">긴 영상순</option></select></div></div>
     <div id="activeFilters" class="active-filters"></div>
@@ -67,7 +67,7 @@
       <div class="prompt-box"><div class="prompt-head"><div><h3 id="promptLabel">원본 프롬프트</h3><small id="promptSub">공개 자료 원문</small></div><button id="copyBtn" class="primary">프롬프트 복사</button></div><div class="prompt-variants" id="promptVariants" hidden><button id="variantEn" class="selected">English</button><button id="variantOriginal">원문</button></div><pre id="promptText" tabindex="0"></pre><div id="promptTags" class="tag-list"></div><div class="detail-tools"><button id="saveDetail" class="secondary">♡ 저장</button><button id="editPrompt" class="secondary">편집하기</button><button id="comparePrompt" class="secondary" hidden>같은 프롬프트 비교</button></div></div></div>
   </div>
 </dialog>
-<dialog id="about" aria-label="데이터 출처 및 라이선스"><div class="about-inner"><div class="detail-top"><span class="eyebrow">DATA & CREDITS</span><button id="closeAbout" class="close" aria-label="닫기">×</button></div><h2>데이터 출처 및 사용 기준</h2><p>MotionPrompt는 공개된 AI 영상과 원본 프롬프트를 찾아보는 비상업적 자료 갤러리입니다. 영상은 외부 원본 주소에서 재생되며 이 사이트에서 새로 생성하지 않습니다.</p><div id="sourceStats"></div><h3>검색 데이터 안내</h3><p>영상 길이, 화면 비율, 해상도는 공개 데이터셋의 명시된 정보 및 실제 파일에서 읽은 값에 기반합니다. 확인 전에는 미확인으로 표시합니다. 원문과 출처가 제공한 영어 번역을 구분하며, 이 사이트에서 번역·재생성하지 않습니다. 동일한 프롬프트를 여러 모델로 생성한 영상은 모델 비교용으로 별도 등록합니다.</p><p>개별 영상의 저작권과 상업 이용 권한이 모두 확인된 것은 아닙니다. 출처와 원작자의 이용 조건을 확인해 주세요. 권리 침해 또는 삭제 요청은 하단 콘텐츠 신고로 접수할 수 있습니다. 원본이 삭제되거나 재생을 제한하면 갤러리에서도 재생되지 않을 수 있습니다.</p><button class="secondary" id="closeAboutBottom">닫기</button></div></dialog>
+<dialog id="about" aria-label="데이터 출처 및 라이선스"><div class="about-inner"><div class="detail-top"><span class="eyebrow">DATA & CREDITS</span><button id="closeAbout" class="close" aria-label="닫기">×</button></div><h2>데이터 출처 및 사용 기준</h2><p>MotionPrompt는 공개된 AI 영상과 원본 프롬프트를 찾아보는 비상업적 자료 갤러리입니다. 영상은 외부 원본 주소에서 재생되며 이 사이트에서 새로 생성하지 않습니다.</p><div id="sourceStats"></div><h3>검색 데이터 안내</h3><p>영상 길이, 화면 비율, 해상도는 공개 데이터셋의 명시된 정보 및 실제 파일에서 읽은 값에 기반합니다. 확인 전에는 미확인으로 표시합니다. 원문과 출처가 제공한 영어 번역을 구분하며, 이 사이트에서 번역·재생성하지 않습니다. 동일한 프롬프트를 여러 모델로 생성한 영상은 모델 비교용으로 별도 등록합니다.</p><p>APIModels에서 가져온 Muse 자료는 공개 원문과 직접 영상 링크를 제공하며, 데이터셋의 분류·메타데이터는 CC BY 4.0에 따릅니다. 각 프롬프트·영상 자체의 권리는 원작자에게 있습니다. 개별 영상의 저작권과 상업 이용 권한이 모두 확인된 것은 아닙니다. 출처와 원작자의 이용 조건을 확인해 주세요. 권리 침해 또는 삭제 요청은 하단 콘텐츠 신고로 접수할 수 있습니다. 원본이 삭제되거나 재생을 제한하면 갤러리에서도 재생되지 않을 수 있습니다.</p><button class="secondary" id="closeAboutBottom">닫기</button></div></dialog>
 <dialog id="compareDialog" aria-label="Same prompt across models"><div class="about-inner"><div class="detail-top"><h2>같은 프롬프트 · Same prompt</h2><button id="closeCompare" class="close" aria-label="Close">×</button></div><div id="compareList"></div></div></dialog><div id="toast" class="toast" hidden role="status"></div>
-<script src="app.js?v=dx1" defer></script>
+<script src="app.js?v=dx2" defer></script>
 <script src="pwa.js" defer></script></body></html>

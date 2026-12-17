@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='motionprompt-dx-20261217-1';
-const SHELL=['/prompts/','/prompts/app.js?v=dx1','/prompts/style.css?v=dx1','/prompts/pwa.js','/prompts/icon-192.png','/prompts/icon-512.png','/prompts/manifest.webmanifest','/prompts/studio/','/prompts/studio/studio.js'];
+const CACHE='motionprompt-dx-20261218-2';
+const SHELL=['/prompts/','/prompts/app.js?v=dx2','/prompts/style.css?v=dx2','/prompts/pwa.js','/prompts/icon-192.png','/prompts/icon-512.png','/prompts/manifest.webmanifest','/prompts/studio/','/prompts/studio/studio.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('motionprompt-dx-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
