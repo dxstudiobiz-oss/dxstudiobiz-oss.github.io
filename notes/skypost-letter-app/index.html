@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하늘우체국을 만들며 신경 쓴 것 — 익명 편지 앱의 설계 — DX STUDIO 노트</title>
+<meta name="description" content="종이비행기에 마음을 담아 모르는 누군가에게 보내는 익명 편지 앱 하늘우체국. 기획 원칙과 개인정보·심사 대비를 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/skypost-letter-app/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="하늘우체국을 만들며 신경 쓴 것 — 익명 편지 앱의 설계">
+<meta property="og:description" content="익명 편지 앱 하늘우체국의 기획 원칙과 개인정보·심사 대비.">
+<meta property="og:url" content="https://dxstudio.dev/notes/skypost-letter-app/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/notes/notes.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "하늘우체국을 만들며 신경 쓴 것 — 익명 편지 앱의 설계",
+  "description": "종이비행기에 마음을 담아 모르는 누군가에게 보내는 익명 편지 앱 하늘우체국의 기획 원칙과 개인정보·심사 대비.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/" },
+  "publisher": { "@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/", "logo": { "@type": "ImageObject", "url": "https://dxstudio.dev/assets/logo-512.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://dxstudio.dev/notes/skypost-letter-app/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"홈","item":"https://dxstudio.dev/"},
+{"@type":"ListItem","position":2,"name":"노트","item":"https://dxstudio.dev/notes/"},
+{"@type":"ListItem","position":3,"name":"하늘우체국을 만들며 신경 쓴 것","item":"https://dxstudio.dev/notes/skypost-letter-app/"}]}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="DX STUDIO 홈">
+      <span class="mark">DX</span>
+      <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#studio">스튜디오</a>
+      <a href="/#products">프로젝트</a>
+      <a href="/games/">게임 라운지</a>
+      <a href="/notes/" aria-current="page">노트</a>
+      <a href="/quote/">견적 신청</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-dark btn-sm" href="/games/">게임라운지 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">개발 노트</p>
+    <h1>하늘우체국을 만들며 신경 쓴 것</h1>
+    <p class="lede">종이비행기에 마음을 담아 모르는 누군가에게 보내는 익명 편지 앱. 익명 서비스인 만큼 '무엇을 덜어낼지'가 설계의 중심이었습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-17">2026년 12월 17일</time></span>
+      <span>약 7분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">노트</a><span>/</span><span aria-current="page">하늘우체국을 만들며 신경 쓴 것</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+    <p><a href="/games/#app-skypost">하늘우체국</a>은 종이비행기에 마음을 담아 모르는 누군가에게 보내는 익명 편지 앱입니다. 주소 대신 방향이 있습니다. 내가 정한 방향으로 날아간 종이비행기를 근처의 누군가가 주워 읽고, 한 번 답장합니다. "익명으로 한 통, 답장도 한 통"이 이 앱의 규칙입니다.</p>
+
+    <h2>규칙을 단순하게 잡았다</h2>
+    <ul>
+      <li><strong>방향을 정해 날리기</strong> — 받는 사람을 지정하는 대신, 편지를 실은 비행기가 정한 방향으로 날아갑니다.</li>
+      <li><strong>종이비행기 인터랙션</strong> — 전송 버튼을 누르면 끝나는 대신 비행기가 되어 날아가는 장면을 직접 봅니다.</li>
+      <li><strong>익명 1:1 답장</strong> — 편지 한 통에 답장 한 통. 실명과 연락처를 요구하지 않습니다.</li>
+      <li><strong>미니멀한 화면</strong> — 필요 없는 기능을 덜어내고 읽고 쓰는 일에 집중합니다.</li>
+    </ul>
+    <p>메시지가 즉시 도착하는 앱은 이미 많습니다. 하늘우체국은 보내는 순간을 일부러 조금 느리게 만들었습니다. 방향을 정하고, 비행기가 날아가는 것을 보고, 답장을 기다리는 이 느린 구간이 앱의 성격을 만든다고 생각했습니다.</p>
+
+    <h2>익명 서비스에서 가장 중요한 것</h2>
+    <p>얼굴과 이름이 없는 공간에서는 안전 규칙이 더 분명해야 합니다. 하늘우체국은 다음 원칙을 화면과 운영에 같이 두었습니다.</p>
+    <ul>
+      <li>편지와 답장은 <strong>전달·보관과 신고 처리 목적 범위에서만</strong> 확인합니다.</li>
+      <li>프로필 사진이나 실명 프로필을 만들지 않습니다. 이름보다 감정에 집중하는 소통을 위해서입니다.</li>
+      <li>편지에는 실명·전화번호·주소 같은 개인정보를 적지 말라고 안내합니다.</li>
+      <li>서비스 이용 등급은 <strong>12세 이상</strong>으로 두었습니다.</li>
+    </ul>
+    <p>익명 편지 서비스는 운영 원칙을 공개해 두는 것도 중요합니다. 하늘우체국은 공식 라운지에 <strong>'익명 편지 운영 원칙'</strong> 공지를 따로 올려 두었습니다.</p>
+
+    <h2>개인정보를 덜 모으는 설계</h2>
+    <p>익명 앱이라고 해서 개인정보가 없는 것은 아닙니다. 서비스가 작동하려면 최소한의 계정 정보와 편지 데이터가 필요합니다. 대신 어디에 무엇이 남는지 분명하게 적었습니다.</p>
+    <ul>
+      <li>편지의 내용과 편지함 정보는 전달·보관·답장을 위해 서버에 저장됩니다.</li>
+      <li>실명·전화번호·주소는 요구하지 않습니다.</li>
+      <li>계정을 삭제하면 남아 있던 데이터까지 모두 정리합니다(2026년 12월 v1.2.9 업데이트).</li>
+      <li>계정 삭제 방법은 앱 안과 웹의 <a href="/skypost/delete-account/">하늘우체국 계정 삭제 안내</a>에서 확인할 수 있습니다.</li>
+    </ul>
+    <div class="callout"><b>스토어 심사 포인트</b>계정 삭제 안내 페이지에는 앱 이름과 개발자 이름이 함께 보여야 합니다. 개인정보처리방침의 수집 항목도 앱이 실제로 저장하는 것과 같아야 합니다. (자세한 내용은 <a href="/notes/app-store-review-checklist/">심사 체크리스트</a>에서 다뤘습니다.)</div>
+
+    <h2>출시 후에 다듬은 것</h2>
+    <p>2026년 11월에 출시한 뒤 v1.2.9 업데이트까지 여러 가지를 고쳤습니다.</p>
+    <ul>
+      <li>계정을 삭제하면 남아 있던 데이터까지 모두 정리되도록 수정.</li>
+      <li>결제·구독 처리 안정화.</li>
+      <li>시스템 글씨를 키웠거나 화면이 좁은 폰에서 첫 화면 글씨가 잘리던 문제 수정.</li>
+      <li>비행기를 날린 직후 검은 화면이 뜨거나, 뒤로 갈 때 로딩 표시가 나오던 문제 수정.</li>
+      <li>비행기를 주울 때 나뭇가지, 보도블록, 흙바닥처럼 여러 장소 중 한 곳에 떨어진 장면을 보여 주도록 변경.</li>
+    </ul>
+    <p>처음 주웠을 때 보상 팝업이 연달아 뜨던 것, 종이 접기 튜토리얼이 반복돼 나오던 것도 정리했습니다. 알림 권한을 묻는 시점도 첫 실행이 아니라 편지를 보낼 때로 옮겨, 처음 들어온 사람이 권한 창부터 보지 않게 했습니다.</p>
+
+    <h2>정리</h2>
+    <p>하늘우체국은 기능을 더하는 것보다 덜어내는 데 시간을 쓴 프로젝트입니다. 실명도, 프로필 사진도, 친구 목록도 없습니다. 남긴 것은 방향을 정해 종이비행기를 날리는 일과, 한 통의 편지에 한 통의 답장을 보내는 일뿐입니다. 그 단순함을 지키는 것이 운영의 본칙이라고 생각합니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/onnuri-3d-map/">← 이전 글: 온누리 3D 지도</a>
+      <a href="/notes/one-person-studio/">다음 글: 1인 앱 스튜디오 DX STUDIO는 이렇게 일합니다 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <span class="mark">DX</span>
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/#studio">스튜디오</a>
+        <a href="/games/">게임 · 앱 라운지</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">노트</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
