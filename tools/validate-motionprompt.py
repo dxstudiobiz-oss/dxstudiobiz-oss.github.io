@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Verify the catalog, prompt references, render shell and search indexing routes."""
+from pathlib import Path
+from collections import Counter
+from html.parser import HTMLParser
+from urllib.parse import urlparse, unquote
+import gzip,json, re, xml.etree.ElementTree as ET
+root=Path(__file__).resolve().parents[1]; p=root/'prompts/data'
+manifest=json.loads((p/'manifest.json').read_text())
+def unpack(b):return json.loads(gzip.decompress(b))
+base=unpack(b''.join((p/x).read_bytes() for x in manifest['catalog']))
+fields=base['fields']; rows=base['rows'][:]; previews=base['previews'].copy()
+for f in manifest.get('patches',[]):
+ d=unpack((p/f).read_bytes());assert d['fields']==fields;rows.extend(d['rows']);previews.update(d['previews'])
+records=[dict(zip(fields,r)) for r in rows]; byid={r['id']:r for r in records}
+assert len(byid)==len(records)==manifest['count']
+assert len(set(r['model'] for r in records))==manifest['models']
+assert len(set(r['source'] for r in records))==manifest['sources']
+assert all(id in byid and byid[id]['poster'] for id in manifest['featuredOrder'])
+packs={}
+for file in set(r['promptFile'] for r in records if r['promptFile']):packs[file]=unpack((p/(file+'.gz')).read_bytes())
+external=[r for r in records if r['source']=='falofficial']
+assert len(external)==manifest['externalPrompts']
+for r in records:
+ if r['source']=='falofficial':
+  assert not r['promptFile'] and r['pageUrl']=='https://fal.ai/muse-video-2' and r['promptKey'] in previews
+ else:
+  assert r['promptFile'] and r['promptKey'] in packs[r['promptFile']],r['id']
+ assert r['video'],r['id']
+assert len({r['promptKey'] for r in records if r['source']!='falofficial'})==manifest['uniquePrompts']
+verified=json.loads((p/'media-verified-20261218.json').read_text())
+assert all(id in byid and 0<v['duration']<36000 and v['durationVerified'] and re.fullmatch(r'\d+×\d+',v['resolution']) for id,v in verified.items())
+collections=json.loads((p/'collections-muse-20261218.json').read_text())
+assert all(id in byid and isinstance(tags,list) for id,tags in collections.items())
+class Shell(HTMLParser):
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.og=False
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if 'id' in a:self.ids.append(a['id'])
+  if tag=='a' and 'href' in a:self.links.append(a['href'])
+h=(root/'prompts/index.html').read_text();s=Shell();s.feed(h)
+assert len(s.ids)==len(set(s.ids))
+app=(root/'prompts/app.js').read_text()
+missing=set(re.findall(r"\$\('([\w-]+)'\)",app))-set(s.ids);assert not missing,missing
+inline=re.search(r'<script type="application/json" id="catalogManifest">(.*?)</script>',h).group(1);assert json.loads(inline)==manifest
+assert h.count('data-boot-card>')==len(manifest['featuredOrder'])
+assert 'content="index,follow,max-image-preview:large"' in h
+sitemap={u.text for u in ET.parse(root/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+for f in (root/'prompts/models').rglob('index.html'):
+ u='/'+str(f.relative_to(root).parent)+'/';assert 'https://dxstudio.dev'+u in sitemap
+ shell=Shell();shell.feed(f.read_text())
+ for link in shell.links:
+  url=urlparse(link)
+  if url.path.startswith('/prompts/') and url.fragment.startswith('video='):
+   assert unquote(url.fragment[6:]) in byid
+  elif url.path.startswith('/prompts/models/'):
+   assert (root/url.path.lstrip('/')/'index.html').exists(),link
+print(f"OK: {len(records):,} videos, {manifest['models']} models, {len(packs)} packs, {len(verified)} new file headers, {len(external)} official examples, {len(list((root/'prompts/models').rglob('index.html')))} model pages")
