@@ -1,0 +1,1183 @@
+<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f7"><title>미니게임 | DX STUDIO</title><meta name="description" content="반응속도, 고양이 잡기, 기억력 등 미니게임 6종과 TOP 10 기록."><link rel="canonical" href="https://dxstudio.dev/games/arcade/"><meta name="robots" content="index,follow"><link rel="icon" href="/assets/logo-512.png"><link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1"><script defer src="/assets/dx-platform.js?v=20261218-hub1"></script><style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f7f8f9;
+    --ink:#0d1117;
+    --ink-2:#2b333f;
+    --muted:#5f6b7a;
+    --dim:#8b95a3;
+    --line:#e6e8ec;
+    --line-2:#d6dae1;
+    --accent:#1f4fd8;
+    --accent-soft:#eef2ff;
+    --gold:#c69b45;
+    --radius:14px;
+    --maxw:1120px;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.66;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
+  p{margin:0;word-break:keep-all}
+  ul{margin:0;padding:0;list-style:none}
+  ::selection{background:#dfe6ff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(var(--maxw),calc(100% - 48px));margin-inline:auto}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:20px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;flex:none}
+  .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:#f0c674;font-weight:900;font-size:12.5px;letter-spacing:.02em}
+  .brand-t{display:flex;flex-direction:column;line-height:1.1}
+  .brand-t b{font-size:15px;font-weight:800;letter-spacing:.01em}
+  .brand-t span{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--dim);margin-top:3px}
+  .nav-links{display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--muted);margin-left:0;flex:0 0 auto;white-space:nowrap}
+  .menu-btn{display:none;flex:none;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 11px;white-space:nowrap;border:1px solid var(--line-2);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink-2);cursor:pointer}
+  .menu-btn .ico{display:none}
+  .nav-links a{padding:6px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap;flex:none}
+  .nav-links a:hover{color:var(--ink);border-color:var(--ink)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+  .lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:#fff}
+  .lang button{font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--dim);background:none;border:0;padding:0 9px;height:29px;cursor:pointer}
+  .lang button.on{background:var(--ink);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:700;letter-spacing:-.01em;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s,transform .18s;white-space:nowrap}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#1d2530}
+  .btn-line{border-color:var(--line-2);background:#fff;color:var(--ink-2)}
+  .btn-line:hover{border-color:var(--ink-2);color:var(--ink)}
+  .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:8px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 72px;border-bottom:1px solid var(--line);background:
+    radial-gradient(900px 420px at 82% -10%,#f2f5ff 0,rgba(255,255,255,0) 70%),#fff}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:64px;align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+  html[data-lang="ko"] .hero .eyebrow,html[data-lang="ko"] .section .eyebrow{letter-spacing:.05em}
+  html[data-lang="ko"] .log-h b,html[data-lang="ko"] .fcol b{letter-spacing:.05em}
+  html[data-lang="ko"] .brand-t span{letter-spacing:.08em}
+  .hero h1{margin-top:20px;font-size:clamp(32px,4.4vw,50px);letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  br.br-m{display:none}
+  html[data-lang="en"] .hero h1{font-size:clamp(29px,3.6vw,43px);letter-spacing:-.035em}
+  .lede{margin-top:20px;font-size:16.5px;line-height:1.75;color:var(--ink-2);max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:20px;max-width:600px}
+  .fact b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .fact span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
+  .fact em{display:block;margin-top:3px;font-style:normal;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:0}
+  .fact-note{margin-top:14px;max-width:600px;font-size:12px;line-height:1.75;color:var(--dim);letter-spacing:-.005em}
+  .fact-note b{color:var(--ink-2);font-weight:750;margin-right:5px}
+  .fact-note span{color:var(--line-2);margin:0 6px}
+
+  .log{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 1px 2px rgba(13,17,23,.04),0 20px 40px -32px rgba(13,17,23,.35);overflow:hidden}
+  .log-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .log-h b{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-2)}
+  .log-h span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .log ul{padding:6px 0}
+  .log li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:11px 18px;font-size:13.5px;color:var(--ink-2);border-top:1px solid #f1f2f4;word-break:keep-all;overflow-wrap:break-word}
+  .log li span{text-wrap:pretty}
+  .log li:first-child{border-top:0}
+  .log li i{font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--dim);padding-top:2px}
+  .log li.now b{color:var(--accent)}
+  .log-f{padding:12px 18px;border-top:1px solid var(--line);background:var(--bg-soft);font-size:12px;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  .section{padding:88px 0}
+  .section + .section{border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(24px,3vw,32px)}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:15px;max-width:56ch}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.1em;flex:none}
+
+  .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}
+  .about-copy p{color:var(--ink-2);font-size:15.5px;line-height:1.8}
+  .about-copy p + p{margin-top:16px}
+  .spec{margin-top:28px;border-top:1px solid var(--line)}
+  .spec div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .spec dt,.spec .k{color:var(--dim);font-size:13px}
+  .spec .v{color:var(--ink-2);font-weight:600}
+
+  .do-list{border-top:1px solid var(--ink)}
+  .do-list li{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .do-list .n{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding-top:4px}
+  .do-list b{display:block;font-size:15px;font-weight:750;letter-spacing:-.02em}
+  .do-list span{display:block;margin-top:5px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  /* ---------- products ---------- */
+  .grid-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .card:hover{border-color:var(--line-2);box-shadow:0 2px 4px rgba(13,17,23,.04),0 24px 48px -36px rgba(13,17,23,.4);transform:translateY(-2px)}
+  .card-link{display:flex;flex-direction:column;flex:1;min-height:0}
+  .card-act{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 20px}
+  .card.wide{grid-column:1/-1;flex-direction:column;align-items:stretch}
+  .card.wide .card-link{flex-direction:row;align-items:stretch}
+  .card.wide .pmedia{aspect-ratio:16/9;width:44%;flex:none;border-bottom:0;border-right:1px solid var(--line)}
+  .card.wide .pbody{justify-content:center}
+  .pmedia{position:relative;aspect-ratio:16/9;background:var(--bg-soft);border-bottom:1px solid var(--line);overflow:hidden}
+  .pmedia img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .ptag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ptag i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .ptag.live i{background:#0f9d58}
+  .ptag.test i{background:#e0a234}
+  .pbody h3{margin-top:10px;font-size:19px;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pbody h3 small{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--dim);font-family:var(--mono)}
+  .pbody p{margin-top:9px;font-size:14px;line-height:1.72;color:var(--ink-2)}
+  .pbody .go{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:750;color:var(--accent)}
+  .card:hover .go{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- games & apps ---------- */
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .app-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .app-row:hover{border-color:var(--line-2);box-shadow:0 16px 32px -26px rgba(13,17,23,.4);transform:translateY(-1px)}
+  .app-hit{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 190px}
+  .app-ico{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--bg-soft);font-size:19px;font-weight:900;color:#fff;letter-spacing:0}
+  .app-ico img{width:100%;height:100%;object-fit:cover}
+  .app-ico.star{background:linear-gradient(150deg,#b7a6ff,#4d63e6)}
+  .app-txt{min-width:0;flex:1}
+  .app-txt h3{margin:0;display:block;font-size:14.5px;font-weight:750;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word}
+  .app-txt span{display:block;margin-top:2px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
+  .app-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:0 1 auto}
+  .st-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11.5px;font-weight:750;color:var(--ink-2);white-space:nowrap;transition:border-color .18s,color .18s}
+  a.st-btn:hover{border-color:var(--ink-2);color:var(--ink)}
+  .st-btn.soon{color:var(--dim);border-style:dashed;background:transparent}
+  .apps-note{margin-top:16px;max-width:74ch;font-size:12px;line-height:1.7;color:var(--dim)}
+  .apps-cta{margin-top:18px}
+
+  /* ---------- toss mini apps ---------- */
+  .toss-block{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+  .toss-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .toss-head h3{font-size:19px;letter-spacing:-.03em}
+  .toss-head p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted);max-width:64ch}
+  .toss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .toss-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .toss-card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 22px 44px -34px rgba(13,17,23,.45)}
+  .toss-media{display:block;aspect-ratio:3/4;max-height:330px;background:#0d1117;overflow:hidden}
+  .toss-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .toss-body{display:flex;gap:11px;align-items:flex-start;padding:13px 14px 15px}
+  .toss-ico{width:44px;height:44px;flex:none;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .toss-ico img{width:100%;height:100%;object-fit:cover}
+  .toss-copy{min-width:0}
+  .toss-copy h4{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .toss-copy p{margin-top:4px;font-size:12.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
+  .toss-go{display:inline-flex;margin-top:8px;font-size:12.5px;font-weight:750;color:var(--accent)}
+  .toss-go:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+  .step{padding:24px;border-right:1px solid var(--line)}
+  .step:first-child{padding-left:0}
+  .step:last-child{border-right:0}
+  .step .n{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+  .step b{display:block;margin-top:12px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .step p{margin-top:8px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:#fff;border-radius:18px;padding:52px 48px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+  .contact .eyebrow{color:#9aa4b2}
+  .contact h2{margin-top:16px;font-size:clamp(22px,2.8vw,30px);color:#fff;letter-spacing:-.04em}
+  .contact p{margin-top:14px;font-size:14.5px;line-height:1.75;color:#b9c1cc;max-width:48ch}
+  .contact-a{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .contact .btn-white{background:#fff;color:var(--ink);width:100%}
+  .contact .btn-white:hover{background:#eef1f5}
+  .contact .btn-ghost{border-color:rgba(255,255,255,.24);color:#fff;background:transparent;width:100%}
+  .contact .btn-ghost:hover{border-color:rgba(255,255,255,.55)}
+  .contact small{color:#8e98a6;font-size:12px;line-height:1.6;margin-top:4px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:88px;background:var(--bg-soft)}
+  .foot{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.6fr));gap:36px}
+  .foot-brand p{margin-top:14px;font-size:13px;line-height:1.7;color:var(--muted);max-width:34ch}
+  .fcol b{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--dim);margin-bottom:12px}
+  .fcol a{display:block;font-size:13.5px;color:var(--ink-2);padding:4px 0;transition:color .16s}
+  .fcol a:hover{color:var(--accent)}
+  .copyright{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  .biz{margin-top:10px;font-size:11.4px;line-height:1.8;color:var(--dim);max-width:860px}
+  .biz b{color:var(--muted);font-weight:700}
+
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero{padding:60px 0 56px}
+    .about{grid-template-columns:1fr;gap:36px}
+    .steps{grid-template-columns:1fr 1fr}
+    .step{border-bottom:1px solid var(--line);padding:22px}
+    .step:nth-child(odd){padding-left:0}
+    .step:nth-child(2){border-right:0}
+    .step:nth-child(3),.step:nth-child(4){border-bottom:0}
+    .contact{grid-template-columns:1fr;padding:40px 32px}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:1160px){
+    .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:4px 18px 10px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 22px 34px -26px rgba(13,17,23,.5);font-size:15px;white-space:normal}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 0;border-bottom:1px solid var(--line)}
+    .nav-links a:last-child{border-bottom:0}
+    .menu-btn{display:inline-flex}
+  }
+  @media (max-width:720px){
+    body{font-size:15.5px}
+    .wrap{width:calc(100% - 36px)}
+    .nav-in{height:56px;gap:12px}
+    .mark{width:31px;height:31px;border-radius:8px;font-size:11.5px}
+    .brand-t b{font-size:13.5px}
+    .brand-t span{font-size:8.5px;letter-spacing:.13em}
+    .btn-sm{height:32px;padding:0 11px;font-size:12.5px}
+    .lang button{height:27px;padding:0 7px;font-size:11px}
+    .section{padding:56px 0}
+    .eyebrow{font-size:10px;letter-spacing:.1em}
+    .hero{padding:52px 0 46px}
+    .hero h1{margin-top:16px}
+    br.br-m{display:inline}
+    .lede{font-size:15px;margin-top:16px}
+    .hero-cta{margin-top:24px}
+    .facts{grid-template-columns:1.12fr 1fr 1fr;gap:0 10px;margin-top:30px;padding-top:20px}
+    .fact b{font-size:20px;line-height:1.25}
+    .fact span{font-size:11px;line-height:1.42;margin-top:3px}
+    .fact em{font-size:10.5px;line-height:1.45;margin-top:6px}
+    .fact-note{font-size:11.6px;line-height:1.85;margin-top:18px}
+    .fact-note .fn-sep{display:none}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px}
+    .grid-p{grid-template-columns:1fr;gap:16px}
+    .card.wide{flex-direction:column}
+    .card.wide .card-link{flex-direction:column}
+    .card.wide .pmedia{width:100%;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+    .apps{grid-template-columns:1fr;gap:10px}
+    .app-row{padding:11px 12px}
+    .app-ico{width:38px;height:38px;border-radius:10px}
+    .app-txt h3{font-size:13.5px}
+    .st-btn{height:26px;padding:0 8px;font-size:11px}
+    .pbody{padding:18px 18px 20px}
+    .pbody h3{font-size:17.5px}
+    .toss-grid{grid-template-columns:1fr}
+    .toss-media{aspect-ratio:16/11;max-height:none}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}
+    .step:nth-child(3),.step:nth-child(4){border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:0}
+    .log li{grid-template-columns:64px 1fr;gap:10px;padding:10px 15px;font-size:13px}
+    .spec div{grid-template-columns:104px 1fr}
+    .contact{padding:32px 22px;border-radius:14px}
+    .foot{grid-template-columns:1fr 1fr;gap:26px}
+    footer{margin-top:56px}
+    .copyright{flex-direction:column;gap:6px}
+  }
+  @media (max-width:480px){
+    html{scroll-padding-top:64px}
+    .menu-btn .ico{display:block}
+    .menu-btn span{display:none}
+    .menu-btn{padding:0 9px}
+  }
+  @media (max-width:380px){
+    .brand-t span{display:none}
+    .nav-right .btn-dark{display:none}
+    .nav-right{gap:6px}
+    .nav-in{gap:8px}
+    .btn-sm{height:30px;padding:0 10px;font-size:12px}
+    .mark{width:27px;height:27px;font-size:10.5px;border-radius:7px}
+    .brand-t b{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+    /* mini games board */
+    .mg-board{background:linear-gradient(180deg,#f6f8ff,#fff);border-block:1px solid var(--line)}
+    .mg-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .mg-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+    .mg-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .mg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .mg-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(13,17,23,.05)}
+    .mg-card[hidden]{display:none}
+    .mg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .mg-ico{font-size:30px;line-height:1.1}
+    .mg-tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent);background:#eaf0ff;border-radius:999px;padding:4px 9px;white-space:nowrap}
+    .mg-card h3{margin:2px 0 4px;font-size:19px;letter-spacing:-.01em}
+    .mg-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}
+    .mg-stage{position:relative;min-height:196px;border:1px dashed #c9d4ea;border-radius:14px;background:#f8faff;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    .mg-stage.col{flex-direction:column;gap:12px}
+    .mg-stage.wait{background:#ffe9e9;border-color:#ffb3b3}
+    .mg-stage.ready{background:#dcffe4;border-color:#7ee2a0}
+    .mg-big{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+    .mg-status{font-size:14px;font-weight:700;line-height:1.55;white-space:pre-line}
+    .mg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+    .mg-best{font-size:13px;color:var(--muted);font-weight:700}
+    .mg-btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:10px 18px;cursor:pointer}
+    .mg-btn:active{transform:scale(.96)}
+    .mg-moles{display:grid;grid-template-columns:repeat(3,58px);gap:8px}
+    .mg-hole{width:58px;height:52px;border:1px solid var(--line);border-radius:14px;background:#e8eefc;font-size:30px;cursor:pointer;padding:0;line-height:1}
+    .mg-hole.on{background:#fff3c4;border-color:#f2c94c;transform:scale(1.06)}
+    .mg-pads{display:grid;grid-template-columns:repeat(2,78px);gap:10px}
+    .mg-pad{height:62px;border:0;border-radius:16px;opacity:.4;cursor:pointer;padding:0}
+    .mg-pad.on{opacity:1;transform:scale(1.05)}
+    .mg-pad.c0{background:#e03131}.mg-pad.c1{background:#1971c2}.mg-pad.c2{background:#2f9e44}.mg-pad.c3{background:#f2b705}
+    .mg-click{width:148px;height:148px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#5b8cff,var(--accent));color:#fff;font:inherit;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 14px 28px rgba(31,79,216,.3)}
+    .mg-click:active{transform:scale(.94)}
+    .mg-word{font-size:44px;font-weight:900;line-height:1.1}
+    .mg-colors{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+    .mg-color{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 6px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+    .mg-color:active{transform:scale(.96)}
+    .mg-nums{display:grid;grid-template-columns:repeat(5,50px);gap:6px}
+    .mg-num{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:0}
+    .mg-num.done{opacity:.22}
+    .mg-num.wrong{background:#ffe9e9;border-color:#ff8787}
+    .mg-note{margin:18px 0 0;color:var(--muted);font-size:14px;text-align:center}
+    .mg-note a{color:var(--accent);font-weight:800}
+    .mg-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .mg-more p{font-size:14px;line-height:1.55;color:var(--ink-2);font-weight:600}
+    .mg-more-links{display:flex;flex-wrap:wrap;gap:8px}
+    .mg-more-links a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:13px;font-weight:750;color:var(--ink-2);white-space:nowrap;transition:border-color .18s,color .18s}
+    .mg-more-links a:hover{border-color:var(--accent);color:var(--accent)}
+    .mg-result-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--muted)}
+    .mg-result-more span{color:var(--dim);font-weight:600}
+    .mg-result-more a{color:var(--accent);font-weight:800;text-decoration:underline;text-decoration-color:rgba(31,79,216,.35);text-underline-offset:3px}
+    .mg-result-more a:hover{text-decoration-color:var(--accent)}
+    .exchange-head-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    @media(max-width:640px){.mg-more{flex-direction:column;align-items:flex-start}}
+    .mg-chip:focus-visible,.mg-btn:focus-visible,.mg-stage:focus-visible,.mg-hole:focus-visible,.mg-pad:focus-visible,.mg-click:focus-visible,.mg-color:focus-visible,.mg-num:focus-visible{outline:3px solid rgba(31,79,216,.45);outline-offset:2px}
+    @media(max-width:980px){.mg-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.mg-grid{grid-template-columns:1fr}.mg-card p{min-height:0}.mg-nums{grid-template-columns:repeat(5,46px)}}
+      /* mini games polish */
+    .mg-board .sec-head{margin-bottom:28px} .mg-feature{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px} .mg-feature-card{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;color:#fff;text-decoration:none;min-height:210px;box-shadow:0 16px 36px rgba(15,23,42,.16);transition:transform .18s ease,box-shadow .18s ease} .mg-feature-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(15,23,42,.22)} .mg-feature-card.miyeonsi{background:linear-gradient(135deg,#f472b6,#a855f7 55%,#6366f1)} .mg-feature-card.samgugji{background:linear-gradient(135deg,#450a0a,#991b1b 55%,#b45309)} .mg-feature-tag{align-self:flex-start;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.22);font-size:12px;font-weight:800;letter-spacing:.04em} .mg-feature-card h3{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.02em;word-break:keep-all} .mg-feature-card p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.92)} .mg-feature-cta{margin-top:auto;font-weight:800;font-size:15px} @media(max-width:760px){.mg-feature{grid-template-columns:1fr}.mg-feature-card{min-height:180px;padding:24px}.mg-feature-card h3{font-size:24px}}
+    .mg-board .sec-head>div{min-width:0}
+    .mg-board .sec-head h2{word-break:keep-all;overflow-wrap:break-word;max-width:none;white-space:nowrap}
+    .mg-board .eyebrow,.mg-card h3{word-break:keep-all;white-space:nowrap}
+    @media(max-width:480px){.mg-board .sec-head h2{font-size:24px}}
+    .mg-stage{background:radial-gradient(circle at 50% 0,#fff,#edf2ff)}
+    .mg-stage.good{box-shadow:inset 0 0 0 3px #51cf66}
+    .mg-stage.bad{box-shadow:inset 0 0 0 3px #ff6b6b}
+    .mg-bar{height:8px;background:#dfe8fb;border-radius:999px;overflow:hidden;width:100%}
+    .mg-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5b8cff,var(--accent));border-radius:999px;transition:width .15s linear}
+    .mg-confetti{position:absolute;top:8px;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:mg-fall .95s ease-in forwards}
+    @keyframes mg-fall{to{transform:translate(var(--dx),190px) rotate(560deg);opacity:0}}
+    @keyframes mg-pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1.06)}}
+    .mg-hole.on{animation:mg-pop .22s ease-out}
+    .mg-hole.gold{background:#ffe066;border-color:#f08c00;box-shadow:0 0 0 3px rgba(240,140,0,.35)}
+    .mg-pad{transition:opacity .12s,transform .12s,box-shadow .12s}
+    .mg-pad.on{box-shadow:0 10px 24px rgba(13,17,23,.28);filter:brightness(1.15)}
+    .mg-click{transition:transform .06s}
+    .mg-num.done{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .mg-num.hint{box-shadow:0 0 0 3px rgba(242,183,5,.65)}
+    .mg-grade{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#fff3c4;color:#8a6100;font-size:12px;font-weight:900;letter-spacing:.04em}
+    .mg-plays{margin-left:auto;font-size:13px;color:var(--muted);font-weight:800;align-self:center}
+    /* arcade TOP 10 ranking */
+    .mg-top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .mg-rank-btn{border:1px solid #1b1b33;background:#0d0d1a;color:#ffe45e;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;font-weight:900;letter-spacing:.02em;cursor:pointer;white-space:nowrap;line-height:1.25;transition:box-shadow .15s,color .15s}
+    .mg-rank-btn:hover{box-shadow:0 0 0 2px rgba(255,228,94,.35);color:#fff}
+    .arcade-panel{position:relative;width:100%;border-radius:12px;padding:11px 12px 12px;background:#0a0a15;color:#f4f4ff;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Courier New',monospace;box-shadow:inset 0 0 0 2px #2b2b55,0 0 0 1px #000;text-align:center;overflow:hidden;user-select:text;-webkit-user-select:text}
+    .arcade-panel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}
+    .arcade-panel>*{position:relative}
+    .arcade-panel.checking,.arcade-panel.offline,.arcade-panel.cut{font-size:12px;font-weight:800;line-height:1.5;color:#cfd3ff}
+    .arcade-panel.cut b{color:#ffe45e;font-size:13px}
+    .arcade-panel.offline{color:#ffb3b3}
+    .arcade-new{font-size:12px;font-weight:900;letter-spacing:.06em;color:#ffe45e;line-height:1.5}
+    .arcade-new em{font-style:normal;color:#7dffb2}
+    .arcade-blink{animation:arcade-blink 1.05s steps(1,end) infinite}
+    @keyframes arcade-blink{50%{opacity:.25}}
+    .arcade-form{display:flex;gap:6px;margin-top:8px}
+    .arcade-nick{flex:1;min-width:0;height:38px;border-radius:8px;border:1px solid #3a3a6e;background:#14142a;color:#fff;padding:0 10px;font:inherit;font-size:13px;font-weight:700}
+    .arcade-nick::placeholder{color:#8a8fc4}
+    .arcade-save{flex:0 0 auto;height:38px;border:0;border-radius:8px;background:#ffe45e;color:#11111f;font:inherit;font-size:13px;font-weight:900;padding:0 14px;cursor:pointer}
+    .arcade-save:disabled,.arcade-nick:disabled{opacity:.55;cursor:default}
+    .arcade-err{margin-top:6px;font-size:11.5px;font-weight:700;color:#ff9b9b;line-height:1.45}
+    .arcade-saved{font-size:12.5px;font-weight:800;color:#cfd3ff;margin-top:3px;line-height:1.5}
+    .arcade-saved b{color:#ffe45e}
+    .arcade-view{margin-top:8px;border:1px solid #ffe45e;background:transparent;color:#ffe45e;border-radius:8px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:.04em;cursor:pointer}
+    .arcade-view:hover{background:#ffe45e;color:#11111f}
+    .mg-rank-btn:focus-visible,.arcade-save:focus-visible,.arcade-view:focus-visible,.arcade-modal-x:focus-visible,.arcade-tab:focus-visible,.arcade-nick:focus-visible,.arcade-retry:focus-visible{outline:3px solid rgba(255,228,94,.6);outline-offset:2px}
+    html.arcade-open,html.arcade-open body{overflow:hidden}
+    .arcade-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+    .arcade-modal[hidden]{display:none}
+    .arcade-modal-backdrop{position:absolute;inset:0;background:rgba(6,6,18,.72);backdrop-filter:blur(3px)}
+    .arcade-modal-card{position:relative;width:min(420px,100%);max-height:min(640px,calc(100vh - 32px));overflow:auto;border-radius:16px;background:#0a0a15;color:#f4f4ff;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Courier New',monospace;box-shadow:inset 0 0 0 2px #35356b,0 0 0 1px #000,0 24px 70px rgba(0,0,0,.55);padding:16px 16px 12px}
+    .arcade-modal-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);pointer-events:none;border-radius:16px}
+    .arcade-modal-card>*{position:relative}
+    .arcade-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .arcade-modal-kicker{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:#8f96ff}
+    .arcade-modal-head h3{margin:4px 0 0;font-size:16.5px;font-weight:900;color:#ffe45e;line-height:1.35;letter-spacing:-.01em}
+    .arcade-modal-x{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid #35356b;background:#14142a;color:#f4f4ff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;line-height:1}
+    .arcade-modal-x:hover{border-color:#ffe45e;color:#ffe45e}
+    .arcade-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+    .arcade-tab{border:1px solid #2b2b55;background:#11112a;color:#b9bdf2;border-radius:999px;padding:5px 9px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .arcade-tab.on{background:#ffe45e;color:#11111f;border-color:#ffe45e}
+    .arcade-rule{margin:0 0 8px;font-size:11px;font-weight:700;color:#8f96ff;line-height:1.4}
+    .arcade-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+    .arcade-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;min-height:34px;padding:4px 9px;border-radius:8px;background:#111127;border:1px solid #1f1f42;font-size:13px;font-weight:800}
+    .arcade-pos{text-align:center;font-size:12px;font-weight:900;color:#8f96ff}
+    .arcade-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+    .arcade-val{font-variant-numeric:tabular-nums;color:#ffe45e;white-space:nowrap}
+    .arcade-row.r1{border-color:#b98b00;background:linear-gradient(90deg,rgba(255,212,64,.18),rgba(255,212,64,.03))}
+    .arcade-row.r1 .arcade-pos,.arcade-row.r1 .arcade-val{color:#ffd43b}
+    .arcade-row.r2{border-color:#7d879c}.arcade-row.r2 .arcade-pos{color:#d5dbea}
+    .arcade-row.r3{border-color:#8a5a2b}.arcade-row.r3 .arcade-pos{color:#e8a66b}
+    .arcade-row.mine{border-color:#35d07f;background:linear-gradient(90deg,rgba(53,208,127,.22),rgba(53,208,127,.05));box-shadow:0 0 0 1px #35d07f,0 0 18px rgba(53,208,127,.22)}
+    .arcade-row.mine .arcade-name{color:#b7ffd6}
+    .arcade-row.empty{opacity:.42;background:transparent;border-style:dashed;border-color:#23234a}
+    .arcade-row.empty .arcade-name{color:#6a6fa5;letter-spacing:.12em}
+    .arcade-my{font-style:normal;font-size:10px;font-weight:900;color:#35d07f;letter-spacing:.05em;margin-left:2px}
+    .arcade-form{flex-wrap:wrap}.arcade-link{order:3;flex:1 1 100%;height:38px;min-width:0;padding:0 12px;border:1px solid #3a3a6e;border-radius:8px;background:#14142e;color:#fff;font:inherit;font-size:13px;outline:none}.arcade-link:focus{border-color:#4d5bff;box-shadow:0 0 0 3px rgba(77,91,255,.16)}.mg-share{display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid #3a3a6e;border-radius:999px;background:#23234a;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.mg-share:hover,.mg-share:focus-visible{background:#ffe45e;color:#14142e;outline:none}.arcade-link-hint{order:4;flex:1 1 100%;font-size:11px;color:#8a8fc4}.arcade-link-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;border-radius:999px;background:#23234a;color:#ffe45e;font-size:12px;font-weight:800;text-decoration:none;vertical-align:middle;flex:none}.arcade-link-ico:hover,.arcade-link-ico:focus-visible{background:#4d5bff;color:#fff;outline:none}.mg-stage,.mg-hole,.mg-pad,.mg-color,.mg-num,.mg-click{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.mg-hole:focus-visible,.mg-pad:focus-visible,.mg-color:focus-visible,.mg-num:focus-visible,.mg-click:focus-visible{outline:3px solid rgba(77,91,255,.45);outline-offset:2px}@media(prefers-reduced-motion:reduce){.mg-confetti{display:none!important}.mg-hole.on,.mg-pad.flash{transition:none!important}} .arcade-loading,.arcade-empty{margin:10px 0 2px;font-size:12px;font-weight:700;color:#b9bdf2;line-height:1.5;text-align:center}
+    .arcade-loading,.arcade-empty{padding:22px 10px;text-align:center;color:#8f96ff;font-size:12px;font-weight:700}.arcade-retry{margin-left:4px;border:1px solid #ffe45e;background:transparent;color:#ffe45e;border-radius:6px;padding:2px 7px;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
+    .arcade-modal-foot{margin-top:12px;padding-top:9px;border-top:1px dashed #2b2b55;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#8f96ff;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;line-height:1.5}
+    .arcade-modal-foot .arcade-blink{color:#ffe45e}
+    .arcade-modal-foot span:last-child{letter-spacing:0;font-weight:700;color:#b9bdf2}
+    @media(max-width:640px){.arcade-modal{padding:10px;align-items:flex-end}.arcade-modal-card{width:100%;max-height:88vh;border-radius:16px 16px 12px 12px}}
+    @media(prefers-reduced-motion:reduce){.arcade-blink{animation:none}}
+    @media(hover:hover){.mg-card{transition:transform .18s,box-shadow .18s}.mg-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(13,17,23,.1)}}
+  </style><style>body.dx-arcade{background:#f7f8fa}.dx-arcade .mg-board{padding-top:32px}.dx-arcade .sec-head h1{font-size:clamp(27px,4vw,40px);margin:0 0 6px;letter-spacing:-.04em}.dx-arcade .mg-board .sec-head{margin-bottom:16px}.dx-arcade .mg-feature{margin-top:14px}.dx-arcade .dx-arcade-more-title{margin-top:30px;font-size:22px}.dx-arcade .mg-board{border:0}</style></head><body class="dx-directory dx-arcade"><header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Game Lounge</span></div><div class="dx-local-controls"><a class="dx-action" href="/games/" data-en="Game lounge">게임라운지</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header><main class="dx-arcade-content"><section class="section mg-board" id="minigames">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h1 data-en="Mini games">미니게임</h1>
+          <p data-en="Six quick games. Your best is saved in this browser, and TOP 10 records are shared with every visitor.">짧은 게임 6종. 최고 기록은 이 브라우저에 저장되고, TOP 10은 모든 방문자와 겨룹니다.</p>
+        </div>
+        
+      </div>
+      <div class="mg-tools" role="group" aria-label="미니게임 분류" data-en-aria="Mini game filters">
+        <button type="button" class="mg-chip" data-filter="all" aria-pressed="true" data-en="All games">전체</button>
+        <button type="button" class="mg-chip" data-filter="speed" aria-pressed="false" data-en="Speed">속도</button>
+        <button type="button" class="mg-chip" data-filter="memory" aria-pressed="false" data-en="Memory">기억력</button>
+        <button type="button" class="mg-chip" data-filter="focus" aria-pressed="false" data-en="Focus">집중력</button>
+        <button type="button" class="mg-chip" id="mg-sound" aria-pressed="true">🔊 소리 켜짐</button>
+        <span class="mg-plays" id="mg-plays"></span>
+      </div>
+      <div class="mg-grid">
+        <article class="mg-card" data-cat="speed">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">⚡</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="reaction" aria-haspopup="dialog" aria-label="반응 속도 테스트 TOP 10 보기" data-en-aria="View Reaction Test TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Reaction Test">반응 속도 테스트</h3><p data-en="Click when it turns green. How fast?">3번 측정해 평균 내기. 몇 ms인가요?</p></div>
+          <div class="mg-stage" id="mg-reaction-stage" role="button" tabindex="0" aria-label="반응 속도 테스트 영역" data-en-aria="Reaction test area"><div class="mg-status" data-en="Press start, then wait for green.">시작을 누르고 초록색을 기다리세요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-reaction-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-reaction-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="speed focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🐱</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="cat" aria-haspopup="dialog" aria-label="고양이 잡기 TOP 10 보기" data-en-aria="View Catch the Cat TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Catch the Cat">고양이 잡기</h3><p data-en="Catch cats for 30 seconds!">30초 고양이 잡기. 황금 고양이는 3점!</p></div>
+          <div class="mg-stage col" id="mg-mole-stage"><div class="mg-status" data-en="The cat is hiding. Press start!">고양이가 숨어 있어요. 시작을 눌러 보세요!</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-mole-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-mole-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="memory">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🧠</span><span class="mg-top-r"><span class="mg-tag">MEMORY</span><button type="button" class="mg-rank-btn" data-game="memory" aria-haspopup="dialog" aria-label="색깔 기억력 TOP 10 보기" data-en-aria="View Color Memory TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Color Memory">색깔 기억력</h3><p data-en="Repeat the flashing color sequence.">빛나는 색의 순서를 외워 따라 누르세요.</p></div>
+          <div class="mg-stage col" id="mg-simon-stage"><div class="mg-status" data-en="Press start and watch the colors.">시작을 누르고 색의 순서를 보세요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-simon-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-simon-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="speed">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">👆</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="click" aria-haspopup="dialog" aria-label="클릭 속도 TOP 10 보기" data-en-aria="View Click Speed TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Click Speed">클릭 속도</h3><p data-en="How many clicks in 5 seconds?">5초 동안 몇 번 클릭할 수 있나요?</p></div>
+          <div class="mg-stage col" id="mg-click-stage"><div class="mg-status" data-en="Click the circle to begin.">동그라미를 누르면 바로 시작됩니다.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-click-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-click-btn" data-en="Reset">다시 하기</button></div>
+        </article>
+        <article class="mg-card" data-cat="focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🎨</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="color" aria-haspopup="dialog" aria-label="색깔 맞히기 TOP 10 보기" data-en-aria="View Color Match TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Color Match">색깔 맞히기</h3><p data-en="Pick the ink color, not the word.">글자가 아닌 색. 연속 정답 보너스!</p></div>
+          <div class="mg-stage col" id="mg-stroop-stage"><div class="mg-status" data-en="Your brain will try to trick you.">뇌가 자꾸 속이려고 할 거예요.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-stroop-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-stroop-btn" data-en="Start">시작</button></div>
+        </article>
+        <article class="mg-card" data-cat="memory focus">
+          <div class="mg-top"><span class="mg-ico" aria-hidden="true">🔢</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="number" aria-haspopup="dialog" aria-label="숫자 찾기 TOP 10 보기" data-en-aria="View Number Hunt TOP 10">🏆 TOP 10</button></span></div>
+          <div><h3 data-en="Number Hunt 1–25">숫자 찾기 1–25</h3><p data-en="Tap 1 to 25 in order, fast.">1부터 25까지 순서대로 빠르게 누르세요.</p></div>
+          <div class="mg-stage col" id="mg-numbers-stage"><div class="mg-status" data-en="A fresh board every round.">판은 매번 새로 섞입니다.</div></div>
+          <div class="mg-foot"><span class="mg-best" id="mg-numbers-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-numbers-btn" data-en="Start">시작</button></div>
+        </article>
+      </div>
+      <h2 class="dx-arcade-more-title" data-en="More browser games">더 많은 웹 게임</h2><div class="mg-feature"><a class="mg-feature-card miyeonsi" href="/games/miyeonsi/"><img src="/games/assets/miyeonsi-screenshot.png" alt="캠퍼스 연애 시뮬레이션 스크린샷" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:14px;margin-bottom:16px"><span class="mg-feature-tag" data-en="Test">테스트</span><h3 data-en="Campus Romance Simulation">캠퍼스 연애 시뮬레이션</h3><p data-en="Ten days of growing closer to three people. Your save stays in this browser.">열흘 동안 세 사람과 가까워지는 이야기. 저장은 이 브라우저에 남습니다.</p><span class="mg-feature-cta" data-en="Play test →">테스트 플레이 →</span></a><a class="mg-feature-card samgugji" href="/games/samgugji/"><img src="/games/assets/samgugji-screenshot.png" alt="삼국지 토탈워 전투 스크린샷" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:14px;margin-bottom:16px"><span class="mg-feature-tag" data-en="In development · Preview">개발 중 · 프리뷰</span><h3 data-en="Three Kingdoms Total War Battle">삼국지 토탈워 전투</h3><p data-en="A battlefield preview where generals clash. Zoom in to see each general move.">장수들이 맞붙는 전장 프리뷰. 확대하면 각 장수의 움직임이 보입니다.</p><span class="mg-feature-cta" data-en="View preview →">프리뷰 보기 →</span></a></div><div class="mg-more">
+        <p data-en="Want more? Try our bigger games or see what other makers are building.">더 크게 즐기고 싶다면, DX STUDIO의 다른 게임이나 AppConnect도 둘러보세요.</p>
+        <nav class="mg-more-links" aria-label="더 많은 게임과 앱" data-en-aria="More games and apps">
+          <a href="/games/#app-cattower" data-en="Cat Tower →">탑 쌓는 고양이 →</a>
+          <a href="/games/" data-en="Game lounge →">게임 라운지 →</a>
+          <a href="/app-exchange/" data-en="App exchange →">AppConnect →</a>
+        </nav>
+      </div>
+    </div>
+  </section></main><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a><button id="web-privacy-settings" type="button" hidden data-en="Privacy choices">개인정보 설정</button></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:dxstudio.biz@gmail.com'>dxstudio.biz@gmail.com</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-en="Website analytics">웹 방문 통계</h2>
+  <p data-en="Allow Google Analytics to help us improve this website? You can use every feature without it.">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-en="Website privacy policy">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button" data-en="Decline">거부</button>
+    <button id="web-analytics-allow" type="button" data-en="Allow">허용</button>
+  </div>
+</section><script defer src="/assets/web-monetization-config.js?v=20261209a"></script><script defer src="/assets/web-monetization.js?v=20261218-hub1"></script><script>
+(function(){
+  var KEY = 'dxstudio.lang';
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function(n){ if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; } });
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria]'));
+  ariaNodes.forEach(function(n){ if(!n.dataset.koAria){ n.dataset.koAria = n.getAttribute('aria-label') || ''; } });
+  var altNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-alt]'));
+  altNodes.forEach(function(n){ if(!n.dataset.koAlt){ n.dataset.koAlt = n.getAttribute('alt') || ''; } });
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var TITLE = {ko:'미니게임 | DX STUDIO', en:'Mini Games | DX STUDIO'};
+  function set(lang, save){
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    document.title = TITLE[lang] || TITLE.ko;
+    nodes.forEach(function(n){ n.innerHTML = (lang === 'en') ? n.dataset.en : n.dataset.ko; });
+    ariaNodes.forEach(function(n){ n.setAttribute('aria-label', (lang === 'en') ? n.dataset.enAria : n.dataset.koAria); });
+    altNodes.forEach(function(n){ n.setAttribute('alt', (lang === 'en') ? n.dataset.enAlt : n.dataset.koAlt); });
+    btns.forEach(function(b){
+      var on = b.dataset.lang === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(save){ try{ localStorage.setItem(KEY, lang); }catch(e){} }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.lang, true); }); });
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  if(saved === 'en'){ set('en', false); }
+
+})();</script><div class="arcade-modal" id="arcadeModal" hidden>
+  <div class="arcade-modal-backdrop" data-arcade-close></div>
+  <div class="arcade-modal-card" role="dialog" aria-modal="true" aria-labelledby="arcadeModalTitle">
+    <div class="arcade-modal-head">
+      <div><div class="arcade-modal-kicker">🕹 HALL OF FAME · TOP 10</div><h3 id="arcadeModalTitle">🏆 명예의 전당 TOP 10</h3></div>
+      <button type="button" class="arcade-modal-x" data-arcade-close aria-label="닫기">✕</button>
+    </div>
+    <div class="arcade-tabs" id="arcadeTabs" role="tablist" aria-label="게임 선택"></div>
+    <div class="arcade-modal-body" id="arcadeModalBody"></div>
+    <div class="arcade-modal-foot"><span class="arcade-blink">INSERT COIN</span><span id="arcadeModalHint"></span></div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    var API="/api/arcade", TOP=10;
+    var META={
+      reaction:{order:"asc",min:50,max:6000,dec:0,ico:"⚡",ko:"반응 속도 테스트",en:"Reaction Test",shortKo:"반응속도",shortEn:"Reaction",ruleKo:"평균 반응 시간 · 낮을수록 상위",ruleEn:"Average reaction time · lower is better",fmt:function(v){return Math.round(v)+"ms";}},
+      cat:{order:"desc",min:1,max:1000,dec:0,ico:"🐱",ko:"고양이 잡기",en:"Catch the Cat",shortKo:"고양이",shortEn:"Catch",ruleKo:"30초 점수 · 높을수록 상위",ruleEn:"30-second score · higher is better",fmt:function(v){return Math.round(v)+t("점"," pts");}},
+      memory:{order:"desc",min:1,max:500,dec:0,ico:"🧠",ko:"색깔 기억력",en:"Color Memory",shortKo:"색깔기억",shortEn:"Memory",ruleKo:"클리어 단계 · 높을수록 상위",ruleEn:"Levels cleared · higher is better",fmt:function(v){return Math.round(v)+t("단계"," levels");}},
+      click:{order:"desc",min:1,max:500,dec:0,ico:"👆",ko:"클릭 속도",en:"Click Speed",shortKo:"클릭",shortEn:"Click",ruleKo:"5초 클릭 수 · 높을수록 상위",ruleEn:"Clicks in 5 seconds · higher is better",fmt:function(v){return Math.round(v)+t("회"," clicks");}},
+      color:{order:"desc",min:1,max:2000,dec:0,ico:"🎨",ko:"색깔 맞히기",en:"Color Match",shortKo:"색깔맞히기",shortEn:"Color",ruleKo:"30초 점수 · 높을수록 상위",ruleEn:"30-second score · higher is better",fmt:function(v){return Math.round(v)+t("점"," pts");}},
+      number:{order:"asc",min:1,max:3600,dec:1,ico:"🔢",ko:"숫자 찾기 1–25",en:"Number Hunt 1–25",shortKo:"숫자찾기",shortEn:"Numbers",ruleKo:"완료 시간 · 낮을수록 상위",ruleEn:"Completion time · lower is better",fmt:function(v){return (Math.round(Number(v)*10)/10).toString()+t("초","s");}}
+    };
+    var ORDER=["reaction","cat","memory","click","color","number"];
+    function isEn(){return document.documentElement.lang==="en";}
+    function t(ko,en){return isEn()?en:ko;}
+    function $(id){return document.getElementById(id);}
+    function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    function savedVal(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}   function cleanLink(raw){raw=String(raw||"").trim();if(!raw)return "";if(raw.length>200)return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw))raw="https://"+raw;try{var u=new URL(raw);if(u.protocol!=="https:"&&u.protocol!=="http:")return null;if(u.username||u.password)return null;if(u.hostname.indexOf(".")<0||u.hostname==="localhost")return null;return u.href;}catch(e){return null;}}   function linkIcon(link){try{var h=new URL(link).hostname.replace(/^www\./,"");if(h==="x.com"||h==="twitter.com")return "𝕏";if(h.indexOf("threads.")>-1)return "@";if(h.indexOf("youtube.")>-1||h==="youtu.be")return "▶";if(h.indexOf("instagram.")>-1)return "◎";if(h.indexOf("github.")>-1)return "⌘";}catch(e){}return "🔗";}   function linkHtml(link,nick){var v=cleanLink(link);if(!v)return "";return ' <a class="arcade-link-ico" href="'+esc(v)+'" target="_blank" rel="nofollow ugc noopener noreferrer" title="'+esc(v)+'" aria-label="'+esc((nick||"")+" "+t("홍보 링크 열기","promo link"))+'">'+linkIcon(v)+"</a>";}   var state={boards:{},loaded:false,loading:null,error:false};
+    var pending={},redraws={},myIds={},currentGame=null,modal=null,modalBuilt=false;
+    try{myIds=JSON.parse(localStorage.getItem("dxarcade-mine")||"{}")||{};}catch(e){myIds={};}
+    function saveMine(){try{localStorage.setItem("dxarcade-mine",JSON.stringify(myIds));}catch(e){}}
+    function getCid(){
+      var k="dxarcade-cid",v=null;
+      try{v=localStorage.getItem(k);}catch(e){}
+      if(!v||!/^[A-Za-z0-9_-]{8,64}$/.test(v)){v="c"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem(k,v);}catch(e){}}
+      return v;
+    }
+    function normScore(game,v){
+      var m=META[game];if(!m)return null;
+      v=Number(v);if(!isFinite(v))return null;
+      v=m.dec?Math.round(v*10)/10:Math.round(v);
+      if(v<m.min||v>m.max)return null;
+      return v;
+    }
+    function localCutoff(game){
+      var b=state.boards[game]||[];
+      return b.length>=TOP?b[TOP-1].score:null;
+    }
+    function loadBoards(force){
+      if(state.loaded&&!force)return Promise.resolve(state.boards);
+      if(state.loading&&!force)return state.loading;
+      state.loading=fetch(API+"/scores",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(d&&d.ok&&d.boards){state.boards=d.boards;state.loaded=true;state.error=false;}else{state.error=true;}
+        state.loading=null;if(modalBuilt)renderModal();return state.boards;
+      }).catch(function(){
+        state.error=true;state.loading=null;if(modalBuilt)renderModal();return state.boards;
+      });
+      return state.loading;
+    }
+    function redrawSafe(game){try{if(redraws[game])redraws[game]();}catch(e){}}
+    function finish(game,raw,redraw){try{window.dxArcadeEvent?.("arcade_finish",game)}catch{}
+      if(!META[game])return;
+      redraws[game]=redraw;
+      var p={score:null,raw:raw,status:"checking",rank:null,cutoff:localCutoff(game),nick:savedVal("dxarcade-nick"),link:savedVal("dxarcade-link"),err:"",id:null,nickname:"",submittedRank:null};
+      pending[game]=p;
+      var s=normScore(game,raw);
+      if(s===null){p.status="not";redrawSafe(game);return;}
+      p.score=s;
+      redrawSafe(game);
+      fetch(API+"/qualify?game="+encodeURIComponent(game)+"&score="+encodeURIComponent(String(s)),{cache:"no-store"})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          if(pending[game]!==p)return;
+          if(d&&d.ok){
+            if(d.qualifies){p.status="qualified";p.rank=d.rank;p.cutoff=d.cutoff;}
+            else{p.status="not";p.rank=d.rank;p.cutoff=d.cutoff;}
+          }else{p.status="offline";}
+          redrawSafe(game);
+        })
+        .catch(function(){if(pending[game]!==p)return;p.status="offline";redrawSafe(game);});
+    }
+    function panel(game){
+      var p=pending[game];if(!p)return "";
+      var m=META[game];
+      if(p.status==="checking")return '<div class="arcade-panel checking" data-game="'+game+'"><span class="arcade-blink">👾</span> '+t("TOP 10 확인 중…","Checking TOP 10…")+'</div>';
+      if(p.status==="offline")return '<div class="arcade-panel offline" data-game="'+game+'">'+t("랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.","Couldn’t reach the ranking server. Please try again shortly.")+'</div>';
+      if(p.status==="not"){
+        if(p.cutoff!=null)return '<div class="arcade-panel cut" data-game="'+game+'">'+t("10위 커트라인 ","10th place cutoff ")+'<b>'+esc(m.fmt(p.cutoff))+'</b></div>';
+        return '<div class="arcade-panel cut" data-game="'+game+'">'+t("아쉽지만 TOP 10 밖이에요.","Just outside the TOP 10.")+'</div>';
+      }
+      if(p.status==="qualified"||p.status==="submitting"){
+        var busy=p.status==="submitting";
+        var rankTxt=p.rank?("#"+p.rank+t("위","")):"";
+        return '<div class="arcade-panel hit'+(busy?" busy":"")+'" data-game="'+game+'">'
+          +'<div class="arcade-new">NEW RECORD! <span class="arcade-blink">TOP 10</span> '+t("진입","ENTERED")+' <em>'+rankTxt+'</em></div>'
+          +'<form class="arcade-form" data-game="'+game+'" autocomplete="off" novalidate>'
+          +'<input class="arcade-nick" type="text" name="nickname" maxlength="12" placeholder="'+t("닉네임 1~12자","Nickname (1–12)")+'" aria-label="'+t("닉네임","Nickname")+'" value="'+esc(p.nick)+'"'+(busy?" disabled":"")+'>'
+          +'<input class="arcade-link" type="text" name="link" maxlength="200" inputmode="url" autocomplete="url" placeholder="'+t("홍보 링크 (선택) — x.com/… · Threads · 홈페이지","Promo link (optional) — X · Threads · homepage")+'" value="'+esc(p.link||"")+'" aria-label="'+t("홍보 링크 (선택)","Promo link (optional)")+'"'+(busy?" disabled":"")+'>'+'<div class="arcade-link-hint">'+t("닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.","Shown as an icon next to your nickname. Optional.")+'</div>'+'<button type="submit" class="arcade-save"'+(busy?" disabled":"")+'>'+t(busy?"등록 중…":"등록",busy?"SAVING…":"SAVE")+'</button>'
+          +'</form>'
+          +(p.err?'<div class="arcade-err" role="alert">'+esc(p.err)+'</div>':'')
+          +'</div>';
+      }
+      if(p.status==="done"){
+        return '<div class="arcade-panel hit done" data-game="'+game+'">'
+          +'<div class="arcade-new">🏆 '+t("등록 완료!","REGISTERED!")+'</div>'
+          +'<div class="arcade-saved"><b>'+esc(p.nickname)+'</b>'+linkHtml(p.link,p.nickname)+' · TOP 10 #'+p.submittedRank+t("위","")+'</div>'
+          +'<button type="button" class="arcade-view" data-game="'+game+'">'+t("TOP 10 보드 보기","VIEW TOP 10 BOARD")+'</button>'
+          +'</div>';
+      }
+      return "";
+    }
+    function focusNick(game){
+      setTimeout(function(){
+        var inp=document.querySelector('.arcade-form[data-game="'+game+'"] .arcade-nick');
+        if(inp){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){}}
+      },0);
+    }
+    function renderModal(){
+      if(!modal||modal.hidden)return;
+      var m=META[currentGame];if(!m)return;
+      var title=$("arcadeModalTitle");
+      if(title)title.textContent="🏆 "+t("명예의 전당 TOP 10","HALL OF FAME TOP 10")+" — "+t(m.ko,m.en);
+      var x=modal.querySelector(".arcade-modal-x");if(x)x.setAttribute("aria-label",t("닫기","Close"));
+      var tabs=$("arcadeTabs");
+      if(tabs)tabs.innerHTML=ORDER.map(function(g){var mm=META[g];return '<button type="button" class="arcade-tab'+(g===currentGame?" on":"")+'" role="tab" aria-selected="'+(g===currentGame?"true":"false")+'" data-game="'+g+'">'+mm.ico+' '+esc(t(mm.shortKo,mm.shortEn))+'</button>';}).join("");
+      var hint=$("arcadeModalHint");
+      if(hint)hint.textContent=t("게임을 끝내고 10위 안에 들면 닉네임 옆에 X·Threads·홈페이지 링크를 붙일 수 있어요.","Finish a game in the top 10 to add your nickname.");
+      var body=$("arcadeModalBody");if(!body)return;
+      var head='<p class="arcade-rule">'+esc(t(m.ruleKo,m.ruleEn))+' · '+esc(t("1~10위","Rank 1–10"))+'</p>';
+      if(!state.loaded&&state.error&&!state.loading){
+        body.innerHTML=head+'<p class="arcade-loading">'+t("랭킹을 불러오지 못했어요.","Couldn’t load the rankings.")+' <button type="button" class="arcade-retry">'+t("다시 시도","Retry")+'</button></p>';
+        return;
+      }
+      if(!state.loaded){
+        body.innerHTML=head+'<p class="arcade-loading"><span class="arcade-blink">👾</span> '+t("랭킹 불러오는 중…","Loading rankings…")+'</p>';
+        return;
+      }
+      var entries=state.boards[currentGame]||[];
+      var mine=myIds[currentGame]&&myIds[currentGame].id;
+      var rowsHtml="";
+      for(var i=0;i<TOP;i++){
+        var e=entries[i];
+        if(!e){rowsHtml+='<li class="arcade-row empty"><span class="arcade-pos">'+(i+1)+'</span><span class="arcade-name">- - -</span><span class="arcade-val"></span></li>';continue;}
+        var isMine=e.id&&e.id===mine;
+        rowsHtml+='<li class="arcade-row r'+(i+1)+(isMine?" mine":"")+'"><span class="arcade-pos">'+(i+1)+'</span><span class="arcade-name">'+esc(e.nickname)+linkHtml(e.link,e.nickname)+(isMine?' <em class="arcade-my">★ '+t("내 기록","MY")+'</em>':'')+'</span><span class="arcade-val">'+esc(m.fmt(e.score))+'</span></li>';
+      }
+      body.innerHTML=head+'<ol class="arcade-rows">'+rowsHtml+'</ol>'+(entries.length===0?'<p class="arcade-empty">'+t("아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!","No scores yet — be the first legend!")+'</p>':'');
+    }
+    function openModal(game){
+      if(!META[game])return;
+      currentGame=game;if(!modal)modal=$("arcadeModal");if(!modal)return;
+      modal.hidden=false;modalBuilt=true;document.documentElement.classList.add("arcade-open");
+      renderModal();
+      var x=modal.querySelector(".arcade-modal-x");if(x)x.focus();
+      if(!state.loaded)loadBoards();
+    }
+    function closeModal(){
+      if(!modal)return;
+      modal.hidden=true;document.documentElement.classList.remove("arcade-open");
+      var g=currentGame,back=g?document.querySelector('.mg-rank-btn[data-game="'+g+'"]'):null;
+      if(back)back.focus();
+    }
+    document.addEventListener("submit",function(e){
+      var f=e.target&&e.target.closest?e.target.closest(".arcade-form"):null;if(!f)return;
+      e.preventDefault();
+      var game=f.getAttribute("data-game"),p=pending[game];
+      if(!p||p.status!=="qualified")return;
+      var inp=f.querySelector(".arcade-nick"),nick=(inp?inp.value:"").trim();
+      if(Array.from(nick).length<1||Array.from(nick).length>12){p.err=t("닉네임은 1~12자로 입력해 주세요.","Enter a nickname of 1–12 characters.");redrawSafe(game);focusNick(game);return;}
+      var linkInp=f.querySelector(".arcade-link"),linkRaw=(linkInp?linkInp.value:"").trim(),link=cleanLink(linkRaw);if(link===null){p.link=linkRaw;p.err=t("링크 형식을 확인해 주세요. 예: x.com/아이디","Check the link format, e.g. x.com/you");redrawSafe(game);return;}p.nick=nick;p.link=link;p.err="";p.status="submitting";redrawSafe(game);
+      fetch(API+"/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:game,score:p.score,nickname:nick,link:link,cid:getCid()})})
+        .then(function(r){return r.json().catch(function(){return null;}).then(function(d){return {status:r.status,ok:r.ok,d:d};});})
+        .then(function(res){
+          if(pending[game]!==p)return;
+          var d=res.d;
+          if(res.ok&&d&&d.ok){
+            p.status="done";p.id=d.id;p.nickname=d.nickname||nick;p.link=(d.link!==undefined?d.link:link);try{localStorage.setItem("dxarcade-nick",p.nickname);if(p.link)localStorage.setItem("dxarcade-link",p.link);else localStorage.removeItem("dxarcade-link");}catch(e2){}p.submittedRank=d.rank;p.cutoff=d.cutoff;
+            if(d.entries)state.boards[game]=d.entries;
+            state.loaded=true;
+            myIds[game]={id:d.id,nickname:p.nickname};saveMine();
+            redrawSafe(game);renderModal();
+            return;
+          }
+          if(res.status===409&&d&&d.error==="not_top10"){p.status="not";p.rank=d.rank;p.cutoff=d.cutoff;redrawSafe(game);return;}
+          if(d&&d.error==="bad_link"){p.status="qualified";p.err=t("링크 형식을 확인해 주세요. 예: x.com/아이디","Check the link format, e.g. x.com/you");redrawSafe(game);return;}         if(d&&d.error==="bad_nickname"){p.status="qualified";p.err=t("사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.","That nickname can’t be used. Please try another.");redrawSafe(game);focusNick(game);return;}
+          p.status="qualified";p.err=t("등록에 실패했어요. 잠시 후 다시 시도해 주세요.","Couldn’t save your score. Please try again.");redrawSafe(game);
+        })
+        .catch(function(){if(pending[game]!==p)return;p.status="qualified";p.err=t("네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.","Network error — your score wasn’t saved. Please try again.");redrawSafe(game);});
+    });
+    document.addEventListener("input",function(e){
+      var i=e.target;if(!i||!i.classList||(!i.classList.contains("arcade-nick")&&!i.classList.contains("arcade-link")))return;
+      var f=i.closest(".arcade-form"),g=f?f.getAttribute("data-game"):null;
+      if(g&&pending[g]){if(i.classList.contains("arcade-link"))pending[g].link=i.value;else pending[g].nick=i.value;var err=f.parentNode.querySelector(".arcade-err");if(err)err.textContent="";}
+    });
+    document.addEventListener("click",function(e){
+      var tgt=e.target;if(!tgt||!tgt.closest)return;
+      var rb=tgt.closest(".mg-rank-btn");if(rb){openModal(rb.getAttribute("data-game"));return;}
+      var vb=tgt.closest(".arcade-view");if(vb){openModal(vb.getAttribute("data-game"));return;}
+      if(tgt.closest("[data-arcade-close]")){closeModal();return;}
+      var tab=tgt.closest(".arcade-tab");if(tab){currentGame=tab.getAttribute("data-game");renderModal();return;}
+      if(tgt.closest(".arcade-retry")){state.error=false;state.loaded=false;renderModal();loadBoards(true);return;}
+    });
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal&&!modal.hidden)closeModal();});
+    if(window.MutationObserver){
+      new MutationObserver(function(){renderModal();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    }
+    loadBoards();
+    window.DXARCADE={finish:finish,panel:panel,openModal:openModal,loadBoards:loadBoards};
+  })();
+  </script><script>
+  (function(){
+    "use strict";
+    function el(id){return document.getElementById(id);}
+    function isEn(){return document.documentElement.lang==="en";}
+    function t(ko,en){return isEn()?en:ko;}
+    function getBest(k){try{return localStorage.getItem("dxmg-"+k);}catch(e){return null;}}
+    function updBest(k,v,lower){var c=getBest(k);if(c===null||(lower?v<parseFloat(c):v>parseFloat(c))){try{localStorage.setItem("dxmg-"+k,String(v));}catch(e){}return true;}return false;}
+    function bestText(k,unitKo,unitEn){var v=getBest(k);return t("최고 기록 ","Best ")+(v===null?"—":v+t(unitKo,unitEn));}
+    function refreshBests(){
+      el("mg-reaction-best").textContent=bestText("reaction","ms","ms");
+      el("mg-mole-best").textContent=bestText("mole","점"," pts");
+      el("mg-simon-best").textContent=bestText("simon","단계"," levels");
+      el("mg-click-best").textContent=bestText("click","회"," clicks");
+      el("mg-stroop-best").textContent=bestText("stroop","점"," pts");
+      el("mg-numbers-best").textContent=bestText("numbers","초","s");
+    }
+    if(!el("mg-reaction-stage"))return;
+    var soundOn=true;
+    try{soundOn=localStorage.getItem("dxmg-sound")!=="off";}catch(e){}
+    var audioCtx=null;
+    function tone(freq,dur,delay){
+      if(!soundOn)return;
+      try{
+        audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+        var start=audioCtx.currentTime+(delay||0);
+        var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+        osc.type="sine";osc.frequency.value=freq;
+        gain.gain.setValueAtTime(0.14,start);
+        gain.gain.exponentialRampToValueAtTime(0.001,start+(dur||0.15));
+        osc.connect(gain);gain.connect(audioCtx.destination);
+        osc.start(start);osc.stop(start+(dur||0.15)+0.02);
+      }catch(e){}
+    }
+    function jingle(win){if(win){tone(523,0.14,0);tone(659,0.14,0.12);tone(784,0.22,0.24);}else{tone(220,0.18,0);tone(165,0.26,0.14);}}
+    function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}   function onPress(elm,fn){elm.addEventListener("pointerdown",function(e){if(e.button!==undefined&&e.button!==0)return;var it=e.target&&e.target.closest?e.target.closest("a,input,button,select,textarea,label"):null;if(it&&it!==elm)return;e.preventDefault();fn(e);});elm.addEventListener("click",function(e){if(e.detail===0)fn(e);});}   function shareBtn(text){return '<button type="button" class="mg-share" data-share="'+encodeURIComponent(text)+'">📣 '+t("결과 공유","Share result")+'</button>';}   document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".mg-share"):null;if(!b)return;var text=decodeURIComponent(b.getAttribute("data-share")||"");var url="https://dxstudio.dev/games/arcade/";if(navigator.share){navigator.share({title:"DX STUDIO",text:text,url:url}).catch(function(){});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){b.textContent="✓ "+t("복사됐어요","Copied");});}});   function celebrate(stage){
+      var colors=["#e03131","#1971c2","#2f9e44","#f2b705","#9775fa"];
+      for(var i=0;i<26;i++){
+        var s=document.createElement("span");
+        s.className="mg-confetti";
+        s.style.left=(4+Math.random()*92)+"%";
+        s.style.background=colors[i%colors.length];
+        s.style.setProperty("--dx",Math.round(Math.random()*140-70)+"px");
+        s.style.animationDelay=(Math.random()*0.18)+"s";
+        stage.appendChild(s);
+        (function(node){setTimeout(function(){node.remove();},1300);})(s);
+      }
+    }
+    function flash(stage,cls){stage.classList.remove("good","bad");stage.classList.add(cls);setTimeout(function(){stage.classList.remove(cls);},380);}
+    function refreshPlays(){var n=0;try{n=parseInt(localStorage.getItem("dxmg-plays")||"0",10)||0;}catch(e){}var p=el("mg-plays");if(p)p.textContent=n>0?t("내 플레이 ","My plays ")+n+t("회",""):"";}
+    function played(game){try{window.dxArcadeEvent?.("arcade_start",game)}catch{}try{var n=(parseInt(localStorage.getItem("dxmg-plays")||"0",10)||0)+1;localStorage.setItem("dxmg-plays",String(n));}catch(e){}refreshPlays();}
+    function refreshSound(){var b=el("mg-sound");if(!b)return;b.textContent=(soundOn?"🔊 ":"🔇 ")+t(soundOn?"소리 켜짐":"소리 꺼짐",soundOn?"Sound on":"Sound off");b.setAttribute("aria-pressed",soundOn?"true":"false");}
+    function moreHtml(){return "<div class='mg-result-more'><span>"+t("더 크게 놀기","Play more")+"</span><a href='/games/#app-cattower'>"+t("탑 쌓는 고양이","Cat Tower")+"</a><a href='/games/'>"+t("게임 라운지","Game lounge")+"</a></div>";}
+    var langHooks=[];
+    function onLang(fn){langHooks.push(fn);}
+    window.DXMG={el:el,t:t,updBest:updBest,refreshBests:refreshBests,tone:tone,jingle:jingle,celebrate:celebrate,flash:flash,played:played,moreHtml:moreHtml,onLang:onLang,buzz:buzz,onPress:onPress,shareBtn:shareBtn};
+    refreshBests();refreshPlays();refreshSound();
+    new MutationObserver(function(){
+      refreshBests();refreshPlays();refreshSound();
+      langHooks.forEach(function(fn){try{fn();}catch(e){}});
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    var soundBtn=el("mg-sound");
+    if(soundBtn)soundBtn.addEventListener("click",function(){soundOn=!soundOn;try{localStorage.setItem("dxmg-sound",soundOn?"on":"off");}catch(e){}refreshSound();if(soundOn)tone(660,0.12,0);});
+    document.querySelectorAll(".mg-chip[data-filter]").forEach(function(chip){
+      chip.addEventListener("click",function(){
+        document.querySelectorAll(".mg-chip[data-filter]").forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+        var f=chip.getAttribute("data-filter");
+        document.querySelectorAll(".mg-card").forEach(function(card){card.hidden=f!=="all"&&card.getAttribute("data-cat").split(" ").indexOf(f)<0;});
+        tone(520,0.07,0);
+      });
+    });
+
+    /* ---- Reaction Test ---- */
+    var rStage=el("mg-reaction-stage"),rState="idle",rTimer=null,rStart=0,rResults=[],rMs=0,rAvg=0,rGrade="",rIsNew=false;
+    function rSet(cls,html){rStage.className="mg-stage"+cls;rStage.innerHTML=html;}
+    function rDots(){var d="";for(var i=0;i<3;i++)d+=i<rResults.length?"●":"○";return d;}
+    function rDraw(){
+      if(rState==="wait"){rSet(" wait","<div class='mg-status'>"+t("라운드 ","Round ")+(rResults.length+1)+"/3 "+rDots()+"<br>"+t("초록색이 되면 바로 클릭…","Wait for green, then click…")+"</div>");return;}
+      if(rState==="ready"){rSet(" ready","<div class='mg-big'>"+t("지금 클릭!","Click!")+"</div>");return;}
+      if(rState==="tooSoon"){rSet("", "<div class='mg-status'>"+t("너무 빨랐어요! 같은 라운드 재시도…","Too soon! Retrying this round…")+"</div>");return;}
+      if(rState==="between"){rSet("", "<div><div class='mg-big'>"+rMs+"ms</div><div class='mg-status'>"+rDots()+t(" 다음 라운드 준비…"," Next round…")+"</div></div>");return;}
+      if(rState==="done"){
+        rSet("", "<div><div class='mg-big'>"+t("평균 ","Avg ")+rAvg+"ms</div><div class='mg-status'>"+rResults.join(" · ")+"ms"+(rIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t("<br>클릭해 다시 하기","<br>Click to retry.")+"</div><span class='mg-grade'>GRADE "+rGrade+"</span>"+moreHtml()+shareBtn(t("⚡ 반응속도 최고 ","⚡ Reaction best ")+Math.min.apply(null,rResults)+"ms · DX STUDIO 미니게임에서 도전해 보세요")+(window.DXARCADE?window.DXARCADE.panel("reaction"):"")+"</div>");
+        return;
+      }
+      rSet("", "<div class='mg-status'>"+t("시작을 누르고 초록색을 기다리세요.","Press start, then wait for green.")+"</div>");
+    }
+    function rRound(){
+      rState="wait";clearTimeout(rTimer);rDraw();
+      rTimer=setTimeout(function(){
+        if(rState!=="wait")return;
+        rState="ready";rStart=performance.now();tone(880,0.09,0);rDraw();
+      },1100+Math.random()*2400);
+    }
+    function rBegin(){rResults=[];played("reaction");rRound();}
+    function rTap(e){
+      if(e&&e.target&&e.target.closest&&e.target.closest("a,.arcade-panel,input,button"))return;
+      if(rState==="idle"||rState==="done"){rBegin();return;}
+      if(rState==="between"||rState==="tooSoon")return;
+      if(rState==="wait"){
+        clearTimeout(rTimer);rState="tooSoon";flash(rStage,"bad");tone(180,0.18,0);rDraw();
+        rTimer=setTimeout(rRound,950);return;
+      }
+      if(rState!=="ready")return;
+      var ms=Math.max(0,Math.round(((e&&e.timeStamp)||performance.now())-rStart));buzz(15);
+      rResults.push(ms);tone(720,0.1,0);
+      if(rResults.length<3){
+        rState="between";rMs=ms;rDraw();
+        rTimer=setTimeout(rRound,950);return;
+      }
+      rState="done";
+      rAvg=Math.round((rResults[0]+rResults[1]+rResults[2])/3);
+      rGrade=rAvg<180?"S":rAvg<220?"A":rAvg<270?"B":rAvg<340?"C":"D";
+      rIsNew=updBest("reaction",rAvg,true);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("reaction",rAvg,rDraw);
+      rDraw();
+      jingle(true);if(rIsNew)celebrate(rStage);
+    }
+    onPress(rStage,rTap);
+    rStage.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("a,input,button,.arcade-panel"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();rTap();}});
+    el("mg-reaction-btn").addEventListener("click",rBegin);
+    rDraw();
+
+    /* ---- Catch the Cat ---- */
+    var mStage=el("mg-mole-stage"),mScore=0,mCombo=0,mHits=0,mMisses=0,mMaxCombo=0,mTime=0,mTick=null,mLoop=null,mActive=-1,mGold=false,mRunning=false,mEnded=false,mHoles=[],mGrade="",mIsNew=false;
+    function mStatus(){var s=el("mg-mole-status");if(s)s.textContent=t("점수 ","Score ")+mScore+t("점 · 콤보 "," · combo ")+"x"+mCombo+" · "+mTime+t("초","s");var bar=el("mg-mole-bar");if(bar)bar.style.width=Math.max(0,mTime/30*100)+"%";}
+    function mDraw(){
+      if(mRunning){mStatus();return;}
+      if(mEnded){
+        mStage.innerHTML="<div class='mg-big'>"+mScore+t("점"," pts")+"</div><div class='mg-status'>"+(mIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+mGrade+"</span>"+moreHtml()+shareBtn(t("🐱 고양이 잡기 ","🐱 Cat catch ")+mScore+t("점 · 정확도 "," pts · accuracy ")+((mHits+mMisses)?Math.round(mHits*100/(mHits+mMisses)):100)+"% · "+t("최대 콤보 ","max combo ")+mMaxCombo)+"<div class=\"mg-rounds\"><span>"+t("적중 ","Hits ")+mHits+"</span><span>"+t("정확도 ","Accuracy ")+((mHits+mMisses)?Math.round(mHits*100/(mHits+mMisses)):100)+"%</span><span>"+t("최대 콤보 ","Max combo ")+mMaxCombo+"</span></div>"+(window.DXARCADE?window.DXARCADE.panel("cat"):"");
+        return;
+      }
+      mStage.innerHTML="<div class='mg-status'>"+t("고양이가 숨어 있어요. 시작을 눌러 보세요!","The cat is hiding. Press start!")+"</div>";
+    }
+    function mPop(){
+      mHoles.forEach(function(h){h.classList.remove("on","gold");h.textContent="";});
+      mActive=Math.floor(Math.random()*9);
+      mGold=Math.random()<0.15;
+      mHoles[mActive].classList.add("on");
+      if(mGold)mHoles[mActive].classList.add("gold");
+      mHoles[mActive].textContent=mGold?"🌟":"🐱";
+    }
+    function mSchedule(){
+      if(!mRunning)return;
+      mPop();
+      var delay=Math.max(450,780-(30-mTime)*11);
+      mLoop=setTimeout(mSchedule,delay);
+    }
+    function mEnd(){
+      mRunning=false;mEnded=true;clearInterval(mTick);clearTimeout(mLoop);mActive=-1;
+      mGrade=mScore>=38?"S":mScore>=30?"A":mScore>=22?"B":mScore>=14?"C":"D";
+      mIsNew=updBest("mole",mScore,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("cat",mScore,mDraw);
+      mDraw();
+      jingle(mScore>=14);if(mIsNew)celebrate(mStage);
+    }
+    document.addEventListener("keydown",function(e){if(!mRunning)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||""))return;var n=parseInt(e.key,10);if(n>=1&&n<=9&&mHoles[n-1])mHoles[n-1].click();});function mStart(){
+      clearInterval(mTick);clearTimeout(mLoop);mScore=0;mCombo=0;mHits=0;mMisses=0;mMaxCombo=0;mTime=30;mRunning=true;mEnded=false;mHoles=[];played("cat");
+      var html="<div class='mg-status' id='mg-mole-status'></div><div class='mg-bar'><i id='mg-mole-bar'></i></div><div class='mg-moles'>";
+      for(var i=0;i<9;i++)html+="<button type='button' class='mg-hole' data-i='"+i+"' aria-label='"+(i+1)+"'></button>";
+      mStage.innerHTML=html+"</div>";
+      mStage.querySelectorAll(".mg-hole").forEach(function(h){
+        mHoles.push(h);
+        onPress(h,function(){
+          if(!mRunning)return;
+          if(Number(h.getAttribute("data-i"))===mActive){
+            mCombo++;mHits++;if(mCombo>mMaxCombo)mMaxCombo=mCombo;buzz(mGold?30:12);
+            mScore+=(mGold?3:1)+(mCombo>0&&mCombo%5===0?2:0);
+            tone(520+Math.min(mCombo,12)*35,0.09,0);
+            if(mGold)flash(mStage,"good");
+            mStatus();mPop();
+          }else{
+            mCombo=0;mMisses++;buzz(50);flash(mStage,"bad");tone(190,0.12,0);mStatus();
+          }
+        });
+      });
+      mStatus();mSchedule();
+      mTick=setInterval(function(){mTime--;if(mTime<=0)mEnd();else mStatus();},1000);
+    }
+    el("mg-mole-btn").addEventListener("click",mStart);
+    mDraw();
+
+    /* ---- Color Memory ---- */
+    var sStage=el("mg-simon-stage"),sSeq=[],sInput=0,sAccept=false,sPads=[],sPhase="idle",sCleared=0,sGrade="",sIsNew=false,sGen=0;
+    var sTones=[329,392,440,523];
+    function sStatusEl(){return el("mg-simon-status");}
+    function sSetStatus(msg){var s=sStatusEl();if(s)s.textContent=msg;}
+    function sMsg(){
+      if(sPhase==="ready")return t("준비하세요…","Get ready…");
+      if(sPhase==="showing")return t("단계 ","Level ")+sSeq.length+t(" · 순서를 보세요"," · watch");
+      if(sPhase==="input")return t("단계 ","Level ")+sSeq.length+t(" · 따라 누르세요 ("," · your turn (")+sInput+"/"+sSeq.length+")";
+      if(sPhase==="success")return t("성공! 다음 단계로…","Nice! Next level…");
+      if(sPhase==="over")return t("종료! ","Over! ")+sCleared+t("단계 성공"," levels")+(sIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 시작해 재도전."," Press start.")+" ["+sGrade+"]";
+      return t("시작을 누르고 색의 순서를 보세요.","Press start and watch the colors.");
+    }
+    function sFlash(i){var p=sPads[i];if(!p)return;p.classList.add("on");tone(sTones[i],0.22,0);setTimeout(function(){p.classList.remove("on");},320);}
+    function sRender(status){
+      var html="<div class='mg-status' id='mg-simon-status'>"+status+"</div><div class='mg-pads'>";
+      for(var i=0;i<4;i++)html+="<button type='button' class='mg-pad c"+i+"' data-i='"+i+"' aria-label='"+(i+1)+"'></button>";
+      sStage.innerHTML=html+"</div>";sPads=[];
+      sStage.querySelectorAll(".mg-pad").forEach(function(p){
+        sPads.push(p);
+        onPress(p,function(){sTap(Number(p.getAttribute("data-i")));});
+      });
+    }
+    function sMore(){var box=el("mg-simon-more");if(!box){box=document.createElement("div");box.id="mg-simon-more";box.style.width="100%";sStage.appendChild(box);}box.innerHTML=moreHtml()+((sPhase==="over"&&window.DXARCADE)?window.DXARCADE.panel("memory"):"");}
+    function sArcadeRedraw(){if(sPhase==="over"){sSetStatus(sMsg());sMore();}}
+    function sNext(gen){
+      if(gen!==undefined&&gen!==sGen)return;
+      sSeq.push(Math.floor(Math.random()*4));sInput=0;sAccept=false;sPhase="showing";
+      var step=Math.max(310,560-sSeq.length*26);
+      sSetStatus(sMsg());
+      sSeq.forEach(function(v,idx){setTimeout(function(){if(gen===sGen)sFlash(v);},550+idx*step);});
+      setTimeout(function(){
+        if(gen!==sGen)return;
+        sAccept=true;sPhase="input";sSetStatus(sMsg());
+      },550+sSeq.length*step);
+    }
+    document.addEventListener("keydown",function(e){if(!sAccept)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||""))return;var n=parseInt(e.key,10);if(n>=1&&n<=4)sTap(n-1);});function sTap(i){
+      if(!sAccept)return;sFlash(i);
+      if(i!==sSeq[sInput]){
+        sAccept=false;sPhase="over";flash(sStage,"bad");
+        sCleared=sSeq.length-1;
+        sGrade=sCleared>=10?"S":sCleared>=7?"A":sCleared>=5?"B":sCleared>=3?"C":"D";
+        sIsNew=updBest("simon",sCleared,false);refreshBests();
+        if(window.DXARCADE)window.DXARCADE.finish("memory",sCleared,sArcadeRedraw);
+        sSetStatus(sMsg());sMore();
+        jingle(false);if(sIsNew&&sCleared>0)celebrate(sStage);
+        return;
+      }
+      sInput++;
+      if(sInput>=sSeq.length){
+        sAccept=false;sPhase="success";sSetStatus(sMsg());
+        tone(784,0.14,0.05);
+        if(sSeq.length%5===0)celebrate(sStage);
+        var gen=sGen;setTimeout(function(){sNext(gen);},780);
+      }else{
+        sSetStatus(sMsg());
+      }
+    }
+    function sOnLang(){if(sStatusEl())sSetStatus(sMsg());if(sPhase==="over")sMore();}
+    sRender(sMsg());
+    el("mg-simon-btn").addEventListener("click",function(){
+      sGen++;sSeq=[];sInput=0;sAccept=false;sPhase="ready";played("memory");
+      sRender(sMsg());
+      var gen=sGen;setTimeout(function(){sNext(gen);},450);
+    });
+
+    onLang(function(){rDraw();mDraw();sOnLang();});
+  })();
+  </script><script>
+  (function(){
+    "use strict";
+    if(!window.DXMG)return;
+    var el=window.DXMG.el,t=window.DXMG.t,updBest=window.DXMG.updBest,refreshBests=window.DXMG.refreshBests;
+    var tone=window.DXMG.tone,jingle=window.DXMG.jingle,celebrate=window.DXMG.celebrate,flash=window.DXMG.flash,played=window.DXMG.played;
+    var moreHtml=window.DXMG.moreHtml,onLang=window.DXMG.onLang,buzz=window.DXMG.buzz,onPress=window.DXMG.onPress,shareBtn=window.DXMG.shareBtn;
+
+    /* ---- Click Speed ---- */
+    var cStage=el("mg-click-stage"),cState="idle",cCount=0,cTimes=[],cTick=null,cTimer=null,cStart=0,cEndedAt=0,cCps="0.0",cGrade="",cIsNew=false;
+    function cStatusMsg(){
+      if(cState==="idle")return t("동그라미를 누르면 바로 시작됩니다.","Click the circle to begin.");
+      if(cState==="running"){
+        var elapsed=Math.max(0,(performance.now()-cStart)/1000),left=Math.max(0,5-elapsed);
+        return t("남은 시간 ","")+left.toFixed(1)+t("초 · 초당 ","s left · ")+(elapsed>0.3?(cCount/elapsed).toFixed(1):"0.0")+t("회","/s");
+      }
+      return cCount+t("회 · 초당 "," clicks · ")+cCps+t("회","/s")+(cIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 눌러서 다시 하기."," Tap to retry.")+" ["+cGrade+"]";
+    }
+    function cCircleText(){return cState==="idle"?t("클릭!","Click!"):String(cCount);}
+    function cRender(status,circle){
+      cStage.innerHTML="<div class='mg-status' id='mg-click-status'>"+status+"</div><div class='mg-bar'><i id='mg-click-bar' style='width:0%'></i></div><button type='button' class='mg-click' id='mg-click-circle'>"+circle+"</button>";
+      onPress(el("mg-click-circle"),cTap);
+    }
+    function cStatus(msg){var s=el("mg-click-status");if(s)s.textContent=msg;}
+    function cEnd(){
+      clearInterval(cTick);cState="done";cEndedAt=performance.now();
+      cCps=(cCount/5).toFixed(1);
+      cGrade=cCount>=45?"S":cCount>=35?"A":cCount>=26?"B":cCount>=18?"C":"D";
+      cIsNew=updBest("click",cCount,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("click",cCount,cArcadeRedraw);
+      var circle=el("mg-click-circle");if(circle)circle.style.transform="";
+      cStatus(cStatusMsg());
+      var more=el("mg-click-more");
+      if(!more){more=document.createElement("div");more.id="mg-click-more";more.style.width="100%";cStage.appendChild(more);}
+      more.innerHTML=moreHtml()+shareBtn(t("🖱️ 클릭속도 5초 ","🖱️ Click speed ")+cCount+t("회 · DX STUDIO 미니게임에서 도전해 보세요"," clicks in 5s · try it on DX STUDIO"))+(function(){var b=[0,0,0,0,0];cTimes.forEach(function(x){b[Math.min(4,Math.floor(x/1000))]++;});return '<div class="mg-rounds">'+b.map(function(v,i){return '<span>'+(i+1)+t("초 ","s ")+v+'</span>';}).join("")+'</div>';})()+(window.DXARCADE?window.DXARCADE.panel("click"):"");
+      jingle(cCount>=18);if(cIsNew)celebrate(cStage);
+    }
+    function cTap(){
+      if(cState==="done"&&performance.now()-cEndedAt<1500)return;if(cState!=="running"){
+        cState="running";cCount=1;cTimes=[0];cStart=performance.now();played("click");
+        cRender(t("남은 시간 5.0초","5.0s left"),"1");
+        clearInterval(cTick);clearTimeout(cTimer);
+        cTick=setInterval(function(){
+          var elapsed=(performance.now()-cStart)/1000;
+          var left=Math.max(0,5-elapsed);
+          cStatus(t("남은 시간 ","")+left.toFixed(1)+t("초 · 초당 ","s left · ")+(elapsed>0.3?(cCount/elapsed).toFixed(1):"0.0")+t("회","/s"));
+          var bar=el("mg-click-bar");if(bar)bar.style.width=Math.min(100,elapsed/5*100)+"%";
+        },100);
+        cTimer=setTimeout(cEnd,5000);
+        return;
+      }
+      cCount++;cTimes.push(performance.now()-cStart);
+      var circle=el("mg-click-circle");
+      circle.textContent=cCount;
+      circle.style.transform="scale("+(1+Math.min(cCount,45)*0.003)+")";
+      if(cCount%10===0)tone(600+cCount*4,0.08,0);
+    }
+    function cArcadeRedraw(){if(cState==="done"){cStatus(cStatusMsg());var more=el("mg-click-more");if(more)more.innerHTML=moreHtml()+shareBtn(t("🖱️ 클릭속도 5초 ","🖱️ Click speed ")+cCount+t("회 · DX STUDIO 미니게임에서 도전해 보세요"," clicks in 5s · try it on DX STUDIO"))+(function(){var b=[0,0,0,0,0];cTimes.forEach(function(x){b[Math.min(4,Math.floor(x/1000))]++;});return '<div class="mg-rounds">'+b.map(function(v,i){return '<span>'+(i+1)+t("초 ","s ")+v+'</span>';}).join("")+'</div>';})()+(window.DXARCADE?window.DXARCADE.panel("click"):"");}}
+    function cReset(){clearInterval(cTick);clearTimeout(cTimer);cState="idle";cCount=0;cRender(cStatusMsg(),cCircleText());}
+    function cOnLang(){
+      if(cState==="idle"){cReset();return;}
+      if(cState==="running"){cStatus(cStatusMsg());var circle=el("mg-click-circle");if(circle)circle.textContent=cCount;return;}
+      cStatus(cStatusMsg());
+      var more=el("mg-click-more");if(more)more.innerHTML=moreHtml()+(cState==="done"&&window.DXARCADE?window.DXARCADE.panel("click"):"");
+    }
+    cReset();
+    el("mg-click-btn").addEventListener("click",cReset);
+
+    /* ---- Color Match ---- */
+    var stStage=el("mg-stroop-stage"),stScore=0,stStreak=0,stRight=0,stWrong=0,stTime=0,stTick=null,stInk=-1,stWord=0,stRunning=false,stEnded=false,stIsNew=false,stGrade="";
+    var stColors=[{ko:"빨강",en:"RED",css:"#e03131"},{ko:"파랑",en:"BLUE",css:"#1971c2"},{ko:"초록",en:"GREEN",css:"#2f9e44"},{ko:"노랑",en:"YELLOW",css:"#e8a100"}];
+    function stStatus(){var s=el("mg-stroop-status");if(s)s.textContent=t("점수 ","Score ")+stScore+t("점 · 연속 "," · streak ")+stStreak+" · "+stTime+t("초","s");var bar=el("mg-stroop-bar");if(bar)bar.style.width=Math.max(0,stTime/30*100)+"%";}
+    function stDraw(){
+      if(stEnded){
+        stStage.innerHTML="<div class='mg-big'>"+stScore+t("점"," pts")+"</div><div class='mg-status'>"+(stIsNew?t("새 최고 기록! ","New best! "):"")+t("시작을 눌러 다시 하기","Press start to retry.")+"</div><span class='mg-grade'>GRADE "+stGrade+"</span>"+moreHtml()+shareBtn(t("🎨 색깔 맞히기 ","🎨 Color match ")+stScore+t("점 · 정확도 "," pts · accuracy ")+((stRight+stWrong)?Math.round(stRight*100/(stRight+stWrong)):100)+"%")+"<div class=\"mg-rounds\"><span>"+t("정답 ","Correct ")+stRight+"</span><span>"+t("정확도 ","Accuracy ")+((stRight+stWrong)?Math.round(stRight*100/(stRight+stWrong)):100)+"%</span></div>"+(window.DXARCADE?window.DXARCADE.panel("color"):"");
+        return;
+      }
+      if(stRunning){
+        var word=stStage.querySelector(".mg-word"),btns=stStage.querySelectorAll(".mg-color");
+        if(word){word.textContent=t(stColors[stWord].ko,stColors[stWord].en);word.style.color=stColors[stInk].css;}
+        btns.forEach(function(b){var i=Number(b.getAttribute("data-i"));b.textContent=t(stColors[i].ko,stColors[i].en);});
+        stStatus();
+        return;
+      }
+      stStage.innerHTML="<div class='mg-status'>"+t("뇌가 자꾸 속이려고 할 거예요.","Your brain will try to trick you.")+"</div>";
+    }
+    document.addEventListener("keydown",function(e){if(!stRunning)return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||""))return;var n=parseInt(e.key,10);var btns=stOpts.querySelectorAll("button");if(n>=1&&n<=4&&btns[n-1])btns[n-1].click();});function stQuestion(){
+      var word=Math.floor(Math.random()*4);
+      do{stInk=Math.floor(Math.random()*4);}while(stInk===word);
+      stWord=word;
+      var html="<div class='mg-status' id='mg-stroop-status'></div><div class='mg-bar'><i id='mg-stroop-bar'></i></div>";
+      html+="<div class='mg-word' style='color:"+stColors[stInk].css+"'>"+t(stColors[stWord].ko,stColors[stWord].en)+"</div><div class='mg-colors'>";
+      stColors.map(function(c,i){return {c:c,i:i};}).sort(function(){return Math.random()-0.5;}).forEach(function(o){var c=o.c,i=o.i;html+="<button type='button' class='mg-color' data-i='"+i+"'>"+t(c.ko,c.en)+"</button>";});
+      stStage.innerHTML=html+"</div>";stStatus();
+      stStage.querySelectorAll(".mg-color").forEach(function(b){
+        onPress(b,function(){
+          if(!stRunning)return;
+          if(Number(b.getAttribute("data-i"))===stInk){
+            stStreak++;stRight++;buzz(12);stScore+=1+(stStreak%5===0?2:0);
+            tone(560+Math.min(stStreak,15)*28,0.09,0);
+            if(stStreak%5===0)flash(stStage,"good");
+          }else{
+            stStreak=0;stWrong++;buzz(50);stScore--;flash(stStage,"bad");tone(190,0.14,0);
+          }
+          stQuestion();
+        });
+      });
+    }
+    function stEnd(){
+      clearInterval(stTick);stRunning=false;stEnded=true;
+      stGrade=stScore>=34?"S":stScore>=27?"A":stScore>=20?"B":stScore>=13?"C":"D";
+      stIsNew=updBest("stroop",stScore,false);refreshBests();
+      if(window.DXARCADE)window.DXARCADE.finish("color",stScore,stDraw);
+      stDraw();
+      jingle(stScore>=13);if(stIsNew)celebrate(stStage);
+    }
+    stDraw();
+    el("mg-stroop-btn").addEventListener("click",function(){
+      clearInterval(stTick);stScore=0;stStreak=0;stRight=0;stWrong=0;stTime=30;stRunning=true;stEnded=false;played("color");stQuestion();
+      stTick=setInterval(function(){stTime--;if(stTime<=0)stEnd();else stStatus();},1000);
+    });
+
+    /* ---- Number Hunt 1-25 ---- */
+    var nStage=el("mg-numbers-stage"),nNext=1,nMiss=0,nStart=0,nTick=null,nLastHit=0,nBtns=[],nPhase="idle",nSecs=0,nGrade="",nIsNew=false;
+    function nElapsed(){return (performance.now()-nStart)/1000;}
+    function nStatusMsg(){
+      if(nPhase==="done")return t("완료! ","Done! ")+nSecs+t("초","s")+(nIsNew?t(" · 새 최고 기록!"," · new best!"):"")+t(" 시작을 눌러 다시 하기"," Press start to retry.")+" ["+nGrade+"]";
+      if(nPhase==="running")return t("다음 숫자 ","Find ")+nNext+" · "+nElapsed().toFixed(1)+t("초","s");
+      return t("판은 매번 새로 섞입니다.","A fresh board every round.");
+    }
+    function nDrawStatus(){
+      var s=el("mg-numbers-status");if(s)s.textContent=nStatusMsg();
+      var bar=el("mg-numbers-bar");if(bar)bar.style.width=(nPhase==="done"?100:Math.max(0,(nNext-1)/25*100))+"%";
+    }
+    function nReset(){
+      clearInterval(nTick);nPhase="idle";nNext=1;nBtns=[];
+      nStage.innerHTML="<div class='mg-status' id='mg-numbers-status'>"+nStatusMsg()+"</div>";
+    }
+    function nStartGame(){
+      clearInterval(nTick);nNext=1;nMiss=0;nBtns=[];nPhase="running";nSecs=0;played("number");
+      var nums=[];for(var i=1;i<=25;i++)nums.push(i);
+      for(var j=nums.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=nums[j];nums[j]=nums[k];nums[k]=tmp;}
+      var html="<div class='mg-status' id='mg-numbers-status'></div><div class='mg-bar'><i id='mg-numbers-bar' style='width:0%'></i></div><div class='mg-nums'>";
+      nums.forEach(function(n){html+="<button type='button' class='mg-num' data-n='"+n+"'>"+n+"</button>";});
+      nStage.innerHTML=html+"</div>";
+      nStart=performance.now();nLastHit=nStart;
+      nDrawStatus();
+      nTick=setInterval(function(){
+        nDrawStatus();
+        if(performance.now()-nLastHit>6000){
+          nBtns.forEach(function(b){if(Number(b.getAttribute("data-n"))===nNext)b.classList.add("hint");});
+        }
+      },100);
+      nStage.querySelectorAll(".mg-num").forEach(function(b){
+        nBtns.push(b);
+        onPress(b,function(){
+          if(nPhase!=="running")return;
+          var n=Number(b.getAttribute("data-n"));
+          if(n===nNext){
+            b.classList.add("done");b.classList.remove("hint");b.disabled=true;nNext++;nLastHit=performance.now();
+            tone(480+nNext*14,0.07,0);
+            if(nNext>25){
+              clearInterval(nTick);nPhase="done";
+              nSecs=Math.round(nElapsed()*10)/10;
+              nGrade=nSecs<=18?"S":nSecs<=26?"A":nSecs<=38?"B":nSecs<=55?"C":"D";
+              nIsNew=updBest("numbers",nSecs,true);refreshBests();
+              if(window.DXARCADE)window.DXARCADE.finish("number",nSecs,nArcadeRedraw);
+              nDrawStatus();
+              var more=document.createElement("div");more.id="mg-numbers-more";more.style.width="100%";more.innerHTML=moreHtml()+shareBtn(t("🔢 숫자찾기 ","🔢 Number hunt ")+nSecs.toFixed(2)+t("초 · 실수 ","s · mistakes ")+nMiss)+"<div class=\"mg-rounds\"><span>"+t("실수 ","Mistakes ")+nMiss+t("회 (+1초씩)"," (+1s each)")+"</span></div>"+(window.DXARCADE?window.DXARCADE.panel("number"):"");nStage.appendChild(more);
+              jingle(true);if(nIsNew)celebrate(nStage);
+            }else{nDrawStatus();}
+          }else{
+            nStart-=1000;nMiss++;buzz(50);flash(nStage,"bad");tone(190,0.12,0);
+            b.classList.add("wrong");
+            setTimeout(function(){b.classList.remove("wrong");},300);
+          }
+        });
+      });
+    }
+    function nArcadeRedraw(){if(nPhase==="done"){nDrawStatus();var more=el("mg-numbers-more");if(more)more.innerHTML=moreHtml()+shareBtn(t("🔢 숫자찾기 ","🔢 Number hunt ")+nSecs.toFixed(2)+t("초 · 실수 ","s · mistakes ")+nMiss)+"<div class=\"mg-rounds\"><span>"+t("실수 ","Mistakes ")+nMiss+t("회 (+1초씩)"," (+1s each)")+"</span></div>"+(window.DXARCADE?window.DXARCADE.panel("number"):"");}}
+    function nOnLang(){
+      if(nPhase==="idle"||nPhase==="running"||nPhase==="done"){
+        nDrawStatus();
+        if(nPhase==="done"){var more=el("mg-numbers-more");if(more)more.innerHTML=moreHtml()+shareBtn(t("🔢 숫자찾기 ","🔢 Number hunt ")+nSecs.toFixed(2)+t("초 · 실수 ","s · mistakes ")+nMiss)+"<div class=\"mg-rounds\"><span>"+t("실수 ","Mistakes ")+nMiss+t("회 (+1초씩)"," (+1s each)")+"</span></div>"+(window.DXARCADE?window.DXARCADE.panel("number"):"");}
+      }
+    }
+    nReset();
+    el("mg-numbers-btn").addEventListener("click",nStartGame);
+
+    onLang(function(){cOnLang();stDraw();nOnLang();});
+  })();
+  </script></body></html>
