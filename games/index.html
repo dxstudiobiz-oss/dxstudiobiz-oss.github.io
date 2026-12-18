@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DX STUDIO — 게임 · 앱 공식 라운지</title>
-<meta name="description" content="DX STUDIO 공식 라운지. 탑 쌓는 고양이, 썸데이 SSUMDAY, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, CrazyGames 퍼즐 냥냥 블록 퍼즐·물길, 온누리와 토스 미니앱 3종의 소개·스토리·공지와 업데이트를 한곳에서 확인하세요.">
+<meta name="description" content="DX STUDIO 공식 라운지. 탑 쌓는 고양이, 썸데이 SSUMDAY, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, 토스 미니앱 3종의 소개·스토리·공지와 업데이트를 한곳에서 확인하세요.">
 <meta name="theme-color" content="#050912">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="DX STUDIO">
-<meta name="keywords" content="DX STUDIO 게임, 탑 쌓는 고양이, 썸데이, 하늘우체국, 토스 미니앱, 모바일 게임, 냥냥 블록 퍼즐, 물길, CrazyGames 퍼즐">
+<meta name="keywords" content="DX STUDIO 게임, 탑 쌓는 고양이, 썸데이, 하늘우체국, 토스 미니앱, 모바일 게임, 브라우저 미니게임">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://dxstudio.dev/games/">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kivo_ix">
 <meta name="twitter:title" content="DX STUDIO — 게임 · 앱 공식 라운지">
-<meta name="twitter:description" content="탑 쌓는 고양이, 썸데이, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, CrazyGames 퍼즐 냥냥 블록 퍼즐·물길, 온누리와 토스 미니앱 3종의 소개·공지.">
+<meta name="twitter:description" content="탑 쌓는 고양이, 썸데이, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, 토스 미니앱 3종의 소개·공지.">
 <meta name="twitter:image" content="https://dxstudio.dev/assets/studio/lounge.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c18'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -535,6 +535,22 @@
     .reveal{opacity:1;transform:none}
     .car-track{scroll-behavior:auto}
   }
+
+/* Browser games and Toss apps are distinct destinations. */
+.arc-entry{margin:18px 0 24px;padding:17px 18px;border:1px solid #383b42;background:#14161a;border-radius:12px;scroll-margin-top:90px}
+.arc-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.arc-entry-head h2{margin:0;color:#fafafa;font-size:20px;letter-spacing:-.04em;line-height:1.3}
+.arc-entry-head p{margin:4px 0 0;color:#b8bac3;font-size:12px}
+.arc-entry-head .btn{white-space:nowrap;min-height:35px;padding:7px 11px;font-size:12px}
+.arc-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.arc-choices a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;padding:10px 8px;border:1px solid #33363e;border-radius:8px;color:#f3f3f4;background:#202226;text-decoration:none;min-height:48px}
+.arc-choices a:hover{background:#2d3036;border-color:#a59a7d}
+.arc-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:6px;background:#33353a;color:#f3d39a;font-size:13px;font-weight:800}
+.arc-choices strong{font-size:12px;word-break:keep-all;line-height:1.3}
+.arc-arrow{font-size:12px;color:#aaa;margin-left:auto}
+#toss-apps{scroll-margin-top:74px}
+@media(max-width:930px){.arc-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.arc-entry{padding:12px;margin:12px 0 20px}.arc-entry-head h2{font-size:18px}.arc-entry-head p{font-size:11px}.arc-entry-head .btn{padding:7px 8px;font-size:11px}.arc-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.arc-choices a{min-height:43px}.arc-choices strong{font-size:12px}}
 </style>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
@@ -542,7 +558,7 @@
 <body>
 <div class="bg-fx"><div class="bg-grid"></div></div>
 
-<header class="dx-sitebar dx-dark" id="nav"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Game Lounge</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="#lineup">라인업</a><a class="dx-action dx-desktop" href="#quickbar">게시판</a><a class="dx-action dx-strong" href="/games/arcade/">미니게임</a></div></div></header>
+<header class="dx-sitebar dx-dark" id="nav"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Game Lounge</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="#lineup">라인업</a><a class="dx-action dx-desktop" href="#toss-apps">토스 미니앱</a><a class="dx-action dx-strong" href="/games/arcade/">웹 미니게임</a></div></div></header>
 
 <main id="top">
   <!-- HERO CAROUSEL -->
@@ -561,25 +577,25 @@
             <a class="qb" href="#app-secondlife" data-app="secondlife"><span class="d"></span>SECOND LIFE</a>
             <a class="qb" href="#app-starlight" data-app="starlight"><span class="d"></span>별빛 마법사</a>
             <a class="qb" href="#app-toss" data-app="toss"><span class="d"></span>토스 미니앱</a>
-            <a class="qb" href="#app-onnuri" data-app="onnuri"><span class="d web"></span>온누리</a>
           </div>
         </div>
       </nav>
       <div class="hero-top">
         <div>
-          <p class="eyebrow"><span class="dot"></span>DX STUDIO OFFICIAL LOUNGE</p>
-          <h1 id="heroTitle">게임이 끝난 뒤에도,<br>이야기는 라운지에서 이어집니다.</h1>
-          <p class="hero-lede">출시한 게임과 앱의 소개, 스토리와 등장인물, 공지와 업데이트를 한곳에 모았습니다. 배너를 넘겨 지금 만나볼 작품을 골라 보세요.</p>
+          <h1 id="heroTitle">게임 · 앱 라운지</h1>
+          <p class="hero-lede">작품 소개, 공지와 업데이트, 브라우저에서 바로 즐기는 게임.</p>
         </div>
         <ul class="hero-side">
-          <li><b>15</b><span>프로젝트</span></li>
+          <li><b>11</b><span>게임·앱</span></li>
           <li><b>7</b><span>모바일 앱·게임</span></li>
           <li><b>3</b><span>토스 미니앱</span></li>
-          <li><b>5</b><span>웹</span></li>
+          <li><b>1</b><span>웹 게임</span></li>
         </ul>
       </div>
 
       <p class="hero-split"><span class="hs-g"><b>출시 완료 6종</b><span class="hs-l"><span class="hs-n">탑 쌓는 고양이</span> <span class="hs-d">·</span> <span class="hs-n">썸데이</span> <span class="hs-d">·</span> <span class="hs-n">하늘우체국</span></span> <span class="hs-d hs-join">·</span> <span class="hs-l"><span class="hs-n">SECOND LIFE</span> <span class="hs-d">·</span> <span class="hs-n">담금질 키우기</span> <span class="hs-d">·</span> <span class="hs-n">별빛 마법사 키우기</span></span></span> <span class="hs-sep" aria-hidden="true">/</span> <span class="hs-g"><b>개발·심사 중 1종</b><span class="hs-l"><span class="hs-n">히든 더그아웃</span></span></span></p>
+
+      <section id="web-minigames" class="arc-entry" aria-labelledby="arc-entry-title"><div class="arc-entry-head"><div><h2 id="arc-entry-title">웹 미니게임</h2><p>설치 없이 바로 플레이 · 6종 · TOP 10 랭킹</p></div><a href="/games/arcade/" class="btn btn-primary">전체 플레이 →</a></div><div class="arc-choices"><a href="/games/arcade/#reaction"><span class="arc-icon" aria-hidden="true">⚡</span><strong>반응 속도</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#mole"><span class="arc-icon" aria-hidden="true">🐱</span><strong>고양이 잡기</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#simon"><span class="arc-icon" aria-hidden="true">◈</span><strong>색깔 기억력</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#click"><span class="arc-icon" aria-hidden="true">↗</span><strong>클릭 속도</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#stroop"><span class="arc-icon" aria-hidden="true">◉</span><strong>색깔 맞히기</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#numbers"><span class="arc-icon" aria-hidden="true">123</span><strong>숫자 찾기</strong><span aria-hidden="true" class="arc-arrow">↗</span></a></div></section>
 
       <div class="carousel" id="carousel" aria-roledescription="캐러셀" aria-label="피처드 작품">
         <div class="car-track" id="carTrack" tabindex="0" aria-live="off">
@@ -619,19 +635,6 @@
               <div class="slide-actions">
                 <a class="btn btn-primary" href="#app-cattower" data-app="cattower">라운지 입장 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#board-cattower" data-app="cattower" data-tab="board">업데이트</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="slide" data-app="onnuri" aria-roledescription="슬라이드" aria-label="온누리">
-            <div class="slide-media media-wide" style="background-image:url('assets/banner-onnuri.jpg')"></div>
-            <div class="slide-copy">
-              <div class="slide-tags"><span class="s-badge live"><span class="bd"></span>웹 라이브</span><span class="s-genre">3D 웹 지도</span></div>
-              <h2>온누리</h2>
-              <p>적설과 노을, 도시의 밤. 한반도의 오늘을 공중에서 내려다보는 3D 웹 지도.</p>
-              <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-onnuri" data-app="onnuri">라운지 입장 <span aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost" href="https://dxstudio.dev/hanbando-sky/" target="_blank" rel="noopener">바로 열기</a>
               </div>
             </div>
           </article>
@@ -712,29 +715,28 @@
 
         <div class="car-dots" id="carDots" role="tablist" aria-label="배너 선택"></div>
       </div>
-      <p class="car-hint" id="carHint">좌우로 넘겨 보세요 · 대표 작품 9개</p>
+      <p class="car-hint" id="carHint">좌우로 넘겨 보세요 · 대표 작품 8개</p>
     </div>
   </section>
 
   <!-- LINEUP -->
   <section class="section" id="lineup">
     <div class="wrap">
-      <div class="dx-game-entry"><div><strong>미니게임</strong><span>반응속도 · 기억력 등 6종, TOP 10 랭킹</span></div><a href="/games/arcade/" class="dx-action dx-strong">미니게임 입장 →</a></div>
 
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">LINEUP</p>
           <h2>작품 라인업</h2>
-          <p class="sub">카드를 선택하면 그 작품의 공식 라운지가 열립니다. 소개와 스토리, 등장인물, 게시판, 스토어 안내까지 한 번에 확인하세요. 토스 미니앱 3종은 각각의 카드에서 토스로 바로 열 수 있습니다. CrazyGames 퍼즐 2종은 심사가 끝나는 대로 이 자리에서 바로 플레이할 수 있게 연결합니다.</p>
+          <p class="sub">모바일 게임·앱과 웹 게임의 라운지를 열어 보세요.</p>
         </div>
-        <span class="count">15 PROJECTS · 2026.12</span>
+        <span class="count">8개 작품</span>
       </div>
 
       <div class="filters reveal" role="group" aria-label="카테고리 필터">
         <button class="filter" data-filter="all" aria-pressed="true">전체</button>
         <button class="filter" data-filter="game" aria-pressed="false">모바일 게임·앱</button>
-        <button class="filter" data-filter="mini" aria-pressed="false">토스 미니앱</button>
-        <button class="filter" data-filter="web" aria-pressed="false">웹</button>
+
+        <button class="filter" data-filter="web" aria-pressed="false">웹 게임</button>
       </div>
 
       <div class="grid" id="grid">
@@ -825,7 +827,7 @@
         <article class="card reveal" data-cat="game">
           <a class="card-link" href="#app-starlight" data-app="starlight" aria-label="별빛 마법사 키우기 라운지 열기">
             <div class="card-top">
-              <span class="icon"><img src="assets/starlight.jpg" alt="" width="58" height="58" loading="lazy"></span>
+              <span class="icon"><img src="/assets/starlight.jpg" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>별빛 마법사 키우기</h3><span class="en">Starlight Wizard</span></span>
             </div>
             <span class="badge live"><span class="bd"></span>출시 · iOS / Android</span>
@@ -856,43 +858,19 @@
           <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
-        <!-- CrazyGames 공개 후: is-soon 클래스와 심사 배지를 지우고, card-link를 <a href="https://www.crazygames.com/game/...">로 바꾸면 바로 플레이 링크가 됩니다 -->
-        <article class="card reveal is-soon" data-cat="web">
-          <div class="card-link">
-            <div class="card-thumb"><img src="assets/cover-nyang.jpg" alt="냥냥 블록 퍼즐 커버 — 고양이 블록으로 채운 8×8 퍼즐 보드" width="960" height="540" loading="lazy"></div>
-            <div class="card-top">
-              <span class="titles"><h3>냥냥 블록 퍼즐</h3><span class="en">Nyang Nyang Block Puzzle</span></span>
-            </div>
-            <span class="badge soon"><span class="bd"></span>CrazyGames 심사 중 (Coming Soon)</span>
-            <p class="tagline">고양이 블록을 8×8 보드에 놓아 한 줄을 채우면 터지는 블록 퍼즐. 콤보를 잇고 고양이 8종을 모읍니다.</p>
-            <div class="chips"><span class="chip">고양이 블록 퍼즐</span><span class="chip">8×8 보드</span><span class="chip">웹 · CrazyGames</span></div>
-          </div>
-          <div class="store-row">
-            <span class="store soon">CrazyGames 심사 중</span>
-            <span class="store soon">PC · 모바일 브라우저</span>
-          </div>
-          <div class="card-foot"><span>공개 후 이 카드에서 바로 플레이</span></div>
-        </article>
 
-        <!-- CrazyGames 공개 후: is-soon 클래스와 심사 배지를 지우고, card-link를 <a href="https://www.crazygames.com/game/...">로 바꾸면 바로 플레이 링크가 됩니다 -->
-        <article class="card reveal is-soon" data-cat="web">
-          <div class="card-link">
-            <div class="card-thumb"><img src="assets/cover-mulgil.jpg" alt="MULGIL 커버 — 계단식 계곡을 감아 바다로 흐르는 물길" width="960" height="540" loading="lazy"></div>
-            <div class="card-top">
-              <span class="titles"><h3>물길</h3><span class="en">MULGIL · Waterway Puzzle</span></span>
-            </div>
-            <span class="badge soon"><span class="bd"></span>CrazyGames 심사 대기 (Coming Soon)</span>
-            <p class="tagline">산 샘에서 흘러온 물이 바다까지 닿도록 흙둑을 그어 물길을 잇는 100레벨 물리 퍼즐. 마을을 침수시키지 않아야 합니다.</p>
-            <div class="chips"><span class="chip">물길 퍼즐</span><span class="chip">물리 퍼즐 100레벨</span><span class="chip">웹 · CrazyGames</span></div>
-          </div>
-          <div class="store-row">
-            <span class="store soon">CrazyGames 심사 대기</span>
-            <span class="store soon">PC · 모바일 브라우저</span>
-          </div>
-          <div class="card-foot"><span>공개 후 이 카드에서 바로 플레이</span></div>
-        </article>
 
-        <article class="card reveal" data-cat="mini">
+
+        <article class="card reveal" data-cat="web"> <a class="card-link" href="miyeonsi/" aria-label="캠퍼스 연애 시뮬레이션 테스트 플레이하기"> <div class="card-thumb"><img src="assets/miyeonsi-screenshot.png" alt="캠퍼스 연애 시뮬레이션 스크린샷 — 봄 축제를 앞둔 캠퍼스" width="860" height="1520" loading="lazy"></div> <div class="card-top"> <span class="titles"><h3>캠퍼스 연애 시뮬레이션</h3><span class="en">Campus Romance Simulation</span></span> </div> <span class="badge live"><span class="bd"></span>웹 테스트 · 플레이 가능</span> <p class="tagline">봄 축제까지 열흘, 겨울의 끝에서 시작되는 캠퍼스 연애 시뮬레이션. 브라우저에서 바로 테스트 플레이할 수 있습니다.</p> <div class="chips"><span class="chip">연애 시뮬레이션</span><span class="chip">캠퍼스</span><span class="chip">웹 테스트</span></div> </a> <div class="store-row"><a class="store" href="miyeonsi/">바로 플레이</a></div> <div class="card-foot"><a href="miyeonsi/">테스트 플레이하기<span class="arrow" aria-hidden="true">→</span></a></div> </article>
+      </div>
+
+      <noscript>
+        <div class="note">자바스크립트가 꺼져 있어 라운지가 열리지 않습니다. 작품별 개인정보 안내는 <a href="/privacy.html" style="color:var(--gold)">privacy.html</a>에서 확인할 수 있습니다.</div>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section" id="toss-apps"><div class="wrap"><div class="section-head"><div><h2>토스 미니앱</h2><p class="sub">토스 앱에서 실행하는 별도 서비스 3종입니다.</p></div><span class="count">3개</span></div><div class="grid"><article class="card reveal" data-cat="toss">
           <a class="card-link" href="https://tossminiapp.com/d/meal-defense" target="_blank" rel="noopener" aria-label="식비 수비대 — 토스에서 열기">
             <div class="card-top">
               <span class="icon"><img src="/assets/toss/meal-defense-icon.png" alt="" width="58" height="58" loading="lazy"></span>
@@ -906,9 +884,7 @@
             <a class="store" href="https://tossminiapp.com/d/meal-defense" target="_blank" rel="noopener">토스에서 열기</a>
           </div>
           <div class="card-foot"><a href="#app-toss" data-app="toss">미니앱 소개 <span class="arrow" aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card reveal" data-cat="mini">
+        </article><article class="card reveal" data-cat="toss">
           <a class="card-link" href="https://tossminiapp.com/d/pilgrim-walk" target="_blank" rel="noopener" aria-label="순례길 — 토스에서 열기">
             <div class="card-top">
               <span class="icon"><img src="/assets/toss/pilgrim-walk-icon.png" alt="" width="58" height="58" loading="lazy"></span>
@@ -922,9 +898,7 @@
             <a class="store" href="https://tossminiapp.com/d/pilgrim-walk" target="_blank" rel="noopener">토스에서 열기</a>
           </div>
           <div class="card-foot"><a href="#app-toss" data-app="toss">미니앱 소개 <span class="arrow" aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card reveal" data-cat="mini">
+        </article><article class="card reveal" data-cat="toss">
           <a class="card-link" href="https://tossminiapp.com/d/attic-cafe" target="_blank" rel="noopener" aria-label="다락방 카페 — 토스에서 열기">
             <div class="card-top">
               <span class="icon"><img src="/assets/toss/attic-cafe-icon.png" alt="" width="58" height="58" loading="lazy"></span>
@@ -938,47 +912,7 @@
             <a class="store" href="https://tossminiapp.com/d/attic-cafe" target="_blank" rel="noopener">토스에서 열기</a>
           </div>
           <div class="card-foot"><a href="#app-toss" data-app="toss">미니앱 소개 <span class="arrow" aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card reveal" data-cat="web">
-          <a class="card-link" href="#app-onnuri" data-app="onnuri" aria-label="온누리 라운지 열기">
-            <div class="card-top">
-              <span class="icon ph" style="--c1:#a8e6ff;--c2:#2f7fd6">◍</span>
-              <span class="titles"><h3>온누리</h3><span class="en">Onnuri</span></span>
-            </div>
-            <span class="badge live"><span class="bd"></span>웹 라이브</span>
-            <p class="tagline">적설과 노을, 도시의 밤. 한반도의 오늘을 공중에서 내려다보는 3D 웹 지도.</p>
-            <div class="chips"><span class="chip">3D 지도</span><span class="chip">실시간 시각</span><span class="chip">항로 비행</span></div>
-          </a>
-          <div class="store-row">
-            <a class="store" href="https://dxstudio.dev/hanbando-sky/" target="_blank" rel="noopener" onclick="event.stopPropagation()">웹에서 열기</a>
-          </div>
-          <div class="card-foot"><a href="#app-onnuri" data-app="onnuri">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card reveal" data-cat="web">
-          <a class="card-link" href="/launchdesk/" aria-label="LaunchDesk — 디렉터리 등록 대행 열기">
-            <div class="card-top">
-              <span class="icon ph" style="--c1:#e3e9ff;--c2:#4d63e6">LD</span>
-              <span class="titles"><h3>LaunchDesk</h3><span class="en">Web service</span></span>
-            </div>
-            <span class="badge live"><span class="bd"></span>서비스 · 운영 중</span>
-            <p class="tagline">스타트업 디렉터리 102곳 등록 대행. 직접 확인한 목록에 맞춰 제출하고, 살아난 링크 리포트를 드립니다.</p>
-            <div class="chips"><span class="chip">디렉터리 102곳</span><span class="chip">라이브 링크 리포트</span><span class="chip">웹</span></div>
-          </a>
-          <div class="store-row">
-            <a class="store" href="/launchdesk/">런치데스크 열기</a>
-          </div>
-          <div class="card-foot"><a href="/launchdesk/">가격 · 자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="card reveal" data-cat="web"> <a class="card-link" href="miyeonsi/" aria-label="캠퍼스 연애 시뮬레이션 테스트 플레이하기"> <div class="card-thumb"><img src="assets/miyeonsi-screenshot.png" alt="캠퍼스 연애 시뮬레이션 스크린샷 — 봄 축제를 앞둔 캠퍼스" width="860" height="1520" loading="lazy"></div> <div class="card-top"> <span class="titles"><h3>캠퍼스 연애 시뮬레이션</h3><span class="en">Campus Romance Simulation</span></span> </div> <span class="badge live"><span class="bd"></span>웹 테스트 · 플레이 가능</span> <p class="tagline">봄 축제까지 열흘, 겨울의 끝에서 시작되는 캠퍼스 연애 시뮬레이션. 브라우저에서 바로 테스트 플레이할 수 있습니다.</p> <div class="chips"><span class="chip">연애 시뮬레이션</span><span class="chip">캠퍼스</span><span class="chip">웹 테스트</span></div> </a> <div class="store-row"><a class="store" href="miyeonsi/">바로 플레이</a></div> <div class="card-foot"><a href="miyeonsi/">테스트 플레이하기<span class="arrow" aria-hidden="true">→</span></a></div> </article>
-      </div>
-
-      <noscript>
-        <div class="note">자바스크립트가 꺼져 있어 라운지가 열리지 않습니다. 작품별 개인정보 안내는 <a href="/privacy.html" style="color:var(--gold)">privacy.html</a>에서 확인할 수 있습니다.</div>
-      </noscript>
-    </div>
-  </section>
+        </article></div></div></section>
 
   <!-- LOUNGE GUIDE -->
   <section class="section" id="lounges" style="padding-top:10px">
@@ -1012,7 +946,7 @@
             <div class="tl"><b>2025.12</b>DX STUDIO 설립</div>
             <div class="tl"><b>2026.10</b>토스 미니앱 3종 출시</div>
             <div class="tl"><b>2026.11</b>탑 쌓는 고양이 · 하늘우체국 · SECOND LIFE 출시</div>
-            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비 · 담금질 키우기 출시 · 냥냥 블록 퍼즐 CrazyGames 제출</div>
+            <div class="tl"><b>2026.12</b>썸데이 SSUMDAY iOS 출시 · 히든 더그아웃 출시 준비 · 담금질 키우기 출시</div>
           </div>
         </div>
         <div>
@@ -1074,13 +1008,12 @@
           <a href="#app-starlight" data-app="starlight">별빛 마법사 키우기</a>
           <a href="#app-damgeumjil" data-app="damgeumjil">담금질 키우기</a>
           <a href="#app-toss" data-app="toss">토스 미니앱 3종</a>
-          <a href="#app-onnuri" data-app="onnuri">온누리</a>
         </div>
         <div class="fcol">
           <b>STUDIO</b>
           <a href="/">DX Studio 메인</a>
           <a href="#studio">소개</a>
-          <a href="/notes/">노트</a>
+          <a href="/notes/">개발 블로그</a>
           <a href="https://x.com/kivo_ix" target="_blank" rel="noopener">X</a>
           <a href="https://github.com/dxstudiobiz-oss" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -1506,7 +1439,7 @@
       en: "Starlight Wizard",
       genre: "방치형 RPG",
       tagline: "앱을 꺼 두어도 마법사는 자랍니다. 별빛을 모아 키우는 방치형 RPG.",
-      icon: { img: "assets/starlight.jpg" },
+      icon: { img: "/assets/starlight.jpg" },
       status: { cls: "live", label: "출시 · iOS / Android" },
       art: null,
       stats: [["장르", "방치형 RPG"], ["플랫폼", "iOS · Android"], ["버전", "4.0.6"], ["상태", "출시"]],
@@ -1612,64 +1545,7 @@
       meta: [["장르", "방치형 대장간 RPG"], ["플랫폼", "iOS · Android"], ["패키지", "com.dxstudio.damgeumjil"], ["iOS", "출시 · v0.6.0"], ["Android", "심사 중"], ["인앱결제", "광고 제거 5,500원 · 장인 월정액 4,400원(30일) · 패키지 · 불씨정수"]]
     },
 
-    /* ================= 온누리 ================= */
-    onnuri: {
-      name: "온누리",
-      en: "Onnuri",
-      genre: "3D 웹 지도 · 데이터 시각화",
-      tagline: "적설과 노을, 도시의 밤. 한반도의 오늘을 공중에서 내려다봅니다.",
-      icon: { ph: ["#a8e6ff", "#2f7fd6"], txt: "◍" },
-      status: { cls: "live", label: "웹 라이브" },
-      art: "assets/banner-onnuri.jpg",
-      cover: "assets/cover-onnuri.jpg",
-      stats: [["장르", "3D 웹 지도"], ["플랫폼", "웹 (데스크톱 · 모바일)"], ["엔진", "MapLibre GL JS 4.7"], ["데이터", "지형 · 위성 · 기상"]],
-      lead: "적설과 구름, 노을과 밤불빛. 한반도의 오늘을 공중에서 내려다보는 3D 웹 지도입니다. 설치 없이 브라우저에서 바로 열립니다.",
-      intro: [
-        "실제 산맥을 세운 3D 지형과 위성영상, 도심 3D 건물을 한 화면에 담았습니다. 00:00–24:00 시각 슬라이더를 움직이면 태양 위치에 따라 하늘과 그림자가 바뀝니다.",
-        "적설·구름·도시 불빛·별빛 레이어를 켜고 끌 수 있고, 서울·설악산·제주·백두산·독도와 후지산·알프스·뉴욕·파리 같은 장소로 바로 이동할 수 있습니다."
-      ],
-      story: [
-        "지도는 보통 길을 찾는 도구입니다. 온누리는 조금 다르게 쓰입니다. 같은 땅을 낮과 밤, 눈과 구름, 도시의 불빛으로 바꿔 보며 한반도의 오늘을 감상합니다.",
-        "김포에서 제주로, 서울에서 독도로 이어지는 항로를 따라 비행하며 아래를 내려다보는 장면도 그중 하나입니다."
-      ],
-      features: [
-        { i: "⛰", t: "3D 지형 · 위성영상", d: "실제 산맥을 세운 지형과 위성영상, 도심 3D 건물." },
-        { i: "🕒", t: "시각 슬라이더", d: "00:00–24:00. 태양 위치에 따라 바뀌는 하늘과 그림자." },
-        { i: "❄", t: "적설 · 구름 · 불빛", d: "적설·구름·도시 불빛·별빛 레이어를 켜고 끕니다." },
-        { i: "✈", t: "장소 프리셋 · 항로", d: "국내외 11곳 프리셋과 국내선·장거리 항로 비행." },
-        { i: "🔗", t: "URL 공유", d: "현재 위치·각도·시각이 담긴 링크로 그대로 공유합니다." }
-      ],
-      castTitle: "장소 프리셋",
-      castLead: "한 번에 이동할 수 있는 장소들. 프리셋마다 높이와 각도가 다르게 맞춰져 있습니다.",
-      cast: [
-        { img: "assets/cast/onnuri-seoul.jpg", name: "서울 · 한강", role: "국내", c1: "#a8c8ff", c2: "#274a86", desc: "도심과 강줄기. 가장 밝은 밤을 볼 수 있는 프리셋입니다." },
-        { img: "assets/cast/onnuri-seorak.jpg", name: "설악산", role: "국내 · 1,708 m", c1: "#cfe6ff", c2: "#33566f", desc: "백두대간의 끝. 적설과 구름을 켜면 겨울 산이 됩니다." },
-        { img: "assets/cast/onnuri-halla.jpg", name: "제주 한라산", role: "국내 · 1,947 m", c1: "#bfe8d2", c2: "#2b6350", desc: "화산이 만든 섬. 바다와 오름이 한눈에 들어옵니다." },
-        { img: "assets/cast/onnuri-baekdu.jpg", name: "백두산", role: "국내 · 2,744 m", c1: "#d8e4f2", c2: "#3c5470", desc: "천지와 산맥. 지형의 높낮이가 가장 크게 보입니다." },
-        { img: "assets/cast/onnuri-dokdo.jpg", name: "독도", role: "국내", c1: "#a9dce8", c2: "#1f5666", desc: "동해 끝. 바다 위 섬 하나를 가까이 봅니다." },
-        { img: "assets/cast/onnuri-fuji.jpg", name: "후지산 · 도쿄", role: "해외", c1: "#f2d6d8", c2: "#6d3a46", desc: "일본의 상징. 도쿄 도심과 함께 볼 수 있습니다." },
-        { img: "assets/cast/onnuri-alps.jpg", name: "스위스 알프스", role: "해외 · 4,478 m", c1: "#e2ecf7", c2: "#455a70", desc: "마터호른. 가장 높은 봉우리 중 하나입니다." },
-        { img: "assets/cast/onnuri-nyc.jpg", name: "뉴욕 맨하탄", role: "해외", c1: "#c8d4e8", c2: "#2a3a58", desc: "허드슨 강과 도심의 불빛." }
-      ],
-      posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "온누리 공식 라운지가 열렸습니다", sum: "3D 지도 소개와 데이터 출처를 정리했습니다.",
-          body: ["온누리의 공식 라운지가 열렸습니다. 어떤 지도인지, 어떤 데이터를 쓰는지 정리했습니다.", "회원가입과 로그인이 없으며, 스튜디오 서버에 이용자 정보를 저장하지 않습니다."] },
-        { d: "2026.12", cat: "notice", title: "현재 버전 안내 — 3D 지형 · 시각 슬라이더 · 항로 비행", sum: "지형·위성영상·건물·슬라이더·프리셋·비행이 포함된 버전이 라이브입니다.",
-          body: ["3D 지형과 위성영상, 3D 건물, 시각 슬라이더, 적설·구름·도시 불빛, 장소 프리셋, 항로 비행을 포함한 버전이 라이브입니다.", "공유 링크에는 현재 위치와 각도, 시각이 담깁니다."] },
-        { d: "2026.12", cat: "dev", title: "개발노트 — 시각 슬라이더", sum: "같은 땅을 하루의 시간으로 바꿔 봅니다.",
-          body: ["시각 슬라이더는 단순한 필터가 아니라 태양의 위치를 계산해 하늘색과 그림자 방향을 함께 바꿉니다. 같은 장소라도 06시와 18시의 인상이 완전히 달라집니다.", "프리셋마다 카메라 높이와 각도를 다르게 저장해, 이동했을 때 그 장소가 가장 잘 보이도록 맞췄습니다."] },
-        { d: "2026.12", cat: "dev", title: "개발노트 — 구름과 불빛은 연출입니다", sum: "관측값 재현이 아니라 보기 위한 연출임을 밝힙니다.",
-          body: ["구름·도시 불빛·별과 비행 고도는 보기 위한 연출이며 관측값 재현이 아닙니다. 실제 기상이나 천문 데이터를 그대로 보여 주는 화면과 구분해 안내합니다.", "지도 자체의 지형과 위성영상은 제공 데이터를 사용합니다."] },
-        { d: "2026.11", cat: "notice", title: "지도 데이터 출처", sum: "지형·위성영상·건물·기상 데이터 제공자.",
-          body: ["지형은 Mapterhorn, 위성영상은 Esri, 건물은 OpenStreetMap, 기상은 Open-Meteo 데이터를 사용합니다.", "지도·기상 데이터 요청 과정에서 이용자의 IP 주소가 해당 제공자에 전달될 수 있습니다."] }
-      ],
-      links: [
-        { t: "온누리 열기", s: "dxstudio.dev/hanbando-sky", u: "https://dxstudio.dev/hanbando-sky/", i: "◍" }
-      ],
-      privacy: "지도 표시를 위해 외부 지도·기상 데이터 제공자(Esri, Open-Meteo 등)에 접속하며, 이때 이용자의 IP 주소가 해당 제공자에 전달됩니다. 공유 링크에는 현재 좌표와 시각이 포함됩니다.",
-      anchor: "onnuri",
-      meta: [["장르", "3D 웹 지도 · 데이터 시각화"], ["플랫폼", "웹 (데스크톱 · 모바일)"], ["지도 엔진", "MapLibre GL JS 4.7"], ["데이터", "Mapterhorn 지형 · Esri 위성영상 · OpenStreetMap 건물 · Open-Meteo 기상"]]
-    }
+
   };
 
   /* =========================================================
@@ -1853,9 +1729,9 @@
     var plabel = "바로가기";
     if(primary){
       if(primary.u.indexOf("play.google.com") > -1 || primary.u.indexOf("apps.apple.com") > -1) plabel = "스토어에서 받기";
-      else if(primary.u.indexOf("toss.im") > -1) plabel = "토스에서 열기";
-      else if(primary.u.indexOf("hanbando-sky") > -1) plabel = "온누리 열기";
-      else if(primary.u.indexOf("x.com") > -1 || primary.u.indexOf("threads") > -1) plabel = "소식 받기";
+      else if((primary.u.indexOf("toss.im") > -1 || primary.u.indexOf("tossminiapp.com") > -1)) plabel = "토스에서 열기";
+
+      else if(primary.u.indexOf("x.com") > -1) plabel = "소식 받기";
       else if(primary.u.indexOf("support") > -1) plabel = "고객지원";
     }
     mActions.innerHTML = (primary ? '<a class="btn btn-primary btn-sm" href="' + primary.u + '"' + (primary.u.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + plabel + "</a>" : "") +
@@ -1954,6 +1830,7 @@
   function fromHash(){
     var h = location.hash.replace(/^#/, "");
     if(!h) return;
+    if(/^(app|cast|board|store|notes|links|privacy)-onnuri$/.test(h)){location.replace("/hanbando-sky/");return;}
     var m = h.match(/^app-(.+)$/);
     if(m && APPS[m[1]]){ openApp(m[1], "home"); return; }
     var p = h.match(/^(cast|board|store|notes|links|privacy)-(.+)$/);
@@ -1966,7 +1843,7 @@
      filters
      ========================================================= */
   var filters = Array.prototype.slice.call(document.querySelectorAll(".filter"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#lineup .card"));
   filters.forEach(function(f){
     f.addEventListener("click", function(){
       filters.forEach(function(x){ x.setAttribute("aria-pressed", x === f ? "true" : "false"); });
