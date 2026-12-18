@@ -4,13 +4,17 @@
  * Storage: Cloudflare D1 (binding DB, database dxstudio-arcade)
  *
  * GET  /api/arcade/health
- * GET  /api/arcade/scores                 -> all six boards
+ * GET  /api/arcade/scores                 -> all boards
  * GET  /api/arcade/scores?game=cat        -> one board
  * GET  /api/arcade/qualify?game=&score=   -> would this score enter the TOP 10?
  * POST /api/arcade/scores  {game, score, nickname, link?, cid?} link=선택 홍보 링크
  */
 
 const GAMES = {
+  shooter:  { dir: "DESC", min: 1, max: 2000000, decimals: 0 }, // Space Shooter wave/boss score
+  breakout: { dir: "DESC", min: 1, max: 2000000, decimals: 0 }, // Neon Breakout stage/combo score
+  dodge:    { dir: "DESC", min: 1, max: 1000000, decimals: 0 }, // Bullet Dodge survival + coins
+  blocks:   { dir: "DESC", min: 1, max: 5000000, decimals: 0 }, // Arcade Blocks (Tetris) score
   reaction: { dir: "ASC", min: 50, max: 6000, decimals: 0 },   // score = average ms (lower is better)
   cat:      { dir: "DESC", min: 1, max: 1000, decimals: 0 },    // 30s catch score
   memory:   { dir: "DESC", min: 1, max: 500, decimals: 0 },    // cleared levels

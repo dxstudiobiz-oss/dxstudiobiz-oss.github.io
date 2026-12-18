@@ -1,6 +1,6 @@
 # dxstudio-arcade — 미니게임 오락실 TOP 10 랭킹 API
 
-`dxstudio.dev` 메인 페이지(`#minigames`)의 미니게임 6종이 공용으로 쓰는 TOP 10 랭킹 Worker입니다.
+`dxstudio.dev/games/arcade/`의 오락실 아케이드 게임 4종과 미니게임 6종이 공용으로 쓰는 TOP 10 랭킹 Worker입니다.
 Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudio.dev/api/arcade/*` 하나뿐입니다.
 
 - Worker 이름: `dxstudio-arcade`
@@ -12,6 +12,10 @@ Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudi
 
 | game | 화면 게임 | score | 정렬 | 유효 범위 |
 | --- | --- | --- | --- | --- |
+| `shooter` | 스페이스 슈터 (오락실) | 웨이브·보스 격파 점수 | 높을수록 상위(DESC) | 1 ~ 2,000,000 |
+| `breakout` | 네온 브레이크아웃 (오락실) | 스테이지·콤보 점수 | 높을수록 상위(DESC) | 1 ~ 2,000,000 |
+| `dodge` | 불릿 닷지 (오락실) | 생존 시간 + 코인 점수 | 높을수록 상위(DESC) | 1 ~ 1,000,000 |
+| `blocks` | 아케이드 블록 (오락실) | 네온 테트리스 점수 | 높을수록 상위(DESC) | 1 ~ 5,000,000 |
 | `reaction` | 반응 속도 테스트 | 3회 평균 ms | 낮을수록 상위(ASC) | 50 ~ 6000 |
 | `cat` | 고양이 잡기 | 30초 점수 | 높을수록 상위(DESC) | 1 ~ 1000 |
 | `memory` | 색깔 기억력 | 클리어 단계 | 높을수록 상위(DESC) | 1 ~ 500 |
@@ -25,7 +29,7 @@ Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudi
 ## API
 
 - `GET /api/arcade/health` — 상태와 게임 키 목록
-- `GET /api/arcade/scores` — 6개 게임 전체 보드 `{ok, games, boards:{reaction:[...], ...}}`
+- `GET /api/arcade/scores` — 10개 게임 전체 보드 `{ok, games, boards:{reaction:[...], ...}}`
 - `GET /api/arcade/scores?game=cat` — 한 게임 보드 `{ok, game, order, entries:[{rank,id,nickname,score}], slots(1~10위 빈칸 포함), cutoff}`
 - `GET /api/arcade/qualify?game=cat&score=12` — 진입 가능 여부 `{ok, qualifies, rank, cutoff, total}` (쓰기 없음)
 - `POST /api/arcade/scores` — `{game, score, nickname, cid?}`
