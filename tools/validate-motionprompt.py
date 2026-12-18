@@ -7,7 +7,7 @@ from urllib.parse import urlparse, unquote
 import gzip,json, re, xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]; p=root/'prompts/data'
 manifest=json.loads((p/'manifest.json').read_text())
-def unpack(b):return json.loads(gzip.decompress(b))
+def unpack(b):return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
 base=unpack(b''.join((p/x).read_bytes() for x in manifest['catalog']))
 fields=base['fields']; rows=base['rows'][:]; previews=base['previews'].copy()
 for f in manifest.get('patches',[]):
@@ -19,15 +19,20 @@ assert len(set(r['source'] for r in records))==manifest['sources']
 assert all(id in byid and byid[id]['poster'] for id in manifest['featuredOrder'])
 packs={}
 for file in set(r['promptFile'] for r in records if r['promptFile']):packs[file]=unpack((p/(file+'.gz')).read_bytes())
-external=[r for r in records if r['source']=='falofficial']
+external=[r for r in records if r['source'] in {'falofficial','mofamuse2'}]
 assert len(external)==manifest['externalPrompts']
 for r in records:
- if r['source']=='falofficial':
-  assert not r['promptFile'] and r['pageUrl']=='https://fal.ai/muse-video-2' and r['promptKey'] in previews
+ if r['source'] in {'falofficial','mofamuse2'}:
+  assert not r['promptFile'] and r['promptKey'] in previews
+  if r['source']=='falofficial': assert r['pageUrl']=='https://fal.ai/muse-video-2'
+  else:
+   assert r['pageUrl'].startswith('https://github.com/mofa-si/awesome-muse-video-2-videos/blob/main/prompts/')
+   assert r['video']==r['sourceUrl'] and re.fullmatch(r'https://x\.com/[^/]+/status/\d+',r['sourceUrl'])
+   assert r['durationSource']=='source-reported' and not r['durationVerified']
  else:
   assert r['promptFile'] and r['promptKey'] in packs[r['promptFile']],r['id']
  assert r['video'],r['id']
-assert len({r['promptKey'] for r in records if r['source']!='falofficial'})==manifest['uniquePrompts']
+assert len({r['promptKey'] for r in records if r['source'] not in {'falofficial','mofamuse2'}})==manifest['uniquePrompts']
 verified=json.loads((p/'media-verified-20261218.json').read_text())
 assert all(id in byid and 0<v['duration']<36000 and v['durationVerified'] and re.fullmatch(r'\d+×\d+',v['resolution']) for id,v in verified.items())
 collections=json.loads((p/'collections-muse-20261218.json').read_text())
@@ -55,4 +60,4 @@ for f in (root/'prompts/models').rglob('index.html'):
    assert unquote(url.fragment[6:]) in byid
   elif url.path.startswith('/prompts/models/'):
    assert (root/url.path.lstrip('/')/'index.html').exists(),link
-print(f"OK: {len(records):,} videos, {manifest['models']} models, {len(packs)} packs, {len(verified)} new file headers, {len(external)} official examples, {len(list((root/'prompts/models').rglob('index.html')))} model pages")
+print(f"OK: {len(records):,} videos, {manifest['models']} models, {len(packs)} packs, {len(verified)} new file headers, {len(external)} linked source prompts, {len(list((root/'prompts/models').rglob('index.html')))} model pages")
