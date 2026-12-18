@@ -22,7 +22,8 @@
     tag("js", new Date());
     var referrer = "";
     try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
-    var safePage = {page_location: window.location.origin + "/", page_referrer: referrer, page_title: "DX STUDIO"};
+    var arcade = window.location.pathname === "/games/arcade/" || window.location.pathname === "/games/arcade/index.html";
+    var safePage = {page_location: window.location.origin + (arcade?"/games/arcade/":"/"), page_referrer: referrer, page_title: arcade?"DX STUDIO — Mini Games":"DX STUDIO"};
     tag("config", id, Object.assign({
       send_page_view: false,
       allow_google_signals: false,
@@ -34,6 +35,14 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(script);
   }
+
+  window.dxArcadeEvent = function (event, game) {
+    if (!started || choice !== "allow" || !location.pathname.startsWith("/games/arcade/") ||
+      !["arcade_start","arcade_finish"].includes(event) ||
+      !["reaction","cat","memory","click","color","number"].includes(game)) return;
+    function tag() { window.dataLayer.push(arguments); }
+    tag("event",event,{game_id:game,page_location:location.origin+"/games/arcade/"});
+  };
 
   function save(next) {
     choice = next;
