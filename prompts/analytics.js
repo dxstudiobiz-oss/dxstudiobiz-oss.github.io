@@ -54,6 +54,15 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(script);
   }
+  // Explicitly measure only the three opt-in library actions, not search or prompt text.
+  window.mpAnalyticsEvent = function (name, videoId, model) {
+    if (!started || choice !== "allow" ||
+        !["mp_video_open","mp_video_play","mp_prompt_copy"].includes(name) ||
+        typeof videoId !== "string" || !/^[a-zA-Z0-9_-]{1,120}$/.test(videoId) ||
+        typeof model !== "string" || model.length > 100) return;
+    function tag() { window.dataLayer.push(arguments); }
+    tag("event", name, {video_id:videoId, video_model:model, page_location:location.origin + "/prompts/"});
+  };
   function choose(next) {
     choice = next;
     try { localStorage.setItem(key, next); } catch (e) {}
