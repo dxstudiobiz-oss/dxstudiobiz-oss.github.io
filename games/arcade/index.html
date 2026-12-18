@@ -425,12 +425,12 @@
     @media(max-width:640px){.arcade-modal{padding:10px;align-items:flex-end}.arcade-modal-card{width:100%;max-height:88vh;border-radius:16px 16px 12px 12px}}
     @media(prefers-reduced-motion:reduce){.arcade-blink{animation:none}}
     @media(hover:hover){.mg-card{transition:transform .18s,box-shadow .18s}.mg-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(13,17,23,.1)}}
-  </style><style>body.dx-arcade{background:#f7f8fa}.dx-arcade .mg-board{padding-top:32px}.dx-arcade .sec-head h1{font-size:clamp(27px,4vw,40px);margin:0 0 6px;letter-spacing:-.04em}.dx-arcade .mg-board .sec-head{margin-bottom:16px}.dx-arcade .mg-feature{margin-top:14px}.dx-arcade .dx-arcade-more-title{margin-top:30px;font-size:22px}.dx-arcade .mg-board{border:0}</style></head><body class="dx-directory dx-arcade"><header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Game Lounge</span></div><div class="dx-local-controls"><a class="dx-action" href="/games/" data-en="Game lounge">게임라운지</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header><main class="dx-arcade-content"><section class="section mg-board" id="minigames">
+  </style><style>body.dx-arcade{background:#f7f8fa}.dx-arcade .mg-board{padding-top:32px}.dx-arcade .sec-head h1{font-size:clamp(27px,4vw,40px);margin:0 0 6px;letter-spacing:-.04em}.dx-arcade .mg-board .sec-head{margin-bottom:16px}.dx-arcade .mg-feature{margin-top:14px}.dx-arcade .dx-arcade-more-title{margin-top:30px;font-size:22px}.dx-arcade .mg-board{border:0}</style><style>.mg-card[id]{scroll-margin-top:76px}</style></head><body class="dx-directory dx-arcade"><header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Game Lounge</span></div><div class="dx-local-controls"><a class="dx-action" href="/games/" data-en="Game lounge">게임라운지</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header><main class="dx-arcade-content"><section class="section mg-board" id="minigames">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h1 data-en="Mini games">미니게임</h1>
-          <p data-en="Six quick games. Your best is saved in this browser, and TOP 10 records are shared with every visitor.">짧은 게임 6종. 최고 기록은 이 브라우저에 저장되고, TOP 10은 모든 방문자와 겨룹니다.</p>
+          <h1 data-en="Browser mini games">웹 미니게임</h1>
+          <p data-en="Six quick games. Your best is saved in this browser, and TOP 10 records are shared with every visitor.">토스 앱 없이 브라우저에서 바로 즐기는 게임 6종. 최고 기록은 이 브라우저에 저장되고, TOP 10은 모든 방문자와 겨룹니다.</p>
         </div>
         
       </div>
@@ -443,37 +443,37 @@
         <span class="mg-plays" id="mg-plays"></span>
       </div>
       <div class="mg-grid">
-        <article class="mg-card" data-cat="speed">
+        <article class="mg-card" id="reaction" data-cat="speed">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">⚡</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="reaction" aria-haspopup="dialog" aria-label="반응 속도 테스트 TOP 10 보기" data-en-aria="View Reaction Test TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Reaction Test">반응 속도 테스트</h3><p data-en="Click when it turns green. How fast?">3번 측정해 평균 내기. 몇 ms인가요?</p></div>
           <div class="mg-stage" id="mg-reaction-stage" role="button" tabindex="0" aria-label="반응 속도 테스트 영역" data-en-aria="Reaction test area"><div class="mg-status" data-en="Press start, then wait for green.">시작을 누르고 초록색을 기다리세요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-reaction-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-reaction-btn" data-en="Start">시작</button></div>
         </article>
-        <article class="mg-card" data-cat="speed focus">
+        <article class="mg-card" id="mole" data-cat="speed focus">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">🐱</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="cat" aria-haspopup="dialog" aria-label="고양이 잡기 TOP 10 보기" data-en-aria="View Catch the Cat TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Catch the Cat">고양이 잡기</h3><p data-en="Catch cats for 30 seconds!">30초 고양이 잡기. 황금 고양이는 3점!</p></div>
           <div class="mg-stage col" id="mg-mole-stage"><div class="mg-status" data-en="The cat is hiding. Press start!">고양이가 숨어 있어요. 시작을 눌러 보세요!</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-mole-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-mole-btn" data-en="Start">시작</button></div>
         </article>
-        <article class="mg-card" data-cat="memory">
+        <article class="mg-card" id="simon" data-cat="memory">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">🧠</span><span class="mg-top-r"><span class="mg-tag">MEMORY</span><button type="button" class="mg-rank-btn" data-game="memory" aria-haspopup="dialog" aria-label="색깔 기억력 TOP 10 보기" data-en-aria="View Color Memory TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Color Memory">색깔 기억력</h3><p data-en="Repeat the flashing color sequence.">빛나는 색의 순서를 외워 따라 누르세요.</p></div>
           <div class="mg-stage col" id="mg-simon-stage"><div class="mg-status" data-en="Press start and watch the colors.">시작을 누르고 색의 순서를 보세요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-simon-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-simon-btn" data-en="Start">시작</button></div>
         </article>
-        <article class="mg-card" data-cat="speed">
+        <article class="mg-card" id="click" data-cat="speed">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">👆</span><span class="mg-top-r"><span class="mg-tag">SPEED</span><button type="button" class="mg-rank-btn" data-game="click" aria-haspopup="dialog" aria-label="클릭 속도 TOP 10 보기" data-en-aria="View Click Speed TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Click Speed">클릭 속도</h3><p data-en="How many clicks in 5 seconds?">5초 동안 몇 번 클릭할 수 있나요?</p></div>
           <div class="mg-stage col" id="mg-click-stage"><div class="mg-status" data-en="Click the circle to begin.">동그라미를 누르면 바로 시작됩니다.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-click-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-click-btn" data-en="Reset">다시 하기</button></div>
         </article>
-        <article class="mg-card" data-cat="focus">
+        <article class="mg-card" id="stroop" data-cat="focus">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">🎨</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="color" aria-haspopup="dialog" aria-label="색깔 맞히기 TOP 10 보기" data-en-aria="View Color Match TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Color Match">색깔 맞히기</h3><p data-en="Pick the ink color, not the word.">글자가 아닌 색. 연속 정답 보너스!</p></div>
           <div class="mg-stage col" id="mg-stroop-stage"><div class="mg-status" data-en="Your brain will try to trick you.">뇌가 자꾸 속이려고 할 거예요.</div></div>
           <div class="mg-foot"><span class="mg-best" id="mg-stroop-best">최고 기록 —</span><button type="button" class="mg-btn" id="mg-stroop-btn" data-en="Start">시작</button></div>
         </article>
-        <article class="mg-card" data-cat="memory focus">
+        <article class="mg-card" id="numbers" data-cat="memory focus">
           <div class="mg-top"><span class="mg-ico" aria-hidden="true">🔢</span><span class="mg-top-r"><span class="mg-tag">FOCUS</span><button type="button" class="mg-rank-btn" data-game="number" aria-haspopup="dialog" aria-label="숫자 찾기 TOP 10 보기" data-en-aria="View Number Hunt TOP 10">🏆 TOP 10</button></span></div>
           <div><h3 data-en="Number Hunt 1–25">숫자 찾기 1–25</h3><p data-en="Tap 1 to 25 in order, fast.">1부터 25까지 순서대로 빠르게 누르세요.</p></div>
           <div class="mg-stage col" id="mg-numbers-stage"><div class="mg-status" data-en="A fresh board every round.">판은 매번 새로 섞입니다.</div></div>

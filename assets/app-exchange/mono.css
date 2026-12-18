@@ -1,0 +1,134 @@
+/* AppConnect — monochrome community surfaces and purposeful layout. */
+html.exchange-theme {
+  color-scheme: dark;
+  --ink:#f1f1f2; --muted:#a5a5aa; --line:#303033;
+  --paper:#101011; --white:#181819; --teal:#ededee; --pale:#29292b;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  scroll-padding-top:76px;
+}
+.exchange-theme body {background:var(--paper);color:var(--ink);letter-spacing:-.014em}
+.exchange-theme .dx-sitebar.dx-dark{--dx-bar-bg:#121213;--dx-bar-text:#f2f2f3;--dx-bar-muted:#aaa;--dx-bar-line:#303033;--dx-bar-hover:#252527;--dx-bar-pop:#1b1b1d;--dx-bar-accent:#ededee;--dx-bar-accent-text:#151515}
+.exchange-theme .dx-sitebar .dx-brand-mark{background:#222224;border-color:#38383b;color:#efefef}
+.exchange-theme .dx-sitebar .dx-project-menu summary:after{display:none!important}
+.exchange-theme a:not(.button):hover{color:#fff}
+.exchange-theme .outer{width:min(100% - 52px,1260px);margin-inline:auto}
+.exchange-theme .mypage{width:min(100% - 40px,720px)}
+.exchange-theme .data-guide{margin-inline:auto}
+.exchange-theme :is(section,aside){border-color:var(--line);border-radius:11px;background:var(--white)}
+.exchange-theme :is(button,.button,input,select,textarea){background:#1d1d1f;color:var(--ink);border:1px solid #3b3b3e;border-radius:7px}
+.exchange-theme :is(button,.button):hover{background:#2d2d30;border-color:#666}
+.exchange-theme .primary,.exchange-theme .primary:hover{background:#ededee;color:#111113;border-color:#ededee}
+.exchange-theme .box,.exchange-theme aside{background:#141416;border-color:#333336;box-shadow:none}
+.exchange-theme input::placeholder,.exchange-theme textarea::placeholder{color:#7d7d81}
+.exchange-theme input:focus,.exchange-theme textarea:focus,.exchange-theme select:focus{border-color:#8c8c90}
+.exchange-theme .chip,.exchange-theme .member-avatar{color:#d7d7da;background:#2a2a2d}
+.exchange-theme :focus-visible{outline:2px solid #efeff1;outline-offset:3px}
+.exchange-theme .tag,.exchange-theme .composer-tag{color:#aaa;letter-spacing:.09em}
+.ac-masthead{padding:31px 0 21px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.ac-masthead h1{font-size:clamp(31px,4vw,42px);letter-spacing:-.055em;line-height:1.12;font-weight:760;margin:0 0 6px}
+.ac-masthead p{color:var(--muted);font-size:14px;line-height:1.5}
+.exchange-theme .section-tabs{display:flex;align-items:stretch;gap:26px;margin:0 0 24px!important;border-bottom:1px solid var(--line)}
+.exchange-theme .section-tabs a{padding:0 0 12px;min-height:37px;border:0;border-radius:0;background:transparent;font-size:15px;font-weight:660;color:#9d9da1;border-bottom:2px solid transparent;margin-bottom:-1px}
+.exchange-theme .section-tabs a[aria-current=page]{color:#fafafa;background:transparent;border-bottom:2px solid #f0f0f0}
+.ac-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,330px);gap:26px;align-items:start;padding-bottom:25px}
+.ac-feed,.ac-sidebar{min-width:0}
+.ac-content:has(#test-board:not([hidden])){grid-template-columns:minmax(0,1fr);max-width:900px}
+.ac-content:has(#test-board:not([hidden])) .ac-sidebar{display:none}
+.ac-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.exchange-theme #board{margin:0;padding:0;border:0;background:transparent}
+.ac-feed-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 13px}
+.exchange-theme .board-filters{gap:6px;flex-wrap:wrap}
+.exchange-theme .board-filters button{min-height:35px;font-size:13px;padding:6px 10px;border-radius:7px;background:transparent;color:#aaa;border:1px solid #363638;font-weight:620}
+.exchange-theme .board-filters button[aria-pressed=true]{background:#ededee;color:#181819;border-color:#ededee}
+.exchange-theme .ac-write{font-size:13px;font-weight:730;min-height:36px;padding:6px 12px;white-space:nowrap}
+.exchange-theme #posts{display:grid;gap:0;margin:0;background:#181819;border:1px solid #303033;border-radius:11px;overflow:hidden}
+.exchange-theme #posts:empty{border:0}
+.exchange-theme #posts .post-card{border:0;border-radius:0;margin:0;padding:0;background:transparent;border-bottom:1px solid #303033}
+.exchange-theme #posts .post-card:last-child{border-bottom:0}
+.exchange-theme :is(#posts,#linked-post) .post-row{display:grid;grid-template-columns:48px minmax(0,1fr) 12px;align-items:center;gap:13px;min-height:92px;padding:13px 15px;border-radius:0;background:transparent}
+.exchange-theme :is(#posts,#linked-post) .post-icon{grid-column:1;grid-row:1;width:48px;height:48px;border-radius:11px;background:#303033;color:#f0f0f0}
+.exchange-theme :is(#posts,#linked-post) .post-icon .app-exchange-icon{width:48px;height:48px;border:0}
+.exchange-theme :is(#posts,#linked-post) .post-label{grid-column:2;grid-row:1}
+.exchange-theme :is(#posts,#linked-post) .post-chevron{grid-column:3;grid-row:1;border-color:#8f8f94}
+.exchange-theme :is(#posts,#linked-post) .post-row:hover,.exchange-theme :is(#posts,#linked-post) .post-card[open] .post-row{background:#222224}
+.exchange-theme .post-label>.chip{font-size:11px;padding:2px 6px;border-radius:4px;font-weight:620;background:#2b2b2e;color:#b8b8bd;margin-bottom:4px}
+.exchange-theme .post-title{font-size:15px;line-height:1.4;font-weight:730;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+.exchange-theme .post-meta{font-size:12px;color:var(--muted);gap:5px 9px;line-height:1.4;margin-top:5px;flex-wrap:wrap}
+.exchange-theme .post-meta .member-identity strong{font-weight:610}
+.exchange-theme .post-meta .post-replies{font-size:12px;font-weight:550;color:#aaa}
+.exchange-theme .post-detail{padding:4px 16px 19px}
+.exchange-theme #posts .post-detail .stores .button{border-color:#444448}
+.exchange-theme .post-card:target{outline:1px solid #a3a3a7;outline-offset:-1px!important}
+.exchange-theme #board-status{font-size:12px;color:var(--muted)}
+.exchange-theme #board-status:empty{display:none}
+.exchange-theme .pages{margin-top:14px;justify-content:center}
+.exchange-theme #app-exchange-spotlight[data-rank-list]{margin:0 0 12px;padding:17px;background:#181819;color:var(--ink);border:1px solid var(--line);border-radius:11px}
+.exchange-theme #spotlight-title{font-size:17px;letter-spacing:-.03em;font-weight:730}
+.exchange-theme #exchange-rank-period{font-size:11px;color:#a0a0a4}
+.exchange-theme .rank-list-item+.rank-list-item,.exchange-theme [data-rank-list] .exchange-sub{border-color:#343436}
+.exchange-theme .rank-list-row{grid-template-columns:17px 30px minmax(0,1fr) max-content;gap:7px;min-height:59px;padding:8px 0}
+.exchange-theme .rank-list-number{color:#eee;font-size:13px}
+.exchange-theme .rank-list-icon{background:#313133;color:#e2e2e4;width:30px;height:30px;border-radius:7px}
+.exchange-theme .rank-list-icon .app-exchange-icon{width:30px;height:30px}
+.exchange-theme .rank-list-title{font-size:13px;font-weight:670;line-height:1.35}
+.exchange-theme .rank-list-score,.exchange-theme .exchange-breakdown,.exchange-theme [data-rank-list] .exchange-breakdown,.exchange-theme [data-rank-list] .exchange-sub,.exchange-theme .rank-list-empty{color:var(--muted)}
+.exchange-theme [data-rank-list] .exchange-breakdown{font-size:10px}
+.exchange-theme .exchange-perk,.exchange-theme [data-rank-list] .exchange-perk{background:#242426;border-color:#3a3a3c;color:#d6d6d8;font-size:12px;line-height:1.55}
+.exchange-theme .exchange-perk b,.exchange-theme [data-rank-list] .exchange-perk b{color:#fff}
+.exchange-theme .exchange-perk .perk-note,.exchange-theme [data-rank-list] .exchange-perk .perk-note{color:#a8a8ad;font-size:11px}
+.exchange-theme [data-rank-list] .launchdesk-awards{background:#151516;border-color:#333335;padding:13px;margin:12px 0 0;border-radius:8px}
+.exchange-theme .launchdesk-awards h3{font-size:14px;letter-spacing:-.018em;margin:0 0 8px}
+.exchange-theme .launchdesk-awards p,.exchange-theme .awards-tiers{font-size:12px;color:#aaa}
+.exchange-theme .awards-tiers dt{color:#eee}
+.exchange-theme .quick-start{display:block;margin:0}
+.exchange-theme .quick-start a{display:grid;grid-template-columns:minmax(0,1fr) auto;border-radius:9px;background:#19191b;gap:3px 8px;padding:13px 15px}
+.exchange-theme .quick-start a b{font-size:14px;grid-column:1}
+.exchange-theme .quick-start a span{font-size:12px;grid-column:1}
+.exchange-theme .quick-start a .ac-link-arrow{grid-column:2;grid-row:1 / span 2;align-self:center;color:#ccc;font-size:15px}
+.exchange-theme .composer,.exchange-theme #linked-post-panel{padding:clamp(14px,3vw,25px);margin:20px 0 12px}
+.exchange-theme #linked-post .post-card{background:#19191b;border-color:#343436}
+.exchange-theme :is(.app-diagnosis,.writing-guide[open],.post-edit-notice,.test-points-note,.test-footer-cta,.test-applicant,.test-checkin){background:#202022;border-color:#3a3a3c;color:var(--ink)}
+.exchange-theme .diagnosis-filled{color:#dedee0}
+.exchange-theme .diagnosis-empty{color:#66666a}
+.exchange-theme .post-reactions .like-button[aria-pressed=true]{color:#f5f5f5;border-color:#a4a4a8;background:#333336}
+.exchange-theme #test-board{padding:0;margin:0;background:transparent;border:0}
+.exchange-theme #test-board h2{font-size:clamp(20px,3vw,27px);font-weight:730;letter-spacing:-.04em}
+.exchange-theme #test-board .test-card{background:#19191b;border:1px solid #343437;border-top:1px solid #343437;box-shadow:none;border-radius:11px}
+.exchange-theme #test-board .test-card.is-closed{background:#171719;border-color:#343437}
+.exchange-theme #test-board #test-composer{background:#171719;border-color:#343437}
+.exchange-theme .test-progress{background:#363638}
+.exchange-theme .test-progress-fill{background:#e3e3e6}
+.exchange-theme .test-approved{color:#171719;background:#d8d8da}
+.exchange-theme .test-footer-cta{background:#1a1a1c;border:1px dashed #535356}
+.exchange-theme .test-tester,.exchange-theme .test-checkins{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.exchange-theme .test-delete,.exchange-theme .test-remove{color:#ffb3b3}
+.exchange-theme footer.outer{border-top:1px solid #303033;padding:17px 0;justify-content:flex-start;gap:16px;flex-wrap:wrap;font-size:12px;color:#85858a}
+.exchange-theme footer a{font-size:12px;color:#9a9a9e;text-decoration:none}
+.exchange-theme .mypage-heading h1{font-size:clamp(27px,5vw,38px);letter-spacing:-.045em}
+.exchange-theme .mypage #account-page{background:var(--white)}
+@media(max-width:850px){
+ .exchange-theme .outer{width:calc(100% - 32px)}
+ .ac-content{grid-template-columns:minmax(0,1fr);gap:19px}
+ .ac-sidebar{display:block;width:100%}
+ .ac-masthead{padding:24px 0 17px}
+ .exchange-theme #app-exchange-spotlight[data-rank-list]{padding:15px}
+}
+@media(max-width:520px){
+ .exchange-theme .outer{width:calc(100% - 24px)}
+ .ac-masthead{padding:20px 0 15px}
+ .ac-masthead h1{font-size:30px}
+ .ac-masthead p{font-size:12px}
+ .exchange-theme .section-tabs{gap:21px;margin-bottom:16px!important}
+ .exchange-theme .section-tabs a{font-size:14px}
+ .ac-feed-toolbar{gap:7px;margin-bottom:9px}
+ .exchange-theme .board-filters{gap:4px}
+ .exchange-theme .board-filters button{font-size:11px;padding:5px 7px;min-height:34px}
+ .exchange-theme .ac-write{font-size:11px;padding:5px 8px;min-height:34px}
+ .exchange-theme :is(#posts,#linked-post) .post-row{grid-template-columns:40px minmax(0,1fr) 8px;gap:9px;padding:11px 9px;min-height:82px}
+ .exchange-theme :is(#posts,#linked-post) .post-icon,.exchange-theme :is(#posts,#linked-post) .post-icon .app-exchange-icon{width:40px;height:40px;border-radius:9px}
+ .exchange-theme .post-title{font-size:14px;line-height:1.4}
+ .exchange-theme .post-meta,.exchange-theme .post-meta .post-replies{font-size:11px}
+ .exchange-theme .post-label>.chip{font-size:10px}
+ .exchange-theme .post-detail{padding:4px 10px 14px}
+}
+@media(max-width:350px){.ac-feed-toolbar{flex-wrap:wrap}.exchange-theme .ac-write{margin-left:auto}}
