@@ -71,6 +71,38 @@
 @media(hover:hover){.dx-card-games:hover .dx-game-shot>img{transform:scale(1.09)}}
 @media(prefers-reduced-motion:no-preference){.dx-game-shot>img{animation:dx-game-art-reveal 4s ease-out both}.dx-game-shot-mage>img{animation-delay:.12s}.dx-game-shot-baseball>img{animation-delay:.24s}@keyframes dx-game-art-reveal{from{scale:1.085}to{scale:1}}}
 @media(prefers-reduced-motion:reduce){.dx-game-shot>img{animation:none;transition:none!important}}
+</style>
+<style>
+.dx-homepage .dx-service-visual{position:relative;isolation:isolate;height:100%;width:100%;overflow:hidden;container-type:inline-size}
+.dx-homepage .dx-launch-visual{background:radial-gradient(ellipse at 92% 0%,#224881 0%,transparent 56%),linear-gradient(125deg,#10192c,#142747 70%,#1c3761);color:#fff;display:flex;align-items:center;padding:0 7%;box-sizing:border-box;gap:5%;background-size:cover}
+.dx-launch-stat{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;width:43%;min-width:0;gap:3px}
+.dx-launch-stat>strong{font-size:clamp(33px,19cqw,88px);font-weight:800;letter-spacing:-.085em;line-height:.92;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dx-launch-stat>strong>span{font-size:.32em;color:#c9f36b;letter-spacing:0;vertical-align:top;margin-left:.12em}
+.dx-launch-stat>span{font-size:clamp(9px,3.45cqw,16px);color:#c6d5ef;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.dx-launch-stack{display:flex;flex-direction:column;justify-content:center;width:52%;gap:clamp(4px,2cqw,9px);transform:rotate(-5deg);transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.dx-launch-directory{border:1px solid #ffffff22;box-shadow:0 8px 16px #06102340;background:linear-gradient(120deg,#253b5b,#1f3150);display:flex;align-items:center;gap:clamp(4px,2cqw,10px);height:clamp(26px,11cqw,49px);padding:0 clamp(5px,2.2cqw,11px);border-radius:clamp(5px,2cqw,10px);box-sizing:border-box;color:#fff;white-space:nowrap;font-size:clamp(8px,3cqw,13px);font-weight:650;letter-spacing:-.03em}
+.dx-launch-directory:nth-child(2){transform:translateX(4%);background:linear-gradient(120deg,#e4f2c9,#d0eb9f);color:#17241b;border-color:#d5eeb0}
+.dx-launch-directory:nth-child(3){transform:translateX(8%)}
+.dx-launch-directory>i{display:grid;place-items:center;width:clamp(14px,6.5cqw,28px);height:clamp(14px,6.5cqw,28px);flex:none;background:#ffffff17;border-radius:clamp(3px,1.4cqw,7px);color:#ceeb9c;font-style:normal;font-size:clamp(9px,4.5cqw,18px)}
+.dx-launch-directory:nth-child(2)>i{background:#17241b14;color:#17241b}
+.dx-homepage .dx-connect-visual{background:radial-gradient(ellipse at 50% 42%,#303139 0%,#17181e 53%,#101116 100%);display:grid;place-items:center}
+.dx-connect-orbit{position:absolute;width:89%;height:60%;border:1px solid #ffffff1f;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 0 12px #ffffff04}
+.dx-connect-apps{width:80%;display:flex;align-items:center;justify-content:center;gap:7%;position:relative;z-index:1}
+.dx-homepage .dx-connect-apps>img{display:block;object-fit:cover;border:1px solid #ffffff40;box-shadow:0 10px 24px #0006;aspect-ratio:1;flex:none;border-radius:24%;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.dx-homepage .dx-connect-apps>.dx-connect-side{width:24%;height:auto}
+.dx-homepage .dx-connect-apps>.dx-connect-main{width:33%;height:auto;box-shadow:0 14px 28px #0008,0 0 0 3px #ffffff15}
+.dx-connect-comment{position:absolute;z-index:2;background:#e8e9ee;color:#22232a;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff70;box-shadow:0 8px 18px #0007;border-radius:clamp(5px,2.2cqw,10px);height:13%;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.dx-connect-comment-top{top:15%;right:10%;width:14%;gap:10%;transform:rotate(5deg)}
+.dx-connect-comment-top>i{width:11%;aspect-ratio:1;border-radius:50%;background:#515361}
+.dx-connect-comment-top:after{content:"";position:absolute;bottom:-4px;left:17%;width:8px;height:8px;background:#e8e9ee;transform:rotate(45deg);border-radius:1px}
+.dx-connect-comment-bottom{left:13%;bottom:13%;width:24%;gap:9%;transform:rotate(-5deg)}
+.dx-connect-check{background:#d6e7c4;color:#31492e;border-radius:50%;display:grid;place-items:center;font-size:clamp(8px,3.5cqw,14px);font-weight:800;width:23%;aspect-ratio:1}
+.dx-connect-lines{width:45%;display:grid;gap:clamp(2px,1cqw,4px)}
+.dx-connect-lines>i{height:clamp(2px,.8cqw,4px);border-radius:3px;background:#999da8}
+.dx-connect-lines>i:last-child{width:70%;background:#b8bbc4}
+@media(hover:hover){.dx-card-launchdesk:hover .dx-launch-stack{transform:rotate(0) translateY(-3px)}.dx-card-appconnect:hover .dx-connect-main{transform:translateY(-5px) scale(1.06)}.dx-card-appconnect:hover .dx-connect-comment-top{transform:translateY(-4px) rotate(0)}.dx-card-appconnect:hover .dx-connect-comment-bottom{transform:translateY(4px) rotate(0)}}
+@media(max-width:420px){.dx-homepage .dx-launch-visual{padding:0 5%;gap:4%}.dx-launch-stat{width:41%}.dx-launch-stack{width:55%;gap:4px}.dx-launch-directory{padding:0 3px;gap:3px;font-size:8px}.dx-launch-directory>i{width:13px;height:13px}.dx-connect-comment-top:after{width:5px;height:5px;bottom:-2px}}
+@media(prefers-reduced-motion:reduce){.dx-launch-stack,.dx-connect-apps>img,.dx-connect-comment{transition:none!important}}
 </style></head><body class="dx-directory dx-homepage"><header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-en="AI Prompts">AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-en="Launch Service">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-en="Developer Community">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Game Lounge</strong><small data-en="Games · Apps">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-en="3D World Map">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-en="Channels">운영 채널</small></a></nav></details></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="dx-action dx-account" href="/account/" data-en="Account">계정</a></div></div></header><main class="dx-hub" id="products"><div class="dx-hub-title"><h1 data-en="Projects">프로젝트</h1></div><div class="dx-project-grid"><div class="dx-motion-card-wrap"><a class="dx-project-card dx-card-prompts" href="/prompts/"><div class="dx-project-art"><div class="dx-prompt-art dx-prompt-motion" aria-hidden="true">
   <div class="dx-prompt-clip" title="Warm Smile by Breezy White Curtains · @Sunshin404 (Muse Video)">
     <img src="https://img.museaigen.com/datasite/covers/6ccdd6ad-4cea-4baf-9129-3a22cdffe710.webp" alt="" decoding="async">
@@ -80,7 +112,23 @@
     <img src="https://img.museaigen.com/datasite/covers/c8b87d8b-9f41-46f3-95f8-7e7507f45285.webp" alt="" decoding="async">
     <video muted loop playsinline preload="none" tabindex="-1" data-src="https://img.museaigen.com/datasite/results/videos/cf375b84-51ca-4f4b-af53-775250bddcca.mp4"></video>
   </div>
-</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="AI Prompts">AI 프롬프트</div><div class="dx-card-title"><h2>MotionPrompt</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="AI video library with 21,226 clips and source prompts">AI 영상 21,226개와 모델별 원본 프롬프트 검색</p></div></a><button class="dx-prompt-pause" type="button" hidden aria-label="영상 미리보기 일시정지">Ⅱ</button></div><a class="dx-project-card dx-card-launchdesk" href="/launchdesk/"><div class="dx-project-art"><img src="/assets/studio/launchdesk.jpg" alt="LaunchDesk 화면" width="1400" height="787" loading="eager" decoding="async"></div><div class="dx-card-body"><div class="dx-card-type" data-en="Launch Service">서비스 홍보</div><div class="dx-card-title"><h2>LaunchDesk</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="Startup directory submissions and launch support">해외 스타트업 디렉터리 등록 및 론칭 지원</p></div></a><a class="dx-project-card dx-card-appconnect" href="/app-exchange/"><div class="dx-project-art"><div class="dx-app-art" aria-hidden="true"><div class="dx-app-logo">AC</div><div class="dx-app-icons"><img src="/assets/cattower.png" alt=""><img src="/assets/ssumday.png" alt=""><img src="/assets/skypost.png" alt=""></div></div></div><div class="dx-card-body"><div class="dx-card-type" data-en="App Community">앱 커뮤니티</div><div class="dx-card-title"><h2>AppConnect</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="App showcase, feedback and closed-test recruiting">앱 소개, 사용 피드백, 비공개 테스트 모집</p></div></a><a class="dx-project-card dx-card-games" href="/games/"><div class="dx-project-art"><div class="dx-games-art" aria-hidden="true">
+</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="AI Prompts">AI 프롬프트</div><div class="dx-card-title"><h2>MotionPrompt</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="AI video library with 21,226 clips and source prompts">AI 영상 21,226개와 모델별 원본 프롬프트 검색</p></div></a><button class="dx-prompt-pause" type="button" hidden aria-label="영상 미리보기 일시정지">Ⅱ</button></div><a class="dx-project-card dx-card-launchdesk" href="/launchdesk/"><div class="dx-project-art"><div class="dx-service-visual dx-launch-visual">
+  <div class="dx-launch-stat"><strong>102<span>↗</span></strong><span data-en="Global directories">해외 디렉터리</span></div>
+  <div class="dx-launch-stack" aria-hidden="true">
+    <div class="dx-launch-directory"><i>↗</i><span data-en="Launch boards">런칭 디렉터리</span></div>
+    <div class="dx-launch-directory"><i>✦</i><span>AI · SaaS</span></div>
+    <div class="dx-launch-directory"><i>◎</i><span data-en="Communities">개발자 커뮤니티</span></div>
+  </div>
+</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="Launch Service">서비스 홍보</div><div class="dx-card-title"><h2>LaunchDesk</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="Startup directory submissions and launch support">해외 스타트업 디렉터리 등록 및 론칭 지원</p></div></a><a class="dx-project-card dx-card-appconnect" href="/app-exchange/"><div class="dx-project-art"><div class="dx-service-visual dx-connect-visual" aria-hidden="true">
+  <div class="dx-connect-orbit"></div>
+  <div class="dx-connect-apps">
+    <img class="dx-connect-side" src="/assets/ssumday.png" alt="" decoding="async">
+    <img class="dx-connect-main" src="/assets/cattower.png" alt="" decoding="async">
+    <img class="dx-connect-side" src="/assets/skypost.png" alt="" decoding="async">
+  </div>
+  <div class="dx-connect-comment dx-connect-comment-top"><i></i><i></i><i></i></div>
+  <div class="dx-connect-comment dx-connect-comment-bottom"><span class="dx-connect-check">✓</span><span class="dx-connect-lines"><i></i><i></i></span></div>
+</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="App Community">앱 커뮤니티</div><div class="dx-card-title"><h2>AppConnect</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="App showcase, feedback and closed-test recruiting">앱 소개, 사용 피드백, 비공개 테스트 모집</p></div></a><a class="dx-project-card dx-card-games" href="/games/"><div class="dx-project-art"><div class="dx-games-art" aria-hidden="true">
   <div class="dx-game-shot dx-game-shot-mage"><img src="/assets/banner-starlight.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="dx-game-shot dx-game-shot-cat"><img src="/assets/banner-cattower.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="dx-game-shot dx-game-shot-baseball"><img src="/assets/m-dugout.jpg" alt="" loading="lazy" decoding="async"></div>
