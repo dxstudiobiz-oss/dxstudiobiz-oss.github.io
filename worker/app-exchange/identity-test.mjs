@@ -68,6 +68,22 @@ globalThis.fetch=()=>{throw Error("offline")};
    assert.equal((await call('unlink',{password})).status,200);
    assert.equal((await req('me',undefined,signed.session)).data.account,null);
    assert.equal((await req('sso',{access})).status,403);
+   assert.equal((await req('unified',{access})).data.step,'verify');
+   assert.equal((await req('unified',{access,password:'bad!'})).status,403);
+   env.DX_ADMIN_PERSON=person;
+   const linked=await req('unified',{access,password});
+   assert.equal(linked.data.admin,true);
+   assert.equal((await req('dashboard',undefined,linked.session)).status,200);
+   identity={id:crypto.randomUUID(),email:'new@example.org',email_confirmed_at:'2026-12-19'};
+   const first=await req('unified',{access,name:'NewMember'},linked.session);
+   assert.equal(first.data.step,'ready');assert.equal(first.data.admin,false);
+   assert.equal((await req('dashboard',undefined,linked.session)).status,403);
+   assert.equal((await req('dashboard',undefined,first.session)).status,403);
+   const again=await req('unified',{access,name:'NewMember2'},first.session);
+   assert.equal(again.data.name,'NewMember');
+   assert.equal((await req('points',undefined,again.session||first.session)).status,200);
+   identity.email_confirmed_at=null;
+   assert.equal((await req('unified',{access})).status,403);
  }finally{globalThis.fetch=before}
  console.log('PASS: identity binding, verified email, SSO, unlink, revocation and dashboard permissions');
 }

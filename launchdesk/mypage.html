@@ -194,7 +194,7 @@ footer .biz b{color:#5b6b84;font-weight:700}
 
         <div class="msg" id="authMsg"></div>
 
-        <div id="signedOut">
+        <div id="signedOut"><a class="btn" href="/account/?next=orders">DX STUDIO 로그인 / Sign in</a><a class="btn light" href="/account/?mode=signup&amp;next=orders">회원가입 / Create account</a><div hidden>
           <div class="tabs" role="tablist">
             <button type="button" id="tabIn" class="on" data-t="a.tabIn">Sign in</button>
             <button type="button" id="tabUp" data-t="a.tabUp">Create account</button>
@@ -214,7 +214,7 @@ footer .biz b{color:#5b6b84;font-weight:700}
           <div class="sep"><span data-t="a.or">or</span></div>
           <button class="btn light" id="magicBtn" type="button" data-t="a.magic">Email me a sign-in link</button>
 
-          <div class="sep"><span data-t="a.tokenSep">have an order link?</span></div>
+          </div><div class="sep"><span data-t="a.tokenSep">have an order link?</span></div>
           <form id="tokenForm">
             <div class="field">
               <label for="t_token" data-t="a.token">Order token</label>
@@ -767,7 +767,8 @@ async function sendMagicLink(){
 }
 
 async function signOut(){
-  try{ if (sb) await sb.auth.signOut(); }catch(e){}
+  try{const r=await fetch('/api/app-exchange/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok&&r.status!==401)throw Error()}catch{showMsg('bad','AppConnect 로그아웃 실패 · 마이페이지에서 다시 시도하세요.');return}
+  try{ if (sb && (await sb.auth.signOut({scope:'local'})).error)throw Error(); }catch(e){showMsg('bad','로그아웃에 실패했습니다.');return}
   session = null; orders = []; tokenOnly = null;
   try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
   teardownChannels();

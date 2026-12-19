@@ -1,13 +1,13 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>운영 대시보드 | DX STUDIO</title>
 <style>body{margin:0;background:#f4f6fa;color:#152342;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:5vh auto;padding:22px}a{color:#244be1}header,li{display:flex;justify-content:space-between;align-items:center;gap:14px}button{border:none;background:#183798;color:white;padding:12px 17px;border-radius:12px;font:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}article,ol{background:white;border-radius:18px;padding:20px;margin:0}strong{display:block;font-size:32px}li{padding:12px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}small{flex:none;color:#53607a}h1{letter-spacing:-1px;font-size:clamp(24px,4vw,38px)}[hidden]{display:none}</style></head>
 <body><main><a href="/account/">← DX STUDIO 계정</a><header><h1>AppConnect 운영 현황</h1><button id="reload">새로고침</button></header><p id="status" role="status"></p><div id="panel" hidden><section></section><h2>최근 공개 게시글</h2><ol></ol><p><a href="/app-exchange/">게시판 열기</a></p></div></main>
-<script>
+<script src="/assets/dx-auth.js?v=2"></script><script>
 const q=s=>document.querySelector(s);
 async function refresh(){
  q('#panel').hidden=true;q('section').replaceChildren();q('ol').replaceChildren();q('#status').textContent='권한 확인 중…';q('#reload').disabled=true;
  try{
- const r=await fetch('/api/app-exchange/dashboard',{cache:'no-store',signal:AbortSignal.timeout(9000)});
- if(!r.ok)throw Error(r.status===403?'운영자 계정으로 AppConnect에 직접 로그인하세요.':'운영 서버가 아직 연결되지 않았습니다.');
+ await window.DXAuth.bridge();const r=await fetch('/api/app-exchange/dashboard',{cache:'no-store',signal:AbortSignal.timeout(9000)});
+ if(!r.ok)throw Error(r.status===403?'마이페이지에서 운영자 계정으로 로그인해 주세요.':'운영 서버가 아직 연결되지 않았습니다.');
  const d=await r.json();
  for(const [key,label] of Object.entries({members:'회원',linked:'연결 계정',posts:'공개 게시글',comments:'공개 댓글',tests:'모집 중인 테스트',likes:'앱 좋아요'})){
  const a=document.createElement('article'),b=document.createElement('strong');b.textContent=d.stats[key].toLocaleString('ko-KR');a.append(label,b);q('section').append(a)}

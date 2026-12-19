@@ -371,6 +371,60 @@ async fetch(req, env, ctx){
     if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
     const body=await readJson(req,route==='account/avatar'?maxAvatar64+500:12000);
     if (!body) return error('입력 내용을 확인해 주세요.');
+    if(route==='unified'){
+      if(!secretReady(env))return error('인증 설정을 확인하세요.',503);
+      if(typeof body.access!=='string'||body.access.length>8192||!/^[A-Za-z0-9_.-]+$/.test(body.access))return error('DX STUDIO에 다시 로그인하세요.',401);
+      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+        headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:'Bearer '+body.access}});
+      if(!response.ok)return error('DX STUDIO 로그인을 확인하세요.',401);
+      const user=await response.json(),email=address(user.email);
+      if(!email||!user.email_confirmed_at||!isId(user.id)||user.is_anonymous)return error('DX STUDIO 이메일 인증이 필요합니다.',403);
+
+      const previous=await current(req,db);
+      let profileRow=await db.prepare(`SELECT p.id,p.name,e.verified,l.email FROM dx_links l JOIN people p ON p.id=l.person
+        JOIN account_emails e ON e.person=p.id WHERE l.subject=?`).bind(user.id).first();
+      if(profileRow&&(profileRow.verified!==email||profileRow.email!==email))return error('연결한 이메일이 변경되었습니다. 운영자에게 문의하세요.',409);
+      if(previous&&previous.id!==profileRow?.id){
+        await db.prepare('DELETE FROM sessions WHERE secret=?').bind(previous.session).run();
+      }
+      if(!profileRow){
+        const old=await db.prepare('SELECT p.id,p.name,p.salt,p.verifier FROM people p JOIN account_emails e ON e.person=p.id WHERE e.verified=?').bind(email).first();
+        if(old){
+          if(!body.password)return json({step:'verify',name:old.name});
+          if(!await admit(db,env,req,old.id,'identity',now()))return error('잠시 후 다시 시도하세요.',429);
+          if(!validPassword(body.password)||!await correct(env.AUTH_PEPPER,body.password,old))return error('기존 AppConnect 비밀번호를 확인하세요.',403);
+          const linked=await db.prepare(`INSERT OR IGNORE INTO dx_links(person,subject,email,created)
+            SELECT p.id,?,e.verified,? FROM people p JOIN account_emails e ON p.id=e.person
+            WHERE p.id=? AND e.verified=? AND p.verifier=?`).bind(user.id,now(),old.id,email,old.verifier).run();
+          if(!linked.meta.changes)return error('기존 연결 상태를 확인하세요.',409);
+          profileRow=old;
+        }else{
+          const n=nick(body.name);
+          if(!n)return json({step:'nickname'});
+          if(!await admit(db,env,req,user.id,'join',now()))return error('잠시 뒤 다시 시도하세요.',429);
+          if(await db.prepare('SELECT 1 FROM people WHERE name_key=?').bind(n.key).first())return json({step:'nickname',taken:true});
+          const id=crypto.randomUUID(),stamp=now(),ref=attribution(db,id,body.ref);
+          await db.batch([
+            db.prepare('INSERT INTO people(id,name,name_key,salt,verifier,created) VALUES(?,?,?,?,?,?)').bind(id,n.name,n.key,token().slice(0,32),token(),stamp),
+            ...(ref?[ref]:[]),
+            db.prepare('INSERT INTO account_emails(person,verified,verified_at) VALUES(?,?,?)').bind(id,email,stamp),
+            db.prepare('INSERT INTO dx_links(person,subject,email,created) VALUES(?,?,?,?)').bind(id,user.id,email,stamp)
+          ]);
+          profileRow={id,name:n.name};
+        }
+      }
+      const admin=profileRow.id===(await operator()),sess=token(),age=admin?900:3600;
+      const payload={step:'ready',name:profileRow.name,admin};
+      if(previous?.id===profileRow.id){
+        const existing=await db.prepare('SELECT expires FROM sessions WHERE secret=?').bind(previous.session).first();
+        if(existing&&existing.expires-now()>120&&existing.expires-now()<=age)return json(payload);
+      }
+      const issued=await db.prepare(`INSERT INTO sessions(secret,person,expires) SELECT ?,person,? FROM dx_links
+        WHERE subject=? AND person=? AND email=?`).bind(await hash(sess),now()+age,user.id,profileRow.id,email).run();
+      if(!issued.meta.changes)return error('계정 연결을 확인하세요.',409);
+      if(previous)await db.prepare('DELETE FROM sessions WHERE secret=?').bind(previous.session).run();
+      return json(payload,200,{'set-cookie':cookie(sess,age)});
+    }
     if(['link','unlink','sso'].includes(route)){
       if(!secretReady(env))return error('인증 설정이 필요합니다.',503);
       const who=await current(req,db);

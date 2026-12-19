@@ -9,7 +9,7 @@
 <title>마이페이지 | DX STUDIO AppConnect</title>
 <link rel="stylesheet" href="/assets/app-exchange/board.css?v=compact-account-header-1">
 <link rel="stylesheet" href="/assets/app-exchange/mypage.css?v=standalone-1">
-<script type="module" src="/assets/app-exchange/mypage.mjs?v=standalone-1"></script>
+<script src="/assets/dx-auth.js?v=2"></script><script type="module" src="/assets/app-exchange/mypage.mjs?v=dx2"></script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
 <link rel="stylesheet" href="/assets/app-exchange/mono.css?v=20261218-1">
@@ -23,13 +23,13 @@
   <section id="mypage-login" class="composer" aria-labelledby="mypage-login-title" hidden>
     <h2 id="mypage-login-title">로그인</h2>
     <p class="muted">로그인하면 내 점수와 초대 링크를 볼 수 있어요.</p>
-    <form id="mypage-login-form" class="box">
+    <a class="button primary" href="/account/?next=profile">DX STUDIO 로그인</a><p>기존 AppConnect 회원용</p><form id="mypage-login-form" class="box">
       <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
       <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
       <button type="submit" class="primary">로그인</button>
     </form>
     <nav class="mypage-recovery" aria-label="계정 도움말">
-      <a href="/app-exchange/#sign-up">회원가입</a>
+      <a href="/account/?mode=signup&amp;next=profile">회원가입</a>
       <a href="/app-exchange/#forgot-nickname">닉네임 찾기</a>
       <a href="/app-exchange/#forgot-password">비밀번호 찾기</a>
     </nav>
@@ -65,7 +65,7 @@
     <details id="edit-nickname"><summary>닉네임 변경</summary>
       <form id="nickname-form" class="box">
         <label>새 닉네임<input name="name" minlength="2" maxlength="24" autocomplete="nickname" required></label>
-        <p class="muted">닉네임만 바뀌고, 올린 앱과 점수 기록은 그대로예요. 이후 새 닉네임으로 로그인하세요.</p>
+        <p class="muted">닉네임만 바뀌고, 올린 앱과 점수 기록은 그대로예요. </p>
         <button class="primary">닉네임 저장</button>
       </form>
     </details>
