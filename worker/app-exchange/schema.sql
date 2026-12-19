@@ -248,3 +248,8 @@ CREATE TABLE IF NOT EXISTS closed_test_deleted_quota (
 );
 CREATE INDEX IF NOT EXISTS closed_test_deleted_quota_person_created ON closed_test_deleted_quota(person,created);
 CREATE INDEX IF NOT EXISTS closed_test_deleted_quota_expiry ON closed_test_deleted_quota(created);
+
+CREATE TABLE IF NOT EXISTS dx_links (
+ person TEXT PRIMARY KEY REFERENCES people(id) ON DELETE CASCADE,
+ subject TEXT NOT NULL UNIQUE, email TEXT NOT NULL, created INTEGER NOT NULL
+);
