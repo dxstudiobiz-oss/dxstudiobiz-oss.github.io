@@ -44,6 +44,13 @@
     tag("event",event,{game_id:game,page_location:location.origin+"/games/arcade/"});
   };
 
+  document.addEventListener('click',function(event){
+    if(!started||choice!=='allow'||location.pathname!=='/')return;
+    var a=event.target.closest('a[href]');if(!a||a.origin!==location.origin)return;
+    if(!['/prompts/','/games/','/launchdesk/','/app-exchange/','/hanbando-sky/','/channels/','/partners/','/account/'].includes(a.pathname))return;
+    function tag(){window.dataLayer.push(arguments)}
+    tag('event','project_click',{project_path:a.pathname,page_location:location.origin+'/'});
+  });
   function save(next) {
     choice = next;
     try { window.localStorage.setItem(key, next); } catch (e) {}
