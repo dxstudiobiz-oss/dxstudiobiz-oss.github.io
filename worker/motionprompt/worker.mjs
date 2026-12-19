@@ -32,13 +32,40 @@ export default {async fetch(req,env){
  if(!env.DB)return json({error:'D1 unavailable'},503);
  const now=Math.floor(Date.now()/1000);
  try{
+  let member=null;
+  if(req.headers.has('Authorization')){
+    const bearer=req.headers.get('Authorization');
+    if(!/^Bearer [\w.\-]{20,8192}$/.test(bearer))return json({error:'Invalid session'},401);
+    const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+      headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:bearer}});
+    if(!response.ok)return json({error:'Sign in again'},401);
+    const u=await response.json();
+    if(!u.email_confirmed_at||u.is_anonymous||!/^[a-f0-9-]{36}$/.test(u.id))return json({error:'Confirm email'},403);
+    member='user:'+u.id;
+  }
+  if(route==='bookmarks'){
+    if(!member)return json({error:'Sign in required'},401);
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS mp_bookmarks (visitor TEXT NOT NULL,prompt_id TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(visitor,prompt_id))').run();
+    if(req.method==='POST'){
+      if(req.headers.get('Origin')!==SITE||!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Invalid request'},403);
+      const {id,saved}=await req.json();
+      if(typeof saved!=='boolean'||!await validId(id))return json({error:'Invalid bookmark'},400);
+      if(saved)await env.DB.prepare('INSERT OR IGNORE INTO mp_bookmarks(visitor,prompt_id,created_at) VALUES(?,?,?)').bind(member,id,now).run();
+      else await env.DB.prepare('DELETE FROM mp_bookmarks WHERE visitor=? AND prompt_id=?').bind(member,id).run();
+      return json({ok:true});
+    }
+    if(req.method==='GET'){
+      const r=await env.DB.prepare('SELECT prompt_id FROM mp_bookmarks WHERE visitor=? ORDER BY created_at DESC').bind(member).all();
+      return json({saved:r.results.map(x=>x.prompt_id)});
+    }
+  }
   if(req.method==='GET'&&route==='stats'){
-   const v=getVisitor(req)||newVisitor();
-   return json(await stats(env.DB,v,now),200,getVisitor(req)?undefined:cookie(v));
+   const v=member||getVisitor(req)||newVisitor();
+   return json(await stats(env.DB,v,now),200,member||getVisitor(req)?undefined:cookie(v));
   }
   if(req.method==='POST'&&route==='event'){
    if(req.headers.get('Origin')!==SITE||req.headers.get('Sec-Fetch-Site')==='cross-site')return json({error:'Same-origin requests only'},403);
-   const v=getVisitor(req);if(!v)return json({error:'Load stats first'},409);
+   const v=member||getVisitor(req);if(!v)return json({error:'Load stats first'},409);
    if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'JSON required'},415);
    const s=await req.text();if(s.length>1024)return json({error:'Request too large'},413);
    let body;try{body=JSON.parse(s)}catch{return json({error:'Invalid JSON'},400)}

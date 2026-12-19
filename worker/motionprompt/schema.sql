@@ -11,3 +11,5 @@ CREATE TABLE IF NOT EXISTS mp_likes (
 );
 CREATE INDEX IF NOT EXISTS mp_likes_visitor ON mp_likes(visitor);
 CREATE INDEX IF NOT EXISTS mp_likes_time ON mp_likes(created_at,prompt_id);
+
+CREATE TABLE IF NOT EXISTS mp_bookmarks (visitor TEXT NOT NULL,prompt_id TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(visitor,prompt_id));

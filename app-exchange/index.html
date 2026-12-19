@@ -59,14 +59,14 @@
     }));
   })();
 </script>
-<script type="module" src="/assets/app-exchange/board.mjs?v=simple-4"></script>
+<script src="/assets/dx-auth.js?v=2"></script><script type="module" src="/assets/app-exchange/board.mjs?v=dx2"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=simple-3"></script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
 <link rel="stylesheet" href="/assets/app-exchange/mono.css?v=20261218-1">
 </head>
 <body class="dx-appconnect">
-<header class="dx-sitebar dx-dark"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/" aria-current="page"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">AppConnect</span></div><div class="dx-local-controls"><nav class="dx-account-local" aria-label="계정"><a class="dx-action" href="#sign-in" id="nav-login">로그인</a><a class="dx-action dx-strong" href="#sign-up" id="nav-join">회원가입</a><a class="dx-action dx-strong" href="/app-exchange/mypage/" id="nav-account" hidden>마이페이지</a></nav></div></div></header>
+<header class="dx-sitebar dx-dark"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/" aria-current="page"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">AppConnect</span></div><div class="dx-local-controls"><nav class="dx-account-local" aria-label="계정"><a class="dx-action" href="/account/?next=apps" id="nav-login">로그인</a><a class="dx-action dx-strong" href="/account/?mode=signup&amp;next=apps" id="nav-join">회원가입</a><a class="dx-action dx-strong" href="/account/" id="nav-account" hidden>마이페이지</a></nav></div></div></header>
 <main class="outer">
   <section id="account-link" class="composer" hidden aria-labelledby="account-link-title">
     <h2 id="account-link-title">이메일 확인</h2>
@@ -86,7 +86,7 @@
     <button id="logout" type="button" hidden>로그아웃</button>
     <div id="auth" hidden>
       <p class="muted">로그인하고 앱을 올려 보세요.</p>
-      <details id="sign-up"><summary>회원가입</summary>
+      <p><a class="button primary" href="/account/?next=apps">DX STUDIO 로그인</a> <a class="button" href="/account/?mode=signup&amp;next=apps">회원가입</a></p><details id="sign-up" hidden style="display:none"><summary>회원가입</summary>
         <form id="join" class="box">
           <p id="join-referral" class="muted" hidden>초대 링크로 가입하고 있어요.</p>
           <label>공개 닉네임<input name="name" maxlength="24" minlength="2" required autocomplete="username"></label>
@@ -97,7 +97,7 @@
           <button class="primary">가입하기</button>
         </form>
       </details>
-      <details id="sign-in"><summary>로그인</summary>
+      <details id="sign-in"><summary>기존 AppConnect 닉네임 로그인</summary>
         <form id="login" class="box">
           <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
           <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>

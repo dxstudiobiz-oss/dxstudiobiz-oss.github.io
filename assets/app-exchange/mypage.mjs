@@ -100,6 +100,8 @@ async function checkSession(message=''){
   $('mypage-retry').hidden=true;
   if(!message)status.textContent='계정을 확인하고 있어요.';
   try{
+    const synced=await window.DXAuth.bridge();
+    if(synced&&synced.step!=='ready'){location.replace('/account/?next=profile');return}
     const current=await request('me');
     if(id!==sessionId)return;
     account=current.account||null;mailEnabled=!!current.mailEnabled;
@@ -115,7 +117,7 @@ async function checkSession(message=''){
       $('account-name').textContent='로그인한 닉네임: '+account.name;
     }
     status.textContent=message;
-    if(account)await loadData(id);
+    if(account)await loadData(id);if(synced){$('edit-email').hidden=true;$('edit-password').hidden=true;}
   }catch(e){
     if(id!==sessionId)return;
     status.textContent=e.message;
@@ -150,7 +152,7 @@ bind($('password-form'),profileStatus,async data=>{
 $('profile-logout').addEventListener('click',async e=>{
   const button=e.currentTarget;button.disabled=true;profileStatus.textContent='';
   try{
-    await request('logout',{});
+    await window.DXAuth.signOut();
     $('account-page').hidden=true;
     await checkSession('로그아웃했어요.');
     if(!account)login.elements.name.focus();

@@ -11,6 +11,8 @@ const wantsCompose=new URLSearchParams(location.search).get('compose')==='1';
 const postKey=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 let referral=new URLSearchParams(location.search).get('ref')||'';
 if(!/^[a-f0-9]{64}$/.test(referral))referral='';
+if(referral)try{localStorage.setItem('dx-ref',referral)}catch{}
+if(location.hash==='#sign-up')location.replace('/account/?mode=signup&next=apps');
 $('join-referral').hidden=true;
 export function shouldOpenComposer(search,hash){
   return new URLSearchParams(search).get('compose')==='1'||['#sign-in','#sign-up','#write','#forgot-password','#forgot-nickname'].includes(hash);
@@ -848,6 +850,8 @@ $('apply-saved-app').addEventListener('click',()=>{
 });
 async function session(){
   try{
+    let synced;try{synced=await window.DXAuth.bridge()}catch(e){$('account-status').textContent=e.message;throw e}
+    if(synced&&synced.step!=='ready'){location.replace('/account/?next=apps');return}
     const result=await request('me');
     ({account,mailEnabled}=result);
     mailEnabled=!!mailEnabled;
@@ -995,7 +999,7 @@ $('publish-again').addEventListener('click',()=>{
 });
 async function logout(){
   try{
-    await request('logout',{});
+    await window.DXAuth.signOut();
     invalidateCheck();
     $('publish').reset();
     await session();

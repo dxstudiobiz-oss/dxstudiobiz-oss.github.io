@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='motionprompt-dx-20261219-3';
-const SHELL=['/prompts/','/prompts/app.js?v=dx13','/prompts/style.css?v=dx6','/prompts/library.css?v=20261219b','/prompts/promo.css?v=20261218a','/prompts/pwa.js','/prompts/icon-192.png','/prompts/icon-512.png','/prompts/manifest.webmanifest','/prompts/studio/','/prompts/studio/studio.js?v=19c','/prompts/analytics.js?v=20261218b','/prompts/analytics.css?v=20261218a'];
+const CACHE='motionprompt-dx-20261219-4';
+const SHELL=['/prompts/','/assets/dx-auth.js?v=2','/prompts/app.js?v=dx14','/prompts/style.css?v=dx6','/prompts/library.css?v=20261219b','/prompts/promo.css?v=20261218a','/prompts/pwa.js','/prompts/icon-192.png','/prompts/icon-512.png','/prompts/manifest.webmanifest','/prompts/studio/','/prompts/studio/studio.js?v=19c','/prompts/analytics.js?v=20261218b','/prompts/analytics.css?v=20261218a'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('motionprompt-dx-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
