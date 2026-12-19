@@ -306,3 +306,13 @@ body.library{
  .library .view-switch button{padding-inline:7px}
  .library .sort-row select{width:84px}
 }
+
+/* Global engagement: separate public heart from private bookmark. */
+.mp-engagement{display:flex;min-height:27px;align-items:center;gap:9px;justify-content:space-between;color:#a7aab6;font-size:12px;font-variant-numeric:tabular-nums;margin-top:2px}
+.mp-copy-count{white-space:nowrap;letter-spacing:-.015em}
+.mp-like{font:inherit;color:#c2c4cf;border:1px solid #343646;background:transparent;border-radius:999px;padding:4px 10px;line-height:1.15;cursor:pointer;min-width:48px}
+.mp-like:hover:not(:disabled){border-color:#f19aad;color:#ffadc0;background:#30202e}
+.mp-like.on{color:#ff94ae;border-color:#7c455b;background:#321f2b}
+.mp-like:disabled{cursor:default;opacity:.65}
+.detail-engagement{justify-content:flex-start;gap:14px;padding:4px 0 10px}
+.popularity-status{display:block;font-size:11px;line-height:1.4;color:#a5a9b6;margin:3px 0}
