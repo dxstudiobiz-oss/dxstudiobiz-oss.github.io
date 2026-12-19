@@ -8,4 +8,4 @@ routes = [{ pattern = "dxstudio.dev/api/motionprompt/*", zone_name = "dxstudio.d
 [[d1_databases]]
 binding = "DB"
 database_name = "dxstudio-motionprompt"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "ae0f5a02-a4b2-4681-80c6-f511fee76d63"
