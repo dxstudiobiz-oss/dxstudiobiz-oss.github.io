@@ -344,6 +344,24 @@ async fetch(req, env, ctx){
       if(!account)return error('로그인 후 이용해 주세요.',401);
       return json({name:account.name,avatar:await ownAvatar(db,account.id),...await profile(env,account.id)});
     }
+    if(route==='identity' && req.method==='GET'){
+      const who=await current(req,db);
+      const linked=who&&await db.prepare('SELECT 1 FROM dx_links WHERE person=?').bind(who.id).first();
+      return json({name:who?.name||null,linked:!!linked,admin:!!who&&who.id===env.DX_ADMIN_PERSON});
+    }
+    if(route==='dashboard'&&req.method==='GET'){
+      const who=await current(req,db);
+      if(!who||who.id!==env.DX_ADMIN_PERSON)return error('운영자 계정이 필요합니다.',403);
+      const stats=await db.prepare(`SELECT (SELECT count(*) FROM people) members,
+        (SELECT count(*) FROM dx_links) linked,
+        (SELECT count(*) FROM posts WHERE status='live') posts,
+        (SELECT count(*) FROM comments WHERE status='live') comments,
+        (SELECT count(*) FROM closed_test_posts WHERE closed=0) tests,
+        (SELECT count(*) FROM app_likes) likes`).first();
+      const {results}=await db.prepare(`SELECT p.title,p.created,(SELECT count(*) FROM comments c WHERE c.post=p.id AND c.status='live') replies
+        FROM posts p WHERE p.status='live' ORDER BY p.created DESC LIMIT 10`).all();
+      return json({stats,latest:results});
+    }
     if (req.method==='GET' && route==='me') {
       const account=await current(req,db);
       return json({account:account?{name:account.name}:null,mailEnabled:mailReady(env)});
@@ -352,6 +370,41 @@ async fetch(req, env, ctx){
     if (req.headers.get('origin')!==env.SITE_ORIGIN) return error('이 사이트에서만 요청할 수 있어요.',403);
     const body=await readJson(req,route==='account/avatar'?maxAvatar64+500:12000);
     if (!body) return error('입력 내용을 확인해 주세요.');
+    if(['link','unlink','sso'].includes(route)){
+      if(!secretReady(env))return error('인증 설정이 필요합니다.',503);
+      const who=await current(req,db);
+      if(route==='sso'&&who)return error('이미 로그인되어 있습니다.',409);
+      if(!who&&route!=='sso')return error('AppConnect에 먼저 로그인하세요.',401);
+      if(!await admit(db,env,req,who?.id||req.headers.get('CF-Connecting-IP')||'unknown','identity',now()))
+        return error('잠시 뒤 다시 시도하세요.',429);
+      if(who){
+        const person=await db.prepare('SELECT salt,verifier FROM people WHERE id=?').bind(who.id).first();
+        if(!validPassword(body.password)||!await correct(env.AUTH_PEPPER,body.password,person))return error('AppConnect 비밀번호를 확인하세요.',403);
+        if(route==='unlink'){
+          await db.batch([db.prepare('DELETE FROM dx_links WHERE person=?').bind(who.id),db.prepare('DELETE FROM sessions WHERE person=? AND secret<>?').bind(who.id,who.session)]);
+          return json({ok:true});
+        }
+      }
+      if(typeof body.access!=='string'||body.access.length>8192||!/^[A-Za-z0-9_.-]+$/.test(body.access))return error('LaunchDesk에 다시 로그인하세요.',401);
+      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+        headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+body.access}});
+      if(!response.ok)return error('LaunchDesk 로그인을 확인하세요.',401);
+      const user=await response.json(),email=address(user.email);
+      if(!email||!user.email_confirmed_at||!isId(user.id)||user.is_anonymous)return error('LaunchDesk 이메일 인증이 필요합니다.',403);
+      if(route==='link'){
+        if(who.id===env.DX_ADMIN_PERSON)return error('운영자는 계정을 연결할 수 없습니다.',403);
+        const r=await db.prepare(`INSERT OR IGNORE INTO dx_links(person,subject,email,created)
+          SELECT person,?,verified,? FROM account_emails WHERE person=? AND verified=?`).bind(user.id,now(),who.id,email).run();
+        if(!r.meta.changes)return error('두 계정의 인증 이메일이 같아야 하며 중복 연결할 수 없습니다.',409);
+        return json({ok:true});
+      }
+      const session=token(),age=3600;
+      const result=await db.prepare(`INSERT INTO sessions(secret,person,expires)
+        SELECT ?,l.person,? FROM dx_links l JOIN account_emails e ON e.person=l.person AND e.verified=l.email
+        WHERE l.subject=? AND l.email=? AND l.person<>?`).bind(await hash(session),now()+age,user.id,email,env.DX_ADMIN_PERSON||'').run();
+      if(!result.meta.changes)return error('연결 정보를 확인하세요. 운영자는 AppConnect로 직접 로그인하세요.',403);
+      return json({ok:true},200,{'set-cookie':cookie(session,age)});
+    }
     if (route==='join' || route==='login') {
       if(!secretReady(env))return error('회원 기능을 아직 열지 않았어요.',503);
       const n=nick(body.name);
