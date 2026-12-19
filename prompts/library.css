@@ -316,3 +316,6 @@ body.library{
 .mp-like:disabled{cursor:default;opacity:.65}
 .detail-engagement{justify-content:flex-start;gap:14px;padding:4px 0 10px}
 .popularity-status{display:block;font-size:11px;line-height:1.4;color:#a5a9b6;margin:3px 0}
+
+/* Card excerpts are previews, not the full copyable source text. */
+.prompt-preview-label{display:block;color:#9da1ad;font-size:10px;font-weight:600;letter-spacing:.01em;margin-top:2px}
