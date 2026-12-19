@@ -1,0 +1,60 @@
+const SITE='https://dxstudio.dev', BASE='/api/motionprompt/', DAY=86400;
+const COOKIE='mp_v1';
+let catalog, catalogAt=0, catalogPromise;
+const json=(value,status=200,cookie)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...(cookie?{'Set-Cookie':cookie}:{})}});
+const getVisitor=req=>req.headers.get('Cookie')?.match(/(?:^|;\s*)mp_v1=([a-f0-9]{32})(?:;|$)/)?.[1];
+function newVisitor(){return crypto.randomUUID().replace(/-/g,'')}
+function cookie(v){return COOKIE+'='+v+'; Path='+BASE+'; Max-Age=31536000; Secure; HttpOnly; SameSite=Strict'}
+async function validId(id){
+ if(typeof id!=='string'||id.length>120||!/^[-\w.]+$/.test(id))return false;
+ if(!catalog||Date.now()-catalogAt>300000){
+   if(!catalogPromise)catalogPromise=(async()=>{const res=await fetch(SITE+'/prompts/data/popularity-ids.json',{cf:{cacheTtl:300}});if(!res.ok)throw Error('Catalog unavailable');const ids=await res.json();if(!Array.isArray(ids)||ids.length<1000||ids.some(x=>typeof x!=='string'))throw Error('Invalid catalog');catalog=new Set(ids);catalogAt=Date.now()})().finally(()=>{catalogPromise=null});
+   try{await catalogPromise}catch(e){if(!catalog)throw e}
+ }
+ return catalog.has(id);
+}
+function merge(copies,likes){
+ const map=Object.create(null);
+ for(const r of copies)map[r.prompt_id]={copies:r.total,likes:0,day:r.day,week:r.week};
+ for(const r of likes){const v=map[r.prompt_id]??={copies:0,likes:0,day:0,week:0};v.likes=r.total;v.day+=r.day*2;v.week+=r.week*2}
+ return map;
+}
+const copyQuery='SELECT prompt_id,COUNT(*) AS total,SUM(created_at>=?) AS day,SUM(created_at>=?) AS week FROM mp_copies';
+const likeQuery='SELECT prompt_id,COUNT(*) AS total,SUM(created_at>=?) AS day,SUM(created_at>=?) AS week FROM mp_likes';
+async function stats(db,v,now,id){
+ const where=id?' WHERE prompt_id=?':'',group=' GROUP BY prompt_id', args=[now-DAY,now-7*DAY,...(id?[id]:[])];
+ const [c,l,m]=await db.batch([db.prepare(copyQuery+where+group).bind(...args),db.prepare(likeQuery+where+group).bind(...args),db.prepare('SELECT prompt_id FROM mp_likes WHERE visitor=?'+(id?' AND prompt_id=?':'')).bind(v,...(id?[id]:[]))]);
+ return {counts:merge(c.results,l.results),liked:m.results.map(x=>x.prompt_id)};
+}
+export default {async fetch(req,env){
+ const url=new URL(req.url),route=url.pathname.slice(BASE.length);
+ if(url.origin!==SITE||!url.pathname.startsWith(BASE))return json({error:'Not found'},404);
+ if(!env.DB)return json({error:'D1 unavailable'},503);
+ const now=Math.floor(Date.now()/1000);
+ try{
+  if(req.method==='GET'&&route==='stats'){
+   const v=getVisitor(req)||newVisitor();
+   return json(await stats(env.DB,v,now),200,getVisitor(req)?undefined:cookie(v));
+  }
+  if(req.method==='POST'&&route==='event'){
+   if(req.headers.get('Origin')!==SITE||req.headers.get('Sec-Fetch-Site')==='cross-site')return json({error:'Same-origin requests only'},403);
+   const v=getVisitor(req);if(!v)return json({error:'Load stats first'},409);
+   if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'JSON required'},415);
+   const s=await req.text();if(s.length>1024)return json({error:'Request too large'},413);
+   let body;try{body=JSON.parse(s)}catch{return json({error:'Invalid JSON'},400)}
+   const {id,action,liked}=body||{};
+   if(!['copy','like'].includes(action)||!(await validId(id))||action==='like'&&typeof liked!=='boolean')return json({error:'Invalid event'},400);
+   // Unique per visitor/prompt/day, and a cap on distinct daily copies.
+   if(action==='copy'){
+    const day=Math.floor(now/DAY);
+    await env.DB.prepare('INSERT OR IGNORE INTO mp_copies (prompt_id,visitor,day,created_at) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM mp_copies WHERE visitor=? AND day=?)<120').bind(id,v,day,now,v,day).run();
+   }else if(liked){
+    await env.DB.prepare('INSERT OR IGNORE INTO mp_likes(prompt_id,visitor,created_at) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM mp_likes WHERE visitor=?)<5000').bind(id,v,now,v).run();
+   }else{
+    await env.DB.prepare('DELETE FROM mp_likes WHERE prompt_id=? AND visitor=?').bind(id,v).run();
+   }
+   return json(await stats(env.DB,v,now,id));
+  }
+  return json({error:'Not found'},404);
+ }catch(e){console.error('MotionPrompt API error',String(e?.message||e));return json({error:'Temporarily unavailable'},503)}
+}};
