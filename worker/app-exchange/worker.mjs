@@ -344,14 +344,15 @@ async fetch(req, env, ctx){
       if(!account)return error('로그인 후 이용해 주세요.',401);
       return json({name:account.name,avatar:await ownAvatar(db,account.id),...await profile(env,account.id)});
     }
+    const operator=async()=>env.DX_ADMIN_PERSON||(await db.prepare('SELECT person FROM dx_operator WHERE slot=1').first())?.person;
     if(route==='identity' && req.method==='GET'){
       const who=await current(req,db);
       const linked=who&&await db.prepare('SELECT 1 FROM dx_links WHERE person=?').bind(who.id).first();
-      return json({name:who?.name||null,linked:!!linked,admin:!!who&&who.id===env.DX_ADMIN_PERSON});
+      return json({name:who?.name||null,linked:!!linked,admin:!!who&&who.id===(await operator())});
     }
     if(route==='dashboard'&&req.method==='GET'){
       const who=await current(req,db);
-      if(!who||who.id!==env.DX_ADMIN_PERSON)return error('운영자 계정이 필요합니다.',403);
+      if(!who||who.id!==(await operator()))return error('운영자 계정이 필요합니다.',403);
       const stats=await db.prepare(`SELECT (SELECT count(*) FROM people) members,
         (SELECT count(*) FROM dx_links) linked,
         (SELECT count(*) FROM posts WHERE status='live') posts,
@@ -387,12 +388,12 @@ async fetch(req, env, ctx){
       }
       if(typeof body.access!=='string'||body.access.length>8192||!/^[A-Za-z0-9_.-]+$/.test(body.access))return error('LaunchDesk에 다시 로그인하세요.',401);
       const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
-        headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+body.access}});
+        headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:'Bearer '+body.access}});
       if(!response.ok)return error('LaunchDesk 로그인을 확인하세요.',401);
       const user=await response.json(),email=address(user.email);
       if(!email||!user.email_confirmed_at||!isId(user.id)||user.is_anonymous)return error('LaunchDesk 이메일 인증이 필요합니다.',403);
       if(route==='link'){
-        if(who.id===env.DX_ADMIN_PERSON)return error('운영자는 계정을 연결할 수 없습니다.',403);
+        if(who.id===(await operator()))return error('운영자는 계정을 연결할 수 없습니다.',403);
         const r=await db.prepare(`INSERT OR IGNORE INTO dx_links(person,subject,email,created)
           SELECT person,?,verified,? FROM account_emails WHERE person=? AND verified=?`).bind(user.id,now(),who.id,email).run();
         if(!r.meta.changes)return error('두 계정의 인증 이메일이 같아야 하며 중복 연결할 수 없습니다.',409);
@@ -401,7 +402,7 @@ async fetch(req, env, ctx){
       const session=token(),age=3600;
       const result=await db.prepare(`INSERT INTO sessions(secret,person,expires)
         SELECT ?,l.person,? FROM dx_links l JOIN account_emails e ON e.person=l.person AND e.verified=l.email
-        WHERE l.subject=? AND l.email=? AND l.person<>?`).bind(await hash(session),now()+age,user.id,email,env.DX_ADMIN_PERSON||'').run();
+        WHERE l.subject=? AND l.email=? AND l.person<>?`).bind(await hash(session),now()+age,user.id,email,(await operator())||'').run();
       if(!result.meta.changes)return error('연결 정보를 확인하세요. 운영자는 AppConnect로 직접 로그인하세요.',403);
       return json({ok:true},200,{'set-cookie':cookie(session,age)});
     }
