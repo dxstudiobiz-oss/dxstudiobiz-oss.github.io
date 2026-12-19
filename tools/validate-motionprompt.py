@@ -12,10 +12,12 @@ base=unpack(b''.join((p/x).read_bytes() for x in manifest['catalog']))
 fields=base['fields']; rows=base['rows'][:]; previews=base['previews'].copy()
 for f in manifest.get('patches',[]):
  d=unpack((p/f).read_bytes());assert d['fields']==fields;rows.extend(d['rows']);previews.update(d['previews'])
-records=[dict(zip(fields,r)) for r in rows]; byid={r['id']:r for r in records}
+excluded=set(manifest.get("excludedIds",[])); raw=[dict(zip(fields,r)) for r in rows]; assert excluded.issubset({r["id"] for r in raw}); records=[r for r in raw if r["id"] not in excluded]; byid={r["id"]:r for r in records}
 assert len(byid)==len(records)==manifest['count']
 assert len(set(r['model'] for r in records))==manifest['models']
 assert len(set(r['source'] for r in records))==manifest['sources']
+assert manifest.get('modelCounts')==dict(Counter(r['model'] for r in records))
+assert set(json.loads((p/'popularity-ids.json').read_text()))==set(byid)
 assert all(id in byid and byid[id]['poster'] for id in manifest['featuredOrder'])
 packs={}
 for file in set(r['promptFile'] for r in records if r['promptFile']):packs[file]=unpack((p/(file+'.gz')).read_bytes())
@@ -31,12 +33,15 @@ for r in records:
    assert r['durationSource']=='source-reported' and not r['durationVerified']
  else:
   assert r['promptFile'] and r['promptKey'] in packs[r['promptFile']],r['id']
+  body=packs[r['promptFile']][r['promptKey']].get('en','').strip();assert body and not re.search(r'(?:\.{3}|…)\s*$',body),r['id']
  assert r['video'],r['id']
 assert len({r['promptKey'] for r in records if r['source'] not in {'falofficial','mofamuse2'}})==manifest['uniquePrompts']
 verified=json.loads((p/'media-verified-20261218.json').read_text())
 assert all(id in byid and 0<v['duration']<36000 and v['durationVerified'] and re.fullmatch(r'\d+×\d+',v['resolution']) for id,v in verified.items())
 collections=json.loads((p/'collections-muse-20261218.json').read_text())
 assert all(id in byid and isinstance(tags,list) for id,tags in collections.items())
+assert manifest.get('collectionCounts')==dict(Counter(tag for tags in collections.values() for tag in tags))
+card=(root/'index.html').read_text(); assert f'AI 영상 {manifest["count"]:,}개와 모델별 원본 프롬프트 검색' in card
 class Shell(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.links=[];self.og=False
  def handle_starttag(self,tag,attrs):

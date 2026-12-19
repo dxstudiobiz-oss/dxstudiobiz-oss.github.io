@@ -112,7 +112,7 @@
     <img src="https://img.museaigen.com/datasite/covers/c8b87d8b-9f41-46f3-95f8-7e7507f45285.webp" alt="" decoding="async">
     <video muted loop playsinline preload="none" tabindex="-1" data-src="https://img.museaigen.com/datasite/results/videos/cf375b84-51ca-4f4b-af53-775250bddcca.mp4"></video>
   </div>
-</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="AI Prompts">AI 프롬프트</div><div class="dx-card-title"><h2>MotionPrompt</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p data-en="AI video library with 21,226 clips and source prompts">AI 영상 21,226개와 모델별 원본 프롬프트 검색</p></div></a><button class="dx-prompt-pause" type="button" hidden aria-label="영상 미리보기 일시정지">Ⅱ</button></div><a class="dx-project-card dx-card-launchdesk" href="/launchdesk/"><div class="dx-project-art"><div class="dx-service-visual dx-launch-visual">
+</div></div><div class="dx-card-body"><div class="dx-card-type" data-en="AI Prompts">AI 프롬프트</div><div class="dx-card-title"><h2>MotionPrompt</h2><span class="dx-card-arrow" aria-hidden="true">↗</span></div><p id="motionPromptCount" data-en="AI video library with 21,216 clips and source prompts">AI 영상 21,216개와 모델별 원본 프롬프트 검색</p></div></a><button class="dx-prompt-pause" type="button" hidden aria-label="영상 미리보기 일시정지">Ⅱ</button></div><a class="dx-project-card dx-card-launchdesk" href="/launchdesk/"><div class="dx-project-art"><div class="dx-service-visual dx-launch-visual">
   <div class="dx-launch-stat"><strong>102<span>↗</span></strong><span data-en="Global directories">해외 디렉터리</span></div>
   <div class="dx-launch-stack" aria-hidden="true">
     <div class="dx-launch-directory"><i>↗</i><span data-en="Launch boards">런칭 디렉터리</span></div>
@@ -186,4 +186,4 @@
  if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;refresh()},{threshold:0.1}).observe(wrap)}else{visible=true;refresh()}
  label();
 })();
-</script></body></html>
+</script><script>(function(){var el=document.getElementById('motionPromptCount');if(!el)return;fetch('/prompts/data/manifest.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(m){if(!Number.isSafeInteger(m.count)||m.count<1)return;var n=m.count.toLocaleString('en-US');el.dataset.ko='AI 영상 '+n+'개와 모델별 원본 프롬프트 검색';el.dataset.en='AI video library with '+n+' clips and source prompts';el.textContent=document.documentElement.lang==='en'?el.dataset.en:el.dataset.ko}).catch(function(){})})();</script></body></html>
