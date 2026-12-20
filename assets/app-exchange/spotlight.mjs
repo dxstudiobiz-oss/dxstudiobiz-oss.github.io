@@ -94,7 +94,7 @@ async function showRecent(){
     }
     if(!list.children.length) {
       const empty=text('li','','exchange-empty');
-      empty.append(localText('첫 품앗이 글을 올려보세요.','Be the first to post.'));
+      empty.append(localText('첫 AppConnect 글을 올려보세요.','Be the first to post.'));
       list.append(empty);
     }
     block.hidden=false;
