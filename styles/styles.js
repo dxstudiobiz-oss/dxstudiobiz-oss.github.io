@@ -77,6 +77,8 @@
   var dialogMeta = document.getElementById("stDialogMeta");
   var dialogChips = document.getElementById("stDialogChips");
   var dialogMd = document.getElementById("stDialogMd");
+  var dialogPreview = document.getElementById("stDialogPreview");
+  var dialogImg = document.getElementById("stDialogImg");
   var dialogCopy = document.getElementById("stDialogCopy");
   var dialogClose = document.getElementById("stDialogClose");
   var dialogCloseBtn = document.getElementById("stDialogCloseBtn");
@@ -106,6 +108,14 @@
 
   function sourceHost(style) {
     return String(style.source || "").replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+  }
+
+  function previewSrc(style) {
+    return "/styles/previews/" + style.id + ".webp";
+  }
+
+  function previewAlt(style) {
+    return style.name + (isEn() ? " homepage hero preview" : " 홈페이지 히어로 미리보기");
   }
 
   function buildDesignMd(style) {
@@ -226,7 +236,7 @@
       '<div><strong>' + dark + '</strong><span>' + (isEn() ? "Dark" : "다크") + "</span></div>";
   }
 
-  function cardHtml(style) {
+  function cardHtml(style, index) {
     var bg = token(style, "bg"), surface = token(style, "surface"), text = token(style, "text");
     var accent = token(style, "accent"), radius = style.tokens.radius;
     var title = isEn() ? style.tagline : style.taglineKo;
@@ -237,21 +247,19 @@
     var tags = style.tags.map(function (tag) {
       return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>";
     }).join("");
-    var pvStyle = "--pv-bg:" + bg.hex + ";--pv-surface:" + surface.hex + ";--pv-text:" + text.hex +
-      ";--pv-accent:" + accent.hex + ";--pv-action:" + style.tokens.action + ";--pv-action-text:" + style.tokens.actionText +
-      ";--pv-radius:" + radius + ";--pv-display:" + previewFont(style) + ";--pv-wf:" + style.displayWeight;
+    var pvStyle = "--st-accent:" + accent.hex + ";--pv-bg:" + bg.hex + ";--pv-surface:" + surface.hex +
+      ";--pv-text:" + text.hex + ";--pv-accent:" + accent.hex + ";--pv-action:" + style.tokens.action +
+      ";--pv-action-text:" + style.tokens.actionText + ";--pv-radius:" + radius +
+      ";--pv-display:" + previewFont(style) + ";--pv-wf:" + style.displayWeight;
+    var eager = index < 6 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
 
-    return '<article class="st-card" data-id="' + style.id + '" data-theme="' + style.theme + '">' +
-      '<button type="button" class="st-pv" data-action="view" data-id="' + style.id + '" style="' + esc(pvStyle) + '" aria-label="' + esc(t("previewAria")(style.name)) + '">' +
-        '<span class="st-pv-frame">' +
-          '<span class="st-pv-bar"><span class="st-pv-host">' + esc(sourceHost(style)) + '</span><span class="st-pv-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
-          '<span class="st-pv-hero">' +
-            '<span class="st-pv-kicker">DESIGN SYSTEM</span>' +
-            '<strong class="st-pv-title">' + esc(title) + "</strong>" +
-            '<span class="st-pv-line"></span><span class="st-pv-line is-short"></span>' +
-            '<span class="st-pv-cta"><span class="st-pv-btn">Get started</span><span class="st-pv-link">Docs</span></span>' +
-          "</span>" +
-          '<span class="st-pv-mini" aria-hidden="true"><span class="st-pv-mini-bar"></span><span class="st-pv-mini-bar is-short"></span></span>' +
+    return '<article class="st-card" data-id="' + style.id + '" data-theme="' + style.theme + '" style="' + esc(pvStyle) + '">' +
+      '<button type="button" class="st-pv" data-action="view" data-id="' + style.id + '" aria-label="' + esc(t("previewAria")(style.name)) + '">' +
+        '<span class="st-pv-img">' +
+          '<img src="' + esc(previewSrc(style)) + '" alt="' + esc(previewAlt(style)) + '" width="1200" height="750"' + eager + ' decoding="async" referrerpolicy="no-referrer">' +
+          '<span class="st-pv-scrim" aria-hidden="true"></span>' +
+          '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
+          '<span class="st-pv-zoom" aria-hidden="true">' + esc(isEn() ? "Preview" : "미리보기") + '</span>' +
         "</span>" +
         '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
       "</button>" +
@@ -276,7 +284,7 @@
 
   function renderGrid() {
     var list = visibleStyles();
-    if (grid) grid.innerHTML = list.map(cardHtml).join("");
+    if (grid) grid.innerHTML = list.map(function (style, i) { return cardHtml(style, i); }).join("");
     if (countEl) countEl.textContent = t("results")(list.length);
     if (resetEl) resetEl.hidden = !(state.filter !== "all" || state.q);
     if (emptyEl) emptyEl.hidden = list.length !== 0;
@@ -378,6 +386,12 @@
       '<span class="st-tag st-tag-plain">' + esc(t("countColors")(style.colors.length)) + "</span>";
     dialogMd.textContent = buildDesignMd(style);
     dialogMd.scrollTop = 0;
+    if (dialogImg) {
+      var src = previewSrc(style);
+      if (dialogImg.getAttribute("src") !== src) dialogImg.setAttribute("src", src);
+      dialogImg.setAttribute("alt", previewAlt(style));
+    }
+    if (dialogPreview) dialogPreview.hidden = false;
     dialog.setAttribute("aria-label", t("modalAria")(style.name));
   }
 
@@ -464,6 +478,12 @@
       if (btn.dataset.action === "copy") copyStyle(style, btn);
       else if (btn.dataset.action === "view") openDialog(style);
     });
+    grid.addEventListener("error", function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      var card = img.closest ? img.closest(".st-card") : null;
+      if (card) card.classList.add("st-pv-fallback");
+    }, true);
   }
 
   if (dialog) {
