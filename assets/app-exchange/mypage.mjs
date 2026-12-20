@@ -63,7 +63,7 @@ function renderPoints(data){
   strong.textContent='이번 달 내 순위 점수 '+(data.rankingPoints??(data.current+launch))+'점';
   bonus.hidden=false;
   bonus.replaceChildren(strong,document.createElement('br'),document.createTextNode('활동 '+data.current+' · 초대 '+invite+' · 웰컴 '+welcome+' · 오픈 보너스 '+launch),
-    document.createElement('br'),document.createTextNode('앱별 좋아요와 앱 오픈 보너스는 해당 앱의 순위 점수에 더해져요.'));
+    document.createElement('br'),document.createTextNode('앱별 댓글·좋아요와 앱 오픈 보너스는 해당 앱의 순위 점수에 더해져요.'));
   const months=Array.isArray(data.months)?data.months:[];
   $('points-history').replaceChildren(...(months.length?months.map(x=>line(x.month+' · '+x.points+'점')):[line('아직 월별 활동 기록이 없어요.')]));
   $('my-points').hidden=false;

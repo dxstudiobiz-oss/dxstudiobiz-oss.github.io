@@ -13,7 +13,7 @@ function boardPostUrl(id,inBoard=false){
 }
 function renderRankList(entries,month){
   const period=area.querySelector('#exchange-rank-period');
-  period.textContent=Number(month.slice(5))+'월 · TOP 3';
+  period.textContent=Number(month.slice(5))+'월 순위';
   for(const [i, entry] of entries.entries()){
     const item=text('li','','rank-list-item');
     const href=boardPostUrl(entry.id,true);
@@ -47,7 +47,8 @@ export function rankingComponents(entry){
   const {member_earned:earned,likes,member_launch_bonus:memberBonus,app_launch_bonus:appBonus}=entry;
   if(![earned,likes,memberBonus,appBonus].every(Number.isFinite))return null;
   const invite=Number.isFinite(entry.invite_score)?entry.invite_score:0;
-  return {earned,likes,invite,bonus:memberBonus+appBonus};
+  const comments=Number.isFinite(entry.comments)?entry.comments:0;
+  return {earned,comments,likes,invite,bonus:memberBonus+appBonus};
 }
 function totalLabel(score,cls){
   const label=Number.isFinite(score)?localText('총 '+score+'점','Total '+score+' pts'):text('span','');
@@ -57,8 +58,8 @@ function totalLabel(score,cls){
 function rankingBreakdown(entry){
   const values=rankingComponents(entry);
   if(!values)return null;
-  const ko=['활동 '+values.earned,'좋아요 '+values.likes];
-  const en=['Activity '+values.earned,'Likes '+values.likes];
+  const ko=['활동 '+values.earned,'댓글 '+values.comments,'좋아요 '+values.likes];
+  const en=['Activity '+values.earned,'Comments '+values.comments,'Likes '+values.likes];
   if(values.invite){ko.push('초대 '+values.invite);en.push('Invites '+values.invite);}
   if(values.bonus){ko.push('보너스 +'+values.bonus);en.push('Bonus +'+values.bonus);}
   const box=text('span','','exchange-breakdown');
@@ -108,7 +109,7 @@ async function showRanking(){
     const result=await getJSON('ranking');
     if(!result || !/^\d{4}-\d{2}$/.test(result.month)||!Array.isArray(result.entries))return false;
     if(revision!==rankingRevision)return false;
-    const entries=result.entries.slice(0,3);
+    const entries=result.entries;
     track.replaceChildren();
     if(area.hasAttribute('data-rank-list')){
       renderRankList(entries,result.month);

@@ -229,7 +229,8 @@ async fetch(req, env, ctx){
             COALESCE(i.invite_score,0) AS invite_score,
             COALESCE(mb.points,0) AS member_launch_bonus,
             COALESCE(ab.points,0) AS app_launch_bonus,
-            (SELECT COUNT(*) FROM app_likes l WHERE l.post=a.id) AS likes
+            (SELECT COUNT(*) FROM app_likes l WHERE l.post=a.id AND l.person<>a.person) AS likes,
+            (SELECT COUNT(*) FROM comments c WHERE c.post=a.id AND c.status='live' AND c.person<>a.person) AS comments
           FROM posts a JOIN people n ON n.id=a.person
           LEFT JOIN member_scores m ON m.person=a.person
           LEFT JOIN invite_scores i ON i.person=a.person
@@ -238,10 +239,10 @@ async fetch(req, env, ctx){
           WHERE a.status='live'
         ), totals AS (
           SELECT *, member_earned+invite_score+member_launch_bonus AS member_score,
-            member_earned+invite_score+member_launch_bonus+likes+app_launch_bonus AS score FROM app_scores
+            member_earned+invite_score+member_launch_bonus+likes+comments+app_launch_bonus AS score FROM app_scores
         )
-        SELECT id,title,ios,play,icon,name,member_score,member_earned,invite_score,likes,member_launch_bonus,app_launch_bonus,score
-        FROM totals WHERE score>0 ORDER BY score DESC,created DESC,id DESC LIMIT 3
+        SELECT id,title,ios,play,icon,name,member_score,member_earned,invite_score,likes,comments,member_launch_bonus,app_launch_bonus,score
+        FROM totals WHERE score>0 ORDER BY score DESC,created DESC,id DESC LIMIT 20
       `).bind(month.start,month.end,month.start,month.end,month.start,month.end,month.start,month.end,month.label,month.label).all();
       return json({month:month.label,entries:results});
     }

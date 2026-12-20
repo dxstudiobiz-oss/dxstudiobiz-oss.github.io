@@ -133,7 +133,26 @@ db.prepare("INSERT INTO comments(id,person,post,body,created,status) SELECT ?,pe
   .run(historical,byTitle('앱 B'),'기존 공개 대기 상태로 등록된 과거 댓글입니다.',byTitle('앱 C'));
 assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments.length,1);
 db.prepare("DELETE FROM comments WHERE id=?").run(historical);
-assert.deepEqual((await req('ranking')).data.entries,[]); // 댓글은 순위에 포함되지 않음.
+// 받은 댓글도 앱 순위 점수에 들어간다. 다른 회원이 남긴 공개 댓글 1개당 1점.
+{
+  const ranked=(await req('ranking')).data.entries;
+  assert.equal(ranked.length,4);
+  for(const title of ['앱 A','앱 B','앱 B2','앱 C']){
+    const row=ranked.find(entry=>entry.id===byTitle(title));
+    assert.ok(row,title+' should be ranked by its received comment');
+    assert.equal(row.comments,1);
+    assert.equal(row.likes,0);
+    assert.equal(row.score,1);
+  }
+  // 숨긴 댓글, 대기 중 댓글, 글쓴이 본인 댓글은 받은 댓글로 세지 않는다.
+  const pendingComment=crypto.randomUUID(), ownerComment=crypto.randomUUID();
+  db.prepare("INSERT INTO comments(id,person,post,body,created,status) SELECT ?,id,?,?,unixepoch(),'pending' FROM people WHERE name='B 개발자'")
+    .run(pendingComment,byTitle('앱 A'),'아직 공개되지 않은 댓글입니다.');
+  db.prepare("INSERT INTO comments(id,person,post,body,created,status) SELECT ?,person,?,?,unixepoch(),'live' FROM posts WHERE id=?")
+    .run(ownerComment,byTitle('앱 A'),'글쓴이가 직접 남긴 메모입니다.',byTitle('앱 A'));
+  assert.equal((await req('ranking')).data.entries.find(entry=>entry.id===byTitle('앱 A')).comments,1);
+  db.prepare('DELETE FROM comments WHERE id IN (?,?)').run(pendingComment,ownerComment);
+}
 const sample=(n)=>Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(20,n),Buffer.from([255,217])]).toString('base64');
 const avatarFixture='/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBtFFFeoAUUUUAFFFFABRRRQB//2Q==';
 assert.equal((await req('account/avatar',{image:avatarFixture})).status,401);
@@ -159,6 +178,7 @@ assert.notEqual(changed.data.avatar,avatar.data.avatar);assert.equal((await req(
 assert.equal((await req('account/avatar',{image:null},b.session)).status,200);
 assert.equal((await req('avatar-image?key='+changed.data.avatar)).status,404);
 // A legacy store proof never contributes to activity/ranking and is inaccessible.
+const beforeProofRank=(await req('ranking')).data;
 const legacy=crypto.randomUUID();
 const stamp=Math.floor(Date.now()/1000);
 const userA=db.prepare("SELECT id FROM people WHERE name_key='a 개발자'").get().id;
@@ -170,7 +190,7 @@ assert.equal((await req('proofs?post='+byTitle('앱 B2'),undefined,b.session)).s
 assert.equal((await req('proof-image?id='+legacy,undefined,b.session)).status,410);
 assert.equal((await req('proofs',{store:'play',post:byTitle('앱 B2'),image:sample(1)},a.session)).status,410);
 assert.equal((await req('proof-decision',{id:legacy,decision:'confirmed'},b.session)).status,410);
-assert.deepEqual((await req('ranking')).data.entries,[]);
+assert.deepEqual((await req('ranking')).data,beforeProofRank);
 assert.equal((await req('points',undefined,a.session)).data.cumulative,0);
 assert.equal((await req('points')).status,401);
 const commentId=publicComments[0].id;
@@ -183,6 +203,10 @@ assert.equal((await helpful(commentId,x.session)).status,404);
 assert.equal((await helpful(commentId,b.session)).status,200);
 assert.equal((await helpful(commentId,b.session)).status,200);
 assert.equal((await req('points',undefined,a.session)).data.cumulative,1);
+const afterHelpful=(await req('ranking')).data.entries.find(e=>e.id===byTitle('앱 A'));
+assert.equal(afterHelpful.member_earned,1);
+assert.equal(afterHelpful.comments,1);
+assert.equal(afterHelpful.score,2);
 assert.equal((await req('comments?post='+byTitle('앱 B'))).data.comments[0].helpful,1);
 const evaluation={...comment('앱 A','화면 스크롤은 부드럽지만 정렬 기준이 잘 안 보여요.'),rating:2};
 assert.equal((await req('comments',{...evaluation,rating:6},b.session)).status,400);
@@ -357,6 +381,7 @@ console.log('PASS: recruitment owner-only edit, delete, duplicate link protectio
   const ranked=(await req('ranking')).data.entries.find(entry=>entry.id===testerApp);
   assert.ok(ranked);
   assert.equal(ranked.member_earned,3);
+  assert.equal(ranked.comments,0);
   assert.equal(ranked.score,3);
   // Closing a recruitment stops new sign-ups, check-ins and confirmations.
   assert.equal((await req('test-close',{id:recruitC.id,closed:true},a.session)).status,200);
@@ -406,7 +431,11 @@ assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false})
 assert.deepEqual((await vote(postA,false,b.session)).data,{likes:0,liked:false});
 assert.equal((await vote(postA,true,b.session)).status,200);
 assert.equal((await req('points',undefined,b.session)).data.current,0);
-assert.equal((await req('ranking')).data.entries.find(a=>a.id===postA).score,2);
+const likedA=(await req('ranking')).data.entries.find(a=>a.id===postA);
+assert.equal(likedA.member_earned,1);
+assert.equal(likedA.likes,1);
+assert.equal(likedA.comments,2);
+assert.equal(likedA.score,4);
 const rankMonth=monthBounds().label;
 const insertApp=db.prepare('INSERT INTO posts(id,person,title,body,kind,play,created,status) VALUES(?,?,?,?,?,?,?,?)');
 const second=crypto.randomUUID(), third=crypto.randomUUID(), hidden=crypto.randomUUID();
@@ -422,9 +451,29 @@ appBonus.run(rankMonth,second,1);
 appBonus.run(rankMonth,hidden,99);
 appBonus.run('2000-01',third,99);
 assert.equal((await vote(hidden,true,b.session)).status,404);
-assert.deepEqual((await req('ranking')).data.entries.map(r=>[r.id,r.score,r.member_score,r.member_earned,r.likes,r.member_launch_bonus,r.app_launch_bonus]),[
-  [postA,14,11,1,1,10,2],[second,12,11,1,0,10,1],[third,11,11,1,0,10,0]
+const rankedEntries=(await req('ranking')).data.entries;
+assert.deepEqual(rankedEntries.slice(0,3).map(r=>[r.id,r.score,r.member_score,r.member_earned,r.likes,r.comments,r.member_launch_bonus,r.app_launch_bonus]),[
+  [postA,16,11,1,1,2,10,2],[second,12,11,1,0,0,10,1],[third,11,11,1,0,0,10,0]
 ]);
+assert.deepEqual(rankedEntries.slice(3).map(r=>[r.score,r.member_earned,r.likes,r.comments,r.member_launch_bonus,r.app_launch_bonus]),
+  [[1,0,0,1,0,0],[1,0,0,1,0,0],[1,0,0,1,0,0]]);
+// TOP 3 밖의 외부 참여자 앱도 받은 댓글·좋아요 점수로 빠짐없이 정렬된다.
+{
+  const fullRank=(await req('ranking')).data.entries;
+  assert.equal(fullRank.length,6);
+  const rankB=fullRank.find(r=>r.id===byTitle('앱 B'));
+  assert.equal(rankB.name,'B 개발자');
+  assert.equal(rankB.comments,1);
+  assert.equal(rankB.likes,0);
+  assert.equal(rankB.score,1);
+  assert.equal(fullRank.findIndex(r=>r.id===byTitle('앱 B'))>2,true);
+  assert.deepEqual((await vote(byTitle('앱 B'),true,a.session)).data,{likes:1,liked:true});
+  const likedB=(await req('ranking')).data.entries.find(r=>r.id===byTitle('앱 B'));
+  assert.equal(likedB.comments,1);
+  assert.equal(likedB.likes,1);
+  assert.equal(likedB.score,2);
+  db.exec('DELETE FROM app_likes;');
+}
 assert.equal((await req('points',undefined,a.session)).data.launchBonus,10);
 assert.equal((await req('points',undefined,a.session)).data.current,1);
 db.exec('DELETE FROM ranking_app_launch_bonus; DELETE FROM ranking_member_launch_bonus; DELETE FROM app_likes;');
