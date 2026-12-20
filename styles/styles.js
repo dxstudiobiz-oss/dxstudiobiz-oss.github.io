@@ -507,8 +507,15 @@
   syncLanguage(lang);
 
   // Deep link: /styles/#linear opens that spec.
-  if (location.hash) {
-    var target = DATA.filter(function (s) { return s.id === decodeURIComponent(location.hash.slice(1)); })[0];
-    if (target) openDialog(target, false);
+  function openFromHash() {
+    if (!location.hash) return false;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = DATA.filter(function (s) { return s.id === id; })[0];
+    if (target) { openDialog(target, false); return true; }
+    return false;
   }
+  openFromHash();
+  window.addEventListener("hashchange", function () {
+    if (!openFromHash() && dialog && dialog.open) closeDialog();
+  });
 })();
