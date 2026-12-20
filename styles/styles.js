@@ -1,68 +1,99 @@
-/* DX STUDIO Styles — filter, search, DESIGN.md modal and one-click copy. */
+/* DX STUDIO Styles — 750+ reference design systems: filter, search, paged lazy grid,
+   palette-driven preview cards, on-demand DESIGN.md fetch, modal and one-click copy. */
 (function () {
   "use strict";
 
   var DATA = Array.isArray(window.DX_STYLES) ? window.DX_STYLES : [];
+  var PAGE = 48;
   var LANG_KEY = "dxstudio.lang";
-  var FILTERS = [
-    { id: "all", ko: "전체", en: "All" },
-    { id: "dark", ko: "다크", en: "Dark" },
-    { id: "light", ko: "라이트", en: "Light" },
-    { id: "editorial", ko: "에디토리얼", en: "Editorial" },
-    { id: "dev-ai", ko: "개발툴·AI", en: "Dev · AI" },
-    { id: "fintech", ko: "핀테크", en: "Fintech" }
-  ];
   var TAGS = {
     "editorial": { ko: "에디토리얼", en: "Editorial" },
     "dev-ai": { ko: "개발툴·AI", en: "Dev · AI" },
-    "fintech": { ko: "핀테크", en: "Fintech" }
+    "fintech": { ko: "핀테크", en: "Fintech" },
+    "commerce": { ko: "커머스", en: "Commerce" },
+    "saas": { ko: "SaaS·생산성", en: "SaaS · Productivity" },
+    "design": { ko: "디자인·크리에이티브", en: "Design · Creative" },
+    "media": { ko: "미디어·게임", en: "Media · Games" },
+    "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility" },
+    "health": { ko: "헬스·교육", en: "Health · Education" }
   };
+  var FILTERS = [
+    { id: "all", ko: "전체", en: "All" },
+    { id: "dark", ko: "다크", en: "Dark" },
+    { id: "light", ko: "라이트", en: "Light" }
+  ];
+  Object.keys(TAGS).forEach(function (id) {
+    FILTERS.push({ id: id, ko: TAGS[id].ko, en: TAGS[id].en });
+  });
   var I18N = {
     ko: {
       title: "웹 디자인 스타일 · DESIGN.md — DX STUDIO",
       searchPh: "스타일, 브랜드, 색상 코드, 폰트 검색",
       searchAria: "디자인 스타일 검색",
       results: function (n) { return n + "개 스타일"; },
+      shownOf: function (a, b) { return a + " / " + b + " 표시"; },
+      more: "더 보기",
+      moreAria: "스타일 더 보기",
       reset: "필터 초기화",
       emptyTitle: "검색 결과가 없습니다.",
       emptyText: "다른 검색어나 카테고리를 선택해 보세요.",
       bg: "배경", text: "텍스트", accent: "강조", font: "폰트", radius: "라운드",
       copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기",
+      loading: "불러오는 중…",
       light: "라이트", dark: "다크",
       copiedToast: function (name) { return name + " DESIGN.md 복사됨"; },
       copyFailed: "복사에 실패했습니다. 전체 보기에서 직접 선택해 복사하세요.",
+      mdLoading: "DESIGN.md 불러오는 중…",
+      mdError: "DESIGN.md를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
       modalClose: "닫기",
       modalAria: function (name) { return name + " DESIGN.md"; },
       previewAria: function (name) { return name + " DESIGN.md 보기"; },
       dialogHint: "커서·클로드 코드 등 AI 도구에 그대로 붙여 넣으세요.",
-      countColors: function (n) { return "컬러 " + n + "개"; }
+      countColors: function (n) { return "컬러 " + n + "개"; },
+      shot: "실제 홈페이지 캡처", mock: "컬러 기반 스타일 프리뷰",
+      source: "출처",
+      stats: "스타일"
     },
     en: {
       title: "Web Design Styles · DESIGN.md — DX STUDIO",
       searchPh: "Search styles, brands, hex codes, fonts",
       searchAria: "Search design styles",
       results: function (n) { return n + " styles"; },
+      shownOf: function (a, b) { return a + " / " + b + " shown"; },
+      more: "Load more",
+      moreAria: "Load more styles",
       reset: "Reset filters",
       emptyTitle: "No styles found.",
       emptyText: "Try another keyword or category.",
       bg: "Background", text: "Text", accent: "Accent", font: "Font", radius: "Radius",
       copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec",
+      loading: "Loading…",
       light: "Light", dark: "Dark",
       copiedToast: function (name) { return name + " DESIGN.md copied"; },
       copyFailed: "Copy failed. Open the spec and copy it manually.",
+      mdLoading: "Loading DESIGN.md…",
+      mdError: "Could not load DESIGN.md. Please try again in a moment.",
       modalClose: "Close",
       modalAria: function (name) { return name + " DESIGN.md"; },
       previewAria: function (name) { return "View " + name + " DESIGN.md"; },
       dialogHint: "Paste it straight into Cursor, Claude Code, Codex or v0.",
-      countColors: function (n) { return n + " colors"; }
+      countColors: function (n) { return n + " colors"; },
+      shot: "Real homepage capture", mock: "Palette-driven style preview",
+      source: "Source",
+      stats: "Styles"
     }
   };
 
   var lang = "ko";
   try { if (window.localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch (e) {}
-  var state = { filter: "all", q: "" };
+  var state = { filter: "all", q: "", shown: PAGE, list: [], busy: false };
   var dialogStyle = null;
   var toastTimer = null;
+  var mdCache = {};
+  var mdInflight = {};
+  var moreObserver = null;
+  var BY_ID = {};
+  DATA.forEach(function (s) { BY_ID[s.id] = s; });
 
   var grid = document.getElementById("stGrid");
   var filtersEl = document.getElementById("stFilters");
@@ -72,6 +103,7 @@
   var emptyEl = document.getElementById("stEmpty");
   var emptyResetEl = document.getElementById("stEmptyReset");
   var statsEl = document.getElementById("stStats");
+  var moreBtn = document.getElementById("stMore");
   var dialog = document.getElementById("stDialog");
   var dialogTitle = document.getElementById("stDialogTitle");
   var dialogMeta = document.getElementById("stDialogMeta");
@@ -79,6 +111,7 @@
   var dialogMd = document.getElementById("stDialogMd");
   var dialogPreview = document.getElementById("stDialogPreview");
   var dialogImg = document.getElementById("stDialogImg");
+  var dialogMock = document.getElementById("stDialogMock");
   var dialogCopy = document.getElementById("stDialogCopy");
   var dialogClose = document.getElementById("stDialogClose");
   var dialogCloseBtn = document.getElementById("stDialogCloseBtn");
@@ -88,21 +121,38 @@
   function isEn() { return lang === "en"; }
 
   function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (ch) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
 
+  function hashNum(str) {
+    var h = 2166136261;
+    str = String(str || "");
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h;
+  }
+
   function token(style, key) {
-    for (var i = 0; i < style.colors.length; i++) {
-      var c = style.colors[i];
-      if (c.slice(4).indexOf(key) !== -1) return { name: c[0], hex: c[1], en: c[2], ko: c[3] };
+    var cols = style.colors || [];
+    for (var i = 0; i < cols.length; i++) {
+      var roles = String(cols[i][1] || "").split("|");
+      if (roles.indexOf(key) !== -1) return { hex: cols[i][0], name: cols[i][2] || key };
     }
     return null;
   }
 
+  function tokHex(style, key, fallback) {
+    var tk = token(style, key);
+    return tk ? tk.hex : fallback;
+  }
+
   function previewFont(style) {
     if (style.serif) return '"Source Serif 4", Georgia, "Times New Roman", serif';
+    if (/mono|code|menlo|consolas|courier/i.test(style.font || "")) return 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     return '"Inter", "Pretendard Variable", system-ui, -apple-system, sans-serif';
   }
 
@@ -110,90 +160,187 @@
     return String(style.source || "").replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
   }
 
-  function previewSrc(style) {
-    return "/styles/previews/" + style.id + ".webp";
-  }
-
+  function previewSrc(style) { return "previews/" + style.id + ".webp"; }
   function previewAlt(style) {
     return style.name + (isEn() ? " homepage hero preview" : " 홈페이지 히어로 미리보기");
   }
 
-  function buildDesignMd(style) {
-    var bg = token(style, "bg"), surface = token(style, "surface"), text = token(style, "text");
-    var muted = token(style, "muted"), accent = token(style, "accent");
-    var lines = [];
-    lines.push("# " + style.name + " — DESIGN.md");
-    lines.push("");
-    lines.push("> " + style.tagline);
-    lines.push("");
-    lines.push("**Theme:** " + style.theme);
-    lines.push("**Reference:** " + style.source);
-    lines.push("");
-    lines.push("## Overview");
-    lines.push(style.summary);
-    lines.push("");
-    lines.push("## Colors");
-    lines.push("| Token | Value | Role |");
-    lines.push("|-------|-------|------|");
-    style.colors.forEach(function (c) {
-      lines.push("| " + c[0] + " | `" + c[1] + "` | " + c[2] + " |");
-    });
-    lines.push("");
-    lines.push("## Typography");
-    lines.push("- **Display:** " + style.displayFont + " (fallback: " + style.displayFallback + ") — " + style.scale[0][1] + " / " + style.scale[0][2] + " / " + style.scale[0][3] + ", tracking " + style.scale[0][4]);
-    lines.push("- **Body:** " + style.bodyFont + " (fallback: " + style.bodyFallback + ")");
-    if (style.serifFont) lines.push("- **Editorial serif:** " + style.serifFont);
-    if (style.monoFont) lines.push("- **Mono:** " + style.monoFont);
-    lines.push("");
-    lines.push("| Role | Size | Weight | Line height | Tracking |");
-    lines.push("|------|------|--------|-------------|----------|");
-    style.scale.forEach(function (row) {
-      lines.push("| " + row[0] + " | " + row[1] + " | " + row[2] + " | " + row[3] + " | " + row[4] + " |");
-    });
-    lines.push("");
-    lines.push("## Spacing & Shape");
-    lines.push("- Base unit: " + style.spacing.base);
-    lines.push("- Density: " + style.spacing.density);
-    lines.push("- Max width: " + style.spacing.maxWidth);
-    lines.push("- Section gap: " + style.spacing.section);
-    lines.push("- Card padding: " + style.spacing.card);
-    lines.push("- Element gap: " + style.spacing.gap);
-    lines.push("");
-    lines.push("| Element | Border radius |");
-    lines.push("|---------|---------------|");
-    style.radii.forEach(function (r) {
-      lines.push("| " + r[0] + " | " + r[1] + " |");
-    });
-    lines.push("");
-    lines.push("## Do");
-    style.do.forEach(function (item) { lines.push("- " + item); });
-    lines.push("");
-    lines.push("## Don't");
-    style.dont.forEach(function (item) { lines.push("- " + item); });
-    lines.push("");
-    lines.push("## CSS Variables");
-    lines.push("```css");
-    lines.push(":root {");
-    lines.push("  --color-bg: " + bg.hex + ";");
-    lines.push("  --color-surface: " + surface.hex + ";");
-    lines.push("  --color-text: " + text.hex + ";");
-    lines.push("  --color-muted: " + muted.hex + ";");
-    lines.push("  --color-accent: " + accent.hex + ";");
-    lines.push("  --color-action: " + style.tokens.action + ";");
-    lines.push("  --color-action-text: " + style.tokens.actionText + ";");
-    lines.push('  --radius-card: ' + style.tokens.radius + ";");
-    lines.push('  --font-display: "' + style.displayFont + '", ' + style.displayFallback + ";");
-    lines.push('  --font-body: "' + style.bodyFont + '", ' + style.bodyFallback + ";");
-    lines.push("}");
-    lines.push("```");
-    lines.push("");
-    return lines.join("\n");
+  function styleVars(style) {
+    var bg = tokHex(style, "bg", "#111111");
+    var surface = tokHex(style, "surface", bg);
+    var text = tokHex(style, "text", "#ffffff");
+    var muted = tokHex(style, "muted", text);
+    var accent = tokHex(style, "accent", style.action || "#2563eb");
+    var action = style.action || accent;
+    var actionText = style.actionText || "#ffffff";
+    var accent2 = "", extra = "";
+    var cols = style.colors || [];
+    for (var i = 0; i < cols.length; i++) {
+      var role = String(cols[i][1] || "");
+      if (role) continue;
+      if (!extra) extra = cols[i][0];
+      if (cols[i][0] !== accent && cols[i][0] !== bg && cols[i][0] !== text && cols[i][0] !== surface) { accent2 = cols[i][0]; break; }
+    }
+    if (!accent2) accent2 = extra || accent;
+    return "--st-accent:" + accent + ";--pv-bg:" + bg + ";--pv-surface:" + surface + ";--pv-text:" + text +
+      ";--pv-muted:" + muted + ";--pv-accent:" + accent + ";--pv-accent2:" + accent2 + ";--pv-action:" + action +
+      ";--pv-action-text:" + actionText + ";--pv-radius:" + (style.radius || "8px") + ";--pv-display:" + previewFont(style) +
+      ";--pv-wf:" + (style.weight || 500);
   }
 
+  /* ------------------------------------------------------------ palette-driven mock previews (6 templates) */
+  function shortTag(style) {
+    var s = isEn() ? (style.tagline || "") : (style.taglineKo || style.tagline || "");
+    s = String(s).replace(/[`*_]/g, "");
+    return s.length > 42 ? s.slice(0, 40).replace(/\s+\S*$/, "") + "…" : s;
+  }
+
+  function mockHtml(style) {
+    var name = esc(style.name);
+    var cat = style.cat || "hero";
+    var tag = esc(shortTag(style));
+    var h = hashNum(style.id);
+    var host = esc(sourceHost(style));
+    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : (isEn() ? "Style" : "스타일"));
+
+    if (cat === "dashboard") {
+      var bars = [52, 78, 44, 88, 64, 96, 58, 84, 72, 100].map(function (v, i) {
+        return '<i style="height:' + Math.max(22, Math.min(100, v + ((h >> (i * 3)) % 15) - 7)) + '%"></i>';
+      }).join("");
+      return '<span class="mk mk-dash" aria-hidden="true">' +
+        '<span class="mk-side"><span class="mk-logo"><i></i>' + name + '</span>' +
+          '<span class="mk-navline on"></span><span class="mk-navline"></span><span class="mk-navline"></span><span class="mk-navline mk-navline-s"></span><span class="mk-navline"></span></span>' +
+        '<span class="mk-dash-main">' +
+          '<span class="mk-top"><span class="mk-title">Overview</span><span class="mk-pill">⌘ K</span></span>' +
+          '<span class="mk-tiles"><span class="mk-tile"><em>Deploys</em><strong>24.8k</strong></span>' +
+            '<span class="mk-tile"><em>Active</em><strong>1,204</strong></span>' +
+            '<span class="mk-tile mk-tile-accent"><em>Uptime</em><strong>99.9%</strong></span></span>' +
+          '<span class="mk-chart">' + bars + '</span>' +
+        '</span></span>';
+    }
+
+    if (cat === "editorial") {
+      return '<span class="mk mk-ed" aria-hidden="true">' +
+        '<span class="mk-ed-top"><span class="mk-logo">' + name + '</span><span class="mk-ed-date">' + tagLabel + ' · No. ' + (1 + (h % 99)) + '</span></span>' +
+        '<span class="mk-ed-rule"></span>' +
+        '<span class="mk-ed-grid">' +
+          '<span class="mk-ed-copy"><span class="mk-kicker">' + host + '</span>' +
+            '<span class="mk-h1">' + name + '</span>' +
+            '<span class="mk-ed-lead">' + tag + '</span>' +
+            '<span class="mk-byline"><i></i><b></b></span></span>' +
+          '<span class="mk-ed-art"><i></i><b></b><u></u></span>' +
+        '</span></span>';
+    }
+
+    if (cat === "fintech") {
+      var pts = "0," + (60 - (h % 12)) + " 24," + (42 + (h % 9)) + " 48," + (50 - (h % 10)) + " 72," + (22 + (h % 8)) + " 100," + (30 + (h % 11)) + " 128," + (12 + (h % 6));
+      var h2 = hashNum(style.id + "x");
+      var pts2 = "0," + (52 - (h2 % 12)) + " 24," + (30 + (h2 % 10)) + " 48," + (46 - (h2 % 8)) + " 72," + (26 + (h2 % 9)) + " 100," + (36 + (h2 % 7)) + " 128," + (20 + (h2 % 8));
+      return '<span class="mk mk-fin" aria-hidden="true">' +
+        '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-pill">' + tagLabel + '</span></span>' +
+        '<span class="mk-fin-body">' +
+          '<span class="mk-fin-head"><span class="mk-k">Total balance</span><span class="mk-amount">$248,930<span>.00</span></span>' +
+            '<span class="mk-chip">▲ 12.4%</span></span>' +
+          '<span class="mk-spark"><svg viewBox="0 0 128 70" preserveAspectRatio="none"><polyline class="mk-sp1" points="' + pts + '"/><polyline class="mk-sp2" points="' + pts2 + '"/></svg></span>' +
+          '<span class="mk-cards"><span class="mk-bank mk-bank-a"><b>' + name.toUpperCase().slice(0, 14) + '</b><em>•••• 4021</em></span>' +
+            '<span class="mk-bank mk-bank-b"><b>VISA</b><em>•••• 8890</em></span></span>' +
+        '</span></span>';
+    }
+
+    if (cat === "commerce") {
+      return '<span class="mk mk-shop" aria-hidden="true">' +
+        '<span class="mk-nav"><span class="mk-logo">' + name + '</span><span class="mk-searchbar"></span><span class="mk-cart"><i></i></span></span>' +
+        '<span class="mk-chips"><i class="on"></i><i></i><i></i><i></i></span>' +
+        '<span class="mk-products">' +
+          '<span class="mk-prod"><span class="mk-photo mk-ph-a"></span><span class="mk-line"></span><span class="mk-price">$' + (19 + (h % 70)) + '</span></span>' +
+          '<span class="mk-prod"><span class="mk-photo mk-ph-b"></span><span class="mk-line"></span><span class="mk-price">$' + (29 + ((h >> 4) % 90)) + '</span></span>' +
+          '<span class="mk-prod"><span class="mk-photo mk-ph-c"></span><span class="mk-line"></span><span class="mk-price">$' + (15 + ((h >> 8) % 60)) + '</span></span>' +
+        '</span></span>';
+    }
+
+    if (cat === "bold") {
+      return '<span class="mk mk-bold" aria-hidden="true">' +
+        '<span class="mk-blob mk-blob-a"></span><span class="mk-blob mk-blob-b"></span>' +
+        '<span class="mk-nav"><span class="mk-logo">' + name + '</span><span class="mk-menu"><i></i><i></i></span></span>' +
+        '<span class="mk-bold-title">' + name + '</span>' +
+        '<span class="mk-bold-sub">' + tag + '</span>' +
+        '<span class="mk-marquee"><b>DESIGN SYSTEM</b><b>·</b><b>COPY READY</b><b>·</b><b>' + name.toUpperCase() + '</b></span>' +
+        '<span class="mk-cta mk-cta-accent">Explore ↗</span>' +
+        '</span>';
+    }
+
+    /* hero — product / SaaS landing */
+    return '<span class="mk mk-hero" aria-hidden="true">' +
+      '<span class="mk-glow mk-glow-a"></span><span class="mk-glow mk-glow-b"></span>' +
+      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + (isEn() ? "Sign up" : "시작하기") + '</span></span>' +
+      '<span class="mk-hero-body">' +
+        '<span class="mk-badge">' + tagLabel + '</span>' +
+        '<span class="mk-h1">' + name + '<br><span>' + (isEn() ? "design system" : "디자인 스타일") + '</span></span>' +
+        '<span class="mk-sub">' + tag + '</span>' +
+        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + (isEn() ? "Get started" : "지금 시작") + '</span><span class="mk-cta mk-cta-ghost">' + (isEn() ? "Learn more" : "더 알아보기") + '</span></span>' +
+      '</span>' +
+      '<span class="mk-hero-card"><span class="mk-hc-bar"></span><span class="mk-hc-row"><i></i><i></i><i></i></span><span class="mk-hc-rows"><b></b><b></b><b></b></span></span>' +
+      '</span>';
+  }
+
+  function previewBlock(style) {
+    if (style.hasPreview) {
+      return '<img src="' + esc(previewSrc(style)) + '" alt="' + esc(previewAlt(style)) + '" width="1200" height="750" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+    }
+    return mockHtml(style);
+  }
+
+  function cardHtml(style, index) {
+    var bgT = token(style, "bg"), textT = token(style, "text"), accT = token(style, "accent");
+    var bgHex = bgT ? bgT.hex : "#111111", textHex = textT ? textT.hex : "#ffffff", accHex = accT ? accT.hex : "#2563eb";
+    var radius = style.radius || "8px";
+    var title = isEn() ? style.tagline : style.taglineKo;
+    var themeLabel = style.theme === "dark" ? t("dark") : t("light");
+    var swatches = (style.colors || []).map(function (c) {
+      var label = (c[2] ? c[2] + " " : "") + c[0];
+      return '<span class="st-sw" style="background:' + esc(c[0]) + '" title="' + esc(label) + '"></span>';
+    }).join("");
+    var tags = (style.tags || []).map(function (tag) {
+      return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>";
+    }).join("");
+    var pvStyle = styleVars(style);
+    var eager = (style.hasPreview && index < 4) ? ' loading="eager" fetchpriority="high"' : '';
+    var img = previewBlock(style);
+    if (style.hasPreview && eager) img = img.replace(' loading="lazy"', eager);
+
+    return '<article class="st-card' + (style.hasPreview ? " has-shot" : " st-mockcard") + '" data-id="' + esc(style.id) + '" data-theme="' + esc(style.theme) + '" data-cat="' + esc(style.cat || "hero") + '" style="' + esc(pvStyle) + '">' +
+      '<button type="button" class="st-pv" data-action="view" data-id="' + esc(style.id) + '" aria-label="' + esc(t("previewAria")(style.name)) + '">' +
+        '<span class="st-pv-img' + (style.hasPreview ? "" : " is-mock") + '">' + img +
+          '<span class="st-pv-scrim" aria-hidden="true"></span>' +
+          '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
+          '<span class="st-pv-zoom" aria-hidden="true">' + esc(isEn() ? "Preview" : "미리보기") + '</span>' +
+        "</span>" +
+        '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
+      "</button>" +
+      '<div class="st-body">' +
+        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(themeLabel) + "</span></div>" +
+        '<p class="st-tagline">' + esc(title) + "</p>" +
+        (tags ? '<div class="st-tags">' + tags + "</div>" : "") +
+        '<dl class="st-keys">' +
+          '<div><dt>' + esc(t("bg")) + '</dt><dd><i class="st-dot" style="background:' + esc(bgHex) + '"></i>' + esc(bgHex.toUpperCase()) + "</dd></div>" +
+          '<div><dt>' + esc(t("text")) + '</dt><dd><i class="st-dot" style="background:' + esc(textHex) + '"></i>' + esc(textHex.toUpperCase()) + "</dd></div>" +
+          '<div><dt>' + esc(t("accent")) + '</dt><dd><i class="st-dot" style="background:' + esc(accHex) + '"></i>' + esc(accHex.toUpperCase()) + "</dd></div>" +
+          '<div><dt>' + esc(t("font")) + "</dt><dd>" + esc(style.font || "sans-serif") + "</dd></div>" +
+          '<div><dt>' + esc(t("radius")) + "</dt><dd>" + esc(radius) + "</dd></div>" +
+        "</dl>" +
+        '<div class="st-actions">' +
+          '<button type="button" class="st-copy" data-action="copy" data-id="' + esc(style.id) + '">' + esc(t("copy")) + "</button>" +
+          '<button type="button" class="st-view" data-action="view" data-id="' + esc(style.id) + '">' + esc(t("view")) + "</button>" +
+        "</div>" +
+      "</div>" +
+    "</article>";
+  }
+
+  /* ------------------------------------------------------------ filter, search, paged rendering */
   function matchesFilter(style, filter) {
     if (filter === "all") return true;
     if (filter === "dark" || filter === "light") return style.theme === filter;
-    return style.tags.indexOf(filter) !== -1;
+    return (style.tags || []).indexOf(filter) !== -1;
   }
 
   function filterCount(filter) {
@@ -202,11 +349,10 @@
 
   function matchesQuery(style, query) {
     if (!query) return true;
-    var hay = [style.name, style.tagline, style.taglineKo, style.summary, style.summaryKo,
-      style.displayFont, style.bodyFont, style.monoFont || "", style.theme,
-      style.tags.map(function (tag) { return TAGS[tag] ? TAGS[tag].ko + " " + TAGS[tag].en : tag; }).join(" ")]
-      .concat(style.colors.map(function (c) { return c[0] + " " + c[1] + " " + c[2] + " " + c[3]; }))
-      .join(" ").toLowerCase();
+    var tags = (style.tags || []).map(function (tag) { return TAGS[tag] ? TAGS[tag].ko + " " + TAGS[tag].en : tag; }).join(" ");
+    var cols = (style.colors || []).map(function (c) { return c[0] + " " + (c[1] || "") + " " + (c[2] || ""); }).join(" ");
+    var hay = [style.name, style.tagline, style.taglineKo, style.summary, style.summaryKo, style.font,
+      style.cat || "", style.theme, sourceHost(style), tags, cols].join(" ").toLowerCase();
     return query.toLowerCase().split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
   }
 
@@ -236,65 +382,62 @@
       '<div><strong>' + dark + '</strong><span>' + (isEn() ? "Dark" : "다크") + "</span></div>";
   }
 
-  function cardHtml(style, index) {
-    var bg = token(style, "bg"), surface = token(style, "surface"), text = token(style, "text");
-    var accent = token(style, "accent"), radius = style.tokens.radius;
-    var title = isEn() ? style.tagline : style.taglineKo;
-    var themeLabel = style.theme === "dark" ? t("dark") : t("light");
-    var swatches = style.colors.map(function (c) {
-      return '<span class="st-sw" style="background:' + c[1] + '" title="' + esc(c[0] + " " + c[1]) + '"></span>';
-    }).join("");
-    var tags = style.tags.map(function (tag) {
-      return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>";
-    }).join("");
-    var pvStyle = "--st-accent:" + accent.hex + ";--pv-bg:" + bg.hex + ";--pv-surface:" + surface.hex +
-      ";--pv-text:" + text.hex + ";--pv-accent:" + accent.hex + ";--pv-action:" + style.tokens.action +
-      ";--pv-action-text:" + style.tokens.actionText + ";--pv-radius:" + radius +
-      ";--pv-display:" + previewFont(style) + ";--pv-wf:" + style.displayWeight;
-    var eager = index < 6 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
-
-    return '<article class="st-card" data-id="' + style.id + '" data-theme="' + style.theme + '" style="' + esc(pvStyle) + '">' +
-      '<button type="button" class="st-pv" data-action="view" data-id="' + style.id + '" aria-label="' + esc(t("previewAria")(style.name)) + '">' +
-        '<span class="st-pv-img">' +
-          '<img src="' + esc(previewSrc(style)) + '" alt="' + esc(previewAlt(style)) + '" width="1200" height="750"' + eager + ' decoding="async" referrerpolicy="no-referrer">' +
-          '<span class="st-pv-scrim" aria-hidden="true"></span>' +
-          '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
-          '<span class="st-pv-zoom" aria-hidden="true">' + esc(isEn() ? "Preview" : "미리보기") + '</span>' +
-        "</span>" +
-        '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
-      "</button>" +
-      '<div class="st-body">' +
-        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-theme st-theme-' + style.theme + '">' + esc(themeLabel) + "</span></div>" +
-        '<p class="st-tagline">' + esc(title) + "</p>" +
-        (tags ? '<div class="st-tags">' + tags + "</div>" : "") +
-        '<dl class="st-keys">' +
-          '<div><dt>' + esc(t("bg")) + '</dt><dd><i class="st-dot" style="background:' + bg.hex + '"></i>' + esc(bg.hex.toUpperCase()) + "</dd></div>" +
-          '<div><dt>' + esc(t("text")) + '</dt><dd><i class="st-dot" style="background:' + text.hex + '"></i>' + esc(text.hex.toUpperCase()) + "</dd></div>" +
-          '<div><dt>' + esc(t("accent")) + '</dt><dd><i class="st-dot" style="background:' + accent.hex + '"></i>' + esc(accent.hex.toUpperCase()) + "</dd></div>" +
-          '<div><dt>' + esc(t("font")) + "</dt><dd>" + esc(style.displayFont) + "</dd></div>" +
-          '<div><dt>' + esc(t("radius")) + "</dt><dd>" + esc(radius) + "</dd></div>" +
-        "</dl>" +
-        '<div class="st-actions">' +
-          '<button type="button" class="st-copy" data-action="copy" data-id="' + style.id + '">' + esc(t("copy")) + "</button>" +
-          '<button type="button" class="st-view" data-action="view" data-id="' + style.id + '">' + esc(t("view")) + "</button>" +
-        "</div>" +
-      "</div>" +
-    "</article>";
-  }
-
-  function renderGrid() {
-    var list = visibleStyles();
-    if (grid) grid.innerHTML = list.map(function (style, i) { return cardHtml(style, i); }).join("");
-    if (countEl) countEl.textContent = t("results")(list.length);
+  function updateMeta() {
+    var list = state.list;
+    if (countEl) {
+      countEl.textContent = t("results")(list.length) + (list.length > state.shown ? " · " + t("shownOf")(state.shown, list.length) : "");
+    }
     if (resetEl) resetEl.hidden = !(state.filter !== "all" || state.q);
     if (emptyEl) emptyEl.hidden = list.length !== 0;
     if (grid) grid.hidden = list.length === 0;
+    if (moreBtn) {
+      var hasMore = state.shown < list.length;
+      moreBtn.hidden = !hasMore;
+      if (hasMore) moreBtn.innerHTML = esc(t("more")) + " <span>" + state.shown + " / " + list.length + "</span>";
+    }
+  }
+
+  function setupObserver() {
+    if (moreObserver) { moreObserver.disconnect(); moreObserver = null; }
+    if (!moreBtn || !("IntersectionObserver" in window)) return;
+    if (state.shown >= state.list.length) return;
+    moreObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { appendPage(); break; }
+      }
+    }, { rootMargin: "800px 0px" });
+    moreObserver.observe(moreBtn);
+  }
+
+  function renderGrid() {
+    state.list = visibleStyles();
+    state.shown = Math.min(PAGE, state.list.length);
+    if (grid) grid.innerHTML = state.list.slice(0, state.shown).map(cardHtml).join("");
+    updateMeta();
+    setupObserver();
+  }
+
+  function appendPage() {
+    if (state.busy) return;
+    if (state.shown >= state.list.length) { updateMeta(); return; }
+    state.busy = true;
+    var start = state.shown;
+    var next = state.list.slice(start, start + PAGE);
+    state.shown = start + next.length;
+    if (grid) grid.insertAdjacentHTML("beforeend", next.map(function (s, i) { return cardHtml(s, start + i); }).join(""));
+    state.busy = false;
+    updateMeta();
+    setupObserver();
   }
 
   function renderDynamic() {
     renderStats();
     renderFilters();
     renderGrid();
+    var totals = Array.prototype.slice.call(document.querySelectorAll("[data-st-total]"));
+    totals.forEach(function (n) { n.textContent = DATA.length; });
+    var shots = Array.prototype.slice.call(document.querySelectorAll("[data-st-shots]"));
+    shots.forEach(function (n) { n.textContent = DATA.filter(function (s) { return s.hasPreview; }).length; });
     if (searchEl) {
       searchEl.placeholder = t("searchPh");
       searchEl.setAttribute("aria-label", t("searchAria"));
@@ -307,10 +450,12 @@
     }
     if (resetEl) resetEl.textContent = t("reset");
     if (dialogCloseBtn) dialogCloseBtn.textContent = t("modalClose");
-    if (dialogCopy && dialogCopy.dataset.flashing !== "1") dialogCopy.textContent = t("copy");
+    if (dialogCopy && dialogCopy.dataset.flashing !== "1" && dialogCopy.dataset.busy !== "1") dialogCopy.textContent = t("copy");
+    if (moreBtn) moreBtn.setAttribute("aria-label", t("moreAria"));
     if (dialog && dialog.open && dialogStyle) fillDialog(dialogStyle);
   }
 
+  /* ------------------------------------------------------------ toast, copy, md fetch */
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -350,48 +495,116 @@
     return legacyCopy(text);
   }
 
+  function mdUrl(style) { return "md/" + encodeURIComponent(style.id) + ".md"; }
+
+  function getMd(style) {
+    if (mdCache[style.id] != null) return Promise.resolve(mdCache[style.id]);
+    if (mdInflight[style.id]) return mdInflight[style.id];
+    var p = fetch(mdUrl(style), { cache: "force-cache" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function (text) {
+      mdCache[style.id] = text;
+      delete mdInflight[style.id];
+      return text;
+    }).catch(function (err) {
+      delete mdInflight[style.id];
+      throw err;
+    });
+    mdInflight[style.id] = p;
+    return p;
+  }
+
+  function setBusy(btn, busy) {
+    if (!btn) return;
+    if (busy) {
+      if (btn.dataset.busy === "1") return;
+      btn.dataset.busy = "1";
+      btn.dataset.label = btn.textContent;
+      btn.textContent = t("loading");
+      btn.classList.add("is-busy");
+    } else {
+      delete btn.dataset.busy;
+      btn.classList.remove("is-busy");
+      if (btn.dataset.flashing !== "1") btn.textContent = t("copy");
+    }
+  }
+
   function flashButton(btn) {
     if (!btn || btn.dataset.flashing === "1") return;
     btn.dataset.flashing = "1";
-    var original = btn.textContent;
     btn.textContent = t("copied");
     btn.classList.add("is-done");
     setTimeout(function () {
-      btn.textContent = original;
       btn.classList.remove("is-done");
       delete btn.dataset.flashing;
+      btn.textContent = t("copy");
     }, 1600);
   }
 
   function copyStyle(style, btn) {
     if (!style) return;
-    copyText(buildDesignMd(style)).then(function () {
-      flashButton(btn);
-      showToast(t("copiedToast")(style.name));
+    setBusy(btn, true);
+    getMd(style).then(function (text) {
+      return copyText(text).then(function () {
+        setBusy(btn, false);
+        flashButton(btn);
+        showToast(t("copiedToast")(style.name));
+      });
     }).catch(function () {
+      setBusy(btn, false);
       showToast(t("copyFailed"));
     });
   }
 
+  /* ------------------------------------------------------------ dialog */
   function themeChip(style) {
-    return '<span class="st-theme st-theme-' + style.theme + '">' + esc(style.theme === "dark" ? t("dark") : t("light")) + "</span>";
+    return '<span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(style.theme === "dark" ? t("dark") : t("light")) + "</span>";
   }
 
   function fillDialog(style) {
     dialogStyle = style;
     dialogTitle.textContent = style.name + " — DESIGN.md";
     dialogMeta.textContent = isEn() ? style.tagline : style.taglineKo;
+    var previewChip = '<span class="st-tag st-tag-plain">' + esc(style.hasPreview ? t("shot") : t("mock")) + "</span>";
     dialogChips.innerHTML = themeChip(style) +
-      style.tags.map(function (tag) { return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>"; }).join("") +
-      '<span class="st-tag st-tag-plain">' + esc(t("countColors")(style.colors.length)) + "</span>";
-    dialogMd.textContent = buildDesignMd(style);
-    dialogMd.scrollTop = 0;
-    if (dialogImg) {
-      var src = previewSrc(style);
-      if (dialogImg.getAttribute("src") !== src) dialogImg.setAttribute("src", src);
-      dialogImg.setAttribute("alt", previewAlt(style));
+      (style.tags || []).map(function (tag) { return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>"; }).join("") +
+      '<span class="st-tag st-tag-plain">' + esc(t("countColors")((style.colors || []).length)) + "</span>" + previewChip;
+
+    if (style.hasPreview) {
+      if (dialogPreview) { dialogPreview.classList.remove("is-mock"); dialogPreview.setAttribute("style", styleVars(style)); }
+      if (dialogMock) { dialogMock.innerHTML = ""; dialogMock.hidden = true; }
+      if (dialogImg) {
+        dialogImg.hidden = false;
+        var src = previewSrc(style);
+        if (dialogImg.getAttribute("src") !== src) dialogImg.setAttribute("src", src);
+        dialogImg.setAttribute("alt", previewAlt(style));
+      }
+    } else {
+      if (dialogPreview) { dialogPreview.classList.add("is-mock"); dialogPreview.setAttribute("style", styleVars(style)); }
+      if (dialogImg) { dialogImg.hidden = true; dialogImg.removeAttribute("src"); }
+      if (dialogMock) {
+        dialogMock.hidden = false;
+        dialogMock.className = "mk-stage mk-cat-" + (style.cat || "hero");
+        dialogMock.innerHTML = mockHtml(style);
+      }
     }
-    if (dialogPreview) dialogPreview.hidden = false;
+
+    if (dialogMd) {
+      dialogMd.textContent = t("mdLoading");
+      dialogMd.scrollTop = 0;
+      var wantId = style.id;
+      getMd(style).then(function (text) {
+        if (dialogStyle && dialogStyle.id === wantId && dialog && dialog.open) {
+          dialogMd.textContent = text;
+          dialogMd.scrollTop = 0;
+        }
+      }).catch(function () {
+        if (dialogStyle && dialogStyle.id === wantId && dialog && dialog.open) {
+          dialogMd.textContent = t("mdError");
+        }
+      });
+    }
     dialog.setAttribute("aria-label", t("modalAria")(style.name));
   }
 
@@ -414,6 +627,7 @@
     if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open");
   }
 
+  /* ------------------------------------------------------------ language */
   function syncLanguage(langNext) {
     lang = langNext;
     document.documentElement.lang = lang;
@@ -443,7 +657,7 @@
     ariaNodes.forEach(function (n) { if (!n.dataset.koAria) n.dataset.koAria = n.getAttribute("aria-label") || ""; });
   }
 
-  // Events
+  /* ------------------------------------------------------------ events */
   if (filtersEl) {
     filtersEl.addEventListener("click", function (e) {
       var chip = e.target.closest("[data-filter]");
@@ -468,12 +682,13 @@
   }
   if (resetEl) resetEl.addEventListener("click", resetFilters);
   if (emptyResetEl) emptyResetEl.addEventListener("click", resetFilters);
+  if (moreBtn) moreBtn.addEventListener("click", appendPage);
 
   if (grid) {
     grid.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-action]");
       if (!btn) return;
-      var style = DATA.filter(function (s) { return s.id === btn.dataset.id; })[0];
+      var style = BY_ID[btn.dataset.id];
       if (!style) return;
       if (btn.dataset.action === "copy") copyStyle(style, btn);
       else if (btn.dataset.action === "view") openDialog(style);
@@ -496,7 +711,7 @@
       if (location.hash) {
         try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
       }
-      dialogCopy.textContent = isEn() ? I18N.en.copy : I18N.ko.copy;
+      if (dialogCopy) { delete dialogCopy.dataset.flashing; delete dialogCopy.dataset.busy; dialogCopy.classList.remove("is-done", "is-busy"); dialogCopy.textContent = t("copy"); }
     });
   }
   if (dialogClose) dialogClose.addEventListener("click", closeDialog);
@@ -522,15 +737,14 @@
     });
   });
 
-  // Initial render
+  /* ------------------------------------------------------------ initial render + deep link */
   initStaticLanguage();
   syncLanguage(lang);
 
-  // Deep link: /styles/#linear opens that spec.
   function openFromHash() {
     if (!location.hash) return false;
     var id = decodeURIComponent(location.hash.slice(1));
-    var target = DATA.filter(function (s) { return s.id === id; })[0];
+    var target = BY_ID[id];
     if (target) { openDialog(target, false); return true; }
     return false;
   }
