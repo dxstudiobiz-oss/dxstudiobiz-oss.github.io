@@ -205,7 +205,7 @@
 
     if (cat === "dashboard") {
       var bars = [52, 78, 44, 88, 64, 96, 58, 84, 72, 100].map(function (v, i) {
-        return '<i style="height:' + Math.max(22, Math.min(100, v + ((h >> (i * 3)) % 15) - 7)) + '%"></i>';
+        return '<i style="height:' + Math.max(22, Math.min(100, v + ((h >>> (i * 3)) % 15) - 7)) + '%"></i>';
       }).join("");
       return '<span class="mk mk-dash" aria-hidden="true">' +
         '<span class="mk-side"><span class="mk-logo"><i></i>' + name + '</span>' +
@@ -253,8 +253,8 @@
         '<span class="mk-chips"><i class="on"></i><i></i><i></i><i></i></span>' +
         '<span class="mk-products">' +
           '<span class="mk-prod"><span class="mk-photo mk-ph-a"></span><span class="mk-line"></span><span class="mk-price">$' + (19 + (h % 70)) + '</span></span>' +
-          '<span class="mk-prod"><span class="mk-photo mk-ph-b"></span><span class="mk-line"></span><span class="mk-price">$' + (29 + ((h >> 4) % 90)) + '</span></span>' +
-          '<span class="mk-prod"><span class="mk-photo mk-ph-c"></span><span class="mk-line"></span><span class="mk-price">$' + (15 + ((h >> 8) % 60)) + '</span></span>' +
+          '<span class="mk-prod"><span class="mk-photo mk-ph-b"></span><span class="mk-line"></span><span class="mk-price">$' + (29 + ((h >>> 4) % 90)) + '</span></span>' +
+          '<span class="mk-prod"><span class="mk-photo mk-ph-c"></span><span class="mk-line"></span><span class="mk-price">$' + (15 + ((h >>> 8) % 60)) + '</span></span>' +
         '</span></span>';
     }
 
