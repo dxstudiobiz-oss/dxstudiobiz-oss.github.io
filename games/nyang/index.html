@@ -21,7 +21,7 @@
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 body{
   font-family:"Nunito","Noto Sans KR",system-ui,sans-serif;
   background:
@@ -31,12 +31,13 @@ body{
   color:var(--ink);
   overflow-x:hidden;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  touch-action:manipulation;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-#app{max-width:1080px;margin:0 auto;padding:10px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#app{height:100dvh;max-width:1080px;margin:0 auto;padding:8px 14px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;overflow:hidden}
 
 /* ---------- top bar ---------- */
-#topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 10px}
+#topbar{display:flex;align-items:center;gap:10px;padding:2px 2px 8px;flex:none}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .brand .paw{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .brand h1{font-family:"Fredoka","Jua",sans-serif;font-size:19px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -54,9 +55,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #langBtn{width:auto;padding:0 13px;font-weight:900;font-size:14px;font-family:"Fredoka","Jua",sans-serif}
 
 /* ---------- layout ---------- */
-#layout{display:grid;grid-template-columns:minmax(0,540px) 300px;gap:20px;justify-content:center;align-items:start}
-#stage{min-width:0}
-#panel{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+#layout{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,540px) 300px;gap:20px;justify-content:center;align-items:stretch}
+#stage{min-width:0;min-height:0;display:flex;flex-direction:column;touch-action:none}
+#panel{display:flex;flex-direction:column;gap:14px;min-height:0;align-self:start}
+#dexModal{display:contents}
+#dexBtn{display:none;width:auto;padding:0 10px;gap:5px;font-weight:900;font-size:13px;font-family:"Fredoka","Jua",sans-serif;align-items:center;justify-content:center;flex:none}
+#dexBtn .pawic{font-size:16px;line-height:1}
+#dexClose{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
 .card h2{font-family:"Fredoka","Jua",sans-serif;font-size:15px;font-weight:600;letter-spacing:.4px;display:flex;align-items:center;gap:7px;margin-bottom:10px}
 .card h2 .spacer{flex:1}
@@ -73,7 +78,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #speech::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:var(--bg2);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
 
 /* mission */
-#missionBar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+#missionBar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:8px;box-shadow:var(--shadow);flex:none;min-width:0}
 #missionBar .tag{font-family:"Fredoka","Jua",sans-serif;font-size:12px;font-weight:600;color:#2a1f47;background:var(--butter);border-radius:999px;padding:2px 10px;white-space:nowrap}
 #missionText{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #missionBar .mbar{flex:1;height:9px;background:var(--bg2);border-radius:999px;overflow:hidden;min-width:50px}
@@ -82,18 +87,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #missionBar.done .tag{background:var(--mint)}
 
 /* combo */
-#comboRow{height:34px;display:flex;align-items:center;justify-content:center}
+#comboRow{height:28px;display:flex;align-items:center;justify-content:center;flex:none}
 #comboPill{font-family:"Fredoka","Jua",sans-serif;font-size:19px;font-weight:600;color:#2a1f47;background:linear-gradient(180deg,#ffe29a,var(--butter));padding:3px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(255,209,102,.35);opacity:0;transform:scale(.6) rotate(-3deg);transition:opacity .18s,transform .22s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 #comboPill.on{opacity:1;transform:scale(1) rotate(-2deg)}
 #comboPill small{font-size:12.5px;font-weight:700;opacity:.75;margin-left:7px}
 
 /* board */
-#boardWrap{position:relative;width:min(100%,540px);margin:0 auto}
+#boardWrap{position:relative;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:0 auto}
 #board{
   position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;
   background:var(--board);border:1px solid var(--line);border-radius:20px;padding:8px;
   box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.05);
-  touch-action:none;
+  touch-action:none;flex:none;width:min(100%,360px);max-width:100%;max-height:100%;
 }
 #board.shake{animation:shake .32s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
@@ -117,10 +122,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .float-score{position:absolute;transform:translate(-50%,-50%);font-family:"Fredoka","Jua",sans-serif;font-weight:700;font-size:30px;color:var(--butter);text-shadow:0 2px 0 rgba(42,31,71,.9),0 4px 14px rgba(0,0,0,.4);pointer-events:none;white-space:nowrap;z-index:6}
 
 /* tray */
-#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,540px);margin:12px auto 0}
+#tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,540px,var(--bw,540px));margin:8px auto 0;flex:none}
 .slot{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-height:118px;
-  display:grid;place-items:center;box-shadow:var(--shadow);touch-action:none;position:relative;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);height:var(--slot-h,96px);
+  display:grid;place-items:center;box-shadow:var(--shadow);touch-action:none;position:relative;overflow:hidden;
   transition:border-color .15s,background .15s;
 }
 .slot.selected{border-color:var(--butter);background:var(--panel2);box-shadow:0 0 0 2px var(--butter),var(--shadow)}
@@ -135,12 +140,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #dragPiece{position:absolute;display:grid;gap:4px;filter:drop-shadow(0 14px 18px rgba(5,0,20,.5));transform-origin:center}
 #dragPiece .pc{position:relative}
 #dragPiece .pc svg{position:absolute;inset:-3%;width:106%;height:106%;display:block}
-#hint{text-align:center;color:var(--ink-dim);font-weight:800;font-size:13.5px;min-height:22px;margin-top:9px;padding:0 8px}
+#hint{text-align:center;color:var(--ink-dim);font-weight:800;font-size:13px;min-height:18px;margin-top:4px;padding:0 8px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* items */
-#items{display:flex;gap:10px;width:min(100%,540px);margin:6px auto 0}
+#items{display:flex;gap:8px;width:min(100%,540px,var(--bw,540px));margin:6px auto 0;flex:none}
 .item-btn{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;min-width:0;
   background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
   font-weight:900;font-size:14px;transition:transform .12s,border-color .15s,background .15s;position:relative;
 }
@@ -209,22 +214,31 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 @media (max-width:880px){
   #layout{grid-template-columns:minmax(0,540px)}
-  #panel{position:static}
-  .brand h1{display:none}
+  .brand{display:none}
+  #dexBtn{display:inline-flex}
+  #dexModal{display:none}
+  #dexModal.open{display:grid;position:fixed;inset:0;z-index:75;background:rgba(16,9,36,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:16px;place-items:center;overflow-y:auto;touch-action:pan-y}
+  #dexModal.open #panel{position:relative;width:min(420px,100%);margin:auto;align-self:center}
+  #dexModal.open #dexClose{display:grid;position:absolute;top:10px;right:10px;width:34px;height:34px;font-size:15px;z-index:2}
   .scorebox{min-width:76px;padding:4px 10px 5px}
   .scorebox b{font-size:20px}
   #mascotCard{padding:9px 14px}
   #mascot{width:56px;height:56px}
   #speech{font-size:13.5px;min-height:44px;padding:8px 11px}
-  .slot{min-height:104px}
 }
 @media (max-width:400px){
   #app{padding-left:10px;padding-right:10px}
-  .icon-btn{width:39px;height:39px}
-  #langBtn{padding:0 10px}
-  .scorebox{min-width:68px}
-  .slot{min-height:96px}
-  .item-btn{font-size:13px;gap:6px}
+  #topbar{gap:6px}
+  .scores{gap:6px}
+  .icon-btn{width:36px;height:36px;border-radius:11px;font-size:16px}
+  #dexBtn{padding:0 7px;font-size:12px;gap:3px}
+  #dexBtn .pawic{font-size:14px}
+  #langBtn{padding:0 8px;font-size:13px}
+  .scorebox{min-width:64px;padding:4px 8px 5px;border-radius:12px}
+  .scorebox b{font-size:18px}
+  .item-btn{font-size:12.5px;gap:5px;min-height:42px}
+  .item-btn .ic{font-size:18px}
+  .item-btn .cnt{min-width:20px;height:20px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   #mascot,.sheet .hero-cat{animation:none}
@@ -243,6 +257,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="scorebox best"><small data-i18n="best">BEST</small><b id="bestVal">0</b></div>
     </div>
     <div class="topbtns">
+      <button class="icon-btn" id="dexBtn" aria-label="Cat collection"><span class="pawic">🐾</span><span id="dexBtnCount">0/8</span></button>
       <button class="icon-btn" id="langBtn" aria-label="Language">한국어</button>
       <button class="icon-btn" id="soundBtn" aria-label="Sound"></button>
       <button class="icon-btn" id="pauseBtn" aria-label="Pause"></button>
@@ -270,8 +285,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div id="hint"></div>
     </main>
 
-    <aside id="panel">
-      <section class="card" id="mascotCard">
+    <div id="dexModal">
+      <aside id="panel">
+        <button class="icon-btn" id="dexClose" aria-label="Close">✕</button>
+        <section class="card" id="mascotCard">
         <div id="mascot"></div>
         <div id="speech"></div>
       </section>
@@ -283,8 +300,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <span><span data-i18n="statCombo">Best Combo</span> <b id="statCombo">0</b></span>
           <span><span data-i18n="statPlaced">Blocks</span> <b id="statPlaced">0</b></span>
         </div>
-      </section>
-    </aside>
+        </section>
+      </aside>
+    </div>
   </div>
 </div>
 
@@ -665,7 +683,9 @@ function renderTray(spawn){
     var p=pieces[i];
     if(!p){slot.classList.remove("dead");return;}
     var slotW=slot.clientWidth||150, d=pieceDims(p);
-    var px=Math.max(19,Math.min(37,Math.floor((slotW-30)/Math.max(d.w,d.h))));
+    var slotH=slot.clientHeight||96, gap=3;
+    var px=Math.floor(Math.min((slotW-14-(d.w-1)*gap)/d.w,(slotH-10-(d.h-1)*gap)/d.h));
+    px=Math.max(11,Math.min(37,px));
     var el=pieceEl(p,px);
     if(spawn)el.classList.add("spawn");
     slot.appendChild(el);
@@ -793,6 +813,7 @@ function renderDex(justGot){
     grid.appendChild(d);
   });
   $("dexCount").textContent=got+"/8";
+  var dbc=$("dexBtnCount");if(dbc)dbc.textContent=got+"/8";
   $("statLines").textContent=linesTotal;
   $("statCombo").textContent=maxCombo?("×"+maxCombo):"0";
   $("statPlaced").textContent=placedTotal;
@@ -1273,7 +1294,29 @@ $("reviveBtn").addEventListener("click",revive);
 $("itemHammer").addEventListener("click",function(){armItem("hammer");});
 $("itemBomb").addEventListener("click",function(){armItem("bomb");});
 $("itemShuffle").addEventListener("click",function(){armItem("shuffle");});
-window.addEventListener("resize",function(){renderTray(false);});
+$("dexBtn").addEventListener("click",function(){$("dexModal").classList.add("open");sfx("click");});
+$("dexClose").addEventListener("click",function(){$("dexModal").classList.remove("open");sfx("click");});
+$("dexModal").addEventListener("click",function(e){if(e.target===$("dexModal"))$("dexModal").classList.remove("open");});
+
+/* ================= one-screen fit (mobile + desktop, no page scroll) ================= */
+var lastFitKey="";
+function fitLayout(){
+  var wrap=$("boardWrap");
+  var availW=wrap.clientWidth||360, availH=wrap.clientHeight||360;
+  var size=Math.max(160,Math.floor(Math.min(availW,availH,540)));
+  var slotH=Math.max(58,Math.min(112,Math.round((window.innerHeight||800)*0.13)));
+  var key=size+"|"+slotH+"|"+(window.innerWidth||0);
+  if(key===lastFitKey)return;
+  lastFitKey=key;
+  boardEl.style.width=size+"px";
+  boardEl.style.height=size+"px";
+  $("stage").style.setProperty("--bw",size+"px");
+  trayEl.style.setProperty("--slot-h",slotH+"px");
+  if(!drag)renderTray(false);
+}
+window.addEventListener("resize",fitLayout);
+window.addEventListener("orientationchange",function(){setTimeout(fitLayout,60);});
+if(window.ResizeObserver){new ResizeObserver(function(){if(!drag)fitLayout();}).observe($("boardWrap"));}
 
 /* ================= init ================= */
 buildBoard();
@@ -1300,6 +1343,8 @@ $("mascot").innerHTML=catSVG(0);
 })();
 newRun();
 applyLang();
+fitLayout();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastFitKey="";fitLayout();});
 $("startOverlay").classList.add("open");
 </script>
 </body>

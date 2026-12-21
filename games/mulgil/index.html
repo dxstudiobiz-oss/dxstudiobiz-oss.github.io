@@ -25,17 +25,18 @@
       --shadow:0 12px 34px rgba(0,0,0,.5);
     }
   }
-  html,body{ margin:0; padding:0; }
+  html,body{ margin:0; padding:0; height:100dvh; overflow:hidden; overscroll-behavior:none; }
   body{
     background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
     background-attachment:fixed;
     color:var(--ink);
     font-family:"Baloo 2","Noto Sans KR",system-ui,sans-serif;
-    min-height:100dvh;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    height:100dvh;
+    overflow:hidden;
+    touch-action:manipulation;
   }
-  main{ max-width:1080px; margin:0 auto; padding:12px 14px 26px; }
-  .topbar{ display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  main{ max-width:1080px; margin:0 auto; height:100dvh; padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .topbar{ display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:nowrap; flex:none; min-width:0; }
   .brand{ display:flex; align-items:center; gap:9px; margin-right:auto; min-height:44px; }
   .brand .drop{
     width:38px; height:38px; border-radius:12px; flex:none;
@@ -46,9 +47,9 @@
   .brand b{ font-size:21px; font-weight:800; letter-spacing:.4px; line-height:1; }
   .brand small{ display:block; font-size:11.5px; color:var(--sub); font-weight:600; }
   .pill{
-    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:5px 13px;
+    display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:4px 12px;
     border-radius:999px; border:2px solid var(--line); background:var(--panel);
-    font-weight:700; font-size:14px; color:var(--ink);
+    font-weight:700; font-size:13.5px; color:var(--ink); white-space:nowrap; flex:none;
   }
   .pill .star{ color:var(--sand); font-size:16px; }
   .icon-btn{
@@ -58,62 +59,98 @@
   }
   .icon-btn svg{ width:21px; height:21px; }
   .icon-btn:active{ transform:translateY(1px); }
-  .lang-btn{ width:auto; padding:0 14px; font-family:inherit; font-weight:800; font-size:14px; }
+  .lang-btn{ width:auto; padding:0 14px; font-family:inherit; font-weight:800; font-size:14px; white-space:nowrap; }
   .mission{
     background:var(--panel); border:1px solid var(--line); border-radius:16px;
-    padding:10px 16px; margin-bottom:10px; box-shadow:var(--shadow);
-    display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px;
+    padding:8px 14px; margin-bottom:8px; box-shadow:var(--shadow);
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; flex:none; min-width:0;
   }
-  .mission h1{ font-size:22px; font-weight:800; margin:0; }
-  .mission p{ margin:0; color:var(--sub); font-size:14.5px; font-weight:500; flex:1 1 280px; line-height:1.4; }
-  .mission .goal{ font-weight:800; color:var(--accent2); font-size:14px; white-space:nowrap; }
+  .mission h1{ font-size:20px; font-weight:800; margin:0; line-height:1.2; }
+  .mission p{ margin:0; color:var(--sub); font-size:13.5px; font-weight:500; flex:1 1 240px; line-height:1.35; min-width:0; }
+  .mission .goal{ font-weight:800; color:var(--accent2); font-size:13.5px; white-space:nowrap; }
   @media (prefers-color-scheme: dark){ .mission .goal{ color:var(--accent); } }
   .stage{
-    position:relative; border-radius:20px; overflow:hidden; box-shadow:var(--shadow);
-    border:1px solid var(--line); background:#bfe7f5;
+    position:relative; flex:1 1 0; min-height:0; display:flex; align-items:center; justify-content:center;
+    container-type:size; overflow:hidden;
   }
-  canvas{ display:block; width:100%; height:auto; aspect-ratio:960/600; touch-action:none; cursor:crosshair; }
+  .frame{
+    position:relative; flex:none; width:100%; width:min(100%, calc(100cqh * 1.6)); aspect-ratio:960/600;
+    border-radius:20px; overflow:hidden; background:#bfe7f5;
+    box-shadow:0 0 0 1px var(--line), var(--shadow);
+  }
+  canvas{ display:block; width:100%; height:100%; touch-action:none; cursor:crosshair; }
   .phase-tag{
-    position:absolute; top:10px; left:10px; z-index:3; pointer-events:none;
+    position:absolute; top:8px; left:8px; z-index:3; pointer-events:none;
     background:rgba(10,45,63,.62); color:#eaf7fd; border-radius:999px;
-    padding:5px 13px; font-size:13px; font-weight:700;
+    padding:4px 12px; font-size:12.5px; font-weight:700;
   }
-  .hud{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:10px; margin:12px 0; }
-  @media (max-width:640px){ .hud{ grid-template-columns:1fr 1fr; } .hud .meter:first-child{ grid-column:1/-1; } }
-  .meter{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:9px 14px 12px; }
-  .meter .lab{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:700; margin-bottom:6px; }
-  .meter .lab b{ font-variant-numeric:tabular-nums; font-size:15px; }
-  .bar{ position:relative; height:14px; border-radius:999px; background:var(--chip); }
+  .hud{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:8px; margin:8px 0; flex:none; }
+  @media (max-width:640px){ .hud{ grid-template-columns:1fr 1fr; gap:6px; margin:6px 0; } .hud .meter:first-child{ grid-column:1/-1; } }
+  .meter{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 12px 9px; min-width:0; }
+  .meter .lab{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12.5px; font-weight:700; margin-bottom:4px; white-space:nowrap; overflow:hidden; }
+  .meter .lab span{overflow:hidden;text-overflow:ellipsis}
+  .meter .lab b{ font-variant-numeric:tabular-nums; font-size:14px; flex:none; }
+  .bar{ position:relative; height:11px; border-radius:999px; background:var(--chip); }
   .bar .fill{ height:100%; width:0%; border-radius:999px; transition:width .25s ease; }
   .bar .mark{ position:absolute; top:-3px; bottom:-3px; width:3px; border-radius:2px; background:var(--ink); opacity:.55; }
   .fill.sea{ background:linear-gradient(90deg,#37b6e8,#0e8ac2); }
   .fill.flood{ background:linear-gradient(90deg,#f28b82,#e05252); }
   .fill.soil{ background:linear-gradient(90deg,#d9a05b,#a9713a); }
   .meter.dim{ opacity:.45; }
-  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .controls{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; flex:none; }
   .btn{
-    min-height:50px; padding:8px 17px; border-radius:15px; cursor:pointer;
+    min-height:44px; padding:6px 14px; border-radius:14px; cursor:pointer;
     border:2px solid var(--line); background:var(--panel); color:var(--ink);
-    font-family:inherit; font-weight:700; font-size:16px;
-    display:inline-flex; align-items:center; gap:8px;
+    font-family:inherit; font-weight:700; font-size:15px; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:6px;
   }
-  .btn svg{ width:20px; height:20px; flex:none; }
+  .btn svg{ width:18px; height:18px; flex:none; }
   .btn:active{ transform:translateY(1px); }
   .btn.primary{
     background:linear-gradient(180deg,#2fb3e8,#0e8ac2); border-color:#0a6d9c; color:#fff;
-    font-size:19px; font-weight:800; padding:8px 28px; box-shadow:0 7px 18px rgba(14,138,194,.45);
+    font-size:17px; font-weight:800; padding:6px 22px; box-shadow:0 7px 18px rgba(14,138,194,.45);
   }
   .btn.primary.stop{ background:linear-gradient(180deg,#f0836b,#dd5a41); border-color:#b8432c; box-shadow:0 7px 18px rgba(221,90,65,.4); }
   .btn.tool.on{ background:var(--sand); border-color:#d99a2b; color:#4d3405; }
   .btn:disabled{ opacity:.42; cursor:default; transform:none; }
   .spacer{ flex:1; }
-  .howto{ color:var(--sub); font-size:13.5px; font-weight:500; margin:12px 2px 0; line-height:1.6; }
+  .howto{ color:var(--sub); font-size:12.5px; font-weight:500; margin:6px 2px 0; line-height:1.45; flex:none; }
   .howto b{ color:var(--ink); }
   kbd{
     font-family:inherit; font-size:11.5px; font-weight:700; background:var(--panel);
     border:1px solid var(--line); border-bottom-width:2.5px; border-radius:6px; padding:0 6px;
   }
-  @media (max-width:640px){ .keys{ display:none; } .brand small{ display:none; } }
+  @media (max-width:640px){
+    .keys{ display:none; } .brand small{ display:none; } .brand b{ display:none; }
+    .howto{ display:none; }
+    main{ padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px)); }
+    .topbar{ margin-bottom:6px; gap:6px; }
+    .brand{ gap:7px; min-height:36px; }
+    .brand .drop{ width:32px; height:32px; border-radius:10px; }
+    .brand .drop svg{ width:19px; height:19px; }
+    .brand b{ font-size:18px; }
+    .pill{ min-height:32px; padding:3px 9px; font-size:12px; gap:4px; }
+    .pill .star{ font-size:13px; }
+    .icon-btn{ width:36px; height:36px; border-radius:11px; }
+    .icon-btn svg{ width:18px; height:18px; }
+    .lang-btn{ padding:0 9px; font-size:12px; }
+    .mission{ padding:7px 11px; margin-bottom:6px; border-radius:13px; gap:2px 8px; }
+    .mission h1{ font-size:17px; }
+    .mission p{ font-size:12px; flex:1 1 100%; line-height:1.35; }
+    .mission .goal{ font-size:12px; }
+    .meter{ padding:5px 9px 7px; border-radius:11px; }
+    .meter .lab{ font-size:11px; margin-bottom:3px; gap:4px; }
+    .meter .lab b{ font-size:12px; }
+    .bar{ height:8px; }
+    .bar .mark{ top:-2px; bottom:-2px; }
+    .controls{ gap:5px; }
+    .btn{ min-height:38px; padding:4px 9px; border-radius:11px; font-size:12.5px; gap:5px; }
+    .btn svg{ width:15px; height:15px; }
+    .btn.primary{ font-size:14px; padding:4px 14px; flex:1 1 auto; justify-content:center; }
+    .spacer{ display:none; }
+    .phase-tag{ top:6px; left:6px; font-size:11px; padding:3px 9px; }
+    .frame{ border-radius:14px; }
+  }
   .overlay{
     position:fixed; inset:0; z-index:20; display:none;
     align-items:center; justify-content:center; padding:16px;
@@ -217,8 +254,10 @@
   </div>
 
   <div class="stage">
-    <canvas id="game" width="960" height="600" aria-label="MULGIL game screen. Draw earthen levees with your finger or mouse to guide the water."></canvas>
-    <div class="phase-tag" id="phaseTag"></div>
+    <div class="frame">
+      <canvas id="game" width="960" height="600" aria-label="MULGIL game screen. Draw earthen levees with your finger or mouse to guide the water."></canvas>
+      <div class="phase-tag" id="phaseTag"></div>
+    </div>
   </div>
 
   <div class="hud">
@@ -1815,13 +1854,30 @@ function frame(now){
   drawScene();
   requestAnimationFrame(frame);
 }
+function fitStage(){
+  var st = document.querySelector(".stage"), fr = document.querySelector(".frame");
+  if (!st || !fr) return;
+  var aw = st.clientWidth, ah = st.clientHeight;
+  if (!aw || !ah) return;
+  var w = Math.floor(Math.min(aw, ah * W / H));
+  fr.style.width = w + "px";
+  fr.style.height = Math.floor(w * H / W) + "px";
+}
 function fitCanvas(){
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = W * dpr;
   canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fitStage();
 }
 window.addEventListener("resize", fitCanvas);
+window.addEventListener("orientationchange", function(){ setTimeout(fitCanvas, 60); });
+if (window.ResizeObserver){
+  var stEl = document.querySelector(".stage");
+  if (stEl) new ResizeObserver(function(){ fitStage(); }).observe(stEl);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStage);
+window.addEventListener("load", fitStage);
 fitCanvas();
 applyLang();
 loadLevel(0);
