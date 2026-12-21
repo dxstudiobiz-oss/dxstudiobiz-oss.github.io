@@ -1,7 +1,67 @@
+# dxstudio.dev robots.txt
+# 검색엔진·광고 크롤러(Googlebot, AdsBot-Google, Mediapartners-Google, Bingbot, Yeti, Daum 등)는 전체 허용.
+# AI 학습·대량 스크래핑 봇은 대량 데이터 경로(/prompts/data/, /styles/)만 차단하고 메인·콘텐츠 페이지는 허용 유지.
+
+# ── 검색엔진 · 광고 크롤러 (허용) ──────────────────────────────
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Google-InspectionTool
+User-agent: Storebot-Google
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
+User-agent: Mediapartners-Google
+User-agent: GoogleOther
+User-agent: Bingbot
+User-agent: BingPreview
+User-agent: Yeti
+User-agent: Daum
+User-agent: Daumoa
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /launchdesk/mypage.html
+Disallow: /launchdesk/report/
+Disallow: /app-exchange/mypage/
+
+# ── AI 학습 · 대량 스크래핑 봇 (데이터 경로 차단) ────────────────
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: Scrapy
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: PerplexityBot
+User-agent: YouBot
+User-agent: ImagesiftBot
+User-agent: AI2Bot
+User-agent: DataForSeoBot
+User-agent: Webzio-Extended
+User-agent: Kangaroo Bot
+User-agent: PanguBot
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /prompts/data/
+Disallow: /styles/
+Disallow: /launchdesk/mypage.html
+Disallow: /launchdesk/report/
+Disallow: /app-exchange/mypage/
+
+# ── 그 외 모든 봇 ───────────────────────────────────────────
 User-agent: *
 Allow: /
-
-# 비공개 주문 조회 페이지 (토큰으로만 접근)
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/
 Disallow: /app-exchange/mypage/
