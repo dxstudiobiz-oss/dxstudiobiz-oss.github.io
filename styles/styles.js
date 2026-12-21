@@ -38,7 +38,7 @@
       emptyTitle: "검색 결과가 없습니다.",
       emptyText: "다른 검색어나 카테고리를 선택해 보세요.",
       bg: "배경", text: "텍스트", accent: "강조", font: "폰트", radius: "라운드",
-      copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기",
+      copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기", quoteCta: "이 스타일로 제작 의뢰 →",
       loading: "불러오는 중…",
       light: "라이트", dark: "다크",
       copiedToast: function (name) { return name + " DESIGN.md 복사됨"; },
@@ -66,7 +66,7 @@
       emptyTitle: "No styles found.",
       emptyText: "Try another keyword or category.",
       bg: "Background", text: "Text", accent: "Accent", font: "Font", radius: "Radius",
-      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec",
+      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build with this style →",
       loading: "Loading…",
       light: "Light", dark: "Dark",
       copiedToast: function (name) { return name + " DESIGN.md copied"; },
@@ -113,6 +113,7 @@
   var dialogImg = document.getElementById("stDialogImg");
   var dialogMock = document.getElementById("stDialogMock");
   var dialogCopy = document.getElementById("stDialogCopy");
+  var dialogQuote = document.getElementById("stDialogQuote");
   var dialogClose = document.getElementById("stDialogClose");
   var dialogCloseBtn = document.getElementById("stDialogCloseBtn");
   var toastEl = document.getElementById("stToast");
@@ -566,6 +567,11 @@
     dialogStyle = style;
     dialogTitle.textContent = style.name + " — DESIGN.md";
     dialogMeta.textContent = isEn() ? style.tagline : style.taglineKo;
+    if (dialogQuote) {
+      dialogQuote.href = "/quote/?style=" + encodeURIComponent(style.name) +
+        (style.id ? "&sid=" + encodeURIComponent(style.id) : "") + "&from=styles";
+      dialogQuote.textContent = t("quoteCta");
+    }
     var previewChip = '<span class="st-tag st-tag-plain">' + esc(style.hasPreview ? t("shot") : t("mock")) + "</span>";
     dialogChips.innerHTML = themeChip(style) +
       (style.tags || []).map(function (tag) { return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>"; }).join("") +

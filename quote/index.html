@@ -119,6 +119,13 @@
   .flabel .req{color:var(--accent);margin-left:3px}
   .flabel .opt{color:var(--dim);font-weight:600;font-size:12px;margin-left:6px}
   .hint{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .ctx{margin-bottom:24px;padding:12px 14px;border:1px solid #dfe5ff;border-radius:10px;background:var(--accent-soft);display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+  .ctx[hidden]{display:none}
+  .ctx-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;white-space:nowrap}
+  .ctx-style{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .ctx-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .ctx-back{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .ctx-back:hover{text-decoration:underline;text-underline-offset:3px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .chip{position:relative}
   .chip input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -128,6 +135,7 @@
   .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
   .row2 .field + .field{margin-top:0}
+  .row2 + .field{margin-top:24px}
   select,input[type=text],input[type=email],textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:0 13px;height:46px;transition:border-color .16s,box-shadow .16s;appearance:none}
   select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6b7a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
   textarea{height:auto;min-height:150px;padding:12px 13px;line-height:1.7;resize:vertical}
@@ -202,6 +210,8 @@
     .lede{font-size:14.5px}
     .section{padding:32px 0 64px}
     .form-card{padding:22px 18px 20px;border-radius:12px}
+    .ctx{padding:11px 12px;margin-bottom:20px}
+    .ctx-back{margin-left:0}
     .row2{grid-template-columns:1fr;gap:0}
     .row2 .field + .field{margin-top:24px}
     .chip span{height:36px;padding:0 13px;font-size:13px}
@@ -241,6 +251,7 @@
       <div>
         <!-- FORM -->
         <form class="form-card" id="quoteForm" novalidate>
+          <div class="ctx" id="ctxBox" hidden></div>
           <div class="field" id="f-type">
             <span class="flabel" id="l-type"><span data-en="Project type">프로젝트 유형</span><span class="req">*</span></span>
             <div class="chips" role="radiogroup" aria-labelledby="l-type">
@@ -402,6 +413,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
+    if(ctxBox) renderCtx();
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
   var saved = null;
@@ -449,6 +461,85 @@
   var msg = document.getElementById('message');
   var count = document.getElementById('count');
   var emailEl = document.getElementById('email');
+  var ctxBox = document.getElementById('ctxBox');
+
+  /* ---------- quote context (?style=, ?sid=, ?from=) ---------- */
+  var CTX = (function(){
+    var p = new URLSearchParams(location.search);
+    function clean(v, max){ return String(v || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max); }
+    var style = clean(p.get('style'), 80);
+    var sid = clean(p.get('sid'), 64).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    var from = clean(p.get('from'), 20).toLowerCase();
+    if(from !== 'styles' && from !== 'prompts') from = style ? 'styles' : '';
+    return { style: style, sid: sid, from: from };
+  })();
+  var CTX_ACTIVE = !!(CTX.style || CTX.from === 'styles' || CTX.from === 'prompts');
+
+  function escHtml(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function ctxText(){
+    if(CTX.style){
+      return {
+        kicker: lang === 'en' ? 'Selected style' : '선택한 스타일',
+        style: CTX.style,
+        note: lang === 'en' ? 'From the Styles DESIGN.md gallery' : 'Styles DESIGN.md 갤러리에서 선택',
+        back: lang === 'en' ? 'View style →' : '스타일 보기 →',
+        backHref: '/styles/' + (CTX.sid ? '#' + CTX.sid : '')
+      };
+    }
+    if(CTX.from === 'styles'){
+      return {
+        kicker: lang === 'en' ? 'Source' : '유입 경로',
+        style: '',
+        note: lang === 'en' ? 'Web Design Styles gallery · Styles' : '웹 디자인 스타일 갤러리 · Styles',
+        back: 'Styles →',
+        backHref: '/styles/'
+      };
+    }
+    return {
+      kicker: lang === 'en' ? 'Source' : '유입 경로',
+      style: '',
+      note: lang === 'en' ? 'MotionPrompt · AI video prompt library' : 'MotionPrompt · AI 영상 프롬프트',
+      back: 'MotionPrompt →',
+      backHref: '/prompts/'
+    };
+  }
+
+  function renderCtx(){
+    if(!ctxBox) return;
+    if(!CTX_ACTIVE){ ctxBox.hidden = true; ctxBox.innerHTML = ''; return; }
+    var c = ctxText();
+    ctxBox.innerHTML = '<span class="ctx-k">' + escHtml(c.kicker) + '</span>' +
+      (c.style ? '<strong class="ctx-style">' + escHtml(c.style) + '</strong>' : '') +
+      '<span class="ctx-note">' + escHtml(c.note) + '</span>' +
+      '<a class="ctx-back" href="' + escHtml(c.backHref) + '">' + escHtml(c.back) + '</a>';
+    ctxBox.hidden = false;
+  }
+
+  function ctxHeader(){
+    if(!CTX_ACTIVE) return '';
+    var src = CTX.from === 'prompts' ? '/prompts/' : '/styles/';
+    if(lang === 'en'){
+      return '[Inquiry context] ' + (CTX.style ? 'Style: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : '') + ' · ' : '') + 'Source: ' + src;
+    }
+    return '[유입 정보] ' + (CTX.style ? '스타일: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : '') + ' · ' : '') + '유입: ' + src;
+  }
+
+  function messageForSubmit(body){
+    var head = ctxHeader();
+    var full = head ? head + '\n\n' + body : body;
+    return full.length > 5000 ? full.slice(0, 5000) : full;
+  }
+
+  renderCtx();
+  if(CTX_ACTIVE){
+    var webAiPtype = form.querySelector('input[name="ptype"][value="web_ai"]');
+    if(webAiPtype) webAiPtype.checked = true;
+  }
 
   msg.addEventListener('input', function(){ count.textContent = msg.value.length; });
 
@@ -478,10 +569,12 @@
   }
 
   function buildMailto(ref){
+    var ctxRow = ctxHeader();
     var t = {
       ko: {
         subject: '개발 견적 신청' + (ref ? ' (' + ref + ')' : ''),
         rows: [
+          ...(ctxRow ? [ctxRow, ''] : []),
           '프로젝트 유형: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,
           '예산 범위: ' + document.getElementById('budget').selectedOptions[0].textContent,
           '희망 납기: ' + document.getElementById('timeline').selectedOptions[0].textContent,
@@ -496,6 +589,7 @@
       en: {
         subject: 'Project quote request' + (ref ? ' (' + ref + ')' : ''),
         rows: [
+          ...(ctxRow ? [ctxRow, ''] : []),
           'Project type: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,
           'Budget: ' + document.getElementById('budget').selectedOptions[0].textContent,
           'Timeline: ' + document.getElementById('timeline').selectedOptions[0].textContent,
@@ -594,7 +688,7 @@
       p_project_type: ptype(),
       p_budget_range: document.getElementById('budget').value,
       p_timeline: document.getElementById('timeline').value,
-      p_message: body,
+      p_message: messageForSubmit(body),
       p_name: document.getElementById('name').value.trim() || null,
       p_locale: lang
     }).then(function(row){
