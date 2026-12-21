@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 오픈 팩 — AI 디자인 · 영상 프롬프트 | DX STUDIO</title>
+<meta name="description" content="@kivo_ix 게시물 링크를 넣고 팔로우·알림을 켜면 웹 디자인 스타일 752종 DESIGN.md, AI 영상 프롬프트 21,216종, DX STUDIO 아케이드·웹게임이 무료로 열립니다.">
+<meta name="theme-color" content="#07080b">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dxstudio.dev/unlock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="무료 오픈 팩 — AI 디자인 · 영상 프롬프트 | DX STUDIO">
+<meta property="og:description" content="@kivo_ix를 팔로우하고 알림을 켜면 무료 리소스 3종이 바로 열립니다. Styles 752종 DESIGN.md · MotionPrompt 21,216종 · 아케이드 웹게임.">
+<meta property="og:url" content="https://dxstudio.dev/unlock/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:image:alt" content="DX STUDIO — Free Open Pack">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:creator" content="@kivo_ix">
+<meta name="twitter:title" content="무료 오픈 팩 — AI 디자인 · 영상 프롬프트 | DX STUDIO">
+<meta name="twitter:description" content="@kivo_ix를 팔로우하고 알림을 켜면 무료 리소스 3종이 바로 열립니다.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07080b;--card:#101218;--card2:#0c0e13;--line:#23262f;--line2:#313542;
+  --text:#f3f4f6;--mute:#9aa1ad;--dim:#6e7582;
+  --accent:#f0c674;--accent-soft:#f7d996;--accent-ink:#1c1503;
+  --ok:#7ee2b8;--okbg:rgba(126,226,184,.09);--err:#ff938b;--errbg:rgba(255,147,139,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:
+    radial-gradient(820px 480px at 50% -170px,rgba(240,198,116,.14),transparent 70%),
+    radial-gradient(700px 420px at 108% 24%,rgba(122,142,255,.06),transparent 72%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  padding:max(20px,env(safe-area-inset-top)) 18px max(30px,env(safe-area-inset-bottom));
+}
+.wrap{max-width:480px;margin:0 auto}
+[hidden]{display:none!important}
+a{color:inherit}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 30px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--text)}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:#12151c;border:1px solid rgba(240,198,116,.35);display:grid;place-items:center;font:800 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--accent);letter-spacing:0}
+.brand-word{font-size:13px;font-weight:700;letter-spacing:.09em}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--dim);font:600 11.5px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:.04em;padding:6px 10px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.lang button[aria-pressed="true"]{background:#e9ebef;color:#0b0c0f}
+
+/* hero */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;border:1px solid rgba(240,198,116,.32);background:rgba(240,198,116,.08);color:var(--accent-soft);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(240,198,116,.9)}
+h1{font-size:clamp(2.05rem,8.8vw,2.7rem);line-height:1.1;letter-spacing:-.045em;font-weight:800;margin:16px 0 14px}
+h1 .gold{background:linear-gradient(92deg,#ffe6b0 0%,#f0c674 55%,#e0a94a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:15px;line-height:1.6;margin:0 0 22px;max-width:44ch}
+
+/* card */
+.card{
+  background:linear-gradient(180deg,#12151c 0%,#0f1116 100%);
+  border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 28px 70px -30px rgba(0,0,0,.9);
+}
+.bars{display:flex;gap:6px;margin-bottom:16px}
+.bars i{flex:1;height:4px;border-radius:4px;background:#20232c;transition:background .3s ease}
+.bars i.on{background:linear-gradient(90deg,#e7b75c,#ffe2a6)}
+.stepno{display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.stepno::before{content:"";width:14px;height:1px;background:var(--dim);opacity:.6}
+h2{font-size:21px;line-height:1.28;letter-spacing:-.025em;font-weight:750;margin:0 0 8px}
+.hint{color:var(--mute);font-size:14px;line-height:1.58;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:650;color:#d7dae0;margin:0 0 7px}
+input[type=url],input[type=text]{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line2);border-radius:13px;background:#090b10;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+input::placeholder{color:#5b6170}
+input:focus{border-color:rgba(240,198,116,.7);box-shadow:0 0 0 3px rgba(240,198,116,.14)}
+input.bad{border-color:rgba(255,147,139,.8);box-shadow:0 0 0 3px rgba(255,147,139,.12)}
+.quick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;font-size:12px;color:var(--dim)}
+.quick button{appearance:none;background:none;border:0;padding:4px 0;color:var(--accent);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.quick button:hover{color:#ffe1a1}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;padding:13px 18px;border-radius:13px;border:1px solid transparent;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;transition:transform .06s,opacity .15s,background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:#f1f2f5;color:#0a0b0e;border-color:#f1f2f5}
+.btn.primary:hover{background:#fff}
+.btn.gold{background:linear-gradient(180deg,#ffe3a6 0%,#f0c674 100%);color:#1b1404;border-color:#f0c674}
+.btn.gold:hover{filter:brightness(1.04)}
+.btn.ghost{background:rgba(255,255,255,.035);color:var(--text);border-color:var(--line2)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.confirm{background:rgba(240,198,116,.1);color:var(--accent-soft);border-color:rgba(240,198,116,.45)}
+.btn.confirm:hover:not([disabled]){background:rgba(240,198,116,.16)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.34;cursor:not-allowed;pointer-events:none}
+.btn svg{width:17px;height:17px;flex:none}
+
+.msg{min-height:1.25em;font-size:13px;line-height:1.45;margin:10px 0 0;color:var(--dim)}
+.msg.err{color:var(--err)}
+.msg.ok{color:var(--ok)}
+
+/* step 2 */
+.done-list{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.done-list li{font-size:12px;font-weight:600;color:#8fe6c0;background:var(--okbg);border:1px solid rgba(126,226,184,.2);border-radius:999px;padding:4px 10px}
+.back{display:inline-flex;align-items:center;gap:4px;margin-top:14px;border:0;background:none;padding:4px 0;font:inherit;font-size:12.5px;color:var(--dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.back:hover{color:var(--mute)}
+
+/* step 3 */
+.res{position:relative;display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:16px 15px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card2);transition:border-color .2s,box-shadow .2s}
+.res.hi{border-color:rgba(240,198,116,.55);background:linear-gradient(180deg,rgba(240,198,116,.075),rgba(12,14,19,.75));box-shadow:0 0 0 1px rgba(240,198,116,.12)}
+.res-top{display:flex;align-items:flex-start;gap:12px}
+.res-ico{flex:0 0 40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#171a22;border:1px solid var(--line);color:var(--accent)}
+.res-ico svg{width:20px;height:20px}
+.res-body{min-width:0;flex:1}
+.res-tag{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:1px 0 6px}
+.res-title{font-size:16px;font-weight:750;letter-spacing:-.025em;line-height:1.3;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.res-badge{font-size:10.5px;font-weight:700;letter-spacing:0;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 8px;line-height:1.4}
+.res-desc{font-size:13px;line-height:1.58;color:var(--mute);margin:7px 0 0}
+.res-url{font:500 11px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--dim);margin-top:8px;word-break:break-all}
+.res-actions{display:flex;gap:8px}
+.res-actions .btn{flex:1;margin-top:0;min-height:42px;padding:9px 10px;font-size:13.5px;border-radius:11px}
+.note{font-size:12px;line-height:1.55;color:var(--dim);margin:14px 2px 0}
+
+.summary{font-size:13.5px;line-height:1.65;color:var(--mute);margin:20px 4px 0}
+.summary strong{color:#e9ebef;font-weight:700}
+
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--dim)}
+footer a{display:inline-flex;align-items:center;gap:6px;color:#aab1bd;text-decoration:none}
+footer a:hover{color:#fff}
+footer svg{width:13px;height:13px}
+
+.panel{animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+@media (max-width:380px){
+  .card{padding:19px 15px 17px;border-radius:20px}
+  h2{font-size:19px}
+  .res-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://dxstudio.dev/" aria-label="DX STUDIO">
+      <span class="brand-mark" aria-hidden="true">DX</span>
+      <span class="brand-word">DX STUDIO</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-setlang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <span class="badge"><i aria-hidden="true"></i>FREE DROP · @kivo_ix</span>
+  <h1 id="h1">AI 디자인 · 영상 프롬프트<br><span class="gold">무료 오픈 팩</span></h1>
+  <p class="lead" data-ko="@kivo_ix 게시물 링크를 붙여넣고 팔로우·알림을 켜면, 무료 리소스 3종이 바로 열립니다." data-en="Paste a @kivo_ix post link, follow and turn on notifications, and unlock 3 free resources.">@kivo_ix 게시물 링크를 붙여넣고 팔로우·알림을 켜면, 무료 리소스 3종이 바로 열립니다.</p>
+
+  <div class="card" id="card">
+    <div class="bars" aria-hidden="true"><i id="b1" class="on"></i><i id="b2"></i><i id="b3"></i></div>
+
+    <!-- Step 1 -->
+    <section class="panel" id="s1" aria-labelledby="s1h">
+      <p class="stepno" data-ko="1단계 / 3단계" data-en="STEP 1 OF 3">1단계 / 3단계</p>
+      <h2 id="s1h" data-ko="X 게시물 링크 넣기" data-en="Drop a post link">X 게시물 링크 넣기</h2>
+      <p class="hint" data-ko="@kivo_ix 게시물 링크를 아래에 붙여넣으세요. 형식은 x.com/kivo_ix/status/... 입니다." data-en="Paste any post link from @kivo_ix on X below.">@kivo_ix 게시물 링크를 아래에 붙여넣으세요. 형식은 x.com/kivo_ix/status/... 입니다.</p>
+      <form id="f1" novalidate>
+        <label for="post" data-ko="게시물 링크" data-en="Post link">게시물 링크</label>
+        <input id="post" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/kivo_ix/status/..." data-ko-ph="https://x.com/kivo_ix/status/..." data-en-ph="https://x.com/kivo_ix/status/...">
+        <div class="quick">
+          <span data-ko="x.com/kivo_ix/... 형식" data-en="x.com/kivo_ix/... format">x.com/kivo_ix/... 형식</span>
+          <button type="button" id="example" data-ko="예시 링크 넣기" data-en="Use example link">예시 링크 넣기</button>
+        </div>
+        <button class="btn primary" type="submit" id="continueBtn"><span data-ko="다음" data-en="Continue">다음</span><span aria-hidden="true">→</span></button>
+      </form>
+      <p class="msg" id="m1" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="panel" id="s2" aria-labelledby="s2h" hidden>
+      <p class="stepno" data-ko="2단계 / 3단계" data-en="STEP 2 OF 3">2단계 / 3단계</p>
+      <h2 id="s2h" data-ko="@kivo_ix 팔로우 + 알림 🔔 켜기" data-en="Follow @kivo_ix + turn on 🔔">@kivo_ix 팔로우 + 알림 🔔 켜기</h2>
+      <p class="hint" data-ko="아래 버튼으로 @kivo_ix를 팔로우하고, X에서 벨 아이콘 🔔 을 눌러 알림을 켜세요. 이 탭으로 돌아와 완료 버튼을 누르면 잠금이 해제됩니다." data-en="Tap below to follow @kivo_ix, tap the bell 🔔 on X to turn on post notifications, then come back to this tab.">아래 버튼으로 @kivo_ix를 팔로우하고, X에서 벨 아이콘 🔔 을 눌러 알림을 켜세요. 이 탭으로 돌아와 완료 버튼을 누르면 잠금이 해제됩니다.</p>
+      <ul class="done-list"><li data-ko="✓ 게시물 링크 확인됨" data-en="✓ Post link added">✓ 게시물 링크 확인됨</li></ul>
+      <a class="btn gold" id="follow" href="https://x.com/intent/follow?screen_name=kivo_ix" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span data-ko="@kivo_ix 팔로우 + 알림 🔔 켜기" data-en="Follow @kivo_ix + turn on 🔔">@kivo_ix 팔로우 + 알림 🔔 켜기</span>
+      </a>
+      <button class="btn confirm" id="confirm" type="button" disabled hidden data-ko="팔로우 및 알림 설정 완료 — 잠금 해제" data-en="I've followed &amp; turned on 🔔 — unlock">팔로우 및 알림 설정 완료 — 잠금 해제</button>
+      <p class="msg" id="m2" role="status" aria-live="polite"></p>
+      <button class="back" type="button" id="back" data-ko="← 이전 단계" data-en="← Back">← 이전 단계</button>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="panel" id="s3" aria-labelledby="s3h" hidden>
+      <p class="stepno" data-ko="잠금 해제 완료" data-en="UNLOCKED">잠금 해제 완료</p>
+      <h2 id="s3h" data-ko="무료 리소스 3종이 열렸습니다" data-en="Your 3 free resources are unlocked">무료 리소스 3종이 열렸습니다</h2>
+      <ul class="done-list">
+        <li data-ko="✓ 게시물 링크 확인됨" data-en="✓ Post link added">✓ 게시물 링크 확인됨</li>
+        <li data-ko="✓ @kivo_ix 팔로우 + 🔔 완료" data-en="✓ Followed @kivo_ix &amp; 🔔 on">✓ @kivo_ix 팔로우 + 🔔 완료</li>
+      </ul>
+
+      <article class="res" data-res="styles">
+        <div class="res-top">
+          <span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <div class="res-body">
+            <p class="res-tag">DESIGN.md</p>
+            <h3 class="res-title"><span data-ko="웹 디자인 스타일 752종" data-en="752 Web Design Styles">웹 디자인 스타일 752종</span><span class="res-badge" data-ko="추천" data-en="Featured" hidden>추천</span></h3>
+            <p class="res-desc" data-ko="Linear·Vercel·Stripe 등 실제 제품 752종의 컬러·타이포·간격을 DESIGN.md로 원클릭 복사." data-en="One-click DESIGN.md for 752 real products — colors, type and spacing.">Linear·Vercel·Stripe 등 실제 제품 752종의 컬러·타이포·간격을 DESIGN.md로 원클릭 복사.</p>
+            <p class="res-url">https://dxstudio.dev/styles/</p>
+          </div>
+        </div>
+        <div class="res-actions">
+          <a class="btn primary" href="https://dxstudio.dev/styles/" target="_blank" rel="noopener"><span data-ko="열기" data-en="Open">열기</span><span aria-hidden="true">↗</span></a>
+          <button class="btn ghost copy" type="button" data-url="https://dxstudio.dev/styles/" data-ko="링크 복사" data-en="Copy link">링크 복사</button>
+        </div>
+      </article>
+
+      <article class="res" data-res="prompts">
+        <div class="res-top">
+          <span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
+          <div class="res-body">
+            <p class="res-tag">AI VIDEO</p>
+            <h3 class="res-title"><span data-ko="AI 영상 프롬프트 21,216종" data-en="21,216 AI Video Prompts">AI 영상 프롬프트 21,216종</span><span class="res-badge" data-ko="추천" data-en="Featured" hidden>추천</span></h3>
+            <p class="res-desc" data-ko="Muse Video·Grok·Seedance·Kling·Veo 등 25개 모델의 실제 영상과 원본 프롬프트를 무료 검색." data-en="Search real outputs and source prompts from 25 models — Muse Video, Grok, Seedance, Kling, Veo and more.">Muse Video·Grok·Seedance·Kling·Veo 등 25개 모델의 실제 영상과 원본 프롬프트를 무료 검색.</p>
+            <p class="res-url">https://dxstudio.dev/prompts/</p>
+          </div>
+        </div>
+        <div class="res-actions">
+          <a class="btn primary" href="https://dxstudio.dev/prompts/" target="_blank" rel="noopener"><span data-ko="열기" data-en="Open">열기</span><span aria-hidden="true">↗</span></a>
+          <button class="btn ghost copy" type="button" data-url="https://dxstudio.dev/prompts/" data-ko="링크 복사" data-en="Copy link">링크 복사</button>
+        </div>
+      </article>
+
+      <article class="res" data-res="games">
+        <div class="res-top">
+          <span class="res-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11h3M8 9.5v3"/><circle cx="15.2" cy="10.4" r=".9" fill="currentColor" stroke="none"/><circle cx="17.4" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M7.5 7h9a5 5 0 0 1 5 5v1a4 4 0 0 1-4 4c-1.2 0-2-.6-2.8-1.5L14 14h-4l-1.2 1.5C8 16.4 7.2 17 6 17a4 4 0 0 1-4-4v-1a5 5 0 0 1 5.5-5z"/></svg></span>
+          <div class="res-body">
+            <p class="res-tag">ARCADE</p>
+            <h3 class="res-title"><span data-ko="DX STUDIO 아케이드 &amp; 웹게임" data-en="DX STUDIO Arcade &amp; Web Games">DX STUDIO 아케이드 &amp; 웹게임</span><span class="res-badge" data-ko="추천" data-en="Featured" hidden>추천</span></h3>
+            <p class="res-desc" data-ko="브라우저에서 바로 즐기는 무료 미니게임과 웹게임." data-en="Free mini games and web games you can play right in the browser.">브라우저에서 바로 즐기는 무료 미니게임과 웹게임.</p>
+            <p class="res-url">https://dxstudio.dev/games/</p>
+          </div>
+        </div>
+        <div class="res-actions">
+          <a class="btn primary" href="https://dxstudio.dev/games/" target="_blank" rel="noopener"><span data-ko="열기" data-en="Open">열기</span><span aria-hidden="true">↗</span></a>
+          <button class="btn ghost copy" type="button" data-url="https://dxstudio.dev/games/" data-ko="링크 복사" data-en="Copy link">링크 복사</button>
+        </div>
+      </article>
+
+      <p class="note" data-ko="잠금 해제 상태는 이 브라우저에 저장됩니다. 링크는 새 탭에서 열립니다." data-en="Your unlock is saved in this browser. Links open in a new tab.">잠금 해제 상태는 이 브라우저에 저장됩니다. 링크는 새 탭에서 열립니다.</p>
+    </section>
+  </div>
+
+  <p class="summary" data-ko-html="&lt;strong&gt;무료 오픈 팩&lt;/strong&gt;은 DX STUDIO가 만든 실제 리소스입니다. 스타일 752종 DESIGN.md, AI 영상 프롬프트 21,216종, 아케이드 웹게임을 전부 무료로 엽니다." data-en-html="&lt;strong&gt;Free Open Pack&lt;/strong&gt; is real stuff built by DX STUDIO: 752 DESIGN.md styles, 21,216 AI video prompts and browser arcade games — all free."><strong>무료 오픈 팩</strong>은 DX STUDIO가 만든 실제 리소스입니다. 스타일 752종 DESIGN.md, AI 영상 프롬프트 21,216종, 아케이드 웹게임을 전부 무료로 엽니다.</p>
+
+  <footer>
+    <a href="https://x.com/kivo_ix" target="_blank" rel="noopener noreferrer" aria-label="X @kivo_ix">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      @kivo_ix
+    </a>
+    <a href="https://dxstudio.dev/" target="_blank" rel="noopener noreferrer">dxstudio.dev</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "dx_kivo_unlock_v1";
+  var LKEY = "dx_kivo_unlock_lang";
+  var GUARD_MS = 1200;
+  var qs = new URLSearchParams(location.search);
+
+  var PACKS = {
+    "default": {
+      title: {
+        ko: "무료 오픈 팩 — AI 디자인 · 영상 프롬프트 | DX STUDIO",
+        en: "Free Open Pack — AI Design & Video Prompts | DX STUDIO"
+      },
+      h1: {
+        ko: "AI 디자인 · 영상 프롬프트<br><span class=\"gold\">무료 오픈 팩</span>",
+        en: "AI design & video prompts<br><span class=\"gold\">free open pack</span>"
+      }
+    },
+    "styles": {
+      title: {
+        ko: "웹 디자인 스타일 752종 · DESIGN.md 무료 오픈 | DX STUDIO",
+        en: "752 Web Design Styles · DESIGN.md Free | DX STUDIO"
+      },
+      h1: {
+        ko: "웹 디자인 스타일 752종<br><span class=\"gold\">DESIGN.md 무료 오픈</span>",
+        en: "752 web design styles<br><span class=\"gold\">DESIGN.md, free & open</span>"
+      }
+    },
+    "prompts": {
+      title: {
+        ko: "AI 영상 프롬프트 21,216종 무료 오픈 | DX STUDIO",
+        en: "21,216 AI Video Prompts · Free | DX STUDIO"
+      },
+      h1: {
+        ko: "AI 영상 프롬프트 21,216종<br><span class=\"gold\">무료 오픈</span>",
+        en: "21,216 AI video prompts<br><span class=\"gold\">free & open</span>"
+      }
+    },
+    "games": {
+      title: {
+        ko: "DX STUDIO 아케이드 · 웹게임 무료 오픈 | DX STUDIO",
+        en: "DX STUDIO Arcade · Free Web Games | DX STUDIO"
+      },
+      h1: {
+        ko: "DX STUDIO 아케이드<br><span class=\"gold\">웹게임 무료 오픈</span>",
+        en: "DX STUDIO arcade<br><span class=\"gold\">free web games</span>"
+      }
+    }
+  };
+
+  var packKey = (qs.get("pack") || "").toLowerCase();
+  if (!PACKS[packKey]) packKey = "default";
+
+  if (qs.has("lock") || qs.has("reset")) {
+    try { localStorage.removeItem(KEY); } catch(e){}
+  }
+
+  var state = { s1: false, s2: false };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") state = { s1: !!saved.s1, s2: !!saved.s2 };
+  } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var s1 = $("s1"), s2 = $("s2"), s3 = $("s3"), card = $("card");
+  var inp = $("post"), m1 = $("m1"), m2 = $("m2");
+  var follow = $("follow"), confirmBtn = $("confirm"), backBtn = $("back");
+
+  /* ---------- language ---------- */
+  var lang = (function(){
+    var q = (qs.get("lang") || "").toLowerCase();
+    if (q === "en" || q === "ko") return q;
+    try { var ls = localStorage.getItem(LKEY); if (ls === "en" || ls === "ko") return ls; } catch(e){}
+    return (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+  })();
+
+  var ERR = {
+    empty: { ko: "먼저 게시물 링크를 붙여넣어 주세요.", en: "Paste a post link first." },
+    bad:   { ko: "x.com 게시물 링크가 아닙니다. x.com/kivo_ix/status/... 형식으로 넣어 주세요.", en: "That doesn't look like an X post link. It should look like x.com/kivo_ix/status/123..." },
+    other: { ko: "@kivo_ix 게시물 링크만 사용할 수 있습니다.", en: "That post isn't from @kivo_ix. Paste a link to one of @kivo_ix's posts." },
+    example: { ko: "예시 링크를 넣었습니다. ‘다음’을 눌러 계속하세요.", en: "Example link filled. Press Continue to keep going." },
+    confirmed: { ko: "게시물 링크가 확인되었습니다.", en: "Post link confirmed." },
+    pending: { ko: "X에서 팔로우와 알림(🔔)을 켠 뒤 이 탭으로 돌아오세요.", en: "Follow @kivo_ix and tap the bell on X, then come back here..." },
+    ready: { ko: "돌아오셨다면 아래 완료 버튼을 눌러 잠금을 해제하세요.", en: "Done following & turning on notifications? Tap below to unlock." },
+    copied: { ko: "복사됨", en: "Copied" },
+    copyfail: { ko: "복사 실패", en: "Copy failed" }
+  };
+
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    var i, els;
+    els = document.querySelectorAll("[data-setlang]");
+    for (i = 0; i < els.length; i++) els[i].setAttribute("aria-pressed", els[i].getAttribute("data-setlang") === l ? "true" : "false");
+    els = document.querySelectorAll("[data-ko]");
+    for (i = 0; i < els.length; i++) els[i].textContent = l === "en" ? els[i].getAttribute("data-en") : els[i].getAttribute("data-ko");
+    els = document.querySelectorAll("[data-ko-ph]");
+    for (i = 0; i < els.length; i++) els[i].setAttribute("placeholder", l === "en" ? els[i].getAttribute("data-en-ph") : els[i].getAttribute("data-ko-ph"));
+    els = document.querySelectorAll("[data-ko-html]");
+    for (i = 0; i < els.length; i++) els[i].innerHTML = l === "en" ? els[i].getAttribute("data-en-html") : els[i].getAttribute("data-ko-html");
+    var pk = PACKS[packKey] || PACKS["default"];
+    $("h1").innerHTML = pk.h1[l];
+    document.title = pk.title[l];
+    // reset transient messages so no mixed-language text remains
+    m1.className = "msg"; m1.textContent = "";
+    m2.className = "msg"; m2.textContent = pending ? (l === "en" ? ERR.pending.en : ERR.pending.ko) : "";
+    var copies = document.querySelectorAll(".copy");
+    for (i = 0; i < copies.length; i++) resetCopy(copies[i]);
+    renderRes();
+  }
+
+  /* ---------- step flow ---------- */
+  var currentStep = 1;
+  function render(){
+    var step = state.s1 ? (state.s2 ? 3 : 2) : 1;
+    currentStep = step;
+    s1.hidden = step !== 1; s2.hidden = step !== 2; s3.hidden = step !== 3;
+    $("b1").className = "on";
+    $("b2").className = step >= 2 ? "on" : "";
+    $("b3").className = step >= 3 ? "on" : "";
+    if (step === 1) {
+      try { inp.focus({ preventScroll: true }); } catch(e){}
+    }
+  }
+
+  var RE_HOST = /^(?:www\.|mobile\.|m\.)?(x|twitter)\.com$/i;
+  function checkPost(v){
+    v = (v || "").trim().replace(/^[<"'`]+|[>"'`]+$/g, "").trim();
+    if (!v) return { ok: false, why: "empty" };
+    var u;
+    try { u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); } catch(e){ return { ok: false, why: "bad" }; }
+    if (!RE_HOST.test(u.hostname)) return { ok: false, why: "bad" };
+    var seg = u.pathname.split("/").filter(Boolean);
+    if (!seg.length) return { ok: false, why: "bad" };
+    var user = seg[0].toLowerCase();
+    if (user === "kivo_ix") return { ok: true };
+    return { ok: false, why: "other" };
+  }
+
+  $("f1").addEventListener("submit", function(e){
+    e.preventDefault();
+    var r = checkPost(inp.value);
+    if (!r.ok) {
+      inp.classList.add("bad");
+      m1.className = "msg err"; m1.textContent = ERR[r.why][lang];
+      inp.focus();
+      return;
+    }
+    inp.classList.remove("bad");
+    m1.className = "msg ok"; m1.textContent = ERR.confirmed[lang];
+    state.s1 = true; save(); render();
+  });
+  inp.addEventListener("input", function(){
+    inp.classList.remove("bad");
+    if (m1.classList.contains("err")) { m1.className = "msg"; m1.textContent = ""; }
+  });
+  $("example").addEventListener("click", function(){
+    inp.value = "https://x.com/kivo_ix";
+    inp.classList.remove("bad");
+    m1.className = "msg ok"; m1.textContent = ERR.example[lang];
+    inp.focus();
+  });
+
+  backBtn.addEventListener("click", function(){
+    state.s1 = false; save();
+    pending = false; clearTimeout(timer); confirmBtn.hidden = true; confirmBtn.disabled = true;
+    m2.className = "msg"; m2.textContent = "";
+    render();
+  });
+
+  /* ---------- step 2: follow + notifications ---------- */
+  var clickedAt = 0, leftPage = false, timer = null, pending = false, confirmReady = false;
+  function enableConfirm(){
+    pending = true;
+    confirmReady = true;
+    confirmBtn.hidden = false;
+    confirmBtn.disabled = false;
+    m2.className = "msg"; m2.textContent = ERR.ready[lang];
+  }
+  function armConfirm(){
+    var elapsed = Date.now() - clickedAt;
+    if (elapsed >= GUARD_MS) { enableConfirm(); return; }
+    clearTimeout(timer);
+    timer = setTimeout(enableConfirm, GUARD_MS - elapsed + 40);
+  }
+  follow.addEventListener("click", function(){
+    clickedAt = Date.now(); leftPage = false; pending = true; confirmReady = false;
+    confirmBtn.hidden = false; confirmBtn.disabled = true;
+    m2.className = "msg"; m2.textContent = ERR.pending[lang];
+    clearTimeout(timer);
+    timer = setTimeout(enableConfirm, GUARD_MS + 40);
+  });
+  confirmBtn.addEventListener("click", function(){
+    if (!confirmReady || confirmBtn.disabled) return;
+    if (state.s1 && !state.s2) {
+      state.s2 = true; save(); render();
+    }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { leftPage = true; return; }
+    if (leftPage && clickedAt && !state.s2) armConfirm();
+  });
+  window.addEventListener("focus", function(){
+    if (clickedAt && !state.s2 && pending && !confirmReady) armConfirm();
+  });
+
+  /* ---------- step 3: resources ---------- */
+  function renderRes(){
+    var res = document.querySelectorAll(".res");
+    for (var i = 0; i < res.length; i++) {
+      var on = res[i].getAttribute("data-res") === packKey;
+      res[i].classList.toggle("hi", on);
+      var b = res[i].querySelector(".res-badge");
+      if (b) b.hidden = !on;
+    }
+  }
+
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function(res, rej){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? res() : rej(new Error("copy")); }
+      catch(e){ rej(e); }
+      finally { ta.remove(); }
+    });
+  }
+  function resetCopy(btn){
+    if (btn._t) { clearTimeout(btn._t); btn._t = null; }
+    btn.textContent = lang === "en" ? btn.getAttribute("data-en") : btn.getAttribute("data-ko");
+    btn.classList.remove("ok");
+  }
+  var copyBtns = document.querySelectorAll(".copy");
+  for (var ci = 0; ci < copyBtns.length; ci++) {
+    (function(btn){
+      btn.addEventListener("click", function(){
+        var url = btn.getAttribute("data-url");
+        copyText(url).then(function(){
+          btn.textContent = ERR.copied[lang];
+          btn._t = setTimeout(function(){ resetCopy(btn); }, 1800);
+        }).catch(function(){
+          btn.textContent = ERR.copyfail[lang];
+          btn._t = setTimeout(function(){ resetCopy(btn); }, 1800);
+        });
+      });
+    })(copyBtns[ci]);
+  }
+
+  /* ---------- language buttons ---------- */
+  var langBtns = document.querySelectorAll("[data-setlang]");
+  for (var li = 0; li < langBtns.length; li++) {
+    (function(b){
+      b.addEventListener("click", function(){
+        var l = b.getAttribute("data-setlang");
+        try { localStorage.setItem(LKEY, l); } catch(e){}
+        applyLang(l);
+      });
+    })(langBtns[li]);
+  }
+
+  applyLang(lang);
+  render();
+})();
+</script>
+</body>
+</html>
