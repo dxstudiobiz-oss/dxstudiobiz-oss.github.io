@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>웹게임 무료 등록 — DX STUDIO</title>
+<meta name="description" content="HTML5 웹게임을 DX STUDIO 게임 라운지에 무료로 등록하세요. 개발자명, 이메일, 게임 제목, 한 줄 소개, 플레이 URL, 장르를 적으면 검토 후 라운지에 소개합니다.">
+<meta name="theme-color" content="#050912">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dxstudio.dev/games/submit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="웹게임 무료 등록 — DX STUDIO">
+<meta property="og:description" content="HTML5 웹게임을 게임 라운지에 무료로 등록하세요. 플레이 링크를 확인한 뒤 라운지에 소개합니다.">
+<meta property="og:url" content="https://dxstudio.dev/games/submit/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="웹게임 무료 등록 — DX STUDIO">
+<meta name="twitter:description" content="HTML5 웹게임을 게임 라운지에 무료로 등록하세요.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c18'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://dxstudio.dev/games/submit/#webpage",
+  "name": "웹게임 무료 등록 — DX STUDIO",
+  "url": "https://dxstudio.dev/games/submit/",
+  "description": "HTML5 웹게임을 DX STUDIO 게임 라운지에 무료로 등록하는 신청 페이지.",
+  "inLanguage": ["ko", "en"],
+  "isPartOf": {"@type": "WebSite", "name": "DX STUDIO", "url": "https://dxstudio.dev/"},
+  "publisher": {"@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/", "email": "dxstudio.biz@gmail.com"}
+}
+</script>
+<style>
+  :root{
+    --bg:#050912;
+    --bg-2:#070d1a;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.072);
+    --line:rgba(148,170,205,.16);
+    --line-strong:rgba(148,170,205,.3);
+    --text:#eef2f9;
+    --muted:#9aa8bf;
+    --dim:#6f7d96;
+    --gold:#f0c674;
+    --gold-soft:rgba(240,198,116,.14);
+    --emerald:#3ee0b0;
+    --bad:#ff8a7a;
+    --radius:20px;
+    --maxw:1080px;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.66;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
+  p{margin:0;word-break:keep-all}
+  ul{margin:0;padding:0;list-style:none}
+  ::selection{background:rgba(240,198,116,.28)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(var(--maxw),calc(100% - 40px));margin-inline:auto}
+  .bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .bg-fx::before,.bg-fx::after{content:"";position:absolute;border-radius:50%;filter:blur(100px);opacity:.42}
+  .bg-fx::before{width:760px;height:760px;top:-380px;left:-200px;background:radial-gradient(circle,rgba(37,99,235,.30),transparent 65%)}
+  .bg-fx::after{width:860px;height:860px;top:-300px;right:-320px;background:radial-gradient(circle,rgba(16,185,129,.22),transparent 65%)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;transition:transform .18s,box-shadow .25s,background .25s,border-color .25s;border:1px solid transparent;cursor:pointer}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(150deg,#ffdd9c,#e6ae47);color:#0a0f1b;box-shadow:0 10px 28px rgba(240,198,116,.22)}
+  .btn-primary:hover{box-shadow:0 14px 34px rgba(240,198,116,.32)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(240,198,116,.45)}
+  .btn[disabled]{opacity:.55;cursor:progress}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+  .hero h1{margin-top:16px;font-size:clamp(27px,3.6vw,40px);letter-spacing:-.045em;max-width:22ch}
+  .lede{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--muted);max-width:56ch}
+  .crumbs{margin-top:20px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dim);flex-wrap:wrap}
+  .crumbs a:hover{color:var(--gold)}
+
+  /* ---------- layout ---------- */
+  .section{padding:40px 0 80px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:40px;align-items:start}
+
+  /* ---------- form ---------- */
+  .form-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.02));padding:30px 30px 28px;box-shadow:0 24px 60px -40px rgba(0,0,0,.8)}
+  .field + .field{margin-top:22px}
+  .flabel{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--text)}
+  .flabel .req{color:var(--gold);margin-left:3px}
+  .flabel .opt{color:var(--dim);font-weight:600;font-size:12px;margin-left:6px}
+  .hint{margin-top:5px;font-size:12.5px;color:var(--dim);line-height:1.6}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .row2 .field + .field{margin-top:0}
+  .row2 + .field{margin-top:22px}
+  .field input,.field select{width:100%;font-family:inherit;font-size:14.5px;color:var(--text);background:rgba(6,11,22,.7);border:1px solid var(--line-strong);border-radius:10px;padding:0 13px;height:46px;transition:border-color .16s,box-shadow .16s;appearance:none}
+  .field input::placeholder{color:#556278}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa8bf' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+  .field select option{background:#0b1220;color:var(--text)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,198,116,.14)}
+  .field.invalid input,.field.invalid select{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,138,122,.12)}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:13px;line-height:1.65;color:var(--muted)}
+  .consent input{margin:3px 0 0;width:16px;height:16px;flex:none;accent-color:var(--gold)}
+  .consent a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+  .actions .btn{height:46px}
+  .actions .btn-primary{padding:0 24px;font-size:14.5px}
+  .err{margin-top:14px;font-size:13px;font-weight:650;color:var(--bad);display:none}
+  .err.show{display:block}
+
+  /* ---------- result ---------- */
+  .result{display:none;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.02));padding:34px 30px}
+  .result.show{display:block}
+  .result.bad{border-color:rgba(255,138,122,.45);background:rgba(255,138,122,.06)}
+  .result .rk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--emerald);text-transform:uppercase}
+  .result.bad .rk{color:var(--bad)}
+  .result .rk i{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .result h2{margin-top:12px;font-size:23px;letter-spacing:-.03em}
+  .result p{margin-top:12px;font-size:14px;line-height:1.75;color:var(--muted)}
+  .refbox{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:rgba(6,11,22,.6);padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+  .refbox span{font-size:12px;color:var(--muted)}
+  .refbox b{font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums}
+  .result .actions{margin-top:22px}
+
+  /* ---------- aside ---------- */
+  .aside{position:sticky;top:86px}
+  .aside-card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03);padding:24px}
+  .aside-card h2{font-size:15px;letter-spacing:-.02em}
+  .steps{margin-top:14px}
+  .steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.6}
+  .steps li:first-child{border-top:0;padding-top:4px}
+  .steps .n{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:3px}
+  .aside-note{margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--dim)}
+  .direct{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .direct b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim);margin-bottom:6px}
+  .direct a{font-size:14px;font-weight:700;color:var(--gold);word-break:break-all}
+  .direct a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:36px 0 34px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{max-width:300px}
+  .foot-brand .brand{display:flex;align-items:center;gap:11px}
+  .foot-brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#1d1c22;border:1px solid #4c4655;color:#f0d79e;font-weight:900;font-size:12px}
+  .foot-brand .bt{display:flex;flex-direction:column;line-height:1.15}
+  .foot-brand .bt b{font-size:14.5px;font-weight:800;letter-spacing:.02em}
+  .foot-brand .bt small{font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--dim);margin-top:2px}
+  .foot-brand p{margin-top:12px;font-size:12.5px;color:var(--dim);line-height:1.7}
+  .foot-links{display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--muted)}
+  .foot-links b{font-size:10.5px;letter-spacing:.14em;color:var(--dim);font-weight:700}
+  .foot-links a:hover{color:var(--gold)}
+  .copyright{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+  .biz{margin-top:10px;font-size:11.3px;line-height:1.8;color:#5f6d85;max-width:860px}
+  .biz b{color:#7d8ba2;font-weight:700}
+  .biz a:hover{color:var(--gold)}
+
+  @media (max-width:900px){
+    .cols{grid-template-columns:1fr;gap:28px}
+    .aside{position:static}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    body{font-size:15.5px}
+    .hero{padding:38px 0 24px}
+    .hero h1{font-size:clamp(24px,6.6vw,30px)}
+    .lede{font-size:14.5px}
+    .section{padding:28px 0 60px}
+    .form-card,.result{padding:22px 16px 20px;border-radius:16px}
+    .row2{grid-template-columns:1fr;gap:0}
+    .row2 .field + .field{margin-top:20px}
+    .actions .btn{width:100%}
+    .refbox b{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="dx-sitebar dx-dark"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Game Lounge</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current" data-en="Web Game Submit">웹게임 등록</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="/games/" data-en="Game Lounge">게임 라운지</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-en="SUBMIT YOUR WEB GAME">내 웹게임 등록</p>
+      <h1 data-en="Put your web game<br>on the Game Lounge.">내 웹게임을<br>게임 라운지에 올려 주세요.</h1>
+      <p class="lede" data-en="Anyone with an HTML5 web game can submit it free. We check the play link and feature accepted games on the Game Lounge.">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다. 플레이 링크를 확인한 뒤 게임 라운지에 소개합니다.</p>
+      <div class="crumbs"><a href="/" data-en="Home">홈</a><span aria-hidden="true">/</span><a href="/games/" data-en="Game Lounge">게임 라운지</a><span aria-hidden="true">/</span><span data-en="Submit">웹게임 등록</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cols">
+      <div>
+        <form class="form-card" id="submitForm" novalidate>
+          <div class="row2">
+            <div class="field" id="f-dev">
+              <label class="flabel" for="devName"><span data-en="Developer / Studio">개발자명 · 스튜디오</span><span class="req">*</span></label>
+              <input type="text" id="devName" name="devName" autocomplete="organization" maxlength="80" required placeholder="홍길동 / 스튜디오명" data-en-ph="Name or studio">
+            </div>
+            <div class="field" id="f-email">
+              <label class="flabel" for="email"><span data-en="Email">이메일</span><span class="req">*</span></label>
+              <input type="email" id="email" name="email" inputmode="email" autocomplete="email" maxlength="200" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field" id="f-title">
+              <label class="flabel" for="title"><span data-en="Game title">게임 제목</span><span class="req">*</span></label>
+              <input type="text" id="title" name="title" maxlength="80" required placeholder="게임 이름" data-en-ph="Game name">
+            </div>
+            <div class="field" id="f-genre">
+              <label class="flabel" for="genre"><span data-en="Genre">장르</span><span class="req">*</span></label>
+              <select id="genre" name="genre" required>
+                <option value="" data-ko="장르 선택" data-en="Choose a genre">장르 선택</option>
+                <option value="puzzle" data-ko="퍼즐" data-en="Puzzle">퍼즐</option>
+                <option value="arcade" data-ko="아케이드" data-en="Arcade">아케이드</option>
+                <option value="action" data-ko="액션 · 슈터" data-en="Action · Shooter">액션 · 슈터</option>
+                <option value="rhythm" data-ko="리듬" data-en="Rhythm">리듬</option>
+                <option value="rpg" data-ko="RPG · 어드벤처" data-en="RPG · Adventure">RPG · 어드벤처</option>
+                <option value="strategy" data-ko="전략 · 시뮬레이션" data-en="Strategy · Simulation">전략 · 시뮬레이션</option>
+                <option value="casual" data-ko="캐주얼" data-en="Casual">캐주얼</option>
+                <option value="other" data-ko="기타" data-en="Other">기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="f-tagline">
+            <label class="flabel" for="tagline"><span data-en="One-line intro">한 줄 소개</span><span class="req">*</span></label>
+            <input type="text" id="tagline" name="tagline" maxlength="120" required placeholder="목록 카드에 보여 줄 한 줄 (예: 버튼 두 개로 끝없는 계단을 오르는 픽셀 아케이드)" data-en-ph="Shown on the game card (e.g. a one-button pixel arcade)">
+          </div>
+          <div class="field" id="f-play">
+            <label class="flabel" for="playUrl"><span data-en="Play URL">플레이 URL</span><span class="req">*</span></label>
+            <input type="url" id="playUrl" name="playUrl" inputmode="url" maxlength="500" required placeholder="https://your-game.example">
+            <p class="hint" data-en="The address where the game runs right away. A GitHub Pages or itch.io link is fine.">바로 플레이되는 주소를 적어 주세요. GitHub Pages · itch.io 링크도 됩니다.</p>
+          </div>
+          <div class="field" id="f-thumb">
+            <label class="flabel" for="thumb"><span data-en="Thumbnail image URL">썸네일 이미지 URL</span><span class="opt" data-en="optional">선택</span></label>
+            <input type="url" id="thumb" name="thumb" inputmode="url" maxlength="500" placeholder="https://…">
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="agree" required>
+            <span data-en="I agree that my email and the details above are stored to review and feature this game. <a href=&quot;/privacy.html&quot;>Privacy policy</a>">등록 검토와 게임 소개를 위해 이메일과 위 내용을 저장·게재하는 데 동의합니다. <a href="/privacy.html">개인정보처리방침</a></span>
+          </label>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn" data-en="Submit free →">무료로 등록 신청하기 →</button>
+            <a class="btn btn-ghost" href="mailto:dxstudio.biz@gmail.com" id="mailLink" data-en="Email instead">메일로 보내기</a>
+          </div>
+          <p class="err" id="formErr" role="alert"></p>
+        </form>
+
+        <div class="result" id="result" aria-live="polite">
+          <span class="rk" id="resultKicker"><i></i><span data-en="Received">접수 완료</span></span>
+          <h2 id="resultTitle" data-en="Your game is in.">접수되었습니다.</h2>
+          <p id="resultBody" data-en="We will review it and reply to the email you gave. Accepted games are featured on the Game Lounge.">검토 후 적어 주신 이메일로 알려드립니다. 통과한 게임은 게임 라운지에 소개합니다.</p>
+          <div class="refbox" id="refbox">
+            <span data-en="Reference no.">접수번호</span>
+            <b id="refNo">DXG-00000000-0000</b>
+          </div>
+          <div class="actions">
+            <a class="btn btn-ghost" id="mailCopy" href="mailto:dxstudio.biz@gmail.com" data-en="Send a copy by email">메일로 사본 보내기</a>
+            <a class="btn btn-ghost" href="/games/" data-en="Back to Game Lounge">게임 라운지로 돌아가기</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <div class="aside-card">
+          <h2 data-en="What happens next">등록 후 진행</h2>
+          <ul class="steps">
+            <li><span class="n">01</span><span data-en="Send this form. No account needed.">신청서를 보냅니다. 계정 가입 없이 한 번에 접수됩니다.</span></li>
+            <li><span class="n">02</span><span data-en="We check the play link and ask a couple of questions if needed.">플레이 링크를 확인하고, 필요하면 몇 가지만 여쭙습니다.</span></li>
+            <li><span class="n">03</span><span data-en="Accepted games are featured on the Game Lounge.">통과한 게임은 게임 라운지에 소개합니다.</span></li>
+          </ul>
+          <p class="aside-note" data-en="Submission is free. No fees.">등록은 무료입니다. 비용이나 수수료는 없습니다.</p>
+          <div class="direct">
+            <b data-en="OR EMAIL US">또는 메일로</b>
+            <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <span class="mark">DX</span>
+          <span class="bt"><b>DX STUDIO</b><small>GAME LOUNGE</small></span>
+        </a>
+        <p data-en="A game and app studio in Korea.">모바일 게임과 앱을 만드는 게임·앱 스튜디오.<br>대한민국 · dxstudio.biz@gmail.com</p>
+      </div>
+      <div class="foot-links">
+        <b>LINKS</b>
+        <a href="/" data-en="Home">홈</a>
+        <a href="/games/" data-en="Game Lounge">게임 라운지</a>
+        <a href="/games/arcade/" data-en="Arcade">오락실 아케이드</a>
+        <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a>
+        <a href="/terms.html" data-en="Terms of service">이용약관</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span data-en="© 2026 DX STUDIO. All rights reserved.">© 2026 DX STUDIO. All rights reserved.</span>
+      <span data-en="Submit your HTML5 web game for free.">HTML5 웹게임을 무료로 등록할 수 있습니다.</span>
+    </div>
+    <!--email_off-->
+    <p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:dxstudio.biz@gmail.com'>dxstudio.biz@gmail.com</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a></p>
+    <!--/email_off-->
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- language ---------- */
+  var KEY = 'dxstudio.lang';
+  var lang = 'ko';
+  var TITLES = {
+    ko: '웹게임 무료 등록 — DX STUDIO',
+    en: 'Submit a web game — DX STUDIO'
+  };
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  var opts = Array.prototype.slice.call(document.querySelectorAll('option[data-en]'));
+  var phs = Array.prototype.slice.call(document.querySelectorAll('[data-en-ph]'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.dx-lang button'));
+  var submitBtn = document.getElementById('submitBtn');
+  var mailLink = document.getElementById('mailLink');
+  var lastErr = null;
+
+  function setLang(l, save){
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dataset.lang = l;
+    document.title = TITLES[l] || TITLES.ko;
+    nodes.forEach(function(n){
+      if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; }
+      n.innerHTML = (l === 'en') ? n.dataset.en : n.dataset.ko;
+    });
+    opts.forEach(function(o){ o.textContent = (l === 'en') ? o.dataset.en : o.dataset.ko; });
+    phs.forEach(function(n){ n.placeholder = (l === 'en') ? n.dataset.enPh : n.dataset.koPh; });
+    btns.forEach(function(b){
+      var on = b.dataset.lang === l;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(!submitBtn.disabled){ submitBtn.textContent = MSG[l].send; }
+    mailLink.textContent = (l === 'en') ? 'Email instead' : '메일로 보내기';
+    if(lastErr && errEl.classList.contains('show')){ errEl.textContent = MSG[l][lastErr.key]; }
+    if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
+    refreshResult();
+  }
+  phs.forEach(function(n){ n.dataset.koPh = n.placeholder; });
+
+  /* ---------- messages ---------- */
+  var MSG = {
+    ko: {
+      dev: '개발자명 또는 스튜디오 이름을 적어 주세요.',
+      email: '이메일 주소를 확인해 주세요.',
+      title: '게임 제목을 적어 주세요.',
+      tagline: '한 줄 소개를 5자 이상 적어 주세요.',
+      play: '플레이 URL은 http:// 또는 https:// 로 시작해야 합니다.',
+      genre: '장르를 골라 주세요.',
+      thumb: '썸네일 URL은 비워 두거나 http:// 또는 https:// 주소를 적어 주세요.',
+      consent: '등록을 위해 내용 저장에 동의해 주세요.',
+      sending: '보내는 중…',
+      send: '무료로 등록 신청하기 →',
+      server: '접수에 실패했습니다. 잠시 후 다시 시도하시거나, 옆의 메일 링크로 같은 내용을 보내 주세요.',
+      duplicate: '같은 이메일로 방금 접수된 신청이 있습니다. 확인 후 회신드리겠습니다.',
+      fallbackTitle: '메일로 보내 주세요.',
+      fallbackKicker: '접수 실패',
+      fallbackBody: '자동 접수가 되지 않았습니다. 아래 버튼을 누르면 방금 적은 내용이 메일에 그대로 담깁니다.'
+    },
+    en: {
+      dev: 'Please enter your name or studio.',
+      email: 'Please check your email address.',
+      title: 'Please enter the game title.',
+      tagline: 'Please write a one-line intro (5+ characters).',
+      play: 'Play URL must start with http:// or https://.',
+      genre: 'Please choose a genre.',
+      thumb: 'Thumbnail URL must be empty or start with http:// or https://.',
+      consent: 'Please agree to store your submission.',
+      sending: 'Sending…',
+      send: 'Submit free →',
+      server: 'Could not submit. Try again in a moment, or use the email link to send the same details.',
+      duplicate: 'A submission from this email just came in. We will review it and reply.',
+      fallbackTitle: 'Please send it by email.',
+      fallbackKicker: 'Not received',
+      fallbackBody: 'Automatic delivery failed. The button below opens a mail with what you just wrote.'
+    }
+  };
+
+  /* ---------- element refs ---------- */
+  var form = document.getElementById('submitForm');
+  var errEl = document.getElementById('formErr');
+  var result = document.getElementById('result');
+  var refNo = document.getElementById('refNo');
+  var resultTitle = document.getElementById('resultTitle');
+  var resultBody = document.getElementById('resultBody');
+  var resultKicker = document.getElementById('resultKicker');
+  var mailCopy = document.getElementById('mailCopy');
+  var devEl = document.getElementById('devName');
+  var emailEl = document.getElementById('email');
+  var titleEl = document.getElementById('title');
+  var tagEl = document.getElementById('tagline');
+  var playEl = document.getElementById('playUrl');
+  var genreEl = document.getElementById('genre');
+  var thumbEl = document.getElementById('thumb');
+
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ko', false);
+
+  function isHttpUrl(v){
+    if(!/^https?:\/\//i.test(v)) return false;
+    try{ var u = new URL(v); return !!u.hostname; }catch(e){ return false; }
+  }
+
+  function clearInvalid(){
+    ['f-dev','f-email','f-title','f-tagline','f-play','f-genre','f-thumb'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.remove('invalid');
+    });
+    errEl.classList.remove('show');
+    lastErr = null;
+  }
+  function fail(key, fieldId){
+    lastErr = { key: key };
+    errEl.textContent = MSG[lang][key];
+    errEl.classList.add('show');
+    if(fieldId){
+      var el = document.getElementById(fieldId);
+      if(el) el.classList.add('invalid');
+    }
+    var target = fieldId ? document.getElementById(fieldId) : form;
+    if(target && target.scrollIntoView){ target.scrollIntoView({behavior:'smooth', block:'center'}); }
+    var input = fieldId ? document.getElementById(fieldId).querySelector('input,select') : null;
+    if(input && input.focus){ input.focus({preventScroll:true}); }
+  }
+
+  function buildMailto(ref){
+    var t = {
+      ko: {
+        subject: '웹게임 등록 신청' + (ref ? ' (' + ref + ')' : ''),
+        rows: [
+          '개발자명·스튜디오: ' + devEl.value.trim(),
+          '이메일: ' + emailEl.value.trim(),
+          '게임 제목: ' + titleEl.value.trim(),
+          '한 줄 소개: ' + tagEl.value.trim(),
+          '플레이 URL: ' + playEl.value.trim(),
+          '장르: ' + (genreEl.selectedOptions[0] ? genreEl.selectedOptions[0].textContent : ''),
+          '썸네일 URL: ' + (thumbEl.value.trim() || '-'),
+          '접수번호: ' + (ref || '-')
+        ]
+      },
+      en: {
+        subject: 'Web game submission' + (ref ? ' (' + ref + ')' : ''),
+        rows: [
+          'Developer/Studio: ' + devEl.value.trim(),
+          'Email: ' + emailEl.value.trim(),
+          'Game title: ' + titleEl.value.trim(),
+          'One-line intro: ' + tagEl.value.trim(),
+          'Play URL: ' + playEl.value.trim(),
+          'Genre: ' + (genreEl.selectedOptions[0] ? genreEl.selectedOptions[0].textContent : ''),
+          'Thumbnail URL: ' + (thumbEl.value.trim() || '-'),
+          'Reference no.: ' + (ref || '-')
+        ]
+      }
+    }[lang];
+    return 'mailto:dxstudio.biz@gmail.com?subject=' + encodeURIComponent(t.subject) +
+           '&body=' + encodeURIComponent(t.rows.join('\n'));
+  }
+
+  /* ---------- supabase ---------- */
+  var SUPABASE_URL = 'https://czloroteotthrhzhgzuj.supabase.co';
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
+
+  function createSubmission(payload){
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/create_game_submission', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = {};
+        try{ data = JSON.parse(text); }catch(e){}
+        if(!res.ok){
+          var e = new Error((data && data.message) || ('create_game_submission ' + res.status));
+          e.code = (data && data.message) || String(res.status);
+          throw e;
+        }
+        var row = Array.isArray(data) ? data[0] : data;
+        if(!row || !row.ref_no) throw new Error('create_game_submission returned no reference');
+        return row;
+      });
+    });
+  }
+
+  var lastState = { ok:false, bad:false, ref:'' };
+
+  function refreshResult(){
+    if(!result.classList.contains('show')) return;
+    if(lastState.bad){
+      resultKicker.querySelector('span').textContent = MSG[lang].fallbackKicker;
+      resultTitle.textContent = MSG[lang].fallbackTitle;
+      resultBody.textContent = MSG[lang].fallbackBody;
+      mailCopy.textContent = (lang === 'en') ? 'Open email with my submission' : '내용이 채워진 메일 열기';
+    }else{
+      resultKicker.querySelector('span').textContent = (lang === 'en') ? 'Received' : '접수 완료';
+      resultTitle.textContent = (lang === 'en') ? 'Your game is in.' : '접수되었습니다.';
+      resultBody.textContent = (lang === 'en')
+        ? 'We will review it and reply to the email you gave. Accepted games are featured on the Game Lounge.'
+        : '검토 후 적어 주신 이메일로 알려드립니다. 통과한 게임은 게임 라운지에 소개합니다.';
+      mailCopy.textContent = (lang === 'en') ? 'Send a copy by email' : '메일로 사본 보내기';
+    }
+  }
+
+  function showOk(row){
+    form.style.display = 'none';
+    result.classList.remove('bad');
+    result.classList.add('show');
+    lastState = { ok:true, bad:false, ref:row.ref_no };
+    refNo.textContent = row.ref_no;
+    mailCopy.href = buildMailto(row.ref_no);
+    try{ localStorage.setItem('dxstudio.gamesubmit.ref', row.ref_no); }catch(e){}
+    refreshResult();
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function showBad(){
+    form.style.display = 'none';
+    result.classList.add('show', 'bad');
+    lastState = { ok:false, bad:true, ref:'' };
+    document.getElementById('refbox').style.display = 'none';
+    mailCopy.href = buildMailto('');
+    refreshResult();
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearInvalid();
+
+    var dev = devEl.value.trim();
+    var email = emailEl.value.trim();
+    var title = titleEl.value.trim();
+    var tag = tagEl.value.trim();
+    var play = playEl.value.trim();
+    var genre = genreEl.value;
+    var thumb = thumbEl.value.trim();
+
+    if(dev.length < 1){ fail('dev', 'f-dev'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ fail('email', 'f-email'); return; }
+    if(title.length < 1){ fail('title', 'f-title'); return; }
+    if(tag.length < 5){ fail('tagline', 'f-tagline'); return; }
+    if(!isHttpUrl(play)){ fail('play', 'f-play'); return; }
+    if(!genre){ fail('genre', 'f-genre'); return; }
+    if(thumb && !isHttpUrl(thumb)){ fail('thumb', 'f-thumb'); return; }
+    if(!document.getElementById('agree').checked){
+      fail('consent', null);
+      document.getElementById('agree').focus();
+      return;
+    }
+
+    mailLink.href = buildMailto('');
+    submitBtn.disabled = true;
+    submitBtn.textContent = MSG[lang].sending;
+
+    createSubmission({
+      p_developer_name: dev,
+      p_email: email,
+      p_game_title: title,
+      p_tagline: tag,
+      p_play_url: play,
+      p_genre: genre,
+      p_thumbnail_url: thumb || null,
+      p_locale: lang
+    }).then(function(row){
+      showOk(row);
+    }).catch(function(errp){
+      submitBtn.disabled = false;
+      submitBtn.textContent = MSG[lang].send;
+      var code = (errp && errp.code) || '';
+      if(code === 'duplicate_recent'){
+        fail('duplicate', null);
+      }else if(code === 'invalid_developer'){
+        fail('dev', 'f-dev');
+      }else if(code === 'invalid_email'){
+        fail('email', 'f-email');
+      }else if(code === 'invalid_title'){
+        fail('title', 'f-title');
+      }else if(code === 'invalid_tagline'){
+        fail('tagline', 'f-tagline');
+      }else if(code === 'invalid_play_url'){
+        fail('play', 'f-play');
+      }else if(code === 'invalid_genre'){
+        fail('genre', 'f-genre');
+      }else if(code === 'invalid_thumbnail_url'){
+        fail('thumb', 'f-thumb');
+      }else{
+        showBad();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

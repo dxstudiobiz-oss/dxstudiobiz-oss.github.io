@@ -647,6 +647,7 @@
 .arc-entry-head h2{margin:0;color:#fafafa;font-size:20px;letter-spacing:-.04em;line-height:1.3}
 .arc-entry-head p{margin:4px 0 0;color:#b8bac3;font-size:12px}
 .arc-entry-head .btn{white-space:nowrap;min-height:35px;padding:7px 11px;font-size:12px}
+.arc-entry-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .arc-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .arc-choices a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;padding:10px 8px;border:1px solid #33363e;border-radius:8px;color:#f3f3f4;background:#202226;text-decoration:none;min-height:48px}
 .arc-choices a:hover{background:#2d3036;border-color:#a59a7d}
@@ -700,7 +701,7 @@
 
       <p class="hero-split"><span class="hs-g"><b>출시 완료 6종</b><span class="hs-l"><span class="hs-n">탑 쌓는 고양이</span> <span class="hs-d">·</span> <span class="hs-n">썸데이</span> <span class="hs-d">·</span> <span class="hs-n">하늘우체국</span></span> <span class="hs-d hs-join">·</span> <span class="hs-l"><span class="hs-n">SECOND LIFE</span> <span class="hs-d">·</span> <span class="hs-n">담금질 키우기</span> <span class="hs-d">·</span> <span class="hs-n">별빛 마법사 키우기</span></span></span> <span class="hs-sep" aria-hidden="true">/</span> <span class="hs-g"><b>개발·심사 중 1종</b><span class="hs-l"><span class="hs-n">히든 더그아웃</span></span></span></p>
 
-      <section id="web-minigames" class="arc-entry" aria-labelledby="arc-entry-title"><div class="arc-entry-head"><div><h2 id="arc-entry-title">오락실 아케이드</h2><p>설치 없이 바로 플레이 · 4종 · TOP 10 랭킹</p></div><a href="/games/arcade/" class="btn btn-primary">전체 플레이 →</a></div><div class="arc-choices"><a href="/games/arcade/#arcade-shooter"><span class="arc-icon" aria-hidden="true">🚀</span><strong>SPACE SHOOTER</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-breakout"><span class="arc-icon" aria-hidden="true">🧱</span><strong>NEON BREAKOUT</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-dodge"><span class="arc-icon" aria-hidden="true">⚡</span><strong>BULLET DODGE</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-blocks"><span class="arc-icon" aria-hidden="true">🧩</span><strong>ARCADE BLOCKS</strong><span aria-hidden="true" class="arc-arrow">↗</span></a></div></section>
+      <section id="web-minigames" class="arc-entry" aria-labelledby="arc-entry-title"><div class="arc-entry-head"><div><h2 id="arc-entry-title">오락실 아케이드</h2><p>설치 없이 바로 플레이 · 4종 · TOP 10 랭킹</p></div><div class="arc-entry-actions"><a href="/games/submit/" class="btn btn-ghost">내 웹게임 무료 등록하기 →</a><a href="/games/arcade/" class="btn btn-primary">전체 플레이 →</a></div></div><div class="arc-choices"><a href="/games/arcade/#arcade-shooter"><span class="arc-icon" aria-hidden="true">🚀</span><strong>SPACE SHOOTER</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-breakout"><span class="arc-icon" aria-hidden="true">🧱</span><strong>NEON BREAKOUT</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-dodge"><span class="arc-icon" aria-hidden="true">⚡</span><strong>BULLET DODGE</strong><span aria-hidden="true" class="arc-arrow">↗</span></a><a href="/games/arcade/#arcade-blocks"><span class="arc-icon" aria-hidden="true">🧩</span><strong>ARCADE BLOCKS</strong><span aria-hidden="true" class="arc-arrow">↗</span></a></div></section>
 
       <div class="carousel" id="carousel" aria-roledescription="캐러셀" aria-label="피처드 작품">
         <div class="car-track" id="carTrack" tabindex="0" aria-live="off">
@@ -1098,9 +1099,10 @@
       <div class="contact reveal">
         <p class="eyebrow" style="justify-content:center">CONTACT</p>
         <h2>함께 만들 프로젝트를 찾고 있습니다.</h2>
-        <p>게임·앱 개발, 제휴, 외주, 버그 제보 모두 같은 곳으로 받습니다. 외주는 견적 신청서로 시작합니다.</p>
+        <p>게임·앱 개발, 제휴, 외주, 버그 제보 모두 같은 곳으로 받습니다. 외주는 견적 신청서로, 웹게임 등록은 등록 신청서로 시작합니다.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="/quote/">견적 신청서 작성 →</a>
+          <a class="btn btn-primary" href="/games/submit/">내 웹게임 무료 등록하기 →</a>
+          <a class="btn btn-ghost" href="/quote/">견적 신청서 작성 →</a>
           <a class="btn btn-ghost" href="/launchdesk/">해외 유저에게 알리기 · LaunchDesk →</a>
           <a class="btn btn-ghost" href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
         </div>
@@ -1145,6 +1147,7 @@
           <b>STUDIO</b>
           <a href="/">DX Studio 메인</a>
           <a href="#studio">소개</a>
+          <a href="/games/submit/">웹게임 등록</a>
           <a href="/notes/">개발 블로그</a>
           <a href="/launchdesk/">LaunchDesk</a>
           <a href="https://x.com/kivo_ix" target="_blank" rel="noopener">X</a>
