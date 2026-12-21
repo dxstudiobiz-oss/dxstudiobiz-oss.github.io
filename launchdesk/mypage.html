@@ -350,25 +350,25 @@ const I18N = {
     title: 'LaunchDesk — 마이페이지',
     'nav.home': '← 홈', 'nav.how': '진행 방식', 'nav.pricing': '가격', 'nav.mypage': '마이페이지', 'nav.faq': '자주 묻는 질문', 'nav.cta': '신청하기',
     'm.kicker': '마이페이지',
-    'm.title': '주문 진행 상황, 실시간으로.',
-    'm.sub': '보내주신 주문 전부와 그 진행 상태입니다. 접수 대기 → 진행 중 → 완료. 적합성 확인을 통과하고 결제가 확인되면 24시간 안에 작업을 시작해 작업 시작 후 24시간 내 약정한 채널 수만큼 제출합니다. 반려되거나 늦어지는 채널은 예비 풀에서 추가 제출해 수량을 채우고, 라이브로 올라간 링크는 즉시 여기에 뜹니다.',
+    'm.title': '주문 현황을 실시간으로 확인합니다',
+    'm.sub': '접수하신 주문과 진행 상태를 실시간으로 제공합니다. 접수 대기 → 진행 중 → 완료. 적합성 확인을 통과하고 결제가 확인되면 24시간 안에 작업을 시작해, 작업 시작 후 24시간 내에 약정한 채널 수만큼 제출합니다. 반려되거나 지연되는 채널은 예비 풀에서 추가 제출해 수량을 채우며, 게시된 링크는 즉시 이 화면에 표시됩니다.',
     'm.connecting': '연결 중…',
     'm.live': '실시간 연결됨 · 마지막 갱신 {t}',
     'm.poll': '{n}초마다 자동 갱신 · 마지막 갱신 {t}',
     'm.offline': '오프라인 · 마지막 갱신 {t}',
     'a.title': '로그인',
-    'a.hint': '주문할 때 쓴 이메일로 로그인하세요. 주문 직후 받은 전용 링크로도 바로 볼 수 있습니다.',
+    'a.hint': '주문할 때 사용한 이메일로 로그인하십시오. 주문 직후 받은 전용 링크로도 바로 확인할 수 있습니다.',
     'a.tabIn': '로그인', 'a.tabUp': '회원가입',
     'a.email': '이메일', 'a.pw': '비밀번호',
     'a.signIn': '로그인', 'a.signUp': '회원가입',
     'a.or': '또는',
     'a.magic': '로그인 링크 메일로 받기',
-    'a.tokenSep': '주문 링크가 있나요?',
+    'a.tokenSep': '주문 링크가 있습니까?',
     'a.token': '주문 토큰', 'a.tokenBtn': '내 주문 열기',
     'a.signedAs': '로그인 계정', 'a.signOut': '로그아웃', 'a.refresh': '지금 새로고침',
-    'a.notice': '주문 링크는 계정 없이도 열립니다. 그 링크를 가진 사람은 해당 주문 하나의 진행 상황만 볼 수 있으니, 공개된 곳에 올리지는 마세요.',
+    'a.notice': '주문 링크는 계정 없이도 열립니다. 해당 링크를 가진 사람은 그 주문 하나의 진행 상황만 확인할 수 있으므로, 공개된 곳에 게시하지 마십시오.',
     'e.title': '아직 불러온 주문이 없습니다',
-    'e.sub': '주문에 쓴 이메일로 로그인하거나, 받으신 주문 링크·토큰을 붙여넣으세요.',
+    'e.sub': '주문에 사용한 이메일로 로그인하거나, 받으신 주문 링크·토큰을 붙여넣으십시오.',
     'e.cta': '제품 신청하기',
     'p.note': '이 페이지는 열려 있는 동안 상태를 계속 다시 확인합니다. 실시간 연결이 되면 즉시, 아니면 몇 초 간격으로 갱신됩니다.',
     'f.copy': 'LaunchDesk — DX Studio의 서비스 · ',
@@ -379,24 +379,24 @@ const I18N = {
     'o.of': '{t}곳 중 {d}곳 제출',
     'o.step1': '접수 대기', 'o.step2': '진행 중', 'o.step3': '완료',
     'o.links': '라이브 링크',
-    'o.nolinks': '아직 라이브 링크가 없습니다. 디렉터리에 게시되는 즉시 여기에 추가됩니다.',
+    'o.nolinks': '아직 게시된 링크가 없습니다. 디렉터리에 게시되는 즉시 이곳에 추가됩니다.',
     'o.sent': '주문일', 'o.token': '주문 토큰', 'o.pkg': '패키지',
     'o.copyLink': '내 페이지 링크 복사', 'o.copyToken': '토큰 복사', 'o.copied': '복사됨',
     'o.openOrder': '주문 열기', 'o.updated': '갱신 {t}',
     'o.pay': 'PayPal로 {p} 결제',
-    'o.payHint': '이 주문은 아직 결제 전입니다. 금액과 결제 링크는 주문할 때 정해진 그대로입니다.',
+    'o.payHint': '이 주문은 아직 결제 전입니다. 금액과 결제 링크는 주문할 때 확정된 값과 동일합니다.',
     'st.pending': '접수 대기', 'st.awaiting_payment': '결제 대기', 'st.in_progress': '진행 중',
     'st.completed': '완료', 'st.on_hold': '보류', 'st.refunded': '환불',
     'pkg.starter': 'Starter · 30곳', 'pkg.growth': 'Growth · 60곳', 'pkg.full': 'Everything · 100곳', 'pkg.scale': 'Scale · 150곳', 'pkg.max': 'Max · 200곳', 'pkg.monthly': 'Monthly Drip · 100곳 / 4주',
-    'err.badEmail': '이메일 주소를 확인하세요.', 'err.badPw': '비밀번호는 6자 이상이어야 합니다.',
+    'err.badEmail': '이메일 주소를 확인하십시오.', 'err.badPw': '비밀번호는 6자 이상이어야 합니다.',
     'err.login': '이메일 또는 비밀번호가 맞지 않습니다.',
-    'err.signupExists': '이미 가입된 이메일입니다. 로그인해 주세요.',
-    'err.confirm': '가입됐습니다. 메일함에서 확인 링크를 누른 뒤 로그인하세요.',
+    'err.signupExists': '이미 가입된 이메일입니다. 로그인하십시오.',
+    'err.confirm': '가입이 완료되었습니다. 메일함에서 확인 링크를 누른 뒤 로그인하십시오.',
     'err.magic': '로그인 링크를 보냈습니다. 이 기기에서 메일의 링크를 열면 로그인됩니다.',
-    'err.magicFail': '지금은 링크를 보낼 수 없습니다. 비밀번호로 로그인해 주세요.',
+    'err.magicFail': '지금은 링크를 보낼 수 없습니다. 비밀번호로 로그인하십시오.',
     'err.tokenFormat': '주문 토큰 형식이 아닙니다(UUID 형태여야 합니다).',
-    'err.tokenMissing': '그 토큰의 주문을 찾을 수 없습니다. 받으신 링크를 확인하세요.',
-    'err.generic': '문제가 발생했습니다. 잠시 후 다시 시도하세요.',
+    'err.tokenMissing': '해당 토큰의 주문을 찾을 수 없습니다. 받으신 링크를 확인하십시오.',
+    'err.generic': '문제가 발생했습니다. 잠시 후 다시 시도하십시오.',
     'err.authOff': '로그인 서비스에 연결하지 못했습니다. 주문 링크로는 계속 볼 수 있습니다.'
   }
 };
@@ -767,7 +767,7 @@ async function sendMagicLink(){
 }
 
 async function signOut(){
-  try{const r=await fetch('/api/app-exchange/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok&&r.status!==401)throw Error()}catch{showMsg('bad','AppConnect 로그아웃 실패 · 마이페이지에서 다시 시도하세요.');return}
+  try{const r=await fetch('/api/app-exchange/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok&&r.status!==401)throw Error()}catch{showMsg('bad','AppConnect 로그아웃 실패 · 마이페이지에서 다시 시도하십시오.');return}
   try{ if (sb && (await sb.auth.signOut({scope:'local'})).error)throw Error(); }catch(e){showMsg('bad','로그아웃에 실패했습니다.');return}
   session = null; orders = []; tokenOnly = null;
   try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
