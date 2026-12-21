@@ -1293,27 +1293,35 @@ async function handleShots(fileList){
   if (room <= 0){ st.className = 'dz-status err'; st.textContent = tx('maxShots'); return; }
   const accepted = files.slice(0, room);
   let lastErr = '';
+  let hadError = false;
+  let uploadedOk = 0;
   if (files.length > room) lastErr = tx('maxShots');
+  st.className = 'dz-status'; st.textContent = tx('uploading');
   for (const file of accepted){
-    if (!UPLOAD_TYPES.includes(file.type)){ lastErr = tx('badType'); continue; }
-    if (file.size > UPLOAD_LIMIT){ lastErr = tx('tooBig'); continue; }
+    if (!UPLOAD_TYPES.includes(file.type)){ lastErr = tx('badType'); hadError = true; continue; }
+    if (file.size > UPLOAD_LIMIT){ lastErr = tx('tooBig'); hadError = true; continue; }
     const item = {local: URL.createObjectURL(file), url: null};
     shotItems.push(item);
     renderShots();
     uploadingCount++;
-    st.className = 'dz-status'; st.textContent = tx('uploading');
     try {
       item.url = await uploadImage(file, 'screenshot');
-      st.className = 'dz-status ok'; st.textContent = tx('uploaded');
+      uploadedOk++;
     } catch (err) {
+      hadError = true;
+      const msg = err.message === 'too_large' ? tx('tooBig') : err.message === 'bad_type' ? tx('badType') : tx('upErr');
+      lastErr = msg;
       const idx = shotItems.indexOf(item);
       if (idx >= 0) shotItems.splice(idx, 1);
       renderShots();
       st.className = 'dz-status err';
-      st.textContent = err.message === 'too_large' ? tx('tooBig') : err.message === 'bad_type' ? tx('badType') : tx('upErr');
+      st.textContent = msg;
     } finally { uploadingCount--; }
   }
-  if (lastErr && !shotItems.length){ st.className = 'dz-status err'; st.textContent = lastErr; }
+  if (hadError){ st.className = 'dz-status err'; st.textContent = lastErr || tx('upErr'); }
+  else if (lastErr){ st.className = 'dz-status err'; st.textContent = lastErr; }
+  else if (uploadedOk > 0){ st.className = 'dz-status ok'; st.textContent = tx('uploaded'); }
+  else { st.className = 'dz-status'; st.textContent = ''; }
 }
 async function handleLogo(file){
   if (!file) return;
