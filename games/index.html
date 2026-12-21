@@ -28,16 +28,121 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "DX STUDIO",
-  "alternateName": "디엑스스튜디오",
-  "url": "https://dxstudio.dev/games/",
-  "email": "dxstudio.biz@gmail.com",
-  "description": "모바일 게임과 앱, 토스 미니앱, 인터랙티브 웹 서비스를 자체 기획·개발하는 게임·앱 스튜디오",
-  "foundingDate": "2025-12",
-  "sameAs": [
-    "https://x.com/kivo_ix",
-    "https://github.com/dxstudiobiz-oss"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dxstudio.dev/#organization",
+      "name": "DX STUDIO",
+      "alternateName": "디엑스스튜디오",
+      "url": "https://dxstudio.dev/",
+      "email": "dxstudio.biz@gmail.com",
+      "description": "모바일 게임과 앱, 토스 미니앱, 인터랙티브 웹 서비스를 자체 기획·개발하는 게임·앱 스튜디오",
+      "foundingDate": "2025-12",
+      "sameAs": [
+        "https://x.com/kivo_ix",
+        "https://github.com/dxstudiobiz-oss"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://dxstudio.dev/games/#webpage",
+      "url": "https://dxstudio.dev/games/",
+      "name": "DX STUDIO — 게임 · 앱 공식 라운지",
+      "description": "DX STUDIO 공식 라운지. 탑 쌓는 고양이, 썸데이 SSUMDAY, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, 담금질 키우기, 토스 미니앱 3종, 웹 게임의 소개·스토리·공지와 업데이트를 한곳에서 확인하세요.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "DX STUDIO",
+        "url": "https://dxstudio.dev/"
+      },
+      "about": {
+        "@id": "https://dxstudio.dev/#organization"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 13,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "탑 쌓는 고양이",
+            "url": "https://play.google.com/store/apps/details?id=com.dxstudio.cattower"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "썸데이 SSUMDAY",
+            "url": "https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "하늘우체국",
+            "url": "https://play.google.com/store/apps/details?id=com.dxstudio.paperplane"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "SECOND LIFE",
+            "url": "https://play.google.com/store/apps/details?id=com.secondlife.capital"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "히든 더그아웃",
+            "url": "https://dxstudio.dev/games/#app-dugout"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "별빛 마법사 키우기",
+            "url": "https://play.google.com/store/apps/details?id=com.dxstudio.starmage"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "담금질 키우기 : 방치형 대장간",
+            "url": "https://apps.apple.com/kr/app/id6839188073"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "냥냥 블록 퍼즐",
+            "url": "https://dxstudio.dev/games/nyang/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "물길 · MULGIL",
+            "url": "https://dxstudio.dev/games/mulgil/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "식비 수비대",
+            "url": "https://tossminiapp.com/d/meal-defense"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "순례길",
+            "url": "https://tossminiapp.com/d/pilgrim-walk"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "name": "다락방 카페",
+            "url": "https://tossminiapp.com/d/attic-cafe"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "오락실 아케이드",
+            "url": "https://dxstudio.dev/games/arcade/"
+          }
+        ]
+      }
+    }
   ]
 }
 </script>
@@ -996,6 +1101,7 @@
         <p>게임·앱 개발, 제휴, 외주, 버그 제보 모두 같은 곳으로 받습니다. 외주는 견적 신청서로 시작합니다.</p>
         <div class="contact-actions">
           <a class="btn btn-primary" href="/quote/">견적 신청서 작성 →</a>
+          <a class="btn btn-ghost" href="/launchdesk/">해외 유저에게 알리기 · LaunchDesk →</a>
           <a class="btn btn-ghost" href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>
         </div>
         <div class="socials">
@@ -1040,6 +1146,7 @@
           <a href="/">DX Studio 메인</a>
           <a href="#studio">소개</a>
           <a href="/notes/">개발 블로그</a>
+          <a href="/launchdesk/">LaunchDesk</a>
           <a href="https://x.com/kivo_ix" target="_blank" rel="noopener">X</a>
           <a href="https://github.com/dxstudiobiz-oss" target="_blank" rel="noopener">GitHub</a>
         </div>

@@ -65,7 +65,9 @@ User-agent: Kangaroo Bot
 User-agent: PanguBot
 Allow: /
 Disallow: /prompts/data/
-Disallow: /styles/
+Disallow: /styles/data.js
+Disallow: /styles/md/
+Disallow: /styles/previews/
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/
 Disallow: /app-exchange/mypage/
