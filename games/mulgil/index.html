@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="MULGIL — draw earthen levees and guide mountain spring water safely to the sea. A relaxing physics puzzle with 100 levels." />
+<link rel="icon" href="data:," />
+<title>MULGIL · 물길 — Waterway Puzzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#cfeef8; --bg2:#a8dcf0; --panel:#ffffff; --ink:#12303f; --sub:#55707f;
+    --line:#b9d9e6; --accent:#0e8ac2; --accent2:#0a6d9c; --sand:#f2b84b;
+    --danger:#e05252; --good:#1fa36b; --chip:#eef7fb;
+    --shadow:0 12px 34px rgba(13,74,102,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1c28; --bg2:#0e2a3a; --panel:#13303f; --ink:#e9f6fb; --sub:#9dbecb;
+      --line:#245066; --accent:#2aa9dd; --accent2:#1c86b8; --chip:#1a3d4f;
+      --shadow:0 12px 34px rgba(0,0,0,.5);
+    }
+  }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Baloo 2","Noto Sans KR",system-ui,sans-serif;
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{ max-width:1080px; margin:0 auto; padding:12px 14px 26px; }
+  .topbar{ display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:9px; margin-right:auto; min-height:44px; }
+  .brand .drop{
+    width:38px; height:38px; border-radius:12px; flex:none;
+    background:linear-gradient(160deg,#3fc1f0,#0a6d9c);
+    display:grid; place-items:center; box-shadow:0 6px 14px rgba(14,138,194,.4);
+  }
+  .brand .drop svg{ width:22px; height:22px; }
+  .brand b{ font-size:21px; font-weight:800; letter-spacing:.4px; line-height:1; }
+  .brand small{ display:block; font-size:11.5px; color:var(--sub); font-weight:600; }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:5px 13px;
+    border-radius:999px; border:2px solid var(--line); background:var(--panel);
+    font-weight:700; font-size:14px; color:var(--ink);
+  }
+  .pill .star{ color:var(--sand); font-size:16px; }
+  .icon-btn{
+    width:44px; height:44px; border-radius:14px; cursor:pointer; flex:none;
+    border:2px solid var(--line); background:var(--panel); color:var(--ink);
+    display:grid; place-items:center; padding:0;
+  }
+  .icon-btn svg{ width:21px; height:21px; }
+  .icon-btn:active{ transform:translateY(1px); }
+  .lang-btn{ width:auto; padding:0 14px; font-family:inherit; font-weight:800; font-size:14px; }
+  .mission{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:10px 16px; margin-bottom:10px; box-shadow:var(--shadow);
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px;
+  }
+  .mission h1{ font-size:22px; font-weight:800; margin:0; }
+  .mission p{ margin:0; color:var(--sub); font-size:14.5px; font-weight:500; flex:1 1 280px; line-height:1.4; }
+  .mission .goal{ font-weight:800; color:var(--accent2); font-size:14px; white-space:nowrap; }
+  @media (prefers-color-scheme: dark){ .mission .goal{ color:var(--accent); } }
+  .stage{
+    position:relative; border-radius:20px; overflow:hidden; box-shadow:var(--shadow);
+    border:1px solid var(--line); background:#bfe7f5;
+  }
+  canvas{ display:block; width:100%; height:auto; aspect-ratio:960/600; touch-action:none; cursor:crosshair; }
+  .phase-tag{
+    position:absolute; top:10px; left:10px; z-index:3; pointer-events:none;
+    background:rgba(10,45,63,.62); color:#eaf7fd; border-radius:999px;
+    padding:5px 13px; font-size:13px; font-weight:700;
+  }
+  .hud{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:10px; margin:12px 0; }
+  @media (max-width:640px){ .hud{ grid-template-columns:1fr 1fr; } .hud .meter:first-child{ grid-column:1/-1; } }
+  .meter{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:9px 14px 12px; }
+  .meter .lab{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:700; margin-bottom:6px; }
+  .meter .lab b{ font-variant-numeric:tabular-nums; font-size:15px; }
+  .bar{ position:relative; height:14px; border-radius:999px; background:var(--chip); }
+  .bar .fill{ height:100%; width:0%; border-radius:999px; transition:width .25s ease; }
+  .bar .mark{ position:absolute; top:-3px; bottom:-3px; width:3px; border-radius:2px; background:var(--ink); opacity:.55; }
+  .fill.sea{ background:linear-gradient(90deg,#37b6e8,#0e8ac2); }
+  .fill.flood{ background:linear-gradient(90deg,#f28b82,#e05252); }
+  .fill.soil{ background:linear-gradient(90deg,#d9a05b,#a9713a); }
+  .meter.dim{ opacity:.45; }
+  .controls{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .btn{
+    min-height:50px; padding:8px 17px; border-radius:15px; cursor:pointer;
+    border:2px solid var(--line); background:var(--panel); color:var(--ink);
+    font-family:inherit; font-weight:700; font-size:16px;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn svg{ width:20px; height:20px; flex:none; }
+  .btn:active{ transform:translateY(1px); }
+  .btn.primary{
+    background:linear-gradient(180deg,#2fb3e8,#0e8ac2); border-color:#0a6d9c; color:#fff;
+    font-size:19px; font-weight:800; padding:8px 28px; box-shadow:0 7px 18px rgba(14,138,194,.45);
+  }
+  .btn.primary.stop{ background:linear-gradient(180deg,#f0836b,#dd5a41); border-color:#b8432c; box-shadow:0 7px 18px rgba(221,90,65,.4); }
+  .btn.tool.on{ background:var(--sand); border-color:#d99a2b; color:#4d3405; }
+  .btn:disabled{ opacity:.42; cursor:default; transform:none; }
+  .spacer{ flex:1; }
+  .howto{ color:var(--sub); font-size:13.5px; font-weight:500; margin:12px 2px 0; line-height:1.6; }
+  .howto b{ color:var(--ink); }
+  kbd{
+    font-family:inherit; font-size:11.5px; font-weight:700; background:var(--panel);
+    border:1px solid var(--line); border-bottom-width:2.5px; border-radius:6px; padding:0 6px;
+  }
+  @media (max-width:640px){ .keys{ display:none; } .brand small{ display:none; } }
+  .overlay{
+    position:fixed; inset:0; z-index:20; display:none;
+    align-items:center; justify-content:center; padding:16px;
+    background:rgba(8,36,52,.55); backdrop-filter:blur(4px);
+    overflow-y:auto;
+  }
+  .overlay.show{ display:flex; }
+  .card{
+    background:var(--panel); color:var(--ink); border-radius:24px; padding:26px 28px;
+    max-width:520px; width:100%; text-align:center; box-shadow:var(--shadow);
+    animation:pop .38s cubic-bezier(.2,1.5,.4,1); margin:auto;
+  }
+  @keyframes pop{ from{ transform:scale(.82); opacity:0; } to{ transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .card{ animation:none; } }
+  .card h2{ font-size:32px; font-weight:800; margin:4px 0 6px; line-height:1.15; }
+  .card p{ margin:4px 0 16px; color:var(--sub); font-size:15px; font-weight:500; line-height:1.55; }
+  .card .row{ display:flex; gap:9px; justify-content:center; flex-wrap:wrap; }
+  .big-stars{ font-size:46px; letter-spacing:8px; color:var(--sand); line-height:1.15; text-shadow:0 3px 0 rgba(217,154,43,.35); }
+  .big-stars .off{ color:var(--line); text-shadow:none; }
+  .big-stars .s{ display:inline-block; animation:starpop .5s cubic-bezier(.2,1.8,.4,1) both; }
+  .big-stars .s:nth-child(2){ animation-delay:.16s; } .big-stars .s:nth-child(3){ animation-delay:.32s; }
+  @keyframes starpop{ from{ transform:scale(0) rotate(-40deg); } to{ transform:scale(1) rotate(0); } }
+  @media (prefers-reduced-motion: reduce){ .big-stars .s{ animation:none; } }
+  .score-line{ font-size:17px; font-weight:800; color:var(--accent2); margin:-6px 0 14px; }
+  @media (prefers-color-scheme: dark){ .score-line{ color:var(--accent); } }
+  .menu-card{ max-width:560px; padding:30px 30px 24px; }
+  .game-title{
+    font-size:clamp(44px,9vw,64px); font-weight:800; letter-spacing:2px; line-height:1;
+    background:linear-gradient(180deg,#35b6ec,#0a6d9c);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin:2px 0 0;
+  }
+  .game-sub{ font-size:16px; font-weight:700; color:var(--sub); margin:2px 0 4px; letter-spacing:1px; }
+  .menu-tag{ font-size:15px; color:var(--sub); font-weight:500; margin:6px auto 18px; max-width:420px; line-height:1.55; }
+  .play-btn{
+    min-height:62px; padding:10px 52px; border-radius:18px; cursor:pointer;
+    background:linear-gradient(180deg,#43c465,#1fa36b); border:2px solid #157a4f; color:#fff;
+    font-family:inherit; font-size:25px; font-weight:800; letter-spacing:.5px;
+    display:inline-flex; align-items:center; gap:10px;
+    box-shadow:0 9px 22px rgba(31,163,107,.45);
+  }
+  .play-btn svg{ width:26px; height:26px; }
+  .play-btn:active{ transform:translateY(2px); }
+  .menu-stars{ margin:14px 0 4px; font-weight:800; font-size:15px; }
+  .menu-stars .star{ color:var(--sand); font-size:18px; }
+  .lv-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:10px 0 6px; }
+  @media (max-width:480px){ .lv-grid{ grid-template-columns:repeat(4,1fr); } }
+  .lv-cell{
+    min-height:58px; border-radius:14px; cursor:pointer; padding:5px 2px 4px;
+    border:2px solid var(--line); background:var(--chip); color:var(--ink);
+    font-family:inherit; font-weight:800; font-size:18px; line-height:1.1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  }
+  .lv-cell .st{ font-size:10.5px; letter-spacing:1.5px; color:var(--sand); min-height:13px; }
+  .lv-cell .st .off{ color:var(--line); }
+  .lv-cell.done{ background:linear-gradient(180deg,#e7f6ec,#d2efdd); border-color:#9fd8b4; }
+  @media (prefers-color-scheme: dark){ .lv-cell.done{ background:#17402c; border-color:#2c6b47; } }
+  .lv-cell.locked{ opacity:.5; cursor:default; font-size:15px; gap:0; }
+  .lv-cell.locked svg{ width:14px; height:14px; }
+  .pager{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px; }
+  .pager .page-lab{ font-weight:800; font-size:15px; min-width:118px; text-align:center; }
+  .pager .icon-btn:disabled{ opacity:.35; cursor:default; }
+  .menu-foot{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+  .help-list{ text-align:left; margin:0 auto 18px; max-width:430px; padding:0; list-style:none; }
+  .help-list li{ display:flex; gap:11px; margin:11px 0; font-size:14.5px; font-weight:500; color:var(--sub); line-height:1.5; }
+  .help-list b{ color:var(--ink); }
+  .help-list .n{
+    flex:none; width:27px; height:27px; border-radius:50%; margin-top:1px;
+    background:var(--accent); color:#fff; font-weight:800; font-size:14px;
+    display:grid; place-items:center;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <div class="brand">
+      <span class="drop" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.7c3.2 4.1 6.5 8.3 6.5 11.6a6.5 6.5 0 1 1-13 0C5.5 11 8.8 6.8 12 2.7Z"/></svg>
+      </span>
+      <span><b>MULGIL</b><small>물길 · Waterway Puzzle</small></span>
+    </div>
+    <span class="pill"><span class="star">★</span><span id="totalStarsNum">0 / 300</span></span>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">한국어</button>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound on/off"></button>
+    <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1.4"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4"/></svg>
+    </button>
+    <button class="icon-btn" id="fsBtn" type="button" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+  </div>
+
+  <div class="mission">
+    <h1 id="lvName"></h1>
+    <p id="lvDesc"></p>
+    <span class="goal" id="lvGoal"></span>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="600" aria-label="MULGIL game screen. Draw earthen levees with your finger or mouse to guide the water."></canvas>
+    <div class="phase-tag" id="phaseTag"></div>
+  </div>
+
+  <div class="hud">
+    <div class="meter">
+      <div class="lab"><span id="seaLab">Water to the sea</span><b id="seaPct">0%</b></div>
+      <div class="bar"><div class="fill sea" id="seaFill"></div><div class="mark" id="seaMark"></div></div>
+    </div>
+    <div class="meter" id="floodMeter">
+      <div class="lab"><span id="floodLab">Village flooded</span><b id="floodPct">0%</b></div>
+      <div class="bar"><div class="fill flood" id="floodFill"></div><div class="mark" id="floodMark"></div></div>
+    </div>
+    <div class="meter">
+      <div class="lab"><span id="soilLab">Soil left</span><b id="soilPct">100%</b></div>
+      <div class="bar"><div class="fill soil" id="soilFill"></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="flowBtn" type="button"></button>
+    <button class="btn tool on" id="drawBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      <span id="drawLab">Draw levee</span>
+    </button>
+    <button class="btn tool" id="eraseBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+      <span id="eraseLab">Eraser</span>
+    </button>
+    <button class="btn" id="undoBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      <span id="undoLab">Undo</span>
+    </button>
+    <button class="btn" id="clearBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+      <span id="clearLab">Clear</span>
+    </button>
+    <span class="spacer"></span>
+    <button class="btn" id="speedBtn" type="button" aria-label="Game speed">1×</button>
+    <button class="btn" id="restartBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      <span id="restartLab">Restart</span>
+    </button>
+  </div>
+
+  <p class="howto" id="howto"></p>
+</main>
+
+<div class="overlay show" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="card menu-card">
+    <div class="game-title">MULGIL</div>
+    <div class="game-sub">물길 · WATERWAY PUZZLE</div>
+    <p class="menu-tag" id="menuTag"></p>
+    <button class="play-btn" id="playBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5Z"/></svg>
+      <span id="playLab">PLAY</span>
+    </button>
+    <div class="menu-stars"><span class="star">★</span> <span id="menuStarsNum">0 / 300</span></div>
+    <div class="pager">
+      <button class="icon-btn" id="pagePrev" type="button" aria-label="Previous levels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <span class="page-lab" id="pageLab"></span>
+      <button class="icon-btn" id="pageNext" type="button" aria-label="Next levels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="lv-grid" id="lvGrid"></div>
+    <div class="menu-foot">
+      <button class="btn" id="helpBtn" type="button"></button>
+      <button class="btn" id="menuLangBtn" type="button">한국어</button>
+      <button class="btn" id="menuSoundBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-label="How to play">
+  <div class="card">
+    <h2 id="helpTitle"></h2>
+    <ul class="help-list" id="helpList"></ul>
+    <div class="row"><button class="btn primary" id="helpClose" type="button"></button></div>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Paused">
+  <div class="card">
+    <h2 id="pauseTitle"></h2>
+    <p id="pauseText"></p>
+    <div class="row">
+      <button class="btn primary" id="resumeBtn" type="button"></button>
+      <button class="btn" id="pauseRestartBtn" type="button"></button>
+      <button class="btn" id="pauseMenuBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-label="Result">
+  <div class="card">
+    <div class="big-stars" id="resStars"></div>
+    <h2 id="resTitle"></h2>
+    <p id="resText"></p>
+    <div class="score-line" id="resScore"></div>
+    <div class="row">
+      <button class="btn" id="resMenuBtn" type="button"></button>
+      <button class="btn" id="resRetryBtn" type="button"></button>
+      <button class="btn primary" id="resNextBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var W = 960, H = 600;
+var SEA = { x: 818, y: 486 };
+var canvas = document.getElementById("game");
+var ctx = canvas.getContext("2d");
+
+/* ================= levels =================
+   terrain: side-view height line. villages: flood zones with houses.
+   theme: day | dawn | sunset | rain | dusk                    */
+var LEVELS = [
+  { nameEn:"Cross the Basin", nameKo:"웅덩이를 건너라", theme:"day",
+    descEn:"Spring water pools in the deep basin. Draw a levee across it and send the water to the sea.",
+    descKo:"산에서 내려온 물이 깊은 웅덩이에 고여 버려요. 웅덩이 위로 물길을 이어 바다까지 보내 주세요.",
+    target:55, floodLimit:100, soil:720, total:420, rate:58,
+    springs:[{x:196,y:138,vx:150,vy:30}],
+    terrain:[[0,240],[90,150],[170,128],[250,212],[340,320],[420,395],[480,445],[545,480],[600,455],[665,405],[735,442],[800,502],[880,548],[960,578]],
+    villages:[], trees:[300,700,765], guide:[[398,368],[520,392],[672,398]] },
+  { nameEn:"Protect the Village", nameKo:"마을을 지켜라", theme:"day",
+    descEn:"A village sits right in the water's path. Bridge the levee over the rooftops — water to the sea, homes stay dry.",
+    descKo:"물길 한가운데 마을이 있어요. 마을 위로 물길을 걸쳐, 집은 마른 채로 물만 바다로 보내 주세요.",
+    target:50, floodLimit:15, soil:900, total:440, rate:58,
+    springs:[{x:198,y:132,vx:150,vy:30}],
+    terrain:[[0,232],[90,146],[175,124],[260,216],[350,326],[420,406],[470,440],[620,440],[688,386],[748,438],[802,502],[880,548],[960,578]],
+    villages:[{x:462,y:396,w:166,h:46,houses:[498,546,592]}], trees:[305,715,772], guide:null },
+  { nameEn:"The Split Spring", nameKo:"갈림길의 샘", theme:"dawn",
+    descEn:"The spring bubbles up on a peak and splits both ways. Catch it right at the top and funnel everything toward the sea, away from the village.",
+    descKo:"샘이 산꼭대기에 있어 물이 양쪽으로 갈라져요. 꼭대기에서 바로 받아 마을 반대쪽 바다로 몰아 주세요.",
+    target:55, floodLimit:15, soil:800, total:440, rate:60,
+    springs:[{x:472,y:142,vx:26,vy:10}],
+    terrain:[[0,472],[120,458],[230,402],[340,272],[440,176],[502,160],[582,242],[662,352],[712,432],[762,468],[806,442],[862,522],[960,578]],
+    villages:[{x:52,y:422,w:168,h:50,houses:[88,138,188]}], trees:[262,640,790], guide:null },
+  { nameEn:"Terraced Fields", nameKo:"계단식 논", theme:"day",
+    descEn:"Flat rice terraces trap the water at every step. Give each terrace a sloped channel down.",
+    descKo:"평평한 논바닥마다 물이 고여 버려요. 논마다 비탈진 물길을 대어 아래로 흘려보내 주세요.",
+    target:60, floodLimit:100, soil:900, total:460, rate:62,
+    springs:[{x:198,y:136,vx:150,vy:30}],
+    terrain:[[0,236],[90,150],[175,128],[255,216],[330,322],[380,374],[505,374],[535,357],[568,434],[688,434],[718,417],[762,476],[822,522],[960,578]],
+    villages:[], trees:[300,735], guide:null },
+  { nameEn:"Canyon Leap", nameKo:"협곡을 건너라", theme:"sunset",
+    descEn:"A deep canyon swallows the stream. Build one long, gentle bridge of earth across the gap.",
+    descKo:"깊은 협곡이 물길을 삼켜 버려요. 협곡 위로 길고 완만한 흙다리를 놓아 보세요.",
+    target:55, floodLimit:100, soil:860, total:460, rate:62,
+    springs:[{x:196,y:134,vx:155,vy:30}],
+    terrain:[[0,230],[90,145],[175,125],[260,215],[350,320],[430,395],[520,430],[600,430],[640,540],[692,545],[722,450],[782,496],[850,540],[960,578]],
+    villages:[], trees:[300,555], guide:[[560,408],[650,420],[738,438]] },
+  { nameEn:"Twin Springs", nameKo:"쌍둥이 샘", theme:"day",
+    descEn:"Two springs, one valley. Merge both streams into a single channel before they pool in the basins.",
+    descKo:"샘이 두 개, 골짜기는 하나예요. 두 물줄기가 웅덩이에 고이기 전에 하나의 물길로 합쳐 주세요.",
+    target:60, floodLimit:100, soil:980, total:580, rate:74,
+    springs:[{x:188,y:132,vx:150,vy:30},{x:332,y:148,vx:135,vy:26}],
+    terrain:[[0,235],[90,148],[175,126],[255,214],[330,318],[410,392],[480,430],[550,398],[625,448],[700,472],[760,440],[815,500],[880,548],[960,578]],
+    villages:[], trees:[300,585,735], guide:null },
+  { nameEn:"Village on the Slope", nameKo:"비탈 위 마을", theme:"dawn",
+    descEn:"The village terrace is wide and flat — water loves to spread there. Carry it high and clear.",
+    descKo:"마을 터가 넓고 평평해서 물이 퍼지기 좋아요. 물길을 높이 걸쳐 멀리 보내 주세요.",
+    target:55, floodLimit:12, soil:960, total:480, rate:64,
+    springs:[{x:198,y:132,vx:155,vy:30}],
+    terrain:[[0,232],[90,146],[175,124],[260,218],[350,330],[430,410],[500,452],[660,452],[720,410],[775,470],[830,525],[960,578]],
+    villages:[{x:505,y:408,w:150,h:46,houses:[540,585,630]}], trees:[300,745], guide:null },
+  { nameEn:"The Long Valley", nameKo:"긴 골짜기", theme:"day",
+    descEn:"Basin after basin after basin. One flowing line of levee, start to sea — mind your soil.",
+    descKo:"웅덩이가 연달아 이어지는 긴 골짜기예요. 처음부터 바다까지 한 줄로 이어 보세요. 흙이 모자라지 않게요.",
+    target:60, floodLimit:100, soil:1080, total:500, rate:66,
+    springs:[{x:192,y:130,vx:158,vy:30}],
+    terrain:[[0,230],[85,145],[170,124],[245,208],[320,315],[395,400],[460,438],[525,408],[590,452],[660,478],[720,438],[780,492],[850,540],[960,578]],
+    villages:[], trees:[285,555,745], guide:null },
+  { nameEn:"Storm Is Coming", nameKo:"폭우가 온다", theme:"rain",
+    descEn:"Village, canyon, and a downpour all at once. One long waterway, straight to the sea.",
+    descKo:"마을도 있고 협곡도 있는데 비까지 쏟아져요. 긴 물길 하나로 바다까지 한 번에 이어 보세요.",
+    target:60, floodLimit:10, soil:1220, total:640, rate:96,
+    springs:[{x:192,y:126,vx:160,vy:30}],
+    terrain:[[0,226],[85,140],[170,118],[255,210],[340,316],[410,392],[456,432],[592,432],[642,386],[688,456],[732,522],[782,522],[826,460],[882,526],[960,578]],
+    villages:[{x:450,y:388,w:148,h:46,houses:[486,532,574]}], trees:[300,660], guide:null },
+  { nameEn:"High Falls", nameKo:"높은 폭포", theme:"dawn",
+    descEn:"The spring bursts out high on the cliff — fast water, big splashes. Tame it into one smooth channel.",
+    descKo:"샘이 절벽 높은 곳에서 터져 나와요. 빠른 물살을 부드러운 물길 하나로 다스려 보세요.",
+    target:60, floodLimit:100, soil:920, total:500, rate:70,
+    springs:[{x:150,y:84,vx:195,vy:26}],
+    terrain:[[0,190],[70,110],[140,92],[210,172],[290,302],[370,405],[450,460],[540,478],[615,440],[690,470],[760,500],[830,540],[960,578]],
+    villages:[], trees:[330,720], guide:null },
+  { nameEn:"Two Villages", nameKo:"두 마을", theme:"sunset",
+    descEn:"Two villages, two rooftops to cross. Keep both dry and still fill the sea.",
+    descKo:"마을이 두 개예요. 두 마을 모두 마른 채로, 물은 바다까지 보내 주세요.",
+    target:55, floodLimit:12, soil:1280, total:540, rate:70,
+    springs:[{x:196,y:132,vx:155,vy:30}],
+    terrain:[[0,232],[90,146],[175,124],[255,214],[335,322],[400,398],[455,432],[575,432],[625,392],[680,436],[790,436],[835,500],[900,552],[960,578]],
+    villages:[{x:460,y:388,w:112,h:46,houses:[488,540]},{x:685,y:392,w:102,h:46,houses:[712,758]}],
+    trees:[300,648], guide:null },
+  { nameEn:"The Grand Waterway", nameKo:"대물길", theme:"dusk",
+    descEn:"Twin springs, a village, a canyon, and the evening tide. Everything you have learned — one last river.",
+    descKo:"쌍둥이 샘, 마을, 협곡, 그리고 저녁 바다. 배운 모든 것을 모아 마지막 물길을 완성해 보세요.",
+    target:60, floodLimit:10, soil:1500, total:720, rate:104,
+    springs:[{x:190,y:122,vx:160,vy:30},{x:505,y:150,vx:110,vy:24}],
+    terrain:[[0,226],[85,140],[170,118],[250,208],[330,312],[405,392],[455,428],[580,428],[630,384],[680,452],[725,520],[770,520],[815,462],[875,528],[960,578]],
+    villages:[{x:460,y:384,w:115,h:46,houses:[488,540]}], trees:[295,655], guide:null }
+];
+
+/* ===== generated levels 13-100 =====
+   8 cycles x 11 patterns. Each pattern builds terrain + a reference
+   solution (bridge segments); soil budget is derived from that solution
+   with a shrinking margin, so one long straight levee runs out of soil
+   and the player must bridge only where water pools / villages sit. */
+var GEN_PATTERNS = ["basins","village","terraces","canyon","twin","split",
+                    "highfalls","village2","storm","basins2","grand"];
+var GEN_ROMAN = ["I","II","III","IV","V","VI","VII","VIII"];
+var GEN_INFO = {
+  basins:   { en:"Basin Chain", ko:"웅덩이 연쇄",
+    dEn:"Basin after basin traps the stream. Guide one gentle channel over every basin lip.",
+    dKo:"웅덩이가 연달아 물을 가둬요. 웅덩이 턱마다 완만한 물길 하나로 넘어가 주세요." },
+  basins2:  { en:"Deep Basins", ko:"깊은 웅덩이",
+    dEn:"Deeper basins, higher lips. Keep the channel gentle and high over every lip.",
+    dKo:"웅덩이는 깊고 턱은 높아요. 물길을 완만하게, 턱 위로 높이 이어 주세요." },
+  village:  { en:"Village Crossing", ko:"마을 건너기",
+    dEn:"A village terrace and a basin beyond it. Carry the water over the rooftops, then over the dip.",
+    dKo:"마을 터와 그 너머 웅덩이가 있어요. 지붕 위로, 이어서 웅덩이 위로 물길을 걸쳐 주세요." },
+  village2: { en:"Rooftop Crossing", ko:"지붕 건너기",
+    dEn:"A narrower village terrace and a stricter flood limit. High over the rooftops, then over the basin.",
+    dKo:"마을 터는 좁고 침수 한계는 엄격해요. 지붕 위로 높이, 이어서 웅덩이 위로 건너 주세요." },
+  terraces: { en:"Terrace Steps", ko:"계단 논",
+    dEn:"Each terrace ends in a raised lip that pools the water. Carry a gentle channel over every lip.",
+    dKo:"논마다 끝 턱이 물을 가둬요. 턱마다 완만한 물길로 넘어가 주세요." },
+  canyon:   { en:"Canyon Crossing", ko:"협곡 건너기",
+    dEn:"A basin, then a deep canyon. Two bridges, and mind the drop between them.",
+    dKo:"웅덩이를 지나면 깊은 협곡이에요. 다리 두 개로 건너 보세요." },
+  twin:     { en:"Twin Springs", ko:"쌍둥이 샘",
+    dEn:"A second spring joins midway. Merge both streams into the same channel.",
+    dKo:"중간에서 두 번째 샘이 합류해요. 두 물줄기를 같은 물길로 모아 주세요." },
+  split:    { en:"Peak Spring", ko:"꼭대기 샘",
+    dEn:"The spring splits on the peak — village on one side, sea on the other. Catch it at the top.",
+    dKo:"샘이 꼭대기에서 갈라져요. 한쪽은 마을, 다른 쪽은 바다. 꼭대기에서 바로 받아 주세요." },
+  highfalls:{ en:"High Falls", ko:"높은 폭포",
+    dEn:"Water bursts from high on the cliff, fast and splashy. Tame it basin by basin.",
+    dKo:"물이 절벽 높은 곳에서 빠르게 터져 나와요. 웅덩이마다 다스려 주세요." },
+  storm:    { en:"Storm Crossing", ko:"폭우 건너기",
+    dEn:"Village, canyon and a downpour. Keep the channel high and the bridges short.",
+    dKo:"마을과 협곡에 비까지 쏟아져요. 물길은 높이, 다리는 짧게 이어 주세요." },
+  grand:    { en:"Grand Waterway", ko:"대물길",
+    dEn:"Twin springs, a village and a canyon at dusk. Everything at once — one last river.",
+    dKo:"쌍둥이 샘, 마을, 협곡, 그리고 저녁 바다. 모든 것을 모아 마지막 물길을 완성하세요." }
+};
+var GEN_TIER_PHRASE = [
+  { en:"A straight line will not do it — follow the terrain with a gentle channel.",
+    ko:"직선으로는 안 돼요. 지형을 따라 완만한 물길을 그어 주세요." },
+  { en:"A straight line will not do it — follow the terrain with a gentle channel.",
+    ko:"직선으로는 안 돼요. 지형을 따라 완만한 물길을 그어 주세요." },
+  { en:"Soil is tighter now: one gentle channel, no wasted detours.",
+    ko:"흙이 더 빠듯해졌어요. 완만한 물길 하나로, 낭비 없이 이어 주세요." },
+  { en:"Soil is tighter now: one gentle channel, no wasted detours.",
+    ko:"흙이 더 빠듯해졌어요. 완만한 물길 하나로, 낭비 없이 이어 주세요." },
+  { en:"Fast water, tight soil. Every segment must earn its place.",
+    ko:"물살은 빠르고 흙은 빠듯해요. 한 구간도 낭비하면 안 돼요." },
+  { en:"Fast water, tight soil. Every segment must earn its place.",
+    ko:"물살은 빠르고 흙은 빠듯해요. 한 구간도 낭비하면 안 돼요." },
+  { en:"Almost no spare soil. A precise, gentle channel only.",
+    ko:"남는 흙이 거의 없어요. 정밀하고 완만한 물길만 통해요." },
+  { en:"Almost no spare soil. A precise, gentle channel only.",
+    ko:"남는 흙이 거의 없어요. 정밀하고 완만한 물길만 통해요." }
+];
+function genRng(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function genLerp(a, b, f, dy){
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + (dy || 0)];
+}
+function genSegLen(s){ return Math.hypot(s[2] - s[0], s[3] - s[1]); }
+function genTerrainY(pts, x){
+  if (x <= pts[0][0]) return pts[0][1];
+  for (var i = 1; i < pts.length; i++){
+    if (x <= pts[i][0]){
+      var a = pts[i-1], b = pts[i];
+      return a[1] + (b[1] - a[1]) * (x - a[0]) / Math.max(1, b[0] - a[0]);
+    }
+  }
+  return pts[pts.length-1][1];
+}
+/* basins between entry slope point A and xEnd; Z = point after last lip */
+function genBasins(A, xEnd, n, floorY0, floorStep, lipRise, Z, rnd){
+  var pts = [], sol = [], lips = [], floors = [];
+  var w = (xEnd - A[0]) / n, i;
+  for (i = 0; i < n; i++){
+    var x0 = A[0] + w * i;
+    var fy = floorY0 + i * floorStep + (rnd() - 0.5) * 8;
+    floors.push({ fs:[x0 + w*0.42, fy], fe:[x0 + w*0.66, fy + 6],
+                  lip:[x0 + w*0.9, fy - lipRise] });
+  }
+  for (i = 0; i < n; i++){
+    pts.push(floors[i].fs, floors[i].fe, floors[i].lip);
+    lips.push(floors[i].lip);
+    var prev = i === 0 ? A : floors[i-1].lip;
+    var next = i === n - 1 ? Z : floors[i+1].fs;
+    var e1 = genLerp(prev, floors[i].fs, 0.40, -3);
+    var e2 = genLerp(floors[i].lip, next, 0.45, 4);
+    sol.push([e1[0], e1[1], e2[0], e2[1]]);
+  }
+  return { pts:pts, sol:sol, lips:lips, floors:floors };
+}
+function genPolyline(pts){
+  var segs = [];
+  for (var i = 1; i < pts.length; i++)
+    segs.push([pts[i-1][0], pts[i-1][1], pts[i][0], pts[i][1]]);
+  return segs;
+}
+/* gentle continuous channel over basin lips (reference solution) */
+function genBasinChannel(A, b, endPt){
+  var pts = [[A[0], A[1] - 6]];
+  b.lips.forEach(function(lip){ pts.push([lip[0] + 4, lip[1] + 6]); });
+  pts.push(endPt);
+  return genPolyline(pts);
+}
+function genVillage(tx, tw, ty){
+  var houses = [], n = tw >= 136 ? 3 : 2, i;
+  for (i = 0; i < n; i++) houses.push(Math.round(tx + tw * (i + 0.5) / n));
+  return { x:tx + 4, y:ty - 44, w:tw - 8, h:44, houses:houses };
+}
+/* bridge over a village terrace: entry high on the approach slope,
+   exit just past the terrace so water drops onto the far slope */
+function genVillageBridge(tx, tw, ty){
+  return [tx - 118, ty - 104, tx + tw + 16, ty - 42];
+}
+function genCanyon(cliffX, cliffY, floorW, lipY){
+  var lipX = cliffX + 70 + floorW;
+  return {
+    pts:[[cliffX, cliffY], [cliffX + 35, 540], [cliffX + 35 + floorW, 545], [lipX, lipY]],
+    bridge:[cliffX - 28, cliffY - 28, lipX + 28, lipY + 18],
+    lipX:lipX
+  };
+}
+function makeGeneratedLevel(idx){
+  var rel = idx - 12;                       /* 0..87 */
+  var tier = Math.floor(rel / 11);          /* 0..7 */
+  var pattern = GEN_PATTERNS[rel % 11];
+  var rnd = genRng(1234567 + idx * 2654435761);
+  var START = [[0,232],[90,146],[175,124],[255,212]];
+  var END = [[800,502],[880,548],[960,578]];
+  var spring = { x:196, y:134, vx:152 + rnd()*14, vy:30 };
+  var terrain, springs = [spring], villages = [], sol = [], avoid = [];
+  var theme = ["day","dawn","day","sunset"][(tier + rel) % 4];
+  var target, flood = 100, rate, total;
+  var lipRise = 30 + tier * 2;
+
+  if (pattern === "basins" || pattern === "basins2" || pattern === "twin" || pattern === "highfalls"){
+    var n = (pattern === "basins" || pattern === "basins2") && tier >= 5 ? 4 : 3;
+    var A = [300, 288], floor0 = 362 - (n - 2) * 9;
+    var b = genBasins(A, 770, n, floor0, n === 4 ? 35 : 40,
+      lipRise + (pattern === "basins2" ? 6 : 0), END[0], rnd);
+    if (pattern === "highfalls"){
+      terrain = [[0,190],[70,110],[140,92],[215,175], A].concat(b.pts, END);
+      springs = [{ x:150, y:84, vx:192 + tier * 4, vy:26 }];
+      target = 58 + tier * 1.4; rate = 68 + tier * 4; total = 480 + tier * 30;
+      theme = tier % 2 ? "day" : "dawn";
+    } else {
+      terrain = START.concat([A], b.pts, END);
+      if (pattern === "twin"){
+        springs.push({ x:b.lips[0][0] + 18, y:b.lips[0][1] - 74, vx:92, vy:14 });
+        target = 62 + tier * 1.5; rate = 78 + tier * 4; total = 580 + tier * 30;
+        theme = tier % 2 ? "dawn" : "day";
+      } else {
+        target = 62 + tier * 1.6; rate = 60 + tier * 4; total = 460 + tier * 30;
+      }
+    }
+    sol = genBasinChannel(A, b, [792,462]);
+  }
+  else if (pattern === "village" || pattern === "village2"){
+    var tw = 150 - tier * 4 - (pattern === "village2" ? 8 : 0), tx = 430, ty = 398;
+    var b2 = genBasins([640, 448], 762, 1, 462, 40, lipRise - 4, END[0], rnd);
+    terrain = START.concat([[330,320],[tx,ty],[tx+tw,ty]], b2.pts, END);
+    villages = [genVillage(tx, tw, ty)];
+    sol = genPolyline([[tx-100,ty-88],[tx+10,ty-64],[tx+tw+10,ty-40],
+      [tx+tw+90,ty+12],[b2.lips[0][0]-10,b2.lips[0][1]+8],[788,482]]);
+    target = 58 + tier * 1.4;
+    flood = Math.max(6, 15 - tier * 1.1 - (pattern === "village2" ? 1 : 0));
+    rate = 60 + tier * 4; total = 460 + tier * 30;
+    theme = ["day","sunset","dawn","day"][tier % 4];
+  }
+  else if (pattern === "terraces"){
+    var steps = [[355,348,95],[515,388,95],[675,428,70]];
+    var tPts = [[300,288]], cPts = [[300,282]];
+    steps.forEach(function(st, i){
+      var fy = st[1] + Math.round((rnd() - 0.5) * 8);
+      tPts.push([st[0], fy], [st[0] + st[2], fy]);
+      if (i < 2) tPts.push([st[0] + st[2] + 28, fy - 26 - tier]);
+      cPts.push([st[0] + 75, fy - 28]);
+      if (i < 2) cPts.push([st[0] + st[2] + 55, fy - 4]);
+    });
+    cPts.push([788,472]);
+    terrain = START.concat(tPts, END);
+    sol = genPolyline(cPts);
+    target = 58 + tier * 1.4; rate = 62 + tier * 4; total = 470 + tier * 30;
+    theme = tier % 2 ? "dawn" : "day";
+  }
+  else if (pattern === "canyon"){
+    var b3 = genBasins([300,288], 472, 1, 368, 40, lipRise, [560,430], rnd);
+    var c1 = genCanyon(560, 430, 52 + tier * 4, 446);
+    terrain = START.concat([[300,288]], b3.pts, c1.pts, [[730,478]], END);
+    sol = b3.sol.concat([c1.bridge]);
+    avoid.push([545, 700]);
+    target = 56 + tier * 1.4; rate = 62 + tier * 4; total = 470 + tier * 30;
+    theme = tier % 2 ? "day" : "sunset";
+  }
+  else if (pattern === "split"){
+    var b4 = genBasins([560,275], 770, 2, 338, 68, lipRise, END[0], rnd);
+    terrain = [[0,468],[55,452],[225,452],[340,300],[440,178],[495,165],[560,275]]
+      .concat(b4.pts, END);
+    villages = [genVillage(55, 170, 452)];
+    springs = [{ x:472, y:140, vx:16, vy:8 }];
+    sol = genPolyline([[420,145],[560,248],[612,286],
+      [b4.lips[0][0]+4,b4.lips[0][1]+6],[b4.lips[1][0]+4,b4.lips[1][1]+6],[792,462]]);
+    target = 58 + tier * 1.4; flood = Math.max(7, 16 - tier * 1.2);
+    rate = 60 + tier * 4; total = 460 + tier * 30;
+    theme = tier % 2 ? "sunset" : "dawn";
+  }
+  else if (pattern === "storm" || pattern === "grand"){
+    var tw2 = (pattern === "grand" ? 140 : 148) - tier * 3, tx2 = 430, ty2 = 398;
+    var cliffX = tx2 + tw2 + 62;
+    var c2 = genCanyon(cliffX, 448, 40 + tier * 3, 464);
+    terrain = START.concat([[330,320],[tx2,ty2],[tx2+tw2,ty2]], c2.pts, END);
+    villages = [genVillage(tx2, tw2, ty2)];
+    sol = [genVillageBridge(tx2, tw2, ty2), c2.bridge];
+    avoid.push([cliffX - 15, c2.lipX + 15]);
+    if (pattern === "storm"){
+      theme = "rain";
+      target = 58 + tier * 1.3; flood = Math.max(6, 13 - tier);
+      rate = 94 + tier * 3; total = 640 + tier * 18;
+    } else {
+      springs.push({ x:382, y:226, vx:82, vy:14 });
+      theme = "dusk";
+      target = 60 + tier * 1.3; flood = Math.max(6, 13 - tier * 0.9);
+      rate = 86 + tier * 4; total = 650 + tier * 22;
+    }
+  }
+
+  var solLen = sol.reduce(function(a, s){ return a + genSegLen(s); }, 0);
+  var margin = 1.06 - tier * 0.008;
+  var soil = Math.round(solLen * margin + 14);
+
+  /* trees on clear ground */
+  var trees = [], cand = [292, 352, 412, 478, 545, 612, 678, 742];
+  for (var ci = 0; ci < cand.length && trees.length < 3; ci++){
+    var cx = cand[(ci * 3 + tier + rel) % cand.length] + Math.round((rnd() - 0.5) * 22);
+    var bad = villages.some(function(v){ return cx > v.x - 34 && cx < v.x + v.w + 34; }) ||
+              avoid.some(function(r){ return cx > r[0] && cx < r[1]; }) ||
+              trees.some(function(t2){ return Math.abs(t2 - cx) < 95; });
+    if (!bad && genTerrainY(terrain, cx) < 500) trees.push(cx);
+  }
+
+  var info = GEN_INFO[pattern], phrase = GEN_TIER_PHRASE[tier];
+  var level = {
+    nameEn: info.en + " " + GEN_ROMAN[tier],
+    nameKo: info.ko + " " + GEN_ROMAN[tier],
+    theme: theme,
+    descEn: info.dEn + " " + phrase.en,
+    descKo: info.dKo + " " + phrase.ko,
+    target: Math.round(Math.min(74, target)),
+    floodLimit: Math.round(flood),
+    soil: soil,
+    total: Math.round(total),
+    rate: Math.round(rate),
+    springs: springs,
+    terrain: terrain,
+    villages: villages,
+    trees: trees,
+    guide: null
+  };
+  return { level:level, solution:sol, solLen:solLen, pattern:pattern, tier:tier };
+}
+for (var gi = 12; gi < 100; gi++) LEVELS.push(makeGeneratedLevel(gi).level);
+
+var THEMES = {
+  day:    { sky:["#7ecdf0","#c2eaf8","#eaf8ee"], sun:"#ffd76e", sunX:886, sunY:74,  far:"#9cc8b8", cloud:"rgba(255,255,255,.92)", rain:false },
+  dawn:   { sky:["#8fb6e8","#f6cfa8","#fdeeda"], sun:"#ffb26e", sunX:120, sunY:96,  far:"#a8b8c8", cloud:"rgba(255,240,225,.9)",  rain:false },
+  sunset: { sky:["#7a7fc4","#f0a56e","#fde3c0"], sun:"#ff9a52", sunX:856, sunY:150, far:"#8d84ad", cloud:"rgba(255,225,205,.88)", rain:false },
+  rain:   { sky:["#5d7d94","#8fb0c2","#c3d9de"], sun:"#e8eef0", sunX:886, sunY:74,  far:"#6e938a", cloud:"rgba(226,236,240,.95)", rain:true },
+  dusk:   { sky:["#3d4a86","#8a6fae","#f2b58a"], sun:"#ffb26e", sunX:868, sunY:196, far:"#5d6390", cloud:"rgba(240,220,235,.8)",  rain:false }
+};
+
+/* ================= i18n ================= */
+var STR = {
+  en: {
+    menuTag:"Draw earthen levees with your finger or mouse, and guide the mountain spring water all the way to the sea — without flooding the villages. 100 levels await.",
+    cleared:"cleared", page:function(a,b){ return "Levels " + a + "–" + b; },
+    play:"PLAY", howToPlay:"How to play", soundOn:"Sound: On", soundOff:"Sound: Off",
+    helpTitle:"How to play", gotIt:"Got it!",
+    help:[
+      "<b>Draw</b> a levee across basins and over villages. Sloped channels flow best — flat spots pool and waste water.",
+      "Press <b>Release the water</b> when your channel looks ready. You can keep drawing while it flows!",
+      "Reach the <b>sea target</b> without flooding villages past the limit. Extra water, dry homes and saved soil earn up to <b>3 stars</b>.",
+      "Made a mess? <b>Eraser</b>, <b>Undo</b> and <b>Clear</b> refund your soil."
+    ],
+    paused:"Paused", pauseText:"The water waits for you.", resume:"Resume", restart:"Restart", menu:"Menu",
+    level:"Level", goalSea:"Sea", goalFlood:"flood ≤",
+    seaLab:"Water to the sea", floodLab:"Village flooded", soilLab:"Soil left",
+    draw:"Draw levee", erase:"Eraser", undo:"Undo", clear:"Clear",
+    release:"Release the water", stopReset:"Stop & reset", flowAgain:"Flow again",
+    phaseDraw:"Draw your waterway, then release the water",
+    phaseFlow:"Water flowing — you can still draw!",
+    phaseDone:"Done",
+    spring:"Spring", village:"Village", sea:"Sea", guide:"Draw your waterway here",
+    winLast:"You reached the sea — every river complete!",
+    win:"The water reached the sea!",
+    lose:"So close — one more try!",
+    loseSea:function(sp,t){ return "Only "+sp+"% reached the sea (goal "+t+"%). Add a sloped channel wherever water pools."; },
+    loseFlood:function(fp,l){ return "The village flooded "+fp+"% (limit "+l+"%). Bridge the levee higher over the rooftops."; },
+    winText:function(sp,fp,hasV,soil){ return sp+"% reached the sea"+(hasV?", village flooded "+fp+"%":"")+", "+soil+"% of soil used. Beautiful waterway!"; },
+    score:"Score", next:"Next level", playAgain:"Play from level 1", retry:"Retry",
+    howto:"<b>How to play</b> — draw <b>earthen levees</b> so the spring water reaches the sea. You can draw while it flows. Water that pools or floods a village is lost, so keep your channel gently sloped. <span class='keys'>Keys: <kbd>Space</kbd> flow · <kbd>D</kbd> draw · <kbd>E</kbd> eraser · <kbd>Z</kbd> undo · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>M</kbd> mute</span>"
+  },
+  ko: {
+    menuTag:"손가락이나 마우스로 흙둑을 그어, 산 샘물을 마을을 적시지 않고 바다까지 보내 주세요. 총 100단계가 기다리고 있어요.",
+    cleared:"완료", page:function(a,b){ return a + "–" + b + "단계"; },
+    play:"시작하기", howToPlay:"노는 법", soundOn:"소리: 켜짐", soundOff:"소리: 꺼짐",
+    helpTitle:"노는 법", gotIt:"알겠어요!",
+    help:[
+      "웅덩이 위와 마을 위로 <b>흙둑을 그어</b> 물길을 만드세요. 비탈진 물길이 잘 흐르고, 평평한 곳에서는 물이 고여요.",
+      "준비가 되면 <b>물 흘리기</b>를 누르세요. 물이 흐르는 중에도 계속 그을 수 있어요!",
+      "마을 침수 한계를 넘지 않고 <b>바다 목표</b>에 닿으면 성공. 물을 많이 보내고, 집을 지키고, 흙을 아끼면 <b>별 3개</b>까지 받아요.",
+      "실수했나요? <b>지우개·되돌리기·전부 지우기</b>로 흙을 돌려받을 수 있어요."
+    ],
+    paused:"일시정지", pauseText:"물이 기다리고 있어요.", resume:"계속하기", restart:"다시 시작", menu:"메뉴",
+    level:"단계", goalSea:"바다", goalFlood:"침수",
+    seaLab:"바다에 닿은 물", floodLab:"마을 침수", soilLab:"남은 흙",
+    draw:"흙둑 그리기", erase:"지우개", undo:"되돌리기", clear:"전부 지우기",
+    release:"물 흘리기", stopReset:"멈추고 다시 준비", flowAgain:"다시 흘리기",
+    phaseDraw:"물길을 그리고 물을 흘려 보세요",
+    phaseFlow:"물이 흐르는 중 — 계속 그을 수 있어요!",
+    phaseDone:"완료",
+    spring:"산 샘물", village:"마을", sea:"바다", guide:"여기에 물길을 그어 보세요",
+    winLast:"바다까지 완주했어요!",
+    win:"물이 바다에 닿았어요!",
+    lose:"아쉬워요, 조금만 더!",
+    loseSea:function(sp,t){ return "바다에 닿은 물이 "+sp+"%로 목표 "+t+"%에 모자랐어요. 고이는 곳마다 비탈진 물길을 대 보세요."; },
+    loseFlood:function(fp,l){ return "마을 침수가 "+fp+"%로 한계 "+l+"%를 넘었어요. 마을 위로 물길을 높이 걸쳐 보세요."; },
+    winText:function(sp,fp,hasV,soil){ return "바다 "+sp+"% 도착"+(hasV?", 마을 침수 "+fp+"%":"")+", 흙 "+soil+"% 사용. 멋진 물길이었어요!"; },
+    score:"점수", next:"다음 단계", playAgain:"처음부터 다시", retry:"다시 하기",
+    howto:"<b>노는 법</b> — 산에서 내려오는 물이 바다까지 닿도록 <b>흙둑을 그어 물길</b>을 만들어 주세요. 물이 흐르는 중에도 그을 수 있어요. 웅덩이에 고이거나 마을을 덮치면 그만큼 잃으니, 비탈진 물길로 이어 주는 게 요령입니다. <span class='keys'>키: <kbd>Space</kbd> 흘리기 · <kbd>D</kbd> 그리기 · <kbd>E</kbd> 지우개 · <kbd>Z</kbd> 되돌리기 · <kbd>R</kbd> 다시 시작 · <kbd>P</kbd> 일시정지 · <kbd>M</kbd> 소리</span>"
+  }
+};
+var lang = "en";
+function t(){ return STR[lang]; }
+
+/* ================= state ================= */
+var levelIdx = 0, lv = LEVELS[0];
+var phase = "ready";            // ready | flowing | done
+var mode = "draw";              // draw | erase
+var screen = "menu";            // menu | game
+var paused = false;
+var speedMul = 1;
+var strokes = [], strokeSeq = 0, soilUsed = 0;
+var particles = [], splashes = [], confetti = [], ripples = [];
+var spawned = 0, delivered = 0, flooded = 0, lost = 0;
+var spawnAcc = 0, springTurn = 0, flowTime = 0, endTimer = 0;
+var stars = LEVELS.map(function(){ return 0; });
+var unlocked = 0;               // highest level index playable
+var terrainSegs = [], decor = [];
+var drawing = null, erasing = false;
+var animT = 0, resultToken = 0, milestone = 0;
+var soundOn = true;
+var menuPage = 0, PAGE_SIZE = 20;
+
+var el = {};
+["lvName","lvDesc","lvGoal","phaseTag","seaPct","seaFill","seaMark","floodPct","floodFill","floodMark",
+ "floodMeter","soilPct","soilFill","flowBtn","drawBtn","eraseBtn","undoBtn","clearBtn","restartBtn",
+ "speedBtn","soundBtn","pauseBtn","fsBtn","menuBtn","langBtn","totalStarsNum","seaLab","floodLab",
+ "soilLab","drawLab","eraseLab","undoLab","clearLab","restartLab","howto",
+ "menuOverlay","menuTag","playBtn","playLab","menuStarsNum","lvGrid","helpBtn","menuLangBtn","menuSoundBtn",
+ "pagePrev","pageNext","pageLab",
+ "helpOverlay","helpTitle","helpList","helpClose",
+ "pauseOverlay","pauseTitle","pauseText","resumeBtn","pauseRestartBtn","pauseMenuBtn",
+ "resultOverlay","resStars","resTitle","resText","resScore","resMenuBtn","resRetryBtn","resNextBtn"
+].forEach(function(id){ el[id] = document.getElementById(id); });
+
+function terrainY(x){
+  var tr = lv.terrain;
+  if (x <= tr[0][0]) return tr[0][1];
+  for (var i = 1; i < tr.length; i++){
+    if (x <= tr[i][0]){
+      var a = tr[i-1], b = tr[i];
+      var f = (x - a[0]) / Math.max(1, b[0] - a[0]);
+      return a[1] + (b[1] - a[1]) * f;
+    }
+  }
+  return tr[tr.length-1][1];
+}
+function buildTerrainSegs(){
+  terrainSegs = [];
+  var tr = lv.terrain;
+  for (var i = 1; i < tr.length; i++)
+    terrainSegs.push({ x1:tr[i-1][0], y1:tr[i-1][1], x2:tr[i][0], y2:tr[i][1], r:5, type:"ground" });
+}
+/* deterministic decor per level */
+function buildDecor(){
+  decor = [];
+  var seed = (levelIdx + 3) * 7919;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 46; i++){
+    var x = 16 + rnd() * 800;
+    if (x > 780) continue;
+    var inVillage = lv.villages.some(function(v){ return x > v.x - 8 && x < v.x + v.w + 8; });
+    if (inVillage) continue;
+    decor.push({ x:x, kind: rnd() < 0.55 ? "grass" : (rnd() < 0.6 ? "flower" : "rock"),
+                 s: 0.7 + rnd() * 0.7, hue: Math.floor(rnd() * 4), ph: rnd() * 6.28 });
+  }
+}
+function pct(n){ return lv.total ? Math.round(n / lv.total * 100) : 0; }
+function totalStars(){ return stars.reduce(function(a,b){ return a+b; }, 0); }
+
+/* ================= audio (synthesized, no files) ================= */
+var audio = null, noiseGain = null, noiseBuf = null, lastScratch = 0;
+function initAudio(){
+  if (audio) { if (audio.state === "suspended") audio.resume(); return; }
+  try {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    var len = audio.sampleRate * 2;
+    noiseBuf = audio.createBuffer(1, len, audio.sampleRate);
+    var d = noiseBuf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++){
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.04 * white) / 1.04;
+      d[i] = last * 3.2;
+    }
+    var src = audio.createBufferSource();
+    src.buffer = noiseBuf; src.loop = true;
+    var filt = audio.createBiquadFilter();
+    filt.type = "lowpass"; filt.frequency.value = 900;
+    noiseGain = audio.createGain(); noiseGain.gain.value = 0;
+    src.connect(filt); filt.connect(noiseGain); noiseGain.connect(audio.destination);
+    src.start();
+  } catch (e) { audio = null; }
+}
+function tone(freq, delay, dur, vol, type){
+  if (!soundOn || !audio) return;
+  var o = audio.createOscillator(), g = audio.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  var t0 = audio.currentTime + (delay || 0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.5));
+  o.connect(g); g.connect(audio.destination);
+  o.start(t0); o.stop(t0 + (dur || 0.5) + 0.05);
+}
+function chime(notes){ notes.forEach(function(f, i){ tone(f, i * 0.14, 0.55, 0.16); }); }
+function clickSnd(){ tone(660, 0, 0.12, 0.07, "triangle"); }
+function scratchSnd(){
+  if (!soundOn || !audio || !noiseBuf) return;
+  var now = performance.now();
+  if (now - lastScratch < 110) return;
+  lastScratch = now;
+  var src = audio.createBufferSource(); src.buffer = noiseBuf;
+  src.playbackRate.value = 1.6 + Math.random() * 0.5;
+  var f = audio.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.8;
+  var g = audio.createGain();
+  var t0 = audio.currentTime;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+  src.connect(f); f.connect(g); g.connect(audio.destination);
+  src.start(t0, Math.random() * 1.5); src.stop(t0 + 0.13);
+}
+var SOUND_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+var SOUND_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>';
+function refreshSoundUI(){
+  el.soundBtn.innerHTML = soundOn ? SOUND_ON_SVG : SOUND_OFF_SVG;
+  el.menuSoundBtn.textContent = soundOn ? t().soundOn : t().soundOff;
+  if (!soundOn && noiseGain) noiseGain.gain.value = 0;
+}
+function toggleSound(){
+  initAudio();
+  soundOn = !soundOn;
+  refreshSoundUI();
+  if (soundOn) clickSnd();
+}
+
+/* ================= physics ================= */
+function collide(p, s){
+  var dx = s.x2 - s.x1, dy = s.y2 - s.y1;
+  var len2 = dx*dx + dy*dy || 1;
+  var f = ((p.x - s.x1) * dx + (p.y - s.y1) * dy) / len2;
+  f = f < 0 ? 0 : (f > 1 ? 1 : f);
+  var cx = s.x1 + dx * f, cy = s.y1 + dy * f;
+  var ox = p.x - cx, oy = p.y - cy;
+  var minD = p.r + s.r;
+  var d2 = ox*ox + oy*oy;
+  if (d2 >= minD * minD) return;
+  var d = Math.sqrt(d2), nx, ny;
+  if (d < 0.001){
+    var L = Math.sqrt(len2);
+    nx = -dy / L; ny = dx / L;
+    if (ny > 0){ nx = -nx; ny = -ny; }
+    d = 0.001;
+  } else { nx = ox / d; ny = oy / d; }
+  if (s.type === "ground" && ny > 0){ nx = -nx; ny = -ny; }
+  p.x = cx + nx * minD;
+  p.y = cy + ny * minD;
+  var vn = p.vx * nx + p.vy * ny;
+  if (vn < 0){
+    var bounce = vn < -300 ? 0.16 : 0;
+    p.vx -= (1 + bounce) * vn * nx;
+    p.vy -= (1 + bounce) * vn * ny;
+    if (vn < -330 && splashes.length < 240) addSplash(p.x, p.y, 2);
+  }
+  var tx = -ny, ty = nx;
+  var vt = p.vx * tx + p.vy * ty;
+  var slope = Math.abs(ty);
+  var keep = s.type === "stroke"
+    ? (slope < 0.22 ? 0.986 : 0.996)
+    : (slope < 0.22 ? 0.962 : 0.990);
+  var dv = vt * (keep - 1);
+  p.vx += dv * tx; p.vy += dv * ty;
+}
+function addSplash(x, y, n){
+  for (var i = 0; i < n; i++)
+    splashes.push({ x:x, y:y, vx:(Math.random()-0.5)*130, vy:-60-Math.random()*130,
+                    life:0.45+Math.random()*0.3, t:0 });
+}
+function stepPhysics(dt){
+  if (phase === "flowing"){
+    flowTime += dt;
+    if (spawned < lv.total){
+      spawnAcc += lv.rate * dt;
+      while (spawnAcc >= 1 && spawned < lv.total){
+        spawnAcc -= 1;
+        var s = lv.springs[springTurn % lv.springs.length];
+        springTurn++;
+        particles.push({
+          x: s.x + (Math.random()-0.5)*10, y: s.y + (Math.random()-0.5)*6,
+          vx: s.vx + (Math.random()-0.5)*36, vy: s.vy + (Math.random()-0.5)*20,
+          r: 3.6, still: 0, fade: 0, life: 0
+        });
+        spawned++;
+      }
+    }
+  }
+  var i, j, p;
+  for (i = 0; i < particles.length; i++){
+    p = particles[i];
+    p.life += dt;
+    p.vy += 980 * dt;
+    var sp = Math.sqrt(p.vx*p.vx + p.vy*p.vy);
+    if (sp > 740){ p.vx *= 740/sp; p.vy *= 740/sp; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.x < p.r){ p.x = p.r; p.vx = Math.abs(p.vx) * 0.4; }
+    if (p.x > W - p.r){ p.x = W - p.r; p.vx = -Math.abs(p.vx) * 0.4; }
+  }
+  /* particle-particle push (pooled water piles up) */
+  var cell = 9, grid = {};
+  for (i = 0; i < particles.length; i++){
+    p = particles[i];
+    var key = (p.x/cell|0) + "," + (p.y/cell|0);
+    (grid[key] || (grid[key] = [])).push(i);
+  }
+  for (i = 0; i < particles.length; i++){
+    p = particles[i];
+    var gx = p.x/cell|0, gy = p.y/cell|0;
+    for (var ax = gx-1; ax <= gx+1; ax++)
+    for (var ay = gy-1; ay <= gy+1; ay++){
+      var bucket = grid[ax + "," + ay];
+      if (!bucket) continue;
+      for (var b = 0; b < bucket.length; b++){
+        j = bucket[b];
+        if (j <= i) continue;
+        var q = particles[j];
+        var dx = q.x-p.x, dy = q.y-p.y;
+        var d2 = dx*dx + dy*dy, minD = p.r + q.r;
+        if (d2 > 0.01 && d2 < minD*minD){
+          var d = Math.sqrt(d2), push = (minD-d)/d * 0.32;
+          p.x -= dx*push; p.y -= dy*push;
+          q.x += dx*push; q.y += dy*push;
+          var mvx = (p.vx+q.vx)/2, mvy = (p.vy+q.vy)/2;
+          p.vx += (mvx-p.vx)*0.08; p.vy += (mvy-p.vy)*0.08;
+          q.vx += (mvx-q.vx)*0.08; q.vy += (mvy-q.vy)*0.08;
+        }
+      }
+    }
+  }
+  for (i = 0; i < particles.length; i++){
+    p = particles[i];
+    for (j = 0; j < terrainSegs.length; j++){
+      var sg = terrainSegs[j];
+      if (p.x < Math.min(sg.x1,sg.x2)-16 || p.x > Math.max(sg.x1,sg.x2)+16) continue;
+      if (p.y < Math.min(sg.y1,sg.y2)-16 || p.y > Math.max(sg.y1,sg.y2)+16) continue;
+      collide(p, sg);
+    }
+    for (j = 0; j < strokes.length; j++){
+      var st = strokes[j];
+      if (p.x < Math.min(st.x1,st.x2)-18 || p.x > Math.max(st.x1,st.x2)+18) continue;
+      if (p.y < Math.min(st.y1,st.y2)-18 || p.y > Math.max(st.y1,st.y2)+18) continue;
+      collide(p, st);
+    }
+  }
+  for (i = 0; i < particles.length; i++){
+    p = particles[i];
+    var ty = terrainY(p.x);
+    if (p.y > ty - 4 && p.y < ty + 60){
+      p.y = ty - 4;
+      if (p.vy > 0) p.vy *= 0.12;
+    }
+  }
+  for (i = particles.length - 1; i >= 0; i--){
+    p = particles[i];
+    if (p.x >= SEA.x && p.y >= SEA.y){
+      delivered++;
+      if (splashes.length < 240) addSplash(p.x, SEA.y + 14, 2);
+      if (ripples.length < 26 && Math.random() < 0.3)
+        ripples.push({ x: Math.min(945, p.x + 14), y: 512 + Math.random()*40, r: 3, a: 0.55 });
+      particles.splice(i, 1);
+      continue;
+    }
+    var floodedHere = false;
+    for (j = 0; j < lv.villages.length; j++){
+      var v = lv.villages[j];
+      if (p.x > v.x && p.x < v.x+v.w && p.y > v.y && p.y < v.y+v.h){ floodedHere = true; break; }
+    }
+    if (floodedHere){ flooded++; particles.splice(i, 1); continue; }
+    if (p.y > H + 12){ lost++; particles.splice(i, 1); continue; }
+    var spd = Math.sqrt(p.vx*p.vx + p.vy*p.vy);
+    if (spd < 20) p.still += dt; else p.still = 0;
+    if (p.still > 2.4 || p.life > 30){
+      p.fade += dt;
+      if (p.fade > 0.55){ lost++; particles.splice(i, 1); }
+    }
+  }
+  /* milestone dings at 25/50/75% of target */
+  if (phase === "flowing"){
+    var frac = pct(delivered) / lv.target;
+    var ms = frac >= 0.75 ? 3 : frac >= 0.5 ? 2 : frac >= 0.25 ? 1 : 0;
+    if (ms > milestone){ milestone = ms; tone(740 + ms*140, 0, 0.35, 0.09); }
+  }
+  for (i = splashes.length - 1; i >= 0; i--){
+    var s2 = splashes[i];
+    s2.t += dt; s2.vy += 700*dt;
+    s2.x += s2.vx*dt; s2.y += s2.vy*dt;
+    if (s2.t > s2.life) splashes.splice(i, 1);
+  }
+  for (i = ripples.length - 1; i >= 0; i--){
+    ripples[i].r += 26*dt; ripples[i].a -= 0.5*dt;
+    if (ripples[i].a <= 0) ripples.splice(i, 1);
+  }
+  for (i = confetti.length - 1; i >= 0; i--){
+    var c = confetti[i];
+    c.t += dt; c.vy += 420*dt;
+    c.x += c.vx*dt; c.y += c.vy*dt; c.rot += c.vr*dt;
+    if (c.t > c.life || c.y > H + 20) confetti.splice(i, 1);
+  }
+  if (phase === "flowing" && spawned >= lv.total){
+    if (particles.length === 0) finish();
+    else {
+      endTimer += dt;
+      if (endTimer > 9){
+        lost += particles.length;
+        particles = [];
+        finish();
+      }
+    }
+  }
+}
+function burstConfetti(){
+  var colors = ["#37b6e8","#f2b84b","#43c465","#f0836b","#b8578a","#ffffff"];
+  for (var i = 0; i < 130; i++){
+    confetti.push({
+      x: 180 + Math.random()*620, y: 90 + Math.random()*140,
+      vx: (Math.random()-0.5)*260, vy: -60 - Math.random()*190,
+      rot: Math.random()*6.28, vr: (Math.random()-0.5)*11,
+      w: 6 + Math.random()*6, h: 4 + Math.random()*5,
+      color: colors[i % colors.length], t: 0, life: 2.4 + Math.random()*1.2
+    });
+  }
+}
+
+/* ================= rendering ================= */
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+function label(x, y, text, bg){
+  ctx.font = "700 16px 'Baloo 2','Noto Sans KR',sans-serif";
+  var w = ctx.measureText(text).width + 22;
+  ctx.fillStyle = bg || "rgba(255,255,255,.87)";
+  rr(x - w/2, y - 15, w, 30, 15); ctx.fill();
+  ctx.fillStyle = "#17455c";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + 1);
+}
+function drawTree(x, s, sway){
+  var y = terrainY(x);
+  ctx.strokeStyle = "#7a4a26"; ctx.lineWidth = 5*s; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + sway*2, y - 26*s); ctx.stroke();
+  ctx.fillStyle = "#2e8b57";
+  [[0,-44,20],[-15,-32,14],[15,-32,14]].forEach(function(c){
+    ctx.beginPath(); ctx.arc(x + c[0]*s + sway*3, y + c[1]*s, c[2]*s, 0, 7); ctx.fill();
+  });
+  ctx.fillStyle = "rgba(255,255,255,.18)";
+  ctx.beginPath(); ctx.arc(x - 6*s + sway*3, y - 50*s, 9*s, 0, 7); ctx.fill();
+}
+function drawHouse(x, i){
+  var base = terrainY(x) + 2;
+  var w = 46, h = 34;
+  var walls = ["#fff4e0","#ffe9ec","#e8f4ff"][i % 3];
+  var roofs = ["#d95f4b","#b8578a","#4b7fd9"][i % 3];
+  ctx.fillStyle = "rgba(60,40,20,.18)";
+  ctx.beginPath(); ctx.ellipse(x, base + 2, w*0.62, 5, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = walls;
+  ctx.fillRect(x - w/2, base - h, w, h);
+  ctx.fillStyle = roofs;
+  ctx.beginPath();
+  ctx.moveTo(x - w/2 - 7, base - h);
+  ctx.lineTo(x, base - h - 24);
+  ctx.lineTo(x + w/2 + 7, base - h);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#7a4a26";
+  ctx.fillRect(x - 6, base - 20, 12, 20);
+  ctx.fillStyle = lv.theme === "dusk" || lv.theme === "rain" ? "#ffd76e" : "#bfe3f2";
+  ctx.fillRect(x - 17, base - 26, 9, 9);
+  ctx.fillRect(x + 9, base - 26, 9, 9);
+}
+function drawScene(){
+  var th = THEMES[lv.theme] || THEMES.day;
+  var tm = animT;
+  var sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, th.sky[0]); sky.addColorStop(0.55, th.sky[1]); sky.addColorStop(1, th.sky[2]);
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+  if (lv.theme === "dusk"){
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (var si = 0; si < 42; si++){
+      var sx = (si * 227) % W, sy = (si * 89) % 190;
+      var tw = 0.45 + 0.55 * Math.abs(Math.sin(tm * 1.4 + si));
+      ctx.globalAlpha = tw * Math.max(0, 1 - sy/210);
+      ctx.beginPath(); ctx.arc(sx, sy + 12, 1.7, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  /* sun / moon */
+  ctx.fillStyle = th.sun;
+  ctx.globalAlpha = lv.theme === "rain" ? 0.35 : 1;
+  ctx.beginPath(); ctx.arc(th.sunX, th.sunY, 32, 0, 7); ctx.fill();
+  ctx.globalAlpha = lv.theme === "rain" ? 0.12 : 0.32;
+  ctx.beginPath(); ctx.arc(th.sunX, th.sunY, 47 + Math.sin(tm*1.6)*3, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  /* clouds */
+  ctx.fillStyle = th.cloud;
+  [[140,64,1],[430,46,.75],[660,88,.9],[300,110,.6]].forEach(function(c, i){
+    var cx = ((c[0] + tm * (6 + i*3)) % (W + 240)) - 120;
+    var cy = c[1], s = c[2] * (lv.theme === "rain" ? 1.25 : 1);
+    [[0,0,30],[28,4,22],[-28,5,20],[8,-12,22]].forEach(function(p){
+      ctx.beginPath(); ctx.arc(cx + p[0]*s, cy + p[1]*s, p[2]*s, 0, 7); ctx.fill();
+    });
+  });
+  /* birds */
+  if (lv.theme !== "rain"){
+    ctx.strokeStyle = "rgba(30,60,80,.55)"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+    for (var bi = 0; bi < 3; bi++){
+      var bx = ((tm * 26 + bi * 340) % (W + 160)) - 80;
+      var by = 92 + bi * 34 + Math.sin(tm * 1.8 + bi * 2) * 7;
+      var flap = Math.sin(tm * 9 + bi * 2.1) * 5;
+      ctx.beginPath();
+      ctx.moveTo(bx - 11, by + flap);
+      ctx.quadraticCurveTo(bx - 4, by - 4, bx, by);
+      ctx.quadraticCurveTo(bx + 4, by - 4, bx + 11, by + flap);
+      ctx.stroke();
+    }
+  }
+  /* far mountains */
+  ctx.fillStyle = th.far;
+  ctx.beginPath();
+  ctx.moveTo(0, 420); ctx.lineTo(180, 210); ctx.lineTo(330, 360); ctx.lineTo(520, 190);
+  ctx.lineTo(700, 350); ctx.lineTo(860, 240); ctx.lineTo(960, 340); ctx.lineTo(960, 600); ctx.lineTo(0, 600);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.75)";
+  [[180,210],[520,190]].forEach(function(p){
+    ctx.beginPath();
+    ctx.moveTo(p[0]-30, p[1]+34); ctx.lineTo(p[0], p[1]); ctx.lineTo(p[0]+30, p[1]+34);
+    ctx.lineTo(p[0]+12, p[1]+26); ctx.lineTo(p[0], p[1]+36); ctx.lineTo(p[0]-12, p[1]+26);
+    ctx.closePath(); ctx.fill();
+  });
+
+  /* terrain */
+  var grd = ctx.createLinearGradient(0, 120, 0, H);
+  grd.addColorStop(0, "#6fbf5e"); grd.addColorStop(0.45, "#4f9e52");
+  grd.addColorStop(0.75, "#8a6238"); grd.addColorStop(1, "#6e4c2a");
+  ctx.beginPath();
+  ctx.moveTo(-10, H + 10);
+  lv.terrain.forEach(function(p){ ctx.lineTo(p[0], p[1]); });
+  ctx.lineTo(W + 10, H + 10);
+  ctx.closePath();
+  ctx.fillStyle = grd; ctx.fill();
+  ctx.fillStyle = "rgba(90,58,30,.35)";
+  for (var i = 0; i < 90; i++){
+    var px = (i * 173) % W;
+    var py = terrainY(px) + 26 + ((i * 97) % 130);
+    if (py < H - 8){ ctx.beginPath(); ctx.arc(px, py, 2.4, 0, 7); ctx.fill(); }
+  }
+  ctx.strokeStyle = "#3f9142"; ctx.lineWidth = 11; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  lv.terrain.forEach(function(p, i2){ i2 ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+  ctx.stroke();
+  ctx.strokeStyle = "#63c25e"; ctx.lineWidth = 4;
+  ctx.beginPath();
+  lv.terrain.forEach(function(p, i2){ i2 ? ctx.lineTo(p[0], p[1]-4) : ctx.moveTo(p[0], p[1]-4); });
+  ctx.stroke();
+
+  /* decor: grass / flowers / rocks */
+  var flowerCols = ["#ff8fab","#ffd76e","#ffffff","#c39bff"];
+  decor.forEach(function(d){
+    var y = terrainY(d.x) - 3;
+    var sway = Math.sin(tm * 2 + d.ph) * 1.6;
+    if (d.kind === "grass"){
+      ctx.strokeStyle = "#2f7d3a"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      for (var g = -1; g <= 1; g++){
+        ctx.beginPath();
+        ctx.moveTo(d.x + g*3.4, y);
+        ctx.quadraticCurveTo(d.x + g*4.4, y - 7*d.s, d.x + g*5.4 + sway, y - 12*d.s);
+        ctx.stroke();
+      }
+    } else if (d.kind === "flower"){
+      ctx.strokeStyle = "#2f7d3a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(d.x, y); ctx.lineTo(d.x + sway, y - 11*d.s); ctx.stroke();
+      ctx.fillStyle = flowerCols[d.hue];
+      for (var f = 0; f < 5; f++){
+        var a = f / 5 * 6.283;
+        ctx.beginPath();
+        ctx.arc(d.x + sway + Math.cos(a)*3.6*d.s, y - 12*d.s + Math.sin(a)*3.6*d.s, 3*d.s, 0, 7);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#f2b84b";
+      ctx.beginPath(); ctx.arc(d.x + sway, y - 12*d.s, 2.4*d.s, 0, 7); ctx.fill();
+    } else {
+      ctx.fillStyle = "#8d9aa3";
+      ctx.beginPath(); ctx.ellipse(d.x, y - 2, 8*d.s, 5.4*d.s, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.35)";
+      ctx.beginPath(); ctx.ellipse(d.x - 2.4*d.s, y - 4.4*d.s, 3.6*d.s, 2*d.s, -0.4, 0, 7); ctx.fill();
+    }
+  });
+
+  lv.trees.forEach(function(x, i3){ drawTree(x, 0.9 + (i3 % 2) * 0.25, Math.sin(tm*1.5 + i3*1.7)); });
+
+  /* villages */
+  lv.villages.forEach(function(v){
+    v.houses.forEach(function(x, i4){ drawHouse(x, i4); });
+    var fp = pct(flooded);
+    if (fp > 0){
+      var wh = Math.min(34, fp * 1.6);
+      ctx.fillStyle = "rgba(30,140,200,.5)";
+      ctx.fillRect(v.x + 4, v.y + v.h - wh, v.w - 8, wh);
+    }
+    label(v.x + v.w/2, v.y - 24, t().village, "rgba(255,244,224,.93)");
+  });
+
+  /* springs */
+  lv.springs.forEach(function(s){
+    ctx.fillStyle = "#5b7a88";
+    ctx.beginPath(); ctx.ellipse(s.x - 16, s.y + 8, 30, 24, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#7d99a8";
+    ctx.beginPath(); ctx.ellipse(s.x - 24, s.y - 2, 16, 11, -0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = "#33505e";
+    ctx.beginPath(); ctx.ellipse(s.x - 10, s.y + 8, 18, 15, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#37b6e8";
+    var pulse = 1 + Math.sin(tm * 5 + s.x) * 0.08;
+    ctx.beginPath(); ctx.ellipse(s.x + 2, s.y + 12, 15*pulse, 8*pulse, 0, 0, 7); ctx.fill();
+    if (phase === "ready"){
+      var drip = (tm * 1.6 + s.x * 0.01) % 1;
+      ctx.fillStyle = "rgba(55,182,232," + (1 - drip) + ")";
+      ctx.beginPath(); ctx.arc(s.x + 12, s.y + 14 + drip * 26, 3.4, 0, 7); ctx.fill();
+    }
+    label(s.x - 6, s.y - 42, t().spring);
+  });
+
+  /* guide hint */
+  if (lv.guide && strokes.length === 0 && phase === "ready" && screen === "game"){
+    ctx.strokeStyle = "rgba(23,69,92," + (0.42 + Math.sin(tm*3)*0.18) + ")";
+    ctx.lineWidth = 5; ctx.setLineDash([2, 13]); ctx.lineCap = "round";
+    ctx.beginPath();
+    lv.guide.forEach(function(p, i5){ i5 ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    var mid = lv.guide[Math.floor(lv.guide.length/2)];
+    label(mid[0], mid[1] - 42, t().guide);
+  }
+
+  /* levees (player strokes) */
+  ctx.lineCap = "round";
+  strokes.forEach(function(s){
+    ctx.strokeStyle = "#7c4f27"; ctx.lineWidth = 18;
+    ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+  });
+  strokes.forEach(function(s){
+    ctx.strokeStyle = "#b57f45"; ctx.lineWidth = 11.5;
+    ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+  });
+  strokes.forEach(function(s){
+    ctx.strokeStyle = "#5da854"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(s.x1, s.y1 - 5); ctx.lineTo(s.x2, s.y2 - 5); ctx.stroke();
+  });
+
+  /* water particles */
+  if (particles.length){
+    ctx.fillStyle = "rgba(70,190,240,.32)";
+    ctx.beginPath();
+    particles.forEach(function(p){
+      if (p.fade > 0) return;
+      ctx.moveTo(p.x + p.r + 2.6, p.y);
+      ctx.arc(p.x, p.y, p.r + 2.6, 0, 7);
+    });
+    ctx.fill();
+    particles.forEach(function(p){
+      var a = p.fade > 0 ? Math.max(0, 1 - p.fade/0.55) : 1;
+      ctx.fillStyle = "rgba(14,138,205," + (0.92*a) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255," + (0.75*a) + ")";
+      ctx.beginPath(); ctx.arc(p.x - 1.2, p.y - 1.4, 1.3, 0, 7); ctx.fill();
+    });
+  }
+  splashes.forEach(function(s){
+    ctx.fillStyle = "rgba(140,220,250," + (1 - s.t/s.life) + ")";
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, 7); ctx.fill();
+  });
+
+  /* sea */
+  var seaTop = 500;
+  ctx.beginPath();
+  ctx.moveTo(716, H);
+  ctx.lineTo(786, seaTop + Math.sin(786/34 + tm*2.4)*5);
+  for (var x = 794; x <= W; x += 8)
+    ctx.lineTo(x, seaTop + Math.sin(x/34 + tm*2.4)*5);
+  ctx.lineTo(W, H); ctx.closePath();
+  var seaG = ctx.createLinearGradient(0, seaTop, 0, H);
+  seaG.addColorStop(0, "rgba(46,170,225,.88)");
+  seaG.addColorStop(1, "rgba(8,95,160,.95)");
+  ctx.fillStyle = seaG; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+  ctx.beginPath();
+  for (var x2 = 790; x2 <= W; x2 += 8){
+    var y2 = seaTop + Math.sin(x2/34 + tm*2.4)*5;
+    x2 === 790 ? ctx.moveTo(x2, y2) : ctx.lineTo(x2, y2);
+  }
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2.5;
+  for (var r2 = 0; r2 < 3; r2++){
+    ctx.beginPath();
+    for (var x3 = 820; x3 <= 950; x3 += 8){
+      var y3 = 532 + r2*22 + Math.sin(x3/26 + tm*2 + r2)*3;
+      x3 === 820 ? ctx.moveTo(x3, y3) : ctx.lineTo(x3, y3);
+    }
+    ctx.stroke();
+  }
+  ripples.forEach(function(rp){
+    ctx.strokeStyle = "rgba(255,255,255," + Math.max(0, rp.a) + ")";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r*0.34, 0, 0, 7); ctx.stroke();
+  });
+  label(888, 466, t().sea, "rgba(224,246,255,.93)");
+
+  /* rain */
+  if (th.rain){
+    ctx.strokeStyle = "rgba(210,235,250,.55)"; ctx.lineWidth = 1.8; ctx.lineCap = "round";
+    ctx.beginPath();
+    for (var ri = 0; ri < 90; ri++){
+      var rx = ((ri * 137 + tm * 190) % (W + 80)) - 40;
+      var ry = ((ri * 211 + tm * 620) % (H + 40)) - 20;
+      ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 15);
+    }
+    ctx.stroke();
+  }
+
+  /* confetti */
+  confetti.forEach(function(c){
+    ctx.save();
+    ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+    ctx.globalAlpha = Math.max(0, 1 - c.t / c.life);
+    ctx.fillStyle = c.color;
+    ctx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* ================= game flow ================= */
+function updateHud(){
+  var sp = pct(delivered), fp = pct(flooded);
+  var soilLeft = Math.max(0, Math.round((1 - soilUsed / lv.soil) * 100));
+  el.seaPct.textContent = sp + "%";
+  el.seaFill.style.width = Math.min(100, sp) + "%";
+  el.floodPct.textContent = lv.villages.length ? fp + "%" : "—";
+  el.floodFill.style.width = Math.min(100, fp) + "%";
+  el.soilPct.textContent = soilLeft + "%";
+  el.soilFill.style.width = soilLeft + "%";
+  el.undoBtn.disabled = strokes.length === 0;
+  el.clearBtn.disabled = strokes.length === 0;
+  el.totalStarsNum.textContent = totalStars() + " / " + (LEVELS.length * 3);
+  el.menuStarsNum.textContent = totalStars() + " / " + (LEVELS.length * 3) + " · " +
+    stars.filter(function(x){ return x > 0; }).length + " / " + LEVELS.length + " " + t().cleared;
+  el.phaseTag.textContent =
+    phase === "flowing" ? t().phaseFlow : phase === "done" ? t().phaseDone : t().phaseDraw;
+}
+function refreshFlowBtn(){
+  if (phase === "flowing"){
+    el.flowBtn.textContent = t().stopReset;
+    el.flowBtn.classList.add("stop");
+  } else if (phase === "done"){
+    el.flowBtn.textContent = t().flowAgain + " ↻";
+    el.flowBtn.classList.remove("stop");
+  } else {
+    el.flowBtn.textContent = t().release + " ▶";
+    el.flowBtn.classList.remove("stop");
+  }
+}
+function resetWater(){
+  phase = "ready";
+  particles = []; splashes = []; ripples = [];
+  spawned = 0; delivered = 0; flooded = 0; lost = 0;
+  spawnAcc = 0; flowTime = 0; endTimer = 0; springTurn = 0; milestone = 0;
+  resultToken++;
+  el.resultOverlay.classList.remove("show");
+  refreshFlowBtn();
+  updateHud();
+}
+function loadLevel(i){
+  levelIdx = i; lv = LEVELS[i];
+  strokes = []; soilUsed = 0; confetti = [];
+  buildTerrainSegs();
+  buildDecor();
+  el.lvName.textContent = t().level + " " + (i+1) + " · " + (lang === "ko" ? lv.nameKo : lv.nameEn);
+  el.lvDesc.textContent = lang === "ko" ? lv.descKo : lv.descEn;
+  el.lvGoal.textContent = t().goalSea + " " + lv.target + "%" +
+    (lv.villages.length ? " · " + t().goalFlood + " " + lv.floodLimit + "%" : "");
+  el.seaMark.style.left = "calc(" + lv.target + "% - 1px)";
+  el.floodMark.style.left = "calc(" + Math.min(100, lv.floodLimit) + "% - 1px)";
+  el.floodMeter.classList.toggle("dim", lv.villages.length === 0);
+  resetWater();
+  buildLevelGrid();
+}
+function finish(){
+  phase = "done";
+  refreshFlowBtn();
+  var sp = pct(delivered), fp = pct(flooded);
+  var ok = sp >= lv.target && fp <= lv.floodLimit;
+  var star = 0;
+  if (ok){
+    star = 1;
+    if (sp >= lv.target + 16) star++;
+    if (soilUsed <= lv.soil * 0.72 && fp <= lv.floodLimit / 2) star++;
+    if (star > stars[levelIdx]) stars[levelIdx] = star;
+    if (levelIdx === unlocked && unlocked < LEVELS.length - 1) unlocked++;
+    chime([523, 659, 784, 1047]);
+    burstConfetti();
+  } else {
+    chime([330, 262]);
+  }
+  var soilPctUsed = Math.round(soilUsed / lv.soil * 100);
+  var score = Math.max(0, delivered * 10 + star * 500 - flooded * 15 +
+                (ok ? Math.round((1 - soilUsed / lv.soil) * 400) : 0));
+  var sh = "";
+  for (var k = 0; k < 3; k++)
+    sh += k < star ? "<span class='s'>★</span>" : "<span class='s off'>★</span>";
+  el.resStars.innerHTML = sh;
+  el.resTitle.textContent = ok
+    ? (levelIdx === LEVELS.length - 1 ? t().winLast : t().win)
+    : t().lose;
+  el.resText.textContent = !ok
+    ? (sp < lv.target ? t().loseSea(sp, lv.target) : t().loseFlood(fp, lv.floodLimit))
+    : t().winText(sp, fp, lv.villages.length > 0, soilPctUsed);
+  el.resScore.textContent = t().score + "  " + score.toLocaleString();
+  el.resNextBtn.textContent =
+    (levelIdx === LEVELS.length - 1 ? t().playAgain : t().next) + " ▶";
+  el.resNextBtn.style.display = ok ? "" : "none";
+  el.resRetryBtn.textContent = t().retry;
+  el.resMenuBtn.textContent = t().menu;
+  buildLevelGrid();
+  updateHud();
+  var token = ++resultToken;
+  setTimeout(function(){
+    if (token === resultToken && phase === "done")
+      el.resultOverlay.classList.add("show");
+  }, 650);
+}
+function startFlow(){
+  initAudio();
+  resetWater();
+  phase = "flowing";
+  refreshFlowBtn();
+  updateHud();
+  tone(523, 0, 0.3, 0.1, "triangle");
+  tone(784, 0.1, 0.35, 0.1, "triangle");
+}
+
+/* ================= menu / i18n ================= */
+var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function buildLevelGrid(){
+  el.lvGrid.innerHTML = "";
+  var pages = Math.ceil(LEVELS.length / PAGE_SIZE);
+  menuPage = Math.max(0, Math.min(pages - 1, menuPage));
+  var from = menuPage * PAGE_SIZE, to = Math.min(LEVELS.length, from + PAGE_SIZE);
+  el.pageLab.textContent = t().page(from + 1, to);
+  el.pagePrev.disabled = menuPage === 0;
+  el.pageNext.disabled = menuPage === pages - 1;
+  LEVELS.slice(from, to).forEach(function(L, j){
+    var i = from + j;
+    var b = document.createElement("button");
+    b.type = "button";
+    var locked = i > unlocked;
+    b.className = "lv-cell" + (stars[i] > 0 ? " done" : "") + (locked ? " locked" : "");
+    b.setAttribute("aria-label", t().level + " " + (i+1) + (locked ? " (locked)" : ""));
+    if (locked){
+      b.innerHTML = (i+1) + LOCK_SVG;
+    } else {
+      var s = "";
+      for (var k = 0; k < 3; k++) s += k < stars[i] ? "★" : "<span class='off'>★</span>";
+      b.innerHTML = (i+1) + "<span class='st'>" + s + "</span>";
+      b.addEventListener("click", function(){
+        initAudio(); clickSnd();
+        loadLevel(i);
+        closeMenu();
+      });
+    }
+    el.lvGrid.appendChild(b);
+  });
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  var s = t();
+  el.menuTag.textContent = s.menuTag;
+  el.playLab.textContent = s.play;
+  el.helpBtn.textContent = s.howToPlay;
+  el.langBtn.textContent = lang === "en" ? "한국어" : "EN";
+  el.menuLangBtn.textContent = lang === "en" ? "한국어" : "English";
+  el.helpTitle.textContent = s.helpTitle;
+  el.helpClose.textContent = s.gotIt;
+  el.helpList.innerHTML = s.help.map(function(h, i){
+    return "<li><span class='n'>" + (i+1) + "</span><span>" + h + "</span></li>";
+  }).join("");
+  el.pauseTitle.textContent = s.paused;
+  el.pauseText.textContent = s.pauseText;
+  el.resumeBtn.textContent = s.resume;
+  el.pauseRestartBtn.textContent = s.restart;
+  el.pauseMenuBtn.textContent = s.menu;
+  el.seaLab.textContent = s.seaLab;
+  el.floodLab.textContent = s.floodLab;
+  el.soilLab.textContent = s.soilLab;
+  el.drawLab.textContent = s.draw;
+  el.eraseLab.textContent = s.erase;
+  el.undoLab.textContent = s.undo;
+  el.clearLab.textContent = s.clear;
+  el.restartLab.textContent = s.restart;
+  el.howto.innerHTML = s.howto;
+  refreshSoundUI();
+  loadLevelKeep();
+}
+function loadLevelKeep(){
+  /* re-label current level without wiping strokes */
+  el.lvName.textContent = t().level + " " + (levelIdx+1) + " · " + (lang === "ko" ? lv.nameKo : lv.nameEn);
+  el.lvDesc.textContent = lang === "ko" ? lv.descKo : lv.descEn;
+  el.lvGoal.textContent = t().goalSea + " " + lv.target + "%" +
+    (lv.villages.length ? " · " + t().goalFlood + " " + lv.floodLimit + "%" : "");
+  refreshFlowBtn();
+  buildLevelGrid();
+  updateHud();
+}
+function openMenu(){
+  menuPage = Math.floor((screen === "game" ? levelIdx : unlocked) / PAGE_SIZE);
+  screen = "menu";
+  buildLevelGrid();
+  updateHud();
+  el.menuOverlay.classList.add("show");
+}
+function closeMenu(){
+  screen = "game";
+  el.menuOverlay.classList.remove("show");
+}
+function setPaused(v){
+  if (screen !== "game") return;
+  paused = v;
+  el.pauseOverlay.classList.toggle("show", paused);
+}
+
+/* ================= input: draw / erase ================= */
+function toLogical(e){
+  var r = canvas.getBoundingClientRect();
+  return { x:(e.clientX - r.left) / r.width * W, y:(e.clientY - r.top) / r.height * H };
+}
+function recalcSoil(){
+  soilUsed = strokes.reduce(function(a, s){ return a + s.len; }, 0);
+}
+function eraseAt(p){
+  var before = strokes.length;
+  strokes = strokes.filter(function(s){
+    var mx = (s.x1+s.x2)/2, my = (s.y1+s.y2)/2;
+    return Math.hypot(mx - p.x, my - p.y) > 30;
+  });
+  if (strokes.length !== before){ recalcSoil(); updateHud(); scratchSnd(); }
+}
+canvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+canvas.addEventListener("pointerdown", function(e){
+  if (screen !== "game" || paused || phase === "done") return;
+  initAudio();
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  var p = toLogical(e);
+  if (mode === "erase"){ erasing = true; eraseAt(p); return; }
+  drawing = { id: ++strokeSeq, lastX: p.x, lastY: p.y, len: 0 };
+  e.preventDefault();
+});
+canvas.addEventListener("pointermove", function(e){
+  if (screen !== "game" || paused) return;
+  var p = toLogical(e);
+  if (erasing){ eraseAt(p); return; }
+  if (!drawing) return;
+  var dx = p.x - drawing.lastX, dy = p.y - drawing.lastY;
+  var d = Math.hypot(dx, dy);
+  if (d < 9) return;
+  var remain = lv.soil - soilUsed;
+  if (remain <= 0) return;
+  if (d > remain){
+    p = { x: drawing.lastX + dx/d*remain, y: drawing.lastY + dy/d*remain };
+    d = remain;
+  }
+  strokes.push({ id: drawing.id, x1: drawing.lastX, y1: drawing.lastY,
+                 x2: p.x, y2: p.y, len: d, r: 8, type: "stroke" });
+  soilUsed += d;
+  drawing.len += d;
+  drawing.lastX = p.x; drawing.lastY = p.y;
+  scratchSnd();
+  updateHud();
+  e.preventDefault();
+});
+function endPointer(){
+  if (drawing && drawing.len < 14){
+    var id = drawing.id;
+    strokes = strokes.filter(function(s){ return s.id !== id; });
+    recalcSoil(); updateHud();
+  }
+  drawing = null; erasing = false;
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+
+/* ================= buttons ================= */
+function setMode(m){
+  mode = m;
+  el.drawBtn.classList.toggle("on", m === "draw");
+  el.eraseBtn.classList.toggle("on", m === "erase");
+  canvas.style.cursor = m === "erase" ? "cell" : "crosshair";
+}
+el.drawBtn.addEventListener("click", function(){ initAudio(); clickSnd(); setMode("draw"); });
+el.eraseBtn.addEventListener("click", function(){ initAudio(); clickSnd(); setMode("erase"); });
+el.undoBtn.addEventListener("click", function(){
+  if (!strokes.length) return;
+  initAudio(); clickSnd();
+  var lastId = strokes[strokes.length-1].id;
+  strokes = strokes.filter(function(s){ return s.id !== lastId; });
+  recalcSoil(); updateHud();
+});
+el.clearBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  strokes = []; soilUsed = 0; updateHud();
+});
+el.flowBtn.addEventListener("click", function(){
+  if (phase === "flowing"){ initAudio(); clickSnd(); resetWater(); }
+  else startFlow();
+});
+el.restartBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  loadLevel(levelIdx);
+});
+el.speedBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  speedMul = speedMul === 1 ? 2 : 1;
+  el.speedBtn.textContent = speedMul + "×";
+});
+el.soundBtn.addEventListener("click", toggleSound);
+el.menuSoundBtn.addEventListener("click", toggleSound);
+el.langBtn.addEventListener("click", function(){
+  lang = lang === "en" ? "ko" : "en"; applyLang(); initAudio(); clickSnd();
+});
+el.menuLangBtn.addEventListener("click", function(){
+  lang = lang === "en" ? "ko" : "en"; applyLang(); initAudio(); clickSnd();
+});
+el.menuBtn.addEventListener("click", function(){ initAudio(); clickSnd(); openMenu(); });
+el.pauseBtn.addEventListener("click", function(){ initAudio(); clickSnd(); setPaused(true); });
+el.resumeBtn.addEventListener("click", function(){ clickSnd(); setPaused(false); });
+el.pauseRestartBtn.addEventListener("click", function(){
+  clickSnd(); setPaused(false); loadLevel(levelIdx);
+});
+el.pauseMenuBtn.addEventListener("click", function(){
+  clickSnd(); setPaused(false); openMenu();
+});
+el.fsBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  } catch (err) {}
+});
+el.pagePrev.addEventListener("click", function(){
+  initAudio(); clickSnd(); menuPage--; buildLevelGrid();
+});
+el.pageNext.addEventListener("click", function(){
+  initAudio(); clickSnd(); menuPage++; buildLevelGrid();
+});
+el.playBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  var target = unlocked;
+  for (var i = 0; i < LEVELS.length; i++){
+    if (stars[i] === 0 && i <= unlocked){ target = i; break; }
+  }
+  loadLevel(target);
+  closeMenu();
+});
+el.helpBtn.addEventListener("click", function(){
+  initAudio(); clickSnd();
+  el.helpOverlay.classList.add("show");
+});
+el.helpClose.addEventListener("click", function(){
+  clickSnd();
+  el.helpOverlay.classList.remove("show");
+});
+el.resRetryBtn.addEventListener("click", function(){
+  clickSnd();
+  el.resultOverlay.classList.remove("show");
+  resetWater();
+});
+el.resMenuBtn.addEventListener("click", function(){
+  clickSnd();
+  el.resultOverlay.classList.remove("show");
+  openMenu();
+});
+el.resNextBtn.addEventListener("click", function(){
+  clickSnd();
+  el.resultOverlay.classList.remove("show");
+  loadLevel(levelIdx === LEVELS.length - 1 ? 0 : levelIdx + 1);
+});
+document.addEventListener("keydown", function(e){
+  if (e.repeat) return;
+  var k = e.code;
+  if (k === "Space"){
+    if (screen === "menu"){ e.preventDefault(); el.playBtn.click(); }
+    else if (!paused && !el.resultOverlay.classList.contains("show")){
+      e.preventDefault(); el.flowBtn.click();
+    }
+  }
+  else if (k === "KeyD") setMode("draw");
+  else if (k === "KeyE") setMode("erase");
+  else if (k === "KeyZ") el.undoBtn.click();
+  else if (k === "KeyR" && screen === "game"){ setPaused(false); loadLevel(levelIdx); }
+  else if (k === "KeyP" || k === "Escape"){
+    if (el.helpOverlay.classList.contains("show")) el.helpOverlay.classList.remove("show");
+    else setPaused(!paused);
+  }
+  else if (k === "KeyM") toggleSound();
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden && screen === "game" && phase === "flowing") setPaused(true);
+});
+
+/* ================= main loop ================= */
+var lastTs = performance.now(), acc = 0, hudTick = 0;
+function frame(now){
+  var dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if (!paused){
+    animT += dt;
+    acc += dt * speedMul;
+    var step = 1/120, guard = 0;
+    while (acc >= step && guard < 16){
+      stepPhysics(step);
+      acc -= step; guard++;
+    }
+    if (guard >= 16) acc = 0;
+    if (soundOn && noiseGain && audio){
+      var target = (phase === "flowing" && screen === "game")
+        ? Math.min(0.14, 0.03 + particles.length / 2600) : 0;
+      noiseGain.gain.setTargetAtTime(target, audio.currentTime, 0.2);
+    }
+    hudTick += dt;
+    if (hudTick > 0.12){ hudTick = 0; updateHud(); }
+  }
+  drawScene();
+  requestAnimationFrame(frame);
+}
+function fitCanvas(){
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", fitCanvas);
+fitCanvas();
+applyLang();
+loadLevel(0);
+openMenu();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
