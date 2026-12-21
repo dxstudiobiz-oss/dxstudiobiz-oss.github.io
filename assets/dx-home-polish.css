@@ -30,6 +30,9 @@ body.dx-homepage{
 .dx-homepage .dx-card-body p{font-size:.9rem;line-height:1.56;color:var(--hub-muted);word-break:keep-all;overflow-wrap:anywhere}
 .dx-homepage .dx-prompt-motion .dx-prompt-clip{background:linear-gradient(150deg,#3e4449,#191c20)}
 .dx-homepage .dx-prompt-motion .dx-prompt-clip>img,.dx-homepage .dx-prompt-motion .dx-prompt-clip>video{object-position:50% 34%}
+.dx-homepage .dx-prompt-motion .dx-prompt-clip>img{transition:opacity .3s ease}
+.dx-homepage .dx-prompt-motion .dx-prompt-clip.is-fading>img{opacity:0}
+@media(prefers-reduced-motion:reduce){.dx-homepage .dx-prompt-motion .dx-prompt-clip>img{transition:none}}
 .dx-homepage .dx-prompt-pause{right:11px;top:11px;width:44px;height:44px;background:#15191dd9;font-size:15px;backdrop-filter:none}
 .dx-homepage .dx-games-art{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);gap:3px}
 .dx-homepage .dx-game-shot>img{animation:none;transition:none}
