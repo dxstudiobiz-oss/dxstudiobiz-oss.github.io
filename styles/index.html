@@ -805,7 +805,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.0.0/index.css">
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub2">
 <link rel="stylesheet" href="/prompts/promo.css?v=20261222a">
-<link rel="stylesheet" href="/styles/styles.css?v=20261222a">
+<link rel="stylesheet" href="/styles/styles.css?v=20261222b">
 <link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
 <script defer src="/styles/data.js?v=20261220g"></script>
@@ -845,6 +845,7 @@
   <aside class="st-sponsor" aria-label="스폰서 슬롯">
     <span class="st-sponsor-tag" aria-hidden="true">SPONSOR</span>
     <p class="st-sponsor-copy" data-en="Sponsor slot open · Feature your AI tool or product ($49/mo · exclusive single slot)">스폰서 자리 비어 있음 · AI 툴 / 앱 / 서비스를 노출하세요 (월 $49 · 1자리 단독)</p>
+    <a class="st-sponsor-stats" id="stSponsorStats" href="/quote/?topic=sponsor&amp;from=styles" hidden></a>
     <a class="st-sponsor-cta" href="/quote/?topic=sponsor&amp;from=styles" data-en="Book slot →">광고 문의 →</a>
   </aside>
   <section class="st-toolbar" aria-label="검색 및 필터">
@@ -926,5 +927,23 @@
 <div id="stToast" class="st-toast" role="status" aria-live="polite" hidden></div>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
 <script defer src="/assets/web-monetization.js?v=20261218-hub1"></script>
+<script>
+(function(){
+  var el = document.getElementById('stSponsorStats');
+  if(!el) return;
+  fetch('/assets/data/traffic-stats.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !(Number(d.visitors) > 0 || Number(d.requests) > 0)) return;
+      var n = Number(d.visitors).toLocaleString('en-US');
+      el.dataset.ko = '30일 실측 방문자 ' + n + '명 →';
+      el.dataset.en = n + ' visitors in the last 30 days →';
+      var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      el.innerHTML = en ? el.dataset.en : el.dataset.ko;
+      el.hidden = false;
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>

@@ -149,6 +149,23 @@
   @media(max-width:520px){.hero-partner{white-space:normal}}
   .crumbs a:hover{color:var(--ink)}
 
+  /* ---------- sponsor traffic card (Cloudflare 30d, refreshed daily) ---------- */
+  .traffic{margin-top:22px;padding:16px 18px;border:1px solid #dfe5ff;border-radius:12px;background:linear-gradient(180deg,#f7f9ff 0,#fff 100%);box-shadow:0 12px 30px -26px rgba(31,79,216,.45)}
+  .traffic[hidden]{display:none}
+  .traffic-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .traffic-kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+  .traffic-period{margin-left:auto;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .traffic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .traffic-stat{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .traffic-stat b{display:block;font-size:clamp(19px,2.6vw,24px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+  .traffic-stat span{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.35}
+  .traffic-countries{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:11px}
+  .traffic-cc-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+  .traffic-cc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .traffic-cc b{font-weight:700}
+  .traffic-foot{margin-top:9px;font-size:11px;line-height:1.6;color:var(--dim)}
+  @media(max-width:520px){.traffic{padding:13px 12px}.traffic-grid{gap:6px}.traffic-stat{padding:8px 9px}.traffic-period{margin-left:0;width:100%}}
+
   /* ---------- layout ---------- */
   .section{padding:48px 0 88px}
   .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:48px;align-items:start}
@@ -284,6 +301,15 @@
       <p class="lede" data-en="Pick a project type, a budget range and a timeline, then describe what you need. We read every request and reply within two to three business days.">프로젝트 유형과 예산, 희망 납기를 고르고 요구사항을 적으면 접수됩니다. 모든 요청을 확인하고 영업일 기준 2~3일 안에 회신드립니다.</p>
       <p class="hero-partner"><span data-en="Industry-Academic Partner · Incheon National University · Gachon University">산학협력 · 인천대학교 가족회사 · 가천대학교 가족기업</span></p>
       <div class="crumbs"><a href="/" data-en="Home">홈</a><span>/</span><span data-en="Quote">견적 신청</span></div>
+      <div class="traffic" id="trafficCard" hidden>
+        <div class="traffic-head">
+          <span class="traffic-kicker" id="trafficKicker">실측 트래픽 (Cloudflare 매일 자동 갱신)</span>
+          <span class="traffic-period" id="trafficPeriod"></span>
+        </div>
+        <div class="traffic-grid" id="trafficGrid"></div>
+        <div class="traffic-countries" id="trafficCountries"></div>
+        <p class="traffic-foot" id="trafficFoot"></p>
+      </div>
     </div>
   </section>
 
@@ -463,6 +489,7 @@
     });
     if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
     if(ctxBox) renderCtx();
+    if(trafficData) renderTraffic();
     /* 문의 유형 프리필 문구: 사용자가 손대지 않았으면 언어에 맞춰 교체 */
     if(typeof msg !== 'undefined' && msg && prefillValue && msg.value === prefillValue){
       prefillValue = prefillText();
@@ -630,6 +657,73 @@
   }
 
   renderCtx();
+
+  /* ---------- sponsor traffic card (?topic=sponsor · /assets/data/traffic-stats.json, refreshed daily by GitHub Actions) ---------- */
+  var trafficData = null;
+  var trafficBox = document.getElementById('trafficCard');
+  var trafficKicker = document.getElementById('trafficKicker');
+  var trafficPeriod = document.getElementById('trafficPeriod');
+  var trafficGrid = document.getElementById('trafficGrid');
+  var trafficCountries = document.getElementById('trafficCountries');
+  var trafficFoot = document.getElementById('trafficFoot');
+
+  function trafficNum(n){ return Number(n || 0).toLocaleString('en-US'); }
+  function trafficCompact(n){
+    n = Number(n) || 0;
+    if(n >= 1000000) return (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if(n >= 1000) return (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+  function trafficCountry(code){
+    try{
+      var names = new Intl.DisplayNames([lang === 'en' ? 'en' : 'ko'], { type: 'region' });
+      return names.of(code) || code;
+    }catch(e){ return code; }
+  }
+  function renderTraffic(){
+    if(!trafficBox || !trafficData) return;
+    var d = trafficData;
+    var en = lang === 'en';
+    if(trafficKicker) trafficKicker.textContent = en ? 'Measured traffic (Cloudflare, refreshed daily)' : '실측 트래픽 (Cloudflare 매일 자동 갱신)';
+    if(trafficPeriod) trafficPeriod.textContent = (d.period && d.period.from && d.period.to) ? d.period.from + ' – ' + d.period.to + ' (UTC)' : '';
+    var stats = [
+      { k: en ? 'Visitors · 30 days' : '30일 방문자', v: trafficNum(d.visitors) },
+      { k: en ? 'Page views' : '페이지뷰', v: trafficNum(d.page_views) },
+      { k: en ? 'Requests' : '요청', v: trafficNum(d.requests) }
+    ];
+    if(trafficGrid){
+      trafficGrid.innerHTML = stats.map(function(s){
+        return '<div class="traffic-stat"><b>' + escHtml(s.v) + '</b><span>' + escHtml(s.k) + '</span></div>';
+      }).join('');
+    }
+    var countries = (d.top_countries || []).slice(0, 5);
+    if(trafficCountries){
+      trafficCountries.innerHTML = countries.length
+        ? '<span class="traffic-cc-label">' + escHtml(en ? 'Top countries' : '상위 국가') + '</span>' + countries.map(function(c){
+            return '<span class="traffic-cc"><b>' + escHtml(trafficCountry(c.code)) + '</b>' + escHtml(trafficCompact(c.requests)) + '</span>';
+          }).join('')
+        : '';
+    }
+    if(trafficFoot){
+      trafficFoot.textContent = en
+        ? 'Source: Cloudflare Analytics (dxstudio.dev) · updated ' + (d.updated_at_kst || '') + ' · visitors = daily unique visitors summed · countries by requests'
+        : '출처: Cloudflare Analytics (dxstudio.dev) · 갱신 ' + (d.updated_at_kst || '') + ' · 방문자는 일별 고유 방문자 합, 국가는 요청 수 기준';
+    }
+    trafficBox.hidden = false;
+  }
+  function loadTraffic(){
+    if(CTX.topic !== 'sponsor' || !trafficBox) return;
+    fetch('/assets/data/traffic-stats.json', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !(Number(d.visitors) > 0 || Number(d.requests) > 0)) return;
+        trafficData = d;
+        renderTraffic();
+      })
+      .catch(function(){});
+  }
+  if(CTX.topic === 'sponsor') loadTraffic();
+
   if(CTX_ACTIVE){
     var webAiPtype = form.querySelector('input[name="ptype"][value="web_ai"]');
     if(webAiPtype) webAiPtype.checked = true;

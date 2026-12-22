@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="library.css?v=20261222a">
 
 <link rel="stylesheet" href="/prompts/analytics.css?v=20261218a">
-<link rel="stylesheet" href="/prompts/promo.css?v=20261222b">
+<link rel="stylesheet" href="/prompts/promo.css?v=20261222c">
 <link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
 <script>if(["model","collection","category"].some(k=>new URLSearchParams(location.search).has(k)))document.documentElement.dataset.mpFiltered="true";</script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
@@ -158,6 +158,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
     <div class="mp-sponsor" role="complementary" aria-label="Sponsor slot">
       <span class="mp-sponsor-tag" aria-hidden="true">SPONSOR</span>
       <p class="mp-sponsor-copy" data-dx-ko="스폰서 자리 비어 있음 · AI 툴 / 앱 / 서비스를 노출하세요 (월 $49 · 1자리 단독)" data-dx-en="Sponsor slot open · Feature your AI tool or product ($49/mo · exclusive single slot)">스폰서 자리 비어 있음 · AI 툴 / 앱 / 서비스를 노출하세요 (월 $49 · 1자리 단독)</p>
+      <a class="mp-sponsor-stats" id="mpSponsorStats" href="/quote/?topic=sponsor&amp;from=prompts" hidden></a>
       <a class="mp-sponsor-cta" href="/quote/?topic=sponsor&amp;from=prompts"><span data-dx-ko="광고 문의 →" data-dx-en="Book slot →">광고 문의 →</span></a>
     </div>
     <div class="results-toolbar"><div><h2 id="resultsHeading">프롬프트 탐색</h2><span id="popularityStatus" class="popularity-status">인기 집계 연결 확인 중</span><span id="matchCount" role="status">추천 영상 · 전체 목록 불러오는 중</span></div><div class="result-controls"><div class="view-switch" role="group" aria-label="보기 방식"><button id="galleryView" type="button" aria-pressed="true">갤러리</button><button id="promptView" type="button" aria-pressed="false">프롬프트</button></div><div class="sort-row"><label for="sort" id="sortLabel">정렬</label><select id="sort"><option value="latest" selected>최신순</option><option value="featured">추천순</option><option value="random">랜덤</option><option value="popular7" disabled>최근 7일 인기순</option><option value="popular24" disabled>최근 24시간 인기순</option><option value="popular" disabled>전체 인기순</option><option value="copies" disabled>복사 많은 순</option><option value="likes" disabled>좋아요 많은 순</option><option value="my" title="현재 기기의 열람·재생·복사·저장 기록 기준">내 이용순</option><option value="title">제목순</option><option value="short">짧은 영상순</option><option value="long">긴 영상순</option></select></div></div></div>
@@ -203,4 +204,22 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 </section>
 <script src="/assets/web-monetization-config.js?v=20261209a" defer></script>
 <script src="/prompts/analytics.js?v=20261218b" defer></script>
+<script>
+(function(){
+  var el = document.getElementById('mpSponsorStats');
+  if(!el) return;
+  fetch('/assets/data/traffic-stats.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !(Number(d.visitors) > 0 || Number(d.requests) > 0)) return;
+      var n = Number(d.visitors).toLocaleString('en-US');
+      el.dataset.dxKo = '30일 실측 방문자 ' + n + '명 →';
+      el.dataset.dxEn = n + ' visitors in the last 30 days →';
+      var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      el.textContent = en ? el.dataset.dxEn : el.dataset.dxKo;
+      el.hidden = false;
+    })
+    .catch(function(){});
+})();
+</script>
 </body></html>
