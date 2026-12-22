@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="DX STUDIO — Apps &amp; Games">
 <meta name="twitter:description" content="탑 쌓는 고양이, 썸데이, 하늘우체국, SECOND LIFE, 히든 더그아웃, 별빛 마법사 키우기, 담금질 키우기, 토스 미니앱 3종의 소개·공지.">
 <meta name="twitter:image" content="https://dxstudio.dev/assets/studio/lounge.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c18'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='800' fill='%23f0c674' text-anchor='middle'%3EDX%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -176,7 +176,7 @@
   .nav.scrolled{border-bottom-color:var(--line);background:rgba(5,9,18,.92)}
   .nav-inner{display:flex;align-items:center;gap:24px;height:70px}
   .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-  .brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.02em;color:#0a0f1b;background:linear-gradient(150deg,#ffd98e,#e0a83f);box-shadow:0 6px 20px rgba(240,198,116,.25)}
+  .brand-mark{display:block;width:40px;height:40px;flex:none}
   .brand-text{display:flex;flex-direction:column;line-height:1.1;font-weight:800;font-size:15px;letter-spacing:.02em}
   .brand-text small{font-size:9px;font-weight:600;letter-spacing:.22em;color:var(--dim);margin-top:3px}
   .nav-links{display:flex;gap:24px;margin-left:10px;font-size:14px;color:var(--muted)}
@@ -541,7 +541,7 @@
     .wrap{width:calc(100% - 32px)}
     .nav-links{display:none}
     .nav-inner{height:62px;gap:12px}
-    .brand-mark{width:36px;height:36px;border-radius:11px;font-size:12px}
+    .brand-mark{width:36px;height:36px}
     .live-chip{display:none}
     .nav-back{height:28px;padding:0 10px;font-size:11.5px}
   }
@@ -653,7 +653,7 @@
 <body>
 <div class="bg-fx"><div class="bg-grid"></div></div>
 
-<header class="dx-sitebar dx-dark" id="nav"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><span class="dx-brand-mark">DX</span><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/games/arcade/"><strong>Web Arcade</strong><small>웹게임 · 인디</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Apps &amp; Games</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="#lineup">라인업</a><a class="dx-action dx-desktop" href="#toss-apps">토스 미니앱</a><a class="dx-action" href="/games/arcade/">Web Arcade →</a></div></div></header>
+<header class="dx-sitebar dx-dark" id="nav"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/" aria-current="page"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/games/arcade/"><strong>Web Arcade</strong><small>웹게임 · 인디</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">Apps &amp; Games</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="#lineup">라인업</a><a class="dx-action dx-desktop" href="#toss-apps">토스 미니앱</a><a class="dx-action" href="/games/arcade/">Web Arcade →</a></div></div></header>
 
 <main id="top">
   <!-- HERO CAROUSEL -->
@@ -1078,7 +1078,7 @@
     <div class="foot">
       <div class="foot-brand">
         <a class="brand" href="#top">
-          <span class="brand-mark">DX</span>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="#FFFFFF" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg>
           <span class="brand-text">DX STUDIO<small>APPS &amp; GAMES</small></span>
         </a>
         <p>모바일 게임과 앱을 만드는 게임·앱 스튜디오.<br>대한민국 · dxstudio.biz@gmail.com</p>

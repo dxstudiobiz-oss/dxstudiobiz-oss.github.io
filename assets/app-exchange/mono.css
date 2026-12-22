@@ -8,7 +8,6 @@ html.exchange-theme {
 }
 .exchange-theme body {background:var(--paper);color:var(--ink);letter-spacing:-.014em}
 .exchange-theme .dx-sitebar.dx-dark{--dx-bar-bg:#121213;--dx-bar-text:#f2f2f3;--dx-bar-muted:#aaa;--dx-bar-line:#303033;--dx-bar-hover:#252527;--dx-bar-pop:#1b1b1d;--dx-bar-accent:#ededee;--dx-bar-accent-text:#151515}
-.exchange-theme .dx-sitebar .dx-brand-mark{background:#222224;border-color:#38383b;color:#efefef}
 .exchange-theme .dx-sitebar .dx-project-menu summary:after{display:none!important}
 .exchange-theme a:not(.button):hover{color:#fff}
 .exchange-theme .outer{width:min(100% - 52px,1260px);margin-inline:auto}

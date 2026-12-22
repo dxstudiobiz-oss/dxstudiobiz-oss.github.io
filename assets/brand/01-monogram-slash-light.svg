@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DX STUDIO">
+  <title>DX STUDIO — Diagonal Cut DX Monogram</title>
+  <!-- D: geometric bowl, cut open where the kinetic slash passes -->
+  <path fill="#141821" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/>
+  <!-- X backslash (merges into D bowl) -->
+  <path fill="#141821" d="M28.6 5.5H38.6L59 58.5H49Z"/>
+  <!-- X forward slash — kinetic gold cut -->
+  <path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/>
+</svg>

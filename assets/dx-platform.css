@@ -17,8 +17,7 @@
 .dx-brand-group,.dx-local-controls{display:flex!important;align-items:center;gap:11px;min-width:0;flex:none}
 .dx-brand-group{flex:1 1 auto}
 .dx-sitebar .dx-home{display:inline-flex!important;align-items:center;gap:8px;flex:none;white-space:nowrap;color:var(--dx-bar-text)!important;text-decoration:none!important;padding:0!important;margin:0!important}
-.dx-brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#17171c;color:#e7cc91;font-weight:850;font-size:13px;letter-spacing:-.02em;border:1px solid #393438}
-.dx-dark .dx-brand-mark{background:#29272e;border-color:#4c4655;color:#f0d79e}
+.dx-brand-mark{display:block;width:32px;height:32px;flex:none}
 .dx-wordmark{font-size:15px;font-weight:780;letter-spacing:-.04em}
 .dx-current{font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--dx-bar-text)}
 .dx-current:before{content:"";display:inline-block;width:1px;height:18px;vertical-align:middle;background:var(--dx-bar-line);margin-right:11px}
@@ -59,7 +58,7 @@
  .dx-bar-inner{min-height:57px;padding:0 12px;gap:7px}
  .dx-brand-group,.dx-local-controls{gap:7px}
  .dx-sitebar .dx-desktop{display:none!important}
- .dx-brand-mark{width:28px;height:28px;font-size:12px;border-radius:7px}
+ .dx-brand-mark{width:28px;height:28px}
  .dx-wordmark{font-size:13px}
  .dx-sitebar .dx-project-menu summary{font-size:12px;padding:7px;min-height:33px;gap:5px}
  .dx-sitebar .dx-project-pop{min-width:211px;left:auto;right:-52px}
