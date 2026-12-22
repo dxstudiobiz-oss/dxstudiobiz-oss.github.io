@@ -322,3 +322,12 @@ body.library{
 
 .library .player-frame #imagePlayer{width:100%;height:100%;object-fit:contain;display:block;background:#101012}
 .player-frame #imagePlayer[hidden]{display:none!important}
+/* "Open in <tool>" — official model/tool link under the prompt in detail view */
+.library .mp-tool-open{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px solid #45405a;border-radius:9px;background:linear-gradient(90deg,#242133,#1d1c24);color:#e9e3ff;text-decoration:none;transition:border-color .15s,background .15s}
+.library .mp-tool-open:hover{border-color:#a998e8;background:#2a2639;color:#fff}
+.library .mp-tool-open:focus-visible{outline:2px solid #cec1ff;outline-offset:2px}
+.library .mp-tool-open[hidden]{display:none!important}
+.library .mp-tool-open-k{font-size:.9rem;font-weight:680;letter-spacing:-.01em;line-height:1.3}
+.library .mp-tool-open-k b{font-weight:780}
+.library .mp-tool-open-note{font-size:.74rem;line-height:1.35;color:#b1adbf}
+@media(max-width:760px){.library .mp-tool-open{padding:9px 11px}.library .mp-tool-open-k{font-size:.85rem}.library .mp-tool-open-note{font-size:.7rem}}

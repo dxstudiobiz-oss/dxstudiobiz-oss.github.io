@@ -364,6 +364,16 @@
     .arcade-modal-foot span:last-child{letter-spacing:0;font-weight:700;color:#b9bdf2}
     @media(max-width:640px){.arcade-modal{padding:10px;align-items:flex-end}.arcade-modal-card{width:100%;max-height:88vh;border-radius:16px 16px 12px 12px}}
     @media(prefers-reduced-motion:reduce){.arcade-blink{animation:none}}
+
+/* slim promo strip under the indie section → LaunchDesk */
+.wa-promo{margin:20px 0 0}
+.wa-promo-in{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:13px 18px;border:1px solid #2a2a5c;border-radius:14px;background:radial-gradient(420px 160px at 88% 0,rgba(125,255,178,.12),transparent 70%),#0c0d20}
+.wa-promo-copy{margin:0;font-size:13.5px;font-weight:800;color:#dfe2ff;line-height:1.5}
+.wa-promo-copy b{color:#ffe45e;font-weight:900}
+.wa-promo-cta{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:1px solid #7dffb2;border-radius:999px;background:#7dffb2;color:#06210f;font-size:12.5px;font-weight:900;white-space:nowrap;text-decoration:none;transition:filter .15s}
+.wa-promo-cta:hover{filter:brightness(1.08)}
+.wa-promo-cta:focus-visible{outline:3px solid rgba(255,228,94,.6);outline-offset:2px}
+@media(max-width:640px){.wa-promo-in{padding:12px 14px}.wa-promo-cta{height:40px;width:100%}}
   </style><style>body.dx-arcade{background:#f7f8fa}.dx-arcade .mg-board{padding-top:32px}.dx-arcade .sec-head h1{font-size:clamp(27px,4vw,40px);margin:0 0 6px;letter-spacing:-.04em}.dx-arcade .mg-board .sec-head{margin-bottom:16px}.dx-arcade .mg-feature{margin-top:14px}.dx-arcade .dx-arcade-more-title{margin:0 0 18px;font-size:22px}.dx-arcade .mg-board{border:0}</style><style id="ag-css">
     /* ---------- Arcade: 4 new games ---------- */
     .ag-board{background:radial-gradient(900px 460px at 50% -12%,#1d1460 0,rgba(8,8,24,0) 66%),#070713;color:#eef0ff;border-block:1px solid #1a1a3a;padding-top:44px!important;padding-bottom:56px!important}
@@ -804,6 +814,12 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
           <span class="wa-early" data-en="Limited Early Bird · Free Listing · 0% Fee (100% Revenue Yours) · Free Promo">한시적 얼리버드 · 등록 무료 · 수수료 0%(수익 100% 개발자 몫) · 무료 홍보</span>
           <p data-en="Free listing for any HTML5 browser game. Send a play URL — we check it and add a card like Alderhoard's.">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다. 플레이 URL을 보내 주시면 확인 후 이 자리에 소개합니다.</p>
           <a class="wa-submit" href="/games/submit/"><span data-en="Submit your web game (Free) →">내 웹게임 무료 등록하기 →</span></a>
+        </div>
+      </div>
+      <div class="wa-promo">
+        <div class="wa-promo-in">
+          <p class="wa-promo-copy" data-en="Your web game, in front of more players — get it listed on <b>1,000+ global channels</b> with LaunchDesk.">내 웹게임 홍보 배너 · <b>글로벌 1,000+ 채널 등록</b></p>
+          <a class="wa-promo-cta" href="/launchdesk/" data-en="LaunchDesk · 1,000+ channels →">LaunchDesk에서 등록하기 →</a>
         </div>
       </div>
       <div class="wa-more">

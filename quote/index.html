@@ -436,11 +436,17 @@
   var opts = Array.prototype.slice.call(document.querySelectorAll('option[data-en]'));
   var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
 
+  function docTitle(l){
+    if(typeof CTX !== 'undefined' && CTX && CTX.topic === 'sponsor') return l === 'en' ? 'Sponsor slot inquiry — DX STUDIO' : '스폰서 슬롯 광고 문의 — DX STUDIO';
+    if(typeof CTX !== 'undefined' && CTX && CTX.topic === 'landing') return l === 'en' ? 'One-page website inquiry — DX STUDIO' : '원페이지 홈페이지 제작 문의 — DX STUDIO';
+    return TITLES[l] || TITLES.ko;
+  }
+
   function setLang(l, save){
     lang = l;
     document.documentElement.lang = l;
     document.documentElement.dataset.lang = l;
-    document.title = TITLES[l] || TITLES.ko;
+    document.title = docTitle(l);
     nodes.forEach(function(n){
       if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; }
       n.innerHTML = (l === 'en') ? n.dataset.en : n.dataset.ko;
@@ -453,6 +459,12 @@
     });
     if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
     if(ctxBox) renderCtx();
+    /* 문의 유형 프리필 문구: 사용자가 손대지 않았으면 언어에 맞춰 교체 */
+    if(typeof msg !== 'undefined' && msg && prefillValue && msg.value === prefillValue){
+      prefillValue = prefillText();
+      msg.value = prefillValue;
+      if(typeof count !== 'undefined' && count) count.textContent = msg.value.length;
+    }
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
   var saved = null;
@@ -502,7 +514,7 @@
   var emailEl = document.getElementById('email');
   var ctxBox = document.getElementById('ctxBox');
 
-  /* ---------- quote context (?style=, ?sid=, ?from=) ---------- */
+  /* ---------- quote context (?style=, ?sid=, ?from=, ?topic=sponsor|landing) ---------- */
   var CTX = (function(){
     var p = new URLSearchParams(location.search);
     function clean(v, max){ return String(v || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max); }
@@ -510,9 +522,12 @@
     var sid = clean(p.get('sid'), 64).toLowerCase().replace(/[^a-z0-9_-]/g, '');
     var from = clean(p.get('from'), 20).toLowerCase();
     if(from !== 'styles' && from !== 'prompts') from = style ? 'styles' : '';
-    return { style: style, sid: sid, from: from };
+    var topic = clean(p.get('topic'), 20).toLowerCase();
+    if(topic !== 'sponsor' && topic !== 'landing') topic = '';
+    return { style: style, sid: sid, from: from, topic: topic };
   })();
-  var CTX_ACTIVE = !!(CTX.style || CTX.from === 'styles' || CTX.from === 'prompts');
+  var CTX_ACTIVE = !!(CTX.style || CTX.topic || CTX.from === 'styles' || CTX.from === 'prompts');
+  document.title = docTitle(lang);
 
   function escHtml(v){
     return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch){
@@ -521,6 +536,33 @@
   }
 
   function ctxText(){
+    if(CTX.topic === 'sponsor'){
+      return {
+        kicker: lang === 'en' ? 'Inquiry type' : '문의 유형',
+        style: lang === 'en' ? 'Sponsor slot · $49/mo (exclusive single slot)' : '스폰서 슬롯 광고 · 월 $49 (1자리 단독)',
+        note: lang === 'en' ? 'Sponsor slot on MotionPrompt · Styles' : 'MotionPrompt · Styles 스폰서 자리',
+        back: CTX.from === 'styles' ? 'Styles →' : 'MotionPrompt →',
+        backHref: CTX.from === 'styles' ? '/styles/' : '/prompts/'
+      };
+    }
+    if(CTX.topic === 'landing' && CTX.style){
+      return {
+        kicker: lang === 'en' ? 'Inquiry type' : '문의 유형',
+        style: CTX.style,
+        note: lang === 'en' ? 'One-page website in this exact style · from $100' : '이 스타일 그대로 원페이지 홈페이지 제작 · 5만 원',
+        back: lang === 'en' ? 'View style →' : '스타일 보기 →',
+        backHref: '/styles/' + (CTX.sid ? '#' + CTX.sid : '')
+      };
+    }
+    if(CTX.topic === 'landing'){
+      return {
+        kicker: lang === 'en' ? 'Inquiry type' : '문의 유형',
+        style: lang === 'en' ? 'One-page website build' : '원페이지 홈페이지 제작 · 5만 원',
+        note: lang === 'en' ? 'From the Styles DESIGN.md gallery · from $100' : 'Styles DESIGN.md 갤러리의 스타일 그대로 제작',
+        back: 'Styles →',
+        backHref: '/styles/'
+      };
+    }
     if(CTX.style){
       return {
         kicker: lang === 'en' ? 'Selected style' : '선택한 스타일',
@@ -562,10 +604,19 @@
   function ctxHeader(){
     if(!CTX_ACTIVE) return '';
     var src = CTX.from === 'prompts' ? '/prompts/' : '/styles/';
+    var parts = [];
     if(lang === 'en'){
-      return '[Inquiry context] ' + (CTX.style ? 'Style: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : '') + ' · ' : '') + 'Source: ' + src;
+      if(CTX.topic === 'sponsor') parts.push('Inquiry type: Sponsor slot ad ($49/mo · exclusive single slot)');
+      if(CTX.topic === 'landing') parts.push('Inquiry type: One-page website build (from $100)');
+      if(CTX.style) parts.push('Style: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : ''));
+      if(!CTX.topic) parts.push('Source: ' + src);
+      return '[Inquiry context] ' + parts.join(' · ');
     }
-    return '[유입 정보] ' + (CTX.style ? '스타일: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : '') + ' · ' : '') + '유입: ' + src;
+    if(CTX.topic === 'sponsor') parts.push('문의 유형: 스폰서 슬롯 광고 (월 $49 · 1자리 단독)');
+    if(CTX.topic === 'landing') parts.push('문의 유형: 원페이지 홈페이지 제작 (5만 원)');
+    if(CTX.style) parts.push('스타일: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : ''));
+    if(!CTX.topic) parts.push('유입: ' + src);
+    return '[유입 정보] ' + parts.join(' · ');
   }
 
   function messageForSubmit(body){
@@ -578,6 +629,35 @@
   if(CTX_ACTIVE){
     var webAiPtype = form.querySelector('input[name="ptype"][value="web_ai"]');
     if(webAiPtype) webAiPtype.checked = true;
+  }
+  /* 스폰서·원페이지 문의: 유형·예산·제목·본문 프리필 */
+  var prefillValue = '';
+  function prefillText(){
+    if(CTX.topic === 'sponsor') return lang === 'en'
+      ? 'I would like to book the sponsor slot ($49/mo · exclusive single slot).\n\nProduct / service:\nLink:\nPreferred start:'
+      : '스폰서 슬롯 광고를 문의합니다. (월 $49 · 1자리 단독)\n\n노출할 제품·서비스:\n링크:\n희망 시작일:';
+    if(CTX.topic === 'landing') return lang === 'en'
+      ? 'I would like a one-page website build (from $100).\n\nWhat the page is for:\nCopy / content ready?:\nDomain:\nReference links:'
+      : (CTX.style ? '이 스타일 그대로 원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n' : '원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n') +
+        '원페이지 용도:\n준비된 내용·문구:\n도메인:\n참고 링크:';
+    return '';
+  }
+  if(CTX.topic === 'sponsor'){
+    var spOther = form.querySelector('input[name="ptype"][value="other"]');
+    if(spOther) spOther.checked = true;
+    var spBudget = document.getElementById('budget'); if(spBudget) spBudget.value = 'undecided';
+    var spTime = document.getElementById('timeline'); if(spTime) spTime.value = 'flexible';
+    if(!msg.value.trim() && prefillText()){
+      prefillValue = prefillText(); msg.value = prefillValue;
+      count.textContent = msg.value.length;
+    }
+  } else if(CTX.topic === 'landing'){
+    var ldBudget = document.getElementById('budget'); if(ldBudget) ldBudget.value = 'undecided';
+    var ldTime = document.getElementById('timeline'); if(ldTime) ldTime.value = 'within_1m';
+    if(!msg.value.trim() && prefillText()){
+      prefillValue = prefillText(); msg.value = prefillValue;
+      count.textContent = msg.value.length;
+    }
   }
 
   msg.addEventListener('input', function(){ count.textContent = msg.value.length; });
@@ -611,7 +691,7 @@
     var ctxRow = ctxHeader();
     var t = {
       ko: {
-        subject: '개발 견적 신청' + (ref ? ' (' + ref + ')' : ''),
+        subject: (CTX.topic === 'sponsor' ? '스폰서 슬롯 광고 문의' : CTX.topic === 'landing' ? '원페이지 홈페이지 제작 문의' : '개발 견적 신청') + (ref ? ' (' + ref + ')' : ''),
         rows: [
           ...(ctxRow ? [ctxRow, ''] : []),
           '프로젝트 유형: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,
@@ -626,7 +706,7 @@
         ]
       },
       en: {
-        subject: 'Project quote request' + (ref ? ' (' + ref + ')' : ''),
+        subject: (CTX.topic === 'sponsor' ? 'Sponsor slot inquiry' : CTX.topic === 'landing' ? 'One-page website inquiry' : 'Project quote request') + (ref ? ' (' + ref + ')' : ''),
         rows: [
           ...(ctxRow ? [ctxRow, ''] : []),
           'Project type: ' + (document.querySelector('input[name="ptype"]:checked + span') || {}).textContent,

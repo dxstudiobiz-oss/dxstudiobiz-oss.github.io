@@ -38,7 +38,7 @@
       emptyTitle: "검색 결과가 없습니다.",
       emptyText: "다른 검색어나 카테고리를 선택해 보세요.",
       bg: "배경", text: "텍스트", accent: "강조", font: "폰트", radius: "라운드",
-      copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기", quoteCta: "이 스타일로 제작 의뢰 →",
+      copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기", quoteCta: "이 스타일 그대로 5만 원 원페이지 홈페이지 제작 →",
       loading: "불러오는 중…",
       light: "라이트", dark: "다크",
       copiedToast: function (name) { return name + " DESIGN.md 복사됨"; },
@@ -66,7 +66,7 @@
       emptyTitle: "No styles found.",
       emptyText: "Try another keyword or category.",
       bg: "Background", text: "Text", accent: "Accent", font: "Font", radius: "Radius",
-      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build with this style →",
+      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build this style as a one-page site — from $100 →",
       loading: "Loading…",
       light: "Light", dark: "Dark",
       copiedToast: function (name) { return name + " DESIGN.md copied"; },
@@ -569,7 +569,7 @@
     dialogMeta.textContent = isEn() ? style.tagline : style.taglineKo;
     if (dialogQuote) {
       dialogQuote.href = "/quote/?style=" + encodeURIComponent(style.name) +
-        (style.id ? "&sid=" + encodeURIComponent(style.id) : "") + "&from=styles";
+        (style.id ? "&sid=" + encodeURIComponent(style.id) : "") + "&topic=landing&from=styles";
       dialogQuote.textContent = t("quoteCta");
     }
     var previewChip = '<span class="st-tag st-tag-plain">' + esc(style.hasPreview ? t("shot") : t("mock")) + "</span>";
