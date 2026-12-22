@@ -1,0 +1,46 @@
+name: Update traffic stats (Cloudflare 30d)
+
+on:
+  schedule:
+    # 19:00 UTC = 04:00 KST, every day
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-traffic-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch last-30-day Cloudflare Analytics
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: python3 scripts/update_traffic_stats.py assets/data/traffic-stats.json
+
+      - name: Commit and push when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/traffic-stats.json
+          if git diff --cached --quiet; then
+            echo "traffic-stats.json unchanged"
+          else
+            git commit -m "Traffic stats: Cloudflare 30d auto-update"
+            git push
+          fi
