@@ -66,7 +66,7 @@
       emptyTitle: "No styles found.",
       emptyText: "Try another keyword or category.",
       bg: "Background", text: "Text", accent: "Accent", font: "Font", radius: "Radius",
-      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build this style as a one-page site — from $100 →",
+      copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build this style as a one-page site — $49 →",
       loading: "Loading…",
       light: "Light", dark: "Dark",
       copiedToast: function (name) { return name + " DESIGN.md copied"; },

@@ -553,7 +553,7 @@
       return {
         kicker: lang === 'en' ? 'Inquiry type' : '문의 유형',
         style: CTX.style,
-        note: lang === 'en' ? 'One-page website in this exact style · from $100' : '이 스타일 그대로 원페이지 홈페이지 제작 · 5만 원',
+        note: lang === 'en' ? 'One-page website in this exact style · $49' : '이 스타일 그대로 원페이지 홈페이지 제작 · 5만 원',
         back: lang === 'en' ? 'View style →' : '스타일 보기 →',
         backHref: '/styles/' + (CTX.sid ? '#' + CTX.sid : '')
       };
@@ -562,7 +562,7 @@
       return {
         kicker: lang === 'en' ? 'Inquiry type' : '문의 유형',
         style: lang === 'en' ? 'One-page website build' : '원페이지 홈페이지 제작 · 5만 원',
-        note: lang === 'en' ? 'From the Styles DESIGN.md gallery · from $100' : 'Styles DESIGN.md 갤러리의 스타일 그대로 제작',
+        note: lang === 'en' ? 'From the Styles DESIGN.md gallery · $49' : 'Styles DESIGN.md 갤러리의 스타일 그대로 제작',
         back: 'Styles →',
         backHref: '/styles/'
       };
@@ -611,7 +611,7 @@
     var parts = [];
     if(lang === 'en'){
       if(CTX.topic === 'sponsor') parts.push('Inquiry type: Sponsor slot ad ($49/mo · exclusive single slot)');
-      if(CTX.topic === 'landing') parts.push('Inquiry type: One-page website build (from $100)');
+      if(CTX.topic === 'landing') parts.push('Inquiry type: One-page website build ($49)');
       if(CTX.style) parts.push('Style: ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : ''));
       if(!CTX.topic) parts.push('Source: ' + src);
       return '[Inquiry context] ' + parts.join(' · ');
@@ -641,7 +641,7 @@
       ? 'I would like to book the sponsor slot ($49/mo · exclusive single slot).\n\nProduct / service:\nLink:\nPreferred start:'
       : '스폰서 슬롯 광고를 문의합니다. (월 $49 · 1자리 단독)\n\n노출할 제품·서비스:\n링크:\n희망 시작일:';
     if(CTX.topic === 'landing') return lang === 'en'
-      ? 'I would like a one-page website build (from $100).\n\nWhat the page is for:\nCopy / content ready?:\nDomain:\nReference links:'
+      ? 'I would like a one-page website build ($49).\n\nWhat the page is for:\nCopy / content ready?:\nDomain:\nReference links:'
       : (CTX.style ? '이 스타일 그대로 원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n' : '원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n') +
         '원페이지 용도:\n준비된 내용·문구:\n도메인:\n참고 링크:';
     return '';
