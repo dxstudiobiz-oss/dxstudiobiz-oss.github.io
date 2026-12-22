@@ -220,7 +220,7 @@
   .hero-split .hs-d{margin:0 5px}
   @media (max-width:720px){ .hero-split .hs-g{display:block} .hero-split .hs-sep{display:none} .hero-split .hs-l{display:block;padding-left:1px} .hero-split .hs-join{display:none} }
 
-  /* ---------- quick lounge / board bar ---------- */
+  /* ---------- quick links / board bar ---------- */
   .quickbar{margin:16px 0 4px}
   .qb-inner{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
   .qb-label{flex:0 0 auto;padding:0 8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
@@ -342,7 +342,7 @@
   .card-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
   .card-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,18,0) 55%,rgba(5,9,18,.45))}
 
-  /* ---------- lounge explainer ---------- */
+  /* ---------- Apps & Games explainer ---------- */
   .lounge-intro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .li-card{padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
   .li-card .n{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
@@ -385,7 +385,7 @@
   .biz{margin-top:10px;font-size:11.3px;line-height:1.8;color:#5f6d85;max-width:860px}
   .biz b{color:#7d8ba2;font-weight:700}
 
-  /* ---------- lounge modal ---------- */
+  /* ---------- Apps & Games modal ---------- */
   .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
   .modal[aria-hidden="false"]{display:flex}
   .modal-backdrop{position:absolute;inset:0;background:rgba(2,5,12,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s}
@@ -659,8 +659,8 @@
   <!-- HERO CAROUSEL -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap">
-      <!-- QUICK LOUNGE / BOARD BAR -->
-      <nav class="quickbar" id="quickbar" aria-label="작품별 라운지·게시판 바로가기">
+      <!-- QUICK LINKS / BOARD BAR -->
+      <nav class="quickbar" id="quickbar" aria-label="작품별 페이지·게시판 바로가기">
         <div class="qb-inner">
           <span class="qb-label">게시판</span>
           <div class="qb-scroll">
@@ -701,7 +701,7 @@
               <h2>히든 더그아웃</h2>
               <p>만년 꼴찌 프로 구단을 우승으로. 선수의 속마음과 숨은 능력이 보이는 감독의 야구.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-dugout" data-app="dugout">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-dugout" data-app="dugout">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#cast-dugout" data-app="dugout" data-tab="cast">등장인물</a>
               </div>
             </div>
@@ -714,7 +714,7 @@
               <h2>썸데이 SSUMDAY</h2>
               <p>낯선 바닷가 마을, 오늘부터 그녀와 한 집에. 하루가 흐르는 동거 연애 시뮬레이션.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-ssumday" data-app="ssumday">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-ssumday" data-app="ssumday">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#cast-ssumday" data-app="ssumday" data-tab="cast">등장인물</a>
               </div>
             </div>
@@ -727,7 +727,7 @@
               <h2>탑 쌓는 고양이</h2>
               <p>버튼 두 개로 끝없는 계단을. 리듬을 타고 오르는 한 손 픽셀 아케이드.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-cattower" data-app="cattower">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-cattower" data-app="cattower">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#board-cattower" data-app="cattower" data-tab="board">업데이트</a>
               </div>
             </div>
@@ -740,7 +740,7 @@
               <h2>하늘우체국</h2>
               <p>종이비행기에 마음을 담아, 모르는 누군가에게. 익명으로 한 통, 답장도 한 통.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-skypost" data-app="skypost">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-skypost" data-app="skypost">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#cast-skypost" data-app="skypost" data-tab="cast">편지의 주인공</a>
               </div>
             </div>
@@ -753,7 +753,7 @@
               <h2>별빛 마법사 키우기</h2>
               <p>앱을 꺼 두어도 마법사는 자란다. 별빛을 모아 키우는 방치형 RPG.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-starlight" data-app="starlight">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-starlight" data-app="starlight">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#board-starlight" data-app="starlight" data-tab="board">업데이트 소식</a>
               </div>
             </div>
@@ -766,7 +766,7 @@
               <h2>담금질 키우기</h2>
               <p>장비를 담금질해 강화하는 방치형 대장간 RPG. 꺼 둔 시간은 오프라인 보상으로 돌아옵니다.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-damgeumjil" data-app="damgeumjil">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#store-damgeumjil" data-app="damgeumjil" data-tab="store">스토어 안내</a>
               </div>
             </div>
@@ -779,7 +779,7 @@
               <h2>SECOND LIFE</h2>
               <p>20세, 종잣돈 100만 원. 일하고 투자하며 순자산을 키우는 인생 시뮬레이션.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-secondlife" data-app="secondlife">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-secondlife" data-app="secondlife">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#cast-secondlife" data-app="secondlife" data-tab="cast">무엇을 하나요</a>
               </div>
             </div>
@@ -792,7 +792,7 @@
               <h2>토스 미니앱 3종</h2>
               <p>설치 없이 토스 앱에서 바로. 식비 수비대 · 순례길 · 다락방 카페.</p>
               <div class="slide-actions">
-                <a class="btn btn-primary" href="#app-toss" data-app="toss">라운지 입장 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href="#app-toss" data-app="toss">자세히 보기 <span aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="#cast-toss" data-app="toss" data-tab="cast">미니앱 소개</a>
               </div>
             </div>
@@ -821,7 +821,7 @@
         <div>
           <p class="eyebrow">LINEUP</p>
           <h2>작품 라인업</h2>
-          <p class="sub">모바일 게임·앱 7종의 공식 라운지를 열어 보세요.</p>
+          <p class="sub">모바일 게임·앱 7종의 소개 페이지를 열어 보세요.</p>
         </div>
         <span class="count">7개 작품</span>
       </div>
@@ -829,7 +829,7 @@
 
       <div class="grid" id="grid">
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-cattower" data-app="cattower" aria-label="탑 쌓는 고양이 라운지 열기">
+          <a class="card-link" href="#app-cattower" data-app="cattower" aria-label="탑 쌓는 고양이 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/cattower.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>탑 쌓는 고양이</h3><span class="en">Cat Tower</span></span>
@@ -842,11 +842,11 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.cattower" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/id6831832085" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-cattower" data-app="cattower">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-cattower" data-app="cattower">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-ssumday" data-app="ssumday" aria-label="썸데이 SSUMDAY 라운지 열기">
+          <a class="card-link" href="#app-ssumday" data-app="ssumday" aria-label="썸데이 SSUMDAY 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/ssumday.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>썸데이 SSUMDAY</h3><span class="en">Ssumday</span></span>
@@ -859,11 +859,11 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/id6826975241" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-ssumday" data-app="ssumday">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-ssumday" data-app="ssumday">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-skypost" data-app="skypost" aria-label="하늘우체국 라운지 열기">
+          <a class="card-link" href="#app-skypost" data-app="skypost" aria-label="하늘우체국 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/skypost.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>하늘우체국</h3><span class="en">Sky Post</span></span>
@@ -876,11 +876,11 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.paperplane" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/id6771203992" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-skypost" data-app="skypost">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-skypost" data-app="skypost">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-secondlife" data-app="secondlife" aria-label="SECOND LIFE 라운지 열기">
+          <a class="card-link" href="#app-secondlife" data-app="secondlife" aria-label="SECOND LIFE 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/secondlife.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>SECOND LIFE</h3><span class="en">Second Life</span></span>
@@ -893,11 +893,11 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.secondlife.capital" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/second-life/id6831639843" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-secondlife" data-app="secondlife">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-secondlife" data-app="secondlife">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-dugout" data-app="dugout" aria-label="히든 더그아웃 라운지 열기">
+          <a class="card-link" href="#app-dugout" data-app="dugout" aria-label="히든 더그아웃 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/dugout.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>히든 더그아웃</h3><span class="en">Hidden Dugout</span></span>
@@ -909,11 +909,11 @@
           <div class="store-row">
             <span class="store soon">출시 준비 중</span>
           </div>
-          <div class="card-foot"><a href="#app-dugout" data-app="dugout">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-dugout" data-app="dugout">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-starlight" data-app="starlight" aria-label="별빛 마법사 키우기 라운지 열기">
+          <a class="card-link" href="#app-starlight" data-app="starlight" aria-label="별빛 마법사 키우기 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="/assets/starlight.jpg" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>별빛 마법사 키우기</h3><span class="en">Starlight Wizard</span></span>
@@ -926,11 +926,11 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.starmage" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/id6838999924" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-starlight" data-app="starlight">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-starlight" data-app="starlight">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="card reveal" data-cat="game">
-          <a class="card-link" href="#app-damgeumjil" data-app="damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 라운지 열기">
+          <a class="card-link" href="#app-damgeumjil" data-app="damgeumjil" aria-label="담금질 키우기 : 방치형 대장간 상세 정보 열기">
             <div class="card-top">
               <span class="icon"><img src="assets/damgeumjil.png" alt="" width="58" height="58" loading="lazy"></span>
               <span class="titles"><h3>담금질 키우기 : 방치형 대장간</h3><span class="en">Idle Forge</span></span>
@@ -943,7 +943,7 @@
             <a class="store" href="https://play.google.com/store/apps/details?id=com.dxstudio.damgeumjil" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Play</a>
             <a class="store" href="https://apps.apple.com/kr/app/id6839188073" target="_blank" rel="noopener" onclick="event.stopPropagation()">App Store</a>
           </div>
-          <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">라운지 입장 <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="card-foot"><a href="#app-damgeumjil" data-app="damgeumjil">자세히 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
 
@@ -952,7 +952,7 @@
       </div>
 
       <noscript>
-        <div class="note">자바스크립트가 꺼져 있어 라운지가 열리지 않습니다. 작품별 개인정보 안내는 <a href="/privacy.html" style="color:var(--gold)">privacy.html</a>에서 확인할 수 있습니다.</div>
+        <div class="note">자바스크립트가 꺼져 있어 작품 정보를 열 수 없습니다. 작품별 개인정보 안내는 <a href="/privacy.html" style="color:var(--gold)">privacy.html</a>에서 확인할 수 있습니다.</div>
       </noscript>
     </div>
   </section>
@@ -1001,14 +1001,14 @@
           <div class="card-foot"><a href="#app-toss" data-app="toss">미니앱 소개 <span class="arrow" aria-hidden="true">→</span></a></div>
         </article></div></div></section>
 
-  <!-- LOUNGE GUIDE -->
+  <!-- APPS & GAMES GUIDE -->
   <section class="section" id="lounges" style="padding-top:10px">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">OFFICIAL LOUNGE</p>
-          <h2>라운지에서 무엇을 볼 수 있나요</h2>
-          <p class="sub">작품마다 공식 라운지를 따로 운영합니다. 게임을 처음 접해도 바로 이해할 수 있게, 실제 출시 정보를 기준으로 정리했습니다.</p>
+          <p class="eyebrow">APPS &amp; GAMES</p>
+          <h2>작품 페이지에서 무엇을 볼 수 있나요</h2>
+          <p class="sub">작품마다 전용 소개 페이지를 따로 운영합니다. 게임을 처음 접해도 바로 이해할 수 있게, 실제 출시 정보를 기준으로 정리했습니다.</p>
         </div>
       </div>
       <div class="lounge-intro reveal">
@@ -1129,7 +1129,7 @@
   </div>
 </footer>
 
-<!-- LOUNGE MODAL -->
+<!-- APPS & GAMES MODAL -->
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1149,8 +1149,8 @@
       <div class="l-actions" id="mActions"></div>
     </div>
     <p class="l-tagline" id="mTagline"></p>
-    <div class="tabs" role="tablist" aria-label="라운지 메뉴">
-      <button class="tab" role="tab" data-tab="home" id="tab-home" aria-controls="panel-home" aria-selected="true">라운지 홈</button>
+    <div class="tabs" role="tablist" aria-label="작품 메뉴">
+      <button class="tab" role="tab" data-tab="home" id="tab-home" aria-controls="panel-home" aria-selected="true">작품 홈</button>
       <button class="tab" role="tab" data-tab="cast" id="tab-cast" aria-controls="panel-cast" aria-selected="false">등장인물</button>
       <button class="tab" role="tab" data-tab="board" id="tab-board" aria-controls="panel-board" aria-selected="false">게시판</button>
       <button class="tab" role="tab" data-tab="store" id="tab-store" aria-controls="panel-store" aria-selected="false">스토어 · 지원</button>
@@ -1205,8 +1205,8 @@
         { img: "assets/cast/cat-6.jpg", name: "스핑크스", role: "고양이 12종", c1: "#f2c9b8", c2: "#8a5a4a", desc: "털이 거의 없어 주름이 드러나는 독특한 인상의 고양이입니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "탑 쌓는 고양이 공식 라운지가 열렸습니다", sum: "소개와 고양이 도감, 공지와 업데이트를 한곳에 모았습니다.",
-          body: ["DX STUDIO 공식 홈페이지에 탑 쌓는 고양이 라운지가 문을 열었습니다. 게임 소개와 고양이 도감, 그동안의 업데이트 이력을 이곳에 정리합니다.", "스토어 심사·문의에서 이 페이지를 참고하실 수 있도록, 앱별 개인정보 안내도 라운지 안에서 바로 연결됩니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "탑 쌓는 고양이 공식 페이지가 열렸습니다", sum: "소개와 고양이 도감, 공지와 업데이트를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 탑 쌓는 고양이 소개 페이지가 문을 열었습니다. 게임 소개와 고양이 도감, 그동안의 업데이트 이력을 이곳에 정리합니다.", "스토어 심사·문의에서 이 페이지를 참고하실 수 있도록, 앱별 개인정보 안내도 페이지 안에서 바로 연결됩니다."] },
         { d: "2026.12", cat: "update", title: "탑 쌓는 고양이 v0.5.10 업데이트", sum: "iOS · Android",
           body: ["높이 기록을 달성하면 고양이를 받는 보상이 추가됐어요. 50층에 오르면 턱시도 고양이를 만나 보세요!", "고양이를 하나씩 모으는 재미가 더 커지도록 게임 밸런스를 다듬었어요. 기존에 모은 고양이와 생선은 그대로 유지돼요.", "랭킹에서 불쾌한 유저를 신고하거나 차단할 수 있어요.", "영어를 지원해요 (영문명 Cat Tower: Pixel Stairs).", "상점을 생선 중심으로 새롭게 정리했어요."] },
         { d: "2026.11.24", cat: "update", title: "탑 쌓는 고양이 v0.5.9 업데이트", sum: "Android",
@@ -1260,13 +1260,13 @@
       cast: [
         { img: "assets/cast/harin.jpg", name: "서하린", role: "23 · 통영 바닷가", tall: true, desc: "바닷가 집에서 시작하는 다정한 이야기. 아침엔 가볍게, 밤엔 더 가까이." },
         { img: "assets/cast/ssumday-chaea.jpg", name: "윤채아", role: "24 · 한 지붕 아래", c1: "#e7b7a8", c2: "#7a3f33", desc: "조금 서툰 동거의 시작. 같은 집에서 하루를 함께 쌓아 갑니다." },
-        { img: "assets/cast/ssumday-soyul.jpg", name: "소율", role: "루트 준비 중", c1: "#b9c9e8", c2: "#3d4f74", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 라운지에서 알립니다." },
-        { img: "assets/cast/ssumday-yuna.jpg", name: "유나", role: "루트 준비 중", c1: "#d8c2ea", c2: "#5b3e77", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 라운지에서 알립니다." },
-        { img: "assets/cast/ssumday-serin.jpg", name: "세린", role: "루트 준비 중", c1: "#c2e3d5", c2: "#2f6b57", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 라운지에서 알립니다." }
+        { img: "assets/cast/ssumday-soyul.jpg", name: "소율", role: "루트 준비 중", c1: "#b9c9e8", c2: "#3d4f74", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 게시판에서 알립니다." },
+        { img: "assets/cast/ssumday-yuna.jpg", name: "유나", role: "루트 준비 중", c1: "#d8c2ea", c2: "#5b3e77", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 게시판에서 알립니다." },
+        { img: "assets/cast/ssumday-serin.jpg", name: "세린", role: "루트 준비 중", c1: "#c2e3d5", c2: "#2f6b57", desc: "새로운 이야기를 준비하고 있습니다. 공개 시점은 게시판에서 알립니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "썸데이 SSUMDAY 공식 라운지가 열렸습니다", sum: "소개와 등장인물, 업데이트 이력을 한곳에.",
-          body: ["썸데이 SSUMDAY의 공식 라운지가 열렸습니다. 어떤 게임인지 처음 접하는 분도 바로 이해할 수 있도록 소개와 등장인물을 정리했습니다.", "업데이트 이력은 게시판에서 날짜순으로 확인할 수 있습니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "썸데이 SSUMDAY 공식 페이지가 열렸습니다", sum: "소개와 등장인물, 업데이트 이력을 한곳에.",
+          body: ["썸데이 SSUMDAY의 공식 페이지가 열렸습니다. 어떤 게임인지 처음 접하는 분도 바로 이해할 수 있도록 소개와 등장인물을 정리했습니다.", "업데이트 이력은 게시판에서 날짜순으로 확인할 수 있습니다."] },
         { d: "2026.12.16", cat: "update", title: "v1.0.11 업데이트", sum: "2026.12.16 · iOS · Android",
           body: ["평일 근무 중에도 자유롭게 이동하고 그녀를 만날 수 있어요.", "'퇴근하기' 버튼 한 번으로 바로 저녁 시간으로 넘어가요.", "인앱 결제 시스템을 새로 바꿔 더 안정적으로 구매할 수 있어요.", "새 버전이 나오면 업데이트를 안내해 드려요.", "여러 오류를 고치고 안정성을 높였어요."] },
         { d: "2026.12.05", cat: "update", title: "v1.0.10 업데이트", sum: "2026.12.05 · iOS",
@@ -1332,8 +1332,8 @@
         { img: "assets/cast/skypost-mailbox.jpg", name: "편지함", role: "보관", c1: "#b7d8cf", c2: "#2f5f59", desc: "주고받은 편지와 답장은 서비스 제공을 위해 서버에 보관됩니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "하늘우체국 공식 라운지가 열렸습니다", sum: "익명 편지의 원칙과 이용 안내를 정리했습니다.",
-          body: ["하늘우체국의 공식 라운지가 열렸습니다. 익명 편지 서비스인 만큼, 운영 원칙과 개인정보 안내를 게시판에 함께 남깁니다.", "편지의 내용과 편지함 정보는 전달·보관·답장을 위해 서버에 저장됩니다. 실명·전화번호·주소는 요구하지 않습니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "하늘우체국 공식 페이지가 열렸습니다", sum: "익명 편지의 원칙과 이용 안내를 정리했습니다.",
+          body: ["하늘우체국의 공식 페이지가 열렸습니다. 익명 편지 서비스인 만큼, 운영 원칙과 개인정보 안내를 게시판에 함께 남깁니다.", "편지의 내용과 편지함 정보는 전달·보관·답장을 위해 서버에 저장됩니다. 실명·전화번호·주소는 요구하지 않습니다."] },
         { d: "2026.12.16", cat: "update", title: "v1.2.9 업데이트", sum: "2026.12.16 · Android · iOS",
           body: ["계정을 삭제하면 남아 있던 데이터까지 모두 정리돼요.", "결제와 구독이 더 안정적으로 처리돼요.", "시스템 글씨를 키웠거나 화면이 좁은 폰에서 첫 화면 글씨가 잘리던 문제를 고쳤어요.", "앱을 처음 켤 때 로딩 화면이 나오고, 끊김을 줄였어요.", "비행기를 날린 직후 검은 화면이 뜨던 문제를 고쳤어요.", "뒤로 갈 때 로딩 표시가 나오던 문제를 고쳤어요.", "거리가 0km로 표시되던 문제를 고쳤어요.", "비행기를 날린 뒤 지도를 확대·축소할 때 비행기 크기가 반대로 바뀌던 문제를 고쳤어요.", "편지를 처음 주웠을 때 보상 팝업이 연달아 뜨던 것을 정리했어요.", "종이 접기 튜토리얼은 한 번만 보여 줘요.", "알림 권한을 묻는 시점을 조정했어요.", "비행기를 주울 때 나뭇가지, 보도블록, 흙바닥처럼 여러 장소 중 한 곳에 떨어진 장면을 보여 줘요."] },
         { d: "2026.11.17", cat: "update", title: "업데이트 — 비행기 디자인과 결제 안정성", sum: "비행 효과를 다듬고 우표 획득 범위를 조정했습니다.",
@@ -1386,8 +1386,8 @@
         { img: "assets/cast/life-4.jpg", name: "순자산", role: "결과", c1: "#a9e0ff", c2: "#1f4d6b", desc: "선택이 쌓여 남는 숫자. 실제 돈이 아닙니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "SECOND LIFE 공식 라운지가 열렸습니다", sum: "게임 소개와 업데이트 이력을 정리했습니다.",
-          body: ["SECOND LIFE의 공식 라운지가 열렸습니다.", "이 게임은 싱글 플레이 시뮬레이션이며 실제 금융 거래가 아닙니다. 게임 안의 투자와 수익은 실제 자산과 연결되지 않습니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "SECOND LIFE 공식 페이지가 열렸습니다", sum: "게임 소개와 업데이트 이력을 정리했습니다.",
+          body: ["SECOND LIFE의 공식 페이지가 열렸습니다.", "이 게임은 싱글 플레이 시뮬레이션이며 실제 금융 거래가 아닙니다. 게임 안의 투자와 수익은 실제 자산과 연결되지 않습니다."] },
         { d: "2026.12.15", cat: "update", title: "v1.0.2 업데이트", sum: "2026.12.15 · Android · iOS",
           body: ["'다시 시작(새 인생)'을 광고 시청 대신 1회 구매(1,100원)로 이용할 수 있어요.", "미니홈피가 추가됐어요. 스킨으로 내 홈피를 꾸밀 수 있어요.", "거래 보험이 추가됐어요. 다음 판매에서 손해를 보면 손해의 일부를 돌려받을 수 있어요.", "자동근무 1년권을 가지고 있으면 자동 수입 강화를 이용할 수 있어요.", "Android에서 광고가 더 안정적으로 표시되도록 개선했어요."] },
         { d: "2026.12.02", cat: "update", title: "업데이트 — 인앱 상점과 로그인 수정", sum: "골드팩·배너 광고 제거·월간 패스 추가.",
@@ -1440,8 +1440,8 @@
         { img: "assets/cast/toss-3.jpg", name: "다락방 카페", role: "도구", c1: "#ffe6c9", c2: "#8a5a25", desc: "빗소리 집중 타이머와 따뜻한 한 잔, 도구 카테고리 미니앱입니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "토스 미니앱 3종 공식 라운지가 열렸습니다", sum: "세 미니앱의 소개와 이용 안내.",
-          body: ["토스 미니앱 3종의 공식 라운지가 열렸습니다. 각 미니앱이 무엇을 하는지, 어디서 실행하는지 정리했습니다.", "미니앱은 토스 앱 → 전체 → 미니앱에서 이름으로 검색해 실행할 수 있습니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "토스 미니앱 3종 공식 페이지가 열렸습니다", sum: "세 미니앱의 소개와 이용 안내.",
+          body: ["토스 미니앱 3종의 공식 페이지가 열렸습니다. 각 미니앱이 무엇을 하는지, 어디서 실행하는지 정리했습니다.", "미니앱은 토스 앱 → 전체 → 미니앱에서 이름으로 검색해 실행할 수 있습니다."] },
         { d: "2026.10.31", cat: "notice", title: "미니앱 3종 출시", sum: "식비 수비대·순례길·다락방 카페를 토스 앱에 공개했습니다.",
           body: ["식비 수비대·순례길·다락방 카페를 토스 앱에 공개했습니다.", "설치 없이 토스 앱에서 바로 실행할 수 있습니다."] },
         { d: "2026.11", cat: "notice", title: "미니앱 이용 안내", sum: "토스 계정과 결제는 토스가 처리합니다.",
@@ -1506,8 +1506,8 @@
         { i: "11", n: "서울 나이츠", w: "빚더미 · 해체 위기" }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "히든 더그아웃 공식 라운지가 열렸습니다", sum: "출시 전, 세계관과 등장인물을 먼저 공개합니다.",
-          body: ["출시 준비 중인 히든 더그아웃의 공식 라운지가 열렸습니다. 어떤 게임인지, 어떤 선수들이 있는지 먼저 공개합니다.", "정식 출시와 함께 이곳에 패치노트를 남깁니다. 출시 소식은 X(@kivo_ix)에서 가장 먼저 알립니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "히든 더그아웃 공식 페이지가 열렸습니다", sum: "출시 전, 세계관과 등장인물을 먼저 공개합니다.",
+          body: ["출시 준비 중인 히든 더그아웃의 공식 페이지가 열렸습니다. 어떤 게임인지, 어떤 선수들이 있는지 먼저 공개합니다.", "정식 출시와 함께 이곳에 패치노트를 남깁니다. 출시 소식은 X(@kivo_ix)에서 가장 먼저 알립니다."] },
         { d: "2026.12", cat: "dev", title: "개발노트 — 11개 구단과 6컷 프롤로그", sum: "구단마다 다른 약점과 초기 자원, 비주얼 노벨 프롤로그.",
           body: ["11개 구단은 이름만 다르지 않습니다. 타선·불펜·선발·수비·경험·사기 같은 약점 프로필에 따라 초기 로스터와 자원이 다르게 세팅됩니다.", "새 게임을 시작하면 비 오는 야구장에서 시작하는 6컷 프롤로그가 이어집니다. 매니저 한서윤과의 인연, 초능력 각성, 팀 선택까지가 한 장면입니다."] },
         { d: "2026.12", cat: "dev", title: "개발노트 — 프로 구단으로 세계관 통일", sum: "고교·학생 느낌을 걷어내고 1군 최하위 구단으로.",
@@ -1559,8 +1559,8 @@
         { img: "assets/cast/star-4.jpg", name: "Google Play · App Store", role: "Android · iOS", c1: "#d8d2ea", c2: "#4a4268", desc: "Android와 iOS에서 만나볼 수 있습니다." }
       ],
       posts: [
-        { d: "2026.12.07", cat: "notice", pin: true, title: "별빛 마법사 키우기 공식 라운지가 열렸습니다", sum: "게임 소개와 안내를 한곳에 모았습니다.",
-          body: ["DX STUDIO 공식 홈페이지에 별빛 마법사 키우기 공식 라운지가 열렸습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
+        { d: "2026.12.07", cat: "notice", pin: true, title: "별빛 마법사 키우기 공식 페이지가 열렸습니다", sum: "게임 소개와 안내를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 별빛 마법사 키우기 공식 페이지가 열렸습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
         { d: "2026.12.16", cat: "update", title: "v4.0.6 업데이트", sum: "2026.12.16 · Android · iOS",
           body: ["결제 시스템을 새로 정비했어요.", "상점에 결제 및 환불 안내를 추가했어요.", "배틀패스 신규 코스튬 '초겨울의 별빛 예복'이 추가됐어요.", "스토어 이미지와 안정성을 개선했어요."] },
         { d: "2026.11", cat: "update", title: "TestFlight 4.0.5 (2008) 빌드", sum: "App Store Connect에 새 테스트 빌드를 올렸습니다.",
@@ -1615,8 +1615,8 @@
         { name: "오프라인 보상", role: "복귀 보상", initial: "🎁", c1: "#ffe3a8", c2: "#7a5a12", desc: "앱을 꺼 둔 시간에 쌓인 보상을 받습니다." }
       ],
       posts: [
-        { d: "2026.12.08", cat: "notice", pin: true, title: "담금질 키우기 공식 라운지가 열렸습니다", sum: "작품 소개와 스토어 안내를 한곳에 모았습니다.",
-          body: ["DX STUDIO 공식 홈페이지에 담금질 키우기 : 방치형 대장간 라운지가 문을 열었습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
+        { d: "2026.12.08", cat: "notice", pin: true, title: "담금질 키우기 공식 페이지가 열렸습니다", sum: "작품 소개와 스토어 안내를 한곳에 모았습니다.",
+          body: ["DX STUDIO 공식 홈페이지에 담금질 키우기 : 방치형 대장간 공식 페이지가 문을 열었습니다.", "새 소식과 업데이트는 이 게시판과 X(@kivo_ix)에 올립니다."] },
         { d: "2026.12.17", cat: "update", title: "v0.6.0 업데이트", sum: "2026.12.17 · Android · iOS",
           body: ["매일 임무 4개, 주간 임무 3개, 7일 출석이 추가됐어요.", "재련해도 남는 업적과 무기 도감(44종 × 5품질)이 추가됐어요.", "200스테이지 이후 20스테이지마다 이정표와 ★ 보스 첫 처치 보상이 생겼어요.", "200스테이지 이후 별쇠 심화 강화가 열렸어요.", "상점에서 불씨정수를 재료, 담금질 보호, 1시간 단련, 품질 축복으로 교환할 수 있어요."] },
         { d: "2026.12.16", cat: "update", title: "v0.5.1 업데이트", sum: "2026.12.16 · Android · iOS",
