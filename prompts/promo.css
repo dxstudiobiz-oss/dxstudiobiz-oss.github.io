@@ -31,6 +31,8 @@
 .mp-conv-link:hover{border-color:#b3a3ff;background:#2d2940;color:#fff}
 .mp-conv-link.is-primary{background:#ded7ff;border-color:#ded7ff;color:#211f2d}
 .mp-conv-link.is-primary:hover{background:#efebff;border-color:#efebff;color:#17151f}
+.mp-conv-link.is-pack{border-color:#8a7638;background:#292416;color:#ffe4a0}
+.mp-conv-link.is-pack:hover{border-color:#e2c25e;background:#332c1a;color:#fff3c9}
 .mp-conv-link:focus-visible,.mp-sponsor-cta:focus-visible{outline:2px solid #cec1ff;outline-offset:2px}
 .mp-sponsor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0;padding:8px 12px;border:1px dashed #3a3744;border-radius:10px;background:#17161c;color:#b8b4c4;font-size:.79rem;line-height:1.45}
 .mp-sponsor-tag{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #3d3950;border-radius:999px;color:#9d93c7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;line-height:1.2}
