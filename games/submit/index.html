@@ -92,6 +92,13 @@
   .crumbs{margin-top:20px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dim);flex-wrap:wrap}
   .crumbs a:hover{color:var(--gold)}
 
+  /* ---------- measured traffic trust line ---------- */
+  .trust-line{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin-top:16px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:-.005em;font-variant-numeric:tabular-nums;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;transition:border-color .18s,color .18s,background .18s}
+  .trust-line::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(240,198,116,.16);flex:none}
+  .trust-line b{color:var(--text);font-weight:750}
+  .trust-line:hover{border-color:rgba(240,198,116,.45);background:rgba(255,255,255,.06);color:var(--text)}
+  .trust-line[hidden]{display:none}
+
   /* ---------- layout ---------- */
   .section{padding:40px 0 80px}
   .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:40px;align-items:start}
@@ -177,6 +184,7 @@
     .hero{padding:38px 0 24px}
     .hero h1{font-size:clamp(24px,6.6vw,30px)}
     .lede{font-size:14.5px}
+    .trust-line{font-size:11.5px;padding:4px 10px;margin-top:13px}
     .section{padding:28px 0 60px}
     .form-card,.result{padding:22px 16px 20px;border-radius:16px}
     .row2{grid-template-columns:1fr;gap:0}
@@ -200,6 +208,7 @@
       <p class="eyebrow" data-en="SUBMIT YOUR WEB GAME">내 웹게임 등록</p>
       <h1 data-en="Put your web game<br>on the Web Arcade.">내 웹게임을<br>Web Arcade에 올려 주세요.</h1>
       <p class="lede" data-en="Anyone with an HTML5 web game can submit it free. We check the play link and feature accepted games on the Web Arcade.">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다. 플레이 링크를 확인한 뒤 Web Arcade에 소개합니다.</p>
+      <a class="trust-line" id="gamesTrafficLine" href="/quote/?topic=sponsor" hidden></a>
       <div class="crumbs"><a href="/" data-en="Home">홈</a><span aria-hidden="true">/</span><a href="/games/arcade/" data-en="Web Arcade">Web Arcade</a><span aria-hidden="true">/</span><span data-en="Submit">웹게임 등록</span></div>
     </div>
   </section>
@@ -342,7 +351,29 @@
   var btns = Array.prototype.slice.call(document.querySelectorAll('.dx-lang button'));
   var submitBtn = document.getElementById('submitBtn');
   var mailLink = document.getElementById('mailLink');
+  var trafficEl = document.getElementById('gamesTrafficLine');
+  var trafficData = null;
   var lastErr = null;
+
+  function renderTrafficLine(){
+    if(!trafficEl || !trafficData) return;
+    var v = Number(trafficData.visitors).toLocaleString('en-US');
+    var p = Number(trafficData.page_views).toLocaleString('en-US');
+    trafficEl.innerHTML = (lang === 'en')
+      ? 'dxstudio.dev last 30d · <b>' + v + '</b> visitors · <b>' + p + '</b> pageviews · Cloudflare auto-updated →'
+      : 'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명 · 페이지뷰 <b>' + p + '</b> · Cloudflare 자동 갱신 →';
+    trafficEl.title = (lang === 'en')
+      ? 'dxstudio.dev whole-site traffic, last 30 days (Cloudflare) · View details'
+      : 'dxstudio.dev 전체 사이트 최근 30일 실측 트래픽 · 상세 보기';
+    trafficEl.hidden = false;
+  }
+  fetch('/assets/data/traffic-stats.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !(Number(d.visitors) > 0 || Number(d.page_views) > 0)) return;
+      trafficData = d; renderTrafficLine();
+    })
+    .catch(function(){});
 
   function setLang(l, save){
     lang = l;
@@ -364,6 +395,7 @@
     mailLink.textContent = (l === 'en') ? 'Email instead' : '메일로 보내기';
     if(lastErr && errEl.classList.contains('show')){ errEl.textContent = MSG[l][lastErr.key]; }
     if(save){ try{ localStorage.setItem(KEY, l); }catch(e){} }
+    renderTrafficLine();
     refreshResult();
   }
   phs.forEach(function(n){ n.dataset.koPh = n.placeholder; });
