@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>애드센스 '가치가 별로 없는 콘텐츠' 거절, 사이트에서 점검한 것 — DX STUDIO 노트</title>
-<meta name="description" content="Google AdSense에서 '가치가 별로 없는 콘텐츠'로 사이트가 승인되지 않았을 때 콘솔의 문구를 읽고 ads.txt와 콘텐츠 구조를 고친 과정을 정리했습니다.">
+<title>애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트 — 사이트에서 확인할 것들 — DX STUDIO 노트</title>
+<meta name="description" content="Google AdSense '가치가 별로 없는 콘텐츠(Low value content)' 사유의 의미와 ads.txt, 콘텐츠 구조, 내부 링크, 신뢰 정보 점검 항목을 정리한 체크리스트입니다.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="author" content="DX STUDIO">
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://dxstudio.dev/notes/adsense-low-value-content/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DX STUDIO">
-<meta property="og:title" content="애드센스 '가치가 별로 없는 콘텐츠' 거절, 사이트에서 점검한 것">
-<meta property="og:description" content="AdSense 콘솔의 사이트 상세 화면에 찍힌 사유를 그대로 읽고, ads.txt와 콘텐츠 구조, 내부 링크를 고친 과정.">
+<meta property="og:title" content="애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트 — 사이트에서 확인할 것들">
+<meta property="og:description" content="'가치가 별로 없는 콘텐츠' 사유의 의미와 ads.txt, 콘텐츠 구조, 내부 링크, 신뢰 정보 점검 항목.">
 <meta property="og:url" content="https://dxstudio.dev/notes/adsense-low-value-content/">
 <meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
 <meta property="og:locale" content="ko_KR">
@@ -26,8 +26,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "애드센스 '가치가 별로 없는 콘텐츠' 거절, 사이트에서 점검한 것",
-  "description": "Google AdSense에서 '가치가 별로 없는 콘텐츠'로 사이트가 승인되지 않았을 때 콘솔의 문구를 읽고 ads.txt와 콘텐츠 구조를 고친 과정.",
+  "headline": "애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트 — 사이트에서 확인할 것들",
+  "description": "Google AdSense '가치가 별로 없는 콘텐츠' 사유의 의미와 ads.txt, 콘텐츠 구조, 내부 링크, 신뢰 정보 점검 항목.",
   "inLanguage": "ko",
   "datePublished": "2026-12-17",
   "dateModified": "2026-12-17",
@@ -40,7 +40,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"홈","item":"https://dxstudio.dev/"},
 {"@type":"ListItem","position":2,"name":"노트","item":"https://dxstudio.dev/notes/"},
-{"@type":"ListItem","position":3,"name":"애드센스 '가치가 별로 없는 콘텐츠' 거절","item":"https://dxstudio.dev/notes/adsense-low-value-content/"}]}
+{"@type":"ListItem","position":3,"name":"애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트","item":"https://dxstudio.dev/notes/adsense-low-value-content/"}]}
 </script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261218-hub1">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
@@ -53,67 +53,57 @@
 <article class="article wrap">
   <header class="article-head">
     <p class="eyebrow">운영 노트</p>
-    <h1>애드센스 '가치가 별로 없는 콘텐츠' 거절, 사이트에서 점검한 것</h1>
-    <p class="lede">AdSense가 보낸 메일에는 사유가 없습니다. 콘솔의 사이트 상세 화면에 적힌 문구를 그대로 읽고, 사이트에서 무엇을 고쳤는지 정리했습니다.</p>
+    <h1>애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트 — 사이트에서 확인할 것들</h1>
+    <p class="lede">Google AdSense 사이트 심사에서 '가치가 별로 없는 콘텐츠(Low value content)' 사유를 받으면 콘솔의 사이트 상세 화면에서 확인 항목을 안내합니다. 운영 중인 사이트에서 점검해야 할 ads.txt, 콘텐츠 구조, 내부 링크, 신뢰 정보를 순서대로 정리했습니다.</p>
     <div class="article-meta">
       <span><b>DX STUDIO</b></span>
       <span><time datetime="2026-12-17">2026년 12월 17일</time></span>
       <span>약 7분</span>
     </div>
     <nav class="crumbs" aria-label="위치">
-      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">애드센스 '가치가 별로 없는 콘텐츠' 거절</span>
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">애드센스 '가치가 별로 없는 콘텐츠' 점검</span>
     </nav>
   </header>
 
   <div class="prose">
-    <p>2026년 12월 17일, DX STUDIO가 운영하는 <code>dxstudio.dev</code>가 Google AdSense 사이트 심사에서 <strong>'가치가 별로 없는 콘텐츠'</strong>로 승인되지 않았습니다. AdSense가 보낸 메일에는 구체적인 사유가 한 줄도 없고, 콘솔의 <strong>사이트 → dxstudio.dev 상세</strong> 화면에 들어가야 문구가 보입니다. 이 글은 그 화면에 적힌 내용을 그대로 옮기고, 사이트에서 무엇을 고쳤는지 남긴 기록입니다.</p>
+    <p>Google AdSense는 사이트 심사 결과를 알릴 때 구체적인 사유를 메일에 모두 적어 주지 않습니다. 실제 문구는 콘솔의 <strong>사이트 → 사이트 상세</strong> 화면에서 확인해야 합니다. 이 글은 <strong>'가치가 별로 없는 콘텐츠'</strong> 사유가 무엇을 뜻하는지 정리하고, 광고를 운영하거나 심사를 준비하는 사이트에서 점검해야 할 항목을 기술 체크리스트로 남긴 것입니다.</p>
 
-    <h2>콘솔에 찍힌 사유</h2>
-    <p>사이트 목록의 승인 상태는 <strong>주의 필요</strong>, 상태 세부정보는 <strong>가치가 별로 없는 콘텐츠</strong>, Ads.txt 상태는 <strong>찾을 수 없음</strong>이었습니다. 사이트 소유권 확인은 초록색 체크로 이미 통과한 상태였습니다.</p>
+    <h2>콘솔에 표시되는 사유</h2>
+    <p>사이트 목록의 승인 상태가 <strong>주의 필요</strong>로 바뀌면, 상세 화면의 상태 세부정보에서 <strong>'가치가 별로 없는 콘텐츠'</strong>와 <strong>Ads.txt 상태</strong>를 확인할 수 있습니다. 소유권 확인은 별도 항목으로 표시됩니다.</p>
     <blockquote>건전하고 신뢰할 수 있는 광고 생태계를 유지하기 위해 파트너는 명확한 품질 및 운영 표준을 충족해야 합니다. 광고를 게재하려면 사이트가 충분한 고유 가치를 제공하고, 웹에서 꾸준히 운영되며, 상업적 광고 파트너십을 지원하는 수준의 사용자 관심을 받고 있음을 보여야 합니다.</blockquote>
-    <p>상세 화면은 사이트를 다시 제출하기 전에 세 가지를 확인하라고 합니다.</p>
+    <p>상세 화면은 사이트를 다시 제출하기 전에 세 가지를 확인하라고 안내합니다.</p>
     <ul>
       <li>신뢰할 수 있는 고품질 정보, 도구 또는 서비스를 제공하는지 확인하세요.</li>
       <li>지속적인 콘텐츠 큐레이션 및 구조적 유지관리가 이루어지는지 확인하세요.</li>
       <li>실제적인 사용자 관심을 유도하고 유지하는지 확인하세요.</li>
     </ul>
-    <p>함께 연결된 도움말은 'Google 애드센스 콘텐츠 및 사용자 환경', '빈약한 콘텐츠에 대한 Google의 스팸 정책', 'Google 웹 검색의 스팸 정책'이었습니다.</p>
+    <p>함께 연결되는 도움말은 'Google 애드센스 콘텐츠 및 사용자 환경', '빈약한 콘텐츠에 대한 Google의 스팸 정책', 'Google 웹 검색의 스팸 정책'입니다.</p>
 
     <h2>이 사유가 뜻하는 것</h2>
-    <p>'가치가 별로 없는 콘텐츠(Low value content)'는 페이지가 깨졌거나 정책 문구가 빠졌다는 뜻이 아닙니다. 사이트는 정상적으로 열리고 소유권 확인도 됐는데, Google이 봤을 때 <em>광고를 붙여도 될 만큼 이 사이트만의 읽을거리가 충분하지 않다</em>고 판단했다는 뜻입니다.</p>
-    <p>제품 소개와 스토어 링크, 외부 서비스로 가는 버튼이 중심인 포트폴리오형 사이트는 이 사유를 자주 받습니다. dxstudio.dev도 마찬가지였습니다. 첫 화면에 프로젝트 카드와 스토어 링크는 촘촘히 있었지만, 한 편의 글로 읽을 수 있는 원래 콘텐츠는 없었습니다.</p>
-    <div class="callout"><b>방향</b>해결 방향은 '광고를 더 잘 보이게'가 아니라 '사람이 읽을 원래 콘텐츠를 더 두텁게'입니다.</div>
+    <p>'가치가 별로 없는 콘텐츠(Low value content)'는 페이지가 깨졌거나 정책 문구가 빠졌다는 뜻이 아닙니다. 사이트가 정상적으로 열리고 소유권 확인이 끝났더라도, Google이 봤을 때 <em>광고를 붙여도 될 만큼 사이트만의 읽을거리가 충분하지 않다</em>고 판단한 상태입니다.</p>
+    <p>제품 소개와 스토어 링크, 외부 서비스로 가는 버튼이 중심인 포트폴리오형 사이트나, 첫 화면이 프로젝트 카드로만 채워지는 사이트에서 자주 나오는 사유입니다. Google의 체크 항목도 기술 설정보다 <strong>고유한 콘텐츠와 사이트 구조</strong>에 맞춰져 있습니다.</p>
+    <div class="callout"><b>방향</b>해결 방향은 '광고를 더 잘 보이게'가 아니라 '사람이 읽을 원래 콘텐츠를 더 두텁게' 만드는 것입니다.</div>
 
-    <h2>사이트에서 고친 것</h2>
+    <h2>사이트에서 점검할 것</h2>
 
-    <h3>1. ads.txt 추가</h3>
-    <p><code>https://dxstudio.dev/ads.txt</code>가 404였습니다. AdSense 계정의 게시자 ID를 그대로 써서 루트에 한 줄을 넣었습니다.</p>
+    <h3>1. ads.txt</h3>
+    <p>사이트 루트의 <code>/ads.txt</code>가 HTTP 200으로 열려야 합니다. 파일에는 AdSense 계정의 게시자 ID를 사용한 한 줄을 넣습니다.</p>
     <pre><code>google.com, pub-1186027996487922, DIRECT, f08c47fec0942fa0</code></pre>
-    <p>앱 광고용 <code>app-ads.txt</code>는 원래 따로 있었고, 앱스토어가 읽는 파일이라 손대지 않았습니다. 수정 뒤 <code>/ads.txt</code>가 HTTP 200으로 열리고 AdSense 목록의 Ads.txt 상태가 '승인됨'으로 바뀌는지 확인할 항목으로 남겼습니다.</p>
+    <p>앱 광고용 <code>app-ads.txt</code>는 별도 파일이며, 앱스토어가 읽는 파일이라 사이트 루트 파일과 역할을 분리합니다. 반영 후에는 <code>/ads.txt</code>가 정상적으로 열리고 AdSense 목록의 Ads.txt 상태가 '승인됨'으로 바뀌는지 확인합니다.</p>
 
-    <h3>2. 노트 섹션 신설</h3>
-    <p><code>/notes/</code> 아래에 글이 없었으니, 직접 겪은 일을 정리한 글 7편을 새로 썼습니다.</p>
-    <ul>
-      <li>애드센스 '가치가 별로 없는 콘텐츠' 거절을 받았을 때 점검한 것 (이 글)</li>
-      <li>App Store·Google Play 심사 제출 전 체크리스트</li>
-      <li>해외 스타트업 디렉터리 등록, 보내기 전에 준비할 것</li>
-      <li>토스 미니앱 3종을 출시하며 챙긴 것들</li>
-      <li>온누리 3D 지도 — 무료 공개 데이터를 WebGL로 합성하기</li>
-      <li>하늘우체국을 만들며 신경 쓴 것</li>
-      <li>DX STUDIO는 이렇게 일합니다</li>
-    </ul>
-    <p>글마다 작성자(DX STUDIO), 발행일, 읽는 시간, 관련 페이지 링크를 넣었습니다. 검색엔진이 글의 구조를 읽을 수 있도록 Article 구조화 데이터와 빵 부스러기 목록도 붙였습니다.</p>
+    <h3>2. 원래 콘텐츠 섹션</h3>
+    <p>첫 화면이 프로젝트 카드와 링크 중심이라면, 검색과 탐색을 통해 읽을 수 있는 원래 콘텐츠를 별도 섹션으로 두는 것이 효과적입니다. 글마다 작성자(DX STUDIO), 발행일, 읽는 시간, 관련 페이지 링크를 넣고, 검색엔진이 글의 구조를 읽을 수 있도록 Article 구조화 데이터와 빵 부스러기 목록을 붙입니다.</p>
 
-    <h3>3. 페이지 사이 연결 정리</h3>
-    <p>홈 상단 메뉴와 푸터에 <strong>노트</strong> 링크를 넣고, 각 글 아래에 이전 글·다음 글을 두었습니다. <code>sitemap.xml</code>에 노트 허브와 글 7편의 URL을 추가했습니다. 새 글은 검색엔진이 발견할 수 있도록 사이트맵과 내부 링크 두 곳에서 이어지게 했습니다.</p>
+    <h3>3. 페이지 사이 연결</h3>
+    <p>홈 상단 메뉴와 푸터에 노트 링크를 넣고, 각 글 아래에 이전 글·다음 글을 배치합니다. <code>sitemap.xml</code>에 노트 허브와 모든 글의 URL을 추가해, 검색엔진이 사이트맵과 내부 링크 두 경로로 글을 발견할 수 있게 합니다.</p>
 
     <h3>4. 신뢰 정보를 모든 페이지에 같은 모양으로</h3>
-    <p>사업자 이름(디엑스스튜디오), 대표자, 사업자등록번호, 주소, 이메일을 모든 페이지의 푸터에 똑같이 표시했습니다. 개인정보처리방침, 이용약관, 계정·데이터 삭제 안내 페이지는 원래 있었고, 링크가 살아 있는지 다시 확인했습니다. 사이트 소개와 연락처가 눈에 띄는 곳에 있는 것도 심사에서 보는 항목입니다.</p>
+    <p>사업자 이름(디엑스스튜디오), 대표자, 사업자등록번호, 주소, 이메일을 모든 페이지의 푸터에 똑같이 표시합니다. 개인정보처리방침, 이용약관, 계정·데이터 삭제 안내 페이지가 실제로 열리는지 확인합니다. 사이트 소개와 연락처가 눈에 띄는 곳에 있는 것도 심사에서 보는 항목입니다.</p>
 
-    <h2>다시 검토 요청하기</h2>
-    <p>수정을 배포한 뒤 AdSense 콘솔의 사이트 상세 화면에서 <strong>'문제를 수정했음을 확인합니다.'</strong>에 체크하고 <strong>검토 요청</strong> 버튼을 눌렀습니다. 결과는 Google 계정의 메일로 오고, 보통 며칠이 걸립니다. 사이트 한 번이 거절됐다고 계정 자체가 정지되는 것은 아니고, 사유를 고쳐 다시 요청하면 됩니다.</p>
+    <h2>검토 요청 절차</h2>
+    <p>수정을 배포한 뒤 AdSense 콘솔의 사이트 상세 화면에서 <strong>'문제를 수정했음을 확인합니다.'</strong>에 체크하고 <strong>검토 요청</strong>을 보냅니다. 결과는 Google 계정의 메일로 오고, 보통 며칠이 걸립니다. 사이트 한 번이 승인되지 않았다고 계정 자체가 정지되는 것은 아니고, 사유를 고쳐 다시 요청하면 됩니다.</p>
 
-    <h2>다른 사이트에 적용한다면 — 체크리스트</h2>
+    <h2>점검 체크리스트</h2>
     <ul class="check">
       <li>고유한 본문이 있는 글 페이지가 충분한가 (5~10편 이상). 링크 목록만 있는 페이지는 세지 않는다.</li>
       <li>모든 페이지가 메뉴나 푸터에서 두 번 안에 닿는가.</li>
@@ -125,8 +115,8 @@
       <li>검색이나 소셜에서 실제 방문이 들어오는가.</li>
     </ul>
 
-    <h2>마무리</h2>
-    <p>이 글을 쓰는 시점에 재검토를 요청한 상태이고, 결과는 아직 나오지 않았습니다. 통과 여부와 별개로, 그동안 머릿속에만 있던 작업 기록을 글로 남긴 것 자체는 사이트에 남는 자산이 됐습니다. 결과가 나오면 이 글에 덧붙이겠습니다.</p>
+    <h2>정리</h2>
+    <p>AdSense의 '가치가 별로 없는 콘텐츠' 사유는 광고 설정을 손보는 일이 아니라 사이트의 콘텐츠와 구조를 정비하는 일에서 풀립니다. ads.txt, 원래 콘텐츠, 내부 링크, 신뢰 정보 네 가지를 기준으로 점검해 보시길 권합니다.</p>
   </div>
 
   <footer class="article-foot">

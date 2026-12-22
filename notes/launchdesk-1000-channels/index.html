@@ -66,22 +66,22 @@
   </header>
 
   <div class="prose">
-<p>LaunchDesk는 2026년 12월 7일 "해외 디렉터리 100곳에 대신 등록해 주는 서비스"로 시작했습니다. 보름 뒤인 12월 21일, 방향을 한 번 크게 틀었습니다. "해외 디렉터리 등록 대행"이라는 이름 대신 <strong>글로벌 1,000+ 채널 프로젝트 마케팅</strong>으로 포지션을 바꾸고, 가격표·랜딩·신청 폼을 전면 개편했습니다. 이어서 12월 22일에는 사이트 전체에 <strong>스폰서 슬롯</strong>과 <strong>이메일 알림 바</strong>를 붙였습니다. 이 글은 그 개편의 구조를 정리한 기록입니다.</p>
+<p>LaunchDesk는 2026년 12월 7일 "해외 디렉터리 100곳에 대신 등록해 주는 서비스"로 시작했습니다. 보름 뒤인 12월 21일, 포지션을 크게 전환했습니다. "해외 디렉터리 등록 대행"이라는 이름 대신 <strong>글로벌 1,000+ 채널 프로젝트 마케팅</strong>으로 자리매김하고 가격표·랜딩·신청 폼을 전면 개편했습니다. 이어서 12월 22일에는 사이트 전체에 <strong>스폰서 슬롯</strong>과 <strong>이메일 알림 바</strong>를 붙였습니다. 이 글은 그 개편의 구조를 정리한 기록입니다.</p>
 
     <h2>100곳에서 1,000+로</h2>
-    <p>처음 숫자는 102곳이었습니다. 12월 20일 OpenHunts를 빼면서 101곳, 12월 21일에는 표기를 100곳으로 통일했습니다. 그날 오후 "해외 디렉터리 등록 대행 이것도 뭔가 좀 별론데 … 프로젝트 마케팅 이런 식으로 하는 게 좋을 것 같다"는 방향 전환이 나왔고, 히어로와 카피를 <strong>검증된 1,000개 이상 채널</strong> 기준으로 다시 썼습니다.</p>
+    <p>출시 초기에는 100곳 내외의 코어 디렉터리 목록으로 시작했습니다. 12월 21일, 서비스 포지션을 '해외 디렉터리 등록 대행'에서 '글로벌 1,000+ 채널 프로젝트 마케팅'으로 전환하고, 히어로와 카피를 <strong>검증된 1,000개 이상 채널</strong> 기준으로 다시 썼습니다.</p>
     <p>숫자만 키운 것은 아닙니다. 실제로 제출을 대행하는 풀과 수량 보장 구조를 같이 손봤습니다.</p>
     <div class="tbl">
       <table>
         <thead><tr><th>구분</th><th>규모</th><th>쓰임</th></tr></thead>
         <tbody>
           <tr><td>코어 풀</td><td>100곳</td><td>계정과 인증을 미리 준비해 둔 핵심 디렉터리·런치 플랫폼</td></tr>
-          <tr><td>예비 풀</td><td>199곳 추가 (총 300곳)</td><td>반려·심사 지연이 나온 자리를 채우는 대체 후보. 무료·비배지 위주로 발굴</td></tr>
+          <tr><td>예비 풀</td><td>199곳 추가 (총 300곳)</td><td>심사 일정 차이와 게시 불가 채널을 보완하는 대체 후보</td></tr>
           <tr><td>전체 채널 풀</td><td>1,000+</td><td>검증을 이어가며 넓히는 글로벌 채널·검색 색인</td></tr>
         </tbody>
       </table>
     </div>
-    <p>패키지 수량을 끝까지 채우는 <strong>수량 보장</strong> 규칙도 이 구조 위에서 돌아갑니다. 어느 채널이 반려하거나 심사가 길어지면 그 자리는 예비 풀에서 채우고, 새 링크는 같은 리포트에 추가됩니다. 추가 비용은 받지 않습니다.</p>
+    <p>패키지 수량을 끝까지 채우는 <strong>수량 보장</strong> 규칙도 이 구조 위에서 돌아갑니다. 게시가 어렵거나 심사가 길어지면 그 자리는 예비 풀에서 채우고, 새 링크는 같은 리포트에 추가됩니다. 추가 비용은 받지 않습니다.</p>
 
     <h2>가격표 — 30곳부터 200곳, 4주 관리까지</h2>
     <p>패키지는 다섯 단계와 4주 관리 상품으로 정리했습니다. 2027년 1월까지 런칭 할인이 적용됩니다.</p>
@@ -103,14 +103,14 @@
     <h2>랜딩에 붙인 기능 — AI 자동 작성과 서버 이미지 업로드</h2>
     <p>랜딩 개편과 함께 신청 폼도 가벼워졌습니다.</p>
     <ul>
-      <li><strong>Auto-fill with AI</strong> — 앱이나 웹사이트 URL만 붙여 넣으면 서버(<code>/api/launchdesk/prefill</code>, Cloudflare Worker)가 페이지를 읽어 제품 이름·한 줄 소개·설명·카테고리를 채워 줍니다.</li>
-      <li><strong>이미지 서버 업로드</strong> — 로고 1장(최대 5MB)과 스크린샷 3장(장당 5MB)을 Supabase Storage 버킷(<code>launchdesk-assets</code>)에 직접 올립니다. 업로드가 전부 끝난 뒤에만 상태를 표시하게 맞췄습니다.</li>
+      <li><strong>Auto-fill with AI</strong> — 앱이나 웹사이트 URL만 붙여 넣으면 Cloudflare Worker 기반 서버가 페이지를 읽어 제품 이름·한 줄 소개·설명·카테고리를 자동으로 채워 줍니다.</li>
+      <li><strong>이미지 서버 업로드</strong> — 로고 1장(최대 5MB)과 스크린샷 3장(장당 5MB)을 Supabase Storage에 직접 올립니다. 업로드가 전부 끝난 뒤에만 상태를 표시하게 맞췄습니다.</li>
       <li><strong>화면 미리보기</strong> — 입력한 URL의 스크린샷을 미리 보여 주고, 제출하면 접수 확인 메일과 마이페이지에 결제 링크가 붙습니다.</li>
     </ul>
-    <p>결제는 자격 검토 뒤 PayPal로만 받습니다. 부적격 주문은 결제 전에 거절하고, 결제가 됐더라도 전액 환불합니다. 사이트에는 카드 정보를 받지 않습니다.</p>
+    <p>결제는 적합성 검토 뒤 PayPal로만 받습니다. 결제 전에 대상 여부를 확인하며, 결제 후라도 조건에 맞지 않는 주문은 전액 환불합니다. 사이트에는 카드 정보를 받지 않습니다.</p>
 
     <h2>스폰서 슬롯 — 월 $49, 1자리 단독</h2>
-    <p>사이트 트래픽을 파는 대신, 눈에 띄는 자리 하나를 한 달 단위로 단독 판매합니다. <code>/prompts/</code>와 <code>/styles/</code> 상단에 얇은 <code>SPONSOR</code> 띠가 붙고, 문구는 <strong>스폰서 자리 비어 있음 · AI 툴 / 앱 / 서비스를 노출하세요 (월 $49 · 1자리 단독)</strong>입니다. 한국어·영어를 모두 지원합니다.</p>
+    <p>사이트 상단의 눈에 띄는 자리 하나를 한 달 단위로 단독 판매합니다. <code>/prompts/</code>와 <code>/styles/</code> 상단에 얇은 <code>SPONSOR</code> 띠가 붙고, 문구는 <strong>스폰서 자리 비어 있음 · AI 툴 / 앱 / 서비스를 노출하세요 (월 $49 · 1자리 단독)</strong>입니다. 한국어·영어를 모두 지원합니다.</p>
     <ul>
       <li>자리당 한 곳만 받기 때문에 경쟁 광고가 붙지 않습니다.</li>
       <li>버튼을 누르면 <code>/quote/?topic=sponsor</code>로 넘어가고, 견적 폼의 문의 유형·금액·일정·메시지 템플릿·메일 제목이 미리 채워집니다.</li>
@@ -118,35 +118,35 @@
     </ul>
 
     <h2>이메일 알림 바 — Supabase RPC 한 줄 구독</h2>
-    <p>방문자를 계정 없이 한 줄로 붙잡는 구조입니다. <code>/prompts/</code>, <code>/styles/</code>, <code>/games/arcade/</code> 푸터 위에 <strong>새 프롬프트 · 신작 웹게임 · 무료 자료만 가끔 보내드려요</strong> + 이메일 입력 + <strong>알림 받기</strong> 한 줄을 넣었습니다. 세 페이지가 같은 <code>assets/dx-newsletter.css</code>·<code>dx-newsletter.js</code>를 쓰고, 페이지별 언어 전환(한/영)을 그대로 따라갑니다.</p>
+    <p>방문자가 계정 없이 이메일 한 줄로 소식을 받아 볼 수 있는 구조입니다. <code>/prompts/</code>, <code>/styles/</code>, <code>/games/arcade/</code> 푸터 위에 <strong>새 프롬프트 · 신작 웹게임 · 무료 자료만 가끔 보내드려요</strong> + 이메일 입력 + <strong>알림 받기</strong> 한 줄을 넣었습니다. 세 페이지가 같은 <code>assets/dx-newsletter.css</code>·<code>dx-newsletter.js</code>를 쓰고, 페이지별 언어 전환(한/영)을 그대로 따라갑니다.</p>
     <p>저장 구조는 이렇게 잡았습니다.</p>
     <div class="tbl">
       <table>
         <thead><tr><th>항목</th><th>설계</th></tr></thead>
         <tbody>
-          <tr><td>테이블</td><td>Supabase <code>public.newsletter_subscribers</code></td></tr>
-          <tr><td>접근 경로</td><td>anon 실행 가능 RPC <code>subscribe_newsletter(p_email, p_locale, p_source)</code> 하나만</td></tr>
-          <tr><td>보안</td><td>테이블은 RLS 켜고 anon 권한 회수. 브라우저가 직접 SELECT/INSERT하면 401</td></tr>
-          <tr><td>정규화</td><td>이메일 소문자 변환. 같은 이메일이 다시 오면 <code>status: already</code>로 locale·source만 갱신</td></tr>
+          <tr><td>저장</td><td>Supabase 저장 테이블 (행 수준 보안 적용)</td></tr>
+          <tr><td>접근 경로</td><td>구독 전용 RPC 하나로 제한</td></tr>
+          <tr><td>보안</td><td>테이블 직접 조회·삽입 차단. 브라우저는 RPC만 호출</td></tr>
+          <tr><td>정규화</td><td>이메일 소문자 변환. 같은 이메일이 다시 오면 기존 구독 정보만 갱신</td></tr>
           <tr><td>출처 값</td><td><code>prompts</code> · <code>styles</code> · <code>arcade</code></td></tr>
           <tr><td>응답 상태</td><td>신청 완료 · 이미 구독 중 · 이메일 확인 · 잠시 후 다시 시도</td></tr>
         </tbody>
       </table>
     </div>
-    <p>이메일을 어디에 쓰는지 <code>privacy.html</code>의 웹 개인정보 항목에도 "이메일 알림 구독"으로 추가했습니다. 수집 항목·목적·보관·삭제 방법을 적고, 구독 해제 요청은 받은 메일함으로 안내합니다. 이메일 목록은 내보내기 도구로 CSV로 뽑을 수 있게 해 두었습니다.</p>
+    <p>이메일을 어디에 쓰는지 <code>privacy.html</code>의 웹 개인정보 항목에도 "이메일 알림 구독"으로 추가했습니다. 수집 항목·목적·보관·삭제 방법을 적고, 구독 해제 요청은 받은 메일함으로 안내합니다.</p>
 
     <h2>MotionPrompt 변환 바와 $7 PDF 팩</h2>
     <p>같은 날 <code>/prompts/</code> 하단 변환 바도 정리했습니다. 21,234개 AI 영상 프롬프트를 보다가 바로 다음 행동으로 넘어갈 수 있게 세 갈래를 두었습니다.</p>
     <ol>
-      <li><strong>5만 원 랜딩 제작</strong> → <code>/quote/?topic=landing&amp;from=prompts</code></li>
+      <li><strong>5만 원 랜딩 제작</strong> → <code>/quote/?topic=landing</code></li>
       <li><strong>글로벌 1,000+ 채널 마케팅</strong> → <code>/launchdesk/</code></li>
       <li><strong>TOP 50 PDF 팩 ($7)</strong> → Gumroad. 라이브 카탈로그에서 실제로 존재하는 영문 완전 프롬프트 50개(14개 모델, 8개 섹션)를 A4 31페이지로 묶은 가이드입니다.</li>
     </ol>
-    <p>프롬프트 상세 화면에는 프롬프트를 각 모델 도구로 바로 여는 "Open in 도구" 버튼도 붙였습니다. 링크는 <code>prompts/tool-links.js</code> 한 곳에서 관리합니다.</p>
+    <p>프롬프트 상세 화면에는 프롬프트를 각 모델 도구로 바로 여는 "Open in 도구" 버튼도 붙였습니다. 링크는 한 곳에서 관리합니다.</p>
 
-    <h2>잔재 문구와 가격 표기 정리</h2>
+    <h2>내비게이션 문구와 가격 표기 정리</h2>
     <p>포지션을 바꾸면 상단 내비게이션의 옛 이름이 먼저 눈에 띕니다. 사이트 공통 <code>.mp-promo</code> 띠에서 <strong>해외 디렉터리 등록 대행</strong>을 <strong>글로벌 1,000+ 채널 마케팅</strong>으로 바꾸고, 같은 띠의 <strong>게임·앱 라운지</strong>도 <strong>Apps &amp; Games</strong>로 맞췄습니다.</p>
-    <p>가격 표기의 앞뒤도 맞췄습니다. 한국어로는 "5만 원"인 원페이지 홈페이지가 영어로는 <code>from $100</code>으로 적혀 있어 같은 상품인데 두 배 가까운 차이가 났습니다. 5만 원은 대략 $35~$49 수준이므로 영어 표기를 <strong>$49 (one-time)</strong>로 통일했습니다. <code>/styles/</code> CTA, <code>/prompts/</code> 변환 바, <code>/quote/</code>의 <code>?topic=landing</code> 프리필과 메일 본문까지 한 값으로 맞췄습니다.</p>
+    <p>원페이지 홈페이지의 영문 가격 표기도 한국어 기준에 맞춰 정리했습니다. 5만 원 가격대에 해당하는 <strong>$49 (one-time)</strong>로 통일하고, <code>/styles/</code> CTA, <code>/prompts/</code> 변환 바, <code>/quote/</code>의 <code>?topic=landing</code> 프리필과 메일 본문까지 같은 값으로 맞췄습니다.</p>
 
     <div class="callout"><b>숫자 원칙</b>매출·방문자·구독자 수처럼 확인되지 않은 수치는 카피에 넣지 않습니다. 랜딩에 쓰는 숫자는 패키지 수량·가격·채널 풀처럼 직접 셀 수 있는 값과 자사 사이트에서 측정한 값으로 한정합니다.</div>
 
@@ -157,7 +157,7 @@
   <footer class="article-foot">
     <div class="nav-prev">
       <a href="/notes/rebrand-diagonal-cut-dx/">← 이전 글: DX STUDIO 리브랜딩 로그</a>
-      <a href="/notes/adsense-low-value-content/">다음 글: 애드센스 거절, 사이트에서 점검한 것 →</a>
+      <a href="/notes/adsense-low-value-content/">다음 글: 애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트 →</a>
     </div>
     <a class="back" href="/notes/">노트 전체 보기</a>
     <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:dxstudio.biz@gmail.com">dxstudio.biz@gmail.com</a>으로 보내 주세요.</p>
