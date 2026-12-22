@@ -11,7 +11,7 @@ body.dx-homepage{
 .dx-homepage .dx-hub-title{margin:0 0 25px;align-items:baseline}
 .dx-homepage .dx-hub-title h1{font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.12;font-weight:780;letter-spacing:-.04em;color:var(--hub-ink)}
 .dx-homepage .dx-project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
-.dx-homepage .dx-motion-card-wrap,.dx-homepage .dx-card-games{grid-column:span 2}
+.dx-homepage .dx-motion-card-wrap,.dx-homepage .dx-card-games,.dx-homepage .dx-card-webarcade{grid-column:span 2}
 .dx-homepage .dx-project-card{
   border:1px solid var(--hub-line);border-radius:var(--hub-radius);background:#fff;
   box-shadow:none;color:var(--hub-ink);min-width:0;transition:border-color .18s,background-color .18s
@@ -24,7 +24,7 @@ body.dx-homepage{
 .dx-homepage .dx-card-type{font-size:12px;font-weight:680;color:#586957;line-height:1.32}
 .dx-homepage .dx-card-title{gap:8px}
 .dx-homepage .dx-card-title h2{font-size:clamp(1.05rem,1.8vw,1.42rem);font-weight:750;letter-spacing:-.034em;line-height:1.22;overflow-wrap:anywhere;color:var(--hub-ink)}
-.dx-homepage .dx-motion-card-wrap .dx-card-title h2,.dx-homepage .dx-card-games .dx-card-title h2{font-size:clamp(1.3rem,2.1vw,1.66rem)}
+.dx-homepage .dx-motion-card-wrap .dx-card-title h2,.dx-homepage .dx-card-games .dx-card-title h2,.dx-homepage .dx-card-webarcade .dx-card-title h2{font-size:clamp(1.3rem,2.1vw,1.66rem)}
 .dx-homepage .dx-card-arrow{width:31px;height:31px;font-size:17px;background:#f0f2ee;color:#33483b;transition:background-color .18s,color .18s;align-self:center}
 .dx-homepage .dx-project-card:is(:hover,:focus-visible) .dx-card-arrow{background:#253c32;color:white}
 .dx-homepage .dx-card-body p{font-size:.9rem;line-height:1.56;color:var(--hub-muted);word-break:keep-all;overflow-wrap:anywhere}
@@ -35,6 +35,12 @@ body.dx-homepage{
 .dx-homepage .dx-game-shot>img{animation:none;transition:none}
 .dx-homepage .dx-game-shot-baseball>img{object-position:68% 50%}
 @media(hover:hover){.dx-homepage .dx-card-games:hover .dx-game-shot>img{transform:none}}
+.dx-homepage .dx-arcade-art{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:3px;width:100%;height:100%;background:#070713;overflow:hidden}
+.dx-homepage .dx-arcade-shot{position:relative;min-width:0;min-height:0;overflow:hidden;background:#070713}
+.dx-homepage .dx-arcade-shot>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.dx-homepage .dx-arcade-shot:nth-child(2)>img{object-position:86% 36%}
+.dx-homepage .dx-arcade-shot:nth-child(3)>img{object-position:74% 50%}
+@media(hover:hover){.dx-homepage .dx-card-webarcade:hover .dx-arcade-shot>img{transform:scale(1.06)}}
 /* More readable service artwork, with existing product facts and real app icons. */
 .dx-homepage .dx-launch-visual{background:#1a302c;padding:0 8%;gap:6%;align-items:center;flex-direction:column;justify-content:center}
 .dx-homepage .dx-launch-stat{width:100%;gap:7px;flex-direction:row;align-items:baseline;justify-content:flex-start}
@@ -56,13 +62,14 @@ body.dx-homepage{
 .dx-homepage ::selection{background:#d9e5d1;color:#1f3328}
 @media(min-width:1001px){
  .dx-homepage .dx-card-body p{max-width:58ch}
+ .dx-homepage .dx-card-onnuri,.dx-homepage .dx-card-channels{grid-column:span 2}
 }
 @media(max-width:1000px){
  .dx-homepage .dx-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .dx-homepage .dx-hub{max-width:820px;padding:30px 20px 36px}
  .dx-homepage .dx-hub-title{margin-bottom:20px}
  .dx-homepage .dx-project-art{height:clamp(175px,33vw,240px)}
- .dx-homepage .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-games .dx-project-art{height:clamp(190px,39vw,310px)}
+ .dx-homepage .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-games .dx-project-art,.dx-homepage .dx-card-webarcade .dx-project-art{height:clamp(190px,39vw,310px)}
  .dx-homepage .dx-card-body{min-height:111px}
  .dx-homepage .dx-launch-visual{flex-direction:row;gap:6%;padding:0 7%}
  .dx-homepage .dx-launch-stat{width:42%;flex-direction:column;align-items:flex-start;gap:3px}
@@ -76,12 +83,12 @@ body.dx-homepage{
  .dx-homepage .dx-project-grid{gap:11px}
  .dx-homepage .dx-project-card{border-radius:12px}
  .dx-homepage .dx-project-art{height:auto;aspect-ratio:16/12;min-height:0}
- .dx-homepage .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-games .dx-project-art{height:auto;aspect-ratio:16/9}
+ .dx-homepage .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-games .dx-project-art,.dx-homepage .dx-card-webarcade .dx-project-art{height:auto;aspect-ratio:16/9}
  .dx-homepage .dx-card-body{min-height:108px;padding:12px 11px 14px;gap:5px}
- .dx-homepage .dx-motion-card-wrap .dx-card-body,.dx-homepage .dx-card-games .dx-card-body{min-height:0;padding:13px 14px 15px}
+ .dx-homepage .dx-motion-card-wrap .dx-card-body,.dx-homepage .dx-card-games .dx-card-body,.dx-homepage .dx-card-webarcade .dx-card-body{min-height:0;padding:13px 14px 15px}
  .dx-homepage .dx-card-type{font-size:11px}
  .dx-homepage .dx-card-title h2{font-size:1.02rem;line-height:1.25}
- .dx-homepage .dx-motion-card-wrap .dx-card-title h2,.dx-homepage .dx-card-games .dx-card-title h2{font-size:1.32rem}
+ .dx-homepage .dx-motion-card-wrap .dx-card-title h2,.dx-homepage .dx-card-games .dx-card-title h2,.dx-homepage .dx-card-webarcade .dx-card-title h2{font-size:1.32rem}
  .dx-homepage .dx-card-arrow{width:25px;height:25px;font-size:14px}
  .dx-homepage .dx-card-body p{font-size:.79rem;line-height:1.5}
  .dx-homepage .dx-prompt-pause{right:7px;top:7px;width:42px;height:42px}
@@ -95,7 +102,7 @@ body.dx-homepage{
  .dx-homepage .dx-video-art{gap:7px;font-size:1.1rem}
  .dx-homepage .dx-video-play{width:38px;height:27px;border-radius:6px}
 }
-@media(max-width:340px){.dx-homepage .dx-project-grid{grid-template-columns:1fr}.dx-homepage .dx-motion-card-wrap,.dx-homepage .dx-card-games{grid-column:auto}.dx-homepage .dx-project-art{aspect-ratio:16/9}.dx-homepage .dx-card-body{min-height:0}.dx-homepage .dx-launch-visual{flex-direction:row}.dx-homepage .dx-launch-stat{width:40%;flex-direction:column}.dx-homepage .dx-launch-stack{width:54%}}
+@media(max-width:340px){.dx-homepage .dx-project-grid{grid-template-columns:1fr}.dx-homepage .dx-motion-card-wrap,.dx-homepage .dx-card-games,.dx-homepage .dx-card-webarcade{grid-column:auto}.dx-homepage .dx-project-art{aspect-ratio:16/9}.dx-homepage .dx-card-body{min-height:0}.dx-homepage .dx-launch-visual{flex-direction:row}.dx-homepage .dx-launch-stat{width:40%;flex-direction:column}.dx-homepage .dx-launch-stack{width:54%}}
 @media(prefers-reduced-motion:reduce){.dx-homepage .dx-project-card,.dx-homepage .dx-card-arrow,.dx-homepage .dx-launch-stack,.dx-homepage .dx-connect-apps>img,.dx-homepage .dx-connect-comment{transition:none!important}.dx-homepage .dx-card-launchdesk:hover .dx-launch-stack,.dx-homepage .dx-card-appconnect:hover .dx-connect-main{transform:none}}
 
 /* Styles project card — one full site viewport, fast vertical reel through 5 famous styles. */
