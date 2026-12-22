@@ -1,5 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
+var dxMember=false;
 const fmt=n=>Number(n).toLocaleString();
 const safe=(s)=>String(s??'');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
@@ -103,6 +104,7 @@ function setLanguage(){
  $('search').placeholder=tr('장면, 스타일, 모델명으로 프롬프트 검색','Search prompts by scene, style or model');$('galleryView').textContent=tr('갤러리','Gallery');$('promptView').textContent=tr('프롬프트','Prompts');$('videoLabel').textContent=tr('생성 영상','Generated video');$('search').setAttribute('aria-label',tr('영상과 프롬프트 검색','Search videos and prompts'));$('modelGuideLink').textContent=tr('모델별 가이드','Model guides');$('shareDetail').textContent=tr('링크 복사','Copy link');$('pendingCollections').textContent=tr('한국어·일본어 대사는 자료 확인 중','Korean and Japanese dialogue sources pending');$('fullSearchLabel').textContent=tr('본문 전체 검색','Search full prompt text');$('variantOriginal').textContent=tr('원문 / 다른 언어','Original / other language');
  $('minLen').placeholder=tr('최소 초','Min sec');$('maxLen').placeholder=tr('최대 초','Max sec');
  $('langBtn').textContent=lang==='ko'?'EN':'KO';if(active)renderToolOpen(active);
+ $('dxProfile').textContent=tr(dxMember?'내 계정':'로그인',dxMember?'Account':'Sign in');
  $('allNav').firstChild.textContent=tr('탐색 ','Explore ');
  $('savedNav').firstChild.textContent=tr('☆ 저장함 ','☆ Saved ');
  const opts={model:['전체 모델','All models'],ratio:['전체 비율','All ratios'],method:['전체 방식','All modes'],source:['전체 출처','All sources'],resolution:['전체 해상도','All resolutions']};
@@ -126,7 +128,7 @@ let memberShelf=false,shelfReady=false;
 const pendingSaves=new Set();
 async function loadShelf(){
  try{
- const headers=await DXAuth.headers();memberShelf=!!headers.Authorization;
+ const headers=await DXAuth.headers();memberShelf=!!headers.Authorization;dxMember=memberShelf;
  if(memberShelf){
   saved.clear();
   const r=await fetch('/api/motionprompt/bookmarks',{headers,cache:'no-store',signal:AbortSignal.timeout(10000)});

@@ -93,6 +93,10 @@
     .top-links{gap:12px;font-size:12px}
     .top-links a.opt{display:none}
   }
+  @media (max-width:640px){
+    table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    th{white-space:normal;min-width:88px;width:auto}
+  }
 </style>
 </head>
 <body>
@@ -243,7 +247,7 @@
       <h3>스튜디오 홈페이지 및 MotionPrompt (dxstudio.dev)</h3>
       <p class="meta">홈페이지 및 MotionPrompt 방문과 선택적 통계 및 웹 광고에 관한 별도 안내</p>
       <p><strong>DX STUDIO 통합 계정</strong> · Supabase에서 이메일과 로그인을 인증합니다. AppConnect는 Cloudflare D1에 인증된 이메일, 회원 식별자와 공개 닉네임을 연결해 활동 기록과 점수를 관리합니다. 기존 회원은 최초 연결 시 기존 비밀번호를 확인합니다. LaunchDesk 주문은 기존 계정에서 조회합니다. MotionPrompt는 로그인한 회원의 식별자와 영상 ID, 저장·좋아요·복사 시각을 D1에 기록합니다. 비회원 저장함과 최근 본 영상은 브라우저에 남습니다. 삭제 문의는 dxstudio.biz@gmail.com으로 보내 주세요.</p>
-<p id="app-exchange">AppConnect(기존 앱 품앗이)는 계정 관리, 앱 등록, 댓글·평가, 활동 점수와 비공개 테스트 모집을 제공합니다. 공개 항목, 복구 이메일 용도 및 삭제 요청 방법은 <a href="/app-exchange/privacy.html">AppConnect 데이터 안내</a>를 확인해 주세요.</p>
+<p id="app-exchange">AppConnect는 계정 관리, 앱 등록, 댓글·평가, 활동 점수와 비공개 테스트 모집을 제공합니다. 공개 항목, 복구 이메일 용도 및 삭제 요청 방법은 <a href="/app-exchange/privacy.html">AppConnect 데이터 안내</a>를 확인해 주세요.</p>
       <p>홈페이지는 별도 가입 없이 이용할 수 있습니다. 접속 시 Cloudflare와 GitHub Pages가 페이지 제공, 장애 대응, 보안 및 집계에 필요한 IP 주소, 접속 시각, 요청한 주소, 브라우저 정보 등의 표준 요청 데이터를 처리할 수 있습니다. 홈페이지의 언어 선택과 방문 통계 허용 여부는 기기 브라우저의 로컬 저장소에 저장될 수 있습니다. 브라우저에서 사이트 데이터를 지우면 해당 선택이 삭제됩니다.</p>
       <p><strong>이메일 알림 구독:</strong> MotionPrompt·Styles·Web Arcade 페이지 하단에서 ‘알림 받기’를 선택한 경우에만 이메일 주소를 Supabase에 저장합니다. 새 프롬프트·신작 웹게임·무료 자료 소식을 가끔 보내는 용도로만 사용하며, 구독 시점의 언어와 유입 경로를 함께 기록합니다. 받고 싶지 않으면 메일 회신 또는 dxstudio.biz@gmail.com으로 요청하면 바로 삭제하며, 요청 시점까지 보관합니다. 이메일 주소는 다른 목적으로 이용하거나 제3자에게 판매하지 않습니다.</p>
       <p><strong>MotionPrompt 인기 집계:</strong> 인기순 기능이 활성화된 경우 D1에 무작위 브라우저 식별자, 공개 프롬프트 ID, 복사·좋아요 여부와 시각을 저장합니다. 동일 브라우저의 반복 복사 및 좋아요 중복을 줄이기 위해 API 경로에 한정된 익명 쿠키(최대 1년)를 사용합니다. 이름, 검색어, 프롬프트 본문, 원시 IP 주소는 이 집계 DB에 저장하지 않습니다. 복사는 자료당 브라우저별 UTC 날짜에 한 번 집계되며, 좋아요는 취소할 수 있습니다. 공개 화면에는 합계만 표시됩니다. 이 기능은 선택적 Google 통계 및 브라우저 저장함과 별개이며, 사이트 데이터 삭제 시 새 식별자가 발급될 수 있습니다.</p>
