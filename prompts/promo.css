@@ -103,6 +103,6 @@
  .mp-remix-grid{grid-template-columns:1fr}
  .mp-remix-copy{width:100%}
 }
-/* JA wrap fix: the model guide link has no spaces in Japanese, so let it break inside the 44px box */
-.library .quick-guide{overflow-wrap:anywhere;word-break:break-word}
-@media(max-width:760px){.library .quick-guide{max-width:56px}}
+/* Model guide link stays on one line on small screens. */
+.library .quick-guide{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+@media(max-width:760px){.library .quick-guide{max-width:none}}
