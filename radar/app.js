@@ -51,7 +51,7 @@
       promptEmpty: "매칭되는 프롬프트가 없습니다.",
       promptCopyFail: "복사하지 못했습니다. 다시 시도해 주세요.",
       copyToast: "프롬프트를 복사했습니다 ✓",
-      flowPromptsD: "AI 영상 프롬프트 21,282개 검색",
+      flowPromptsD: "AI 영상 프롬프트 22,816개 검색",
       flowStylesD: "웹 디자인 스타일 752종 · DESIGN.md",
       flowSponsorD: "스폰서 자리 모집 · 월 $49",
       privacy: "개인정보처리방침",
@@ -108,7 +108,7 @@
       promptEmpty: "No matching prompts right now.",
       promptCopyFail: "Could not copy. Please try again.",
       copyToast: "Prompt copied ✓",
-      flowPromptsD: "Search 21,282 AI video prompts",
+      flowPromptsD: "Search 22,816 AI video prompts",
       flowStylesD: "752 web design styles · DESIGN.md",
       flowSponsorD: "Sponsor slot open · $49/mo",
       privacy: "Privacy",
@@ -165,7 +165,7 @@
       promptEmpty: "マッチするプロンプトはありません。",
       promptCopyFail: "コピーできませんでした。もう一度お試しください。",
       copyToast: "プロンプトをコピーしました ✓",
-      flowPromptsD: "AI動画プロンプト 21,282件を検索",
+      flowPromptsD: "AI動画プロンプト 22,816件を検索",
       flowStylesD: "Webデザインスタイル752種 · DESIGN.md",
       flowSponsorD: "スポンサー募集中 · 月$49",
       privacy: "プライバシーポリシー",
@@ -222,7 +222,7 @@
       promptEmpty: "没有匹配的提示词。",
       promptCopyFail: "复制失败，请再试一次。",
       copyToast: "已复制提示词 ✓",
-      flowPromptsD: "搜索 21,282 条 AI 视频提示词",
+      flowPromptsD: "搜索 22,816 条 AI 视频提示词",
       flowStylesD: "752 种网页设计风格 · DESIGN.md",
       flowSponsorD: "招募赞助位 · 每月 $49",
       privacy: "隐私政策",
@@ -352,7 +352,7 @@
     set("radarConsentDeny", T.consentDeny);
     if (DATA) {
       set("updatedLabel", T.updated(DATA.updatedKst || ""));
-      set("promptTag", T.promptTag(fmtInt(DATA.promptPool || 21282)));
+      set("promptTag", T.promptTag(fmtInt(DATA.promptPool || 22816)));
     } else {
       set("updatedLabel", T.loading);
     }
