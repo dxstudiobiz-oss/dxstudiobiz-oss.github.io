@@ -30,6 +30,12 @@ CREATE TABLE IF NOT EXISTS mp_daily (
   likes INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY(day,prompt_id)
 );
+CREATE INDEX IF NOT EXISTS mp_daily_board ON mp_daily(day,prompt_id,copies,likes);
+CREATE TABLE IF NOT EXISTS mp_snapshot (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  at INTEGER NOT NULL,
+  data TEXT NOT NULL
+);
 
 CREATE TRIGGER IF NOT EXISTS mp_copies_summary AFTER INSERT ON mp_copies BEGIN
   INSERT INTO mp_totals(prompt_id,copies,likes) VALUES (NEW.prompt_id,1,0)

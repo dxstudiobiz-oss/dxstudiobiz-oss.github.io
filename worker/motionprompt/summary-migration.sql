@@ -15,6 +15,14 @@ CREATE TABLE IF NOT EXISTS mp_daily (
   PRIMARY KEY(day,prompt_id)
 );
 -- @@
+CREATE INDEX IF NOT EXISTS mp_daily_board ON mp_daily(day,prompt_id,copies,likes);
+-- @@
+CREATE TABLE IF NOT EXISTS mp_snapshot (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  at INTEGER NOT NULL,
+  data TEXT NOT NULL
+);
+-- @@
 CREATE INDEX IF NOT EXISTS mp_copies_prompt_time ON mp_copies(prompt_id,created_at);
 -- @@
 CREATE INDEX IF NOT EXISTS mp_likes_prompt_time ON mp_likes(prompt_id,created_at);

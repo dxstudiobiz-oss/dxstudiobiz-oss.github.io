@@ -27,11 +27,12 @@ async function stats(db,v,now,id){
  return {counts:merge(c.results,l.results),liked:m.results.map(x=>x.prompt_id)};
 }
 // Global board: mp_totals/mp_daily are kept current by triggers on mp_copies/mp_likes,
-// so a page view never scans the raw event tables. The snapshot is memoised in the isolate
-// and cached at the edge for COUNTS_TTL seconds; the 24h/7d windows follow UTC day buckets
-// (today+yesterday for day, the last 7 buckets for the week).
-const COUNTS_TTL=300, COUNTS_MEMO=30, COUNTS_KEY='https://dxstudio.dev/__motionprompt_counts_v2';
-let countsMemo=null;
+// so a page view never scans the raw event tables. The merged board is stored in the
+// single-row mp_snapshot table (1 row read per view) and rebuilt at most once per
+// SNAPSHOT_TTL seconds; the isolate memo keeps even that read to one per SNAPSHOT_MEMO.
+// 24h/7d windows follow UTC day buckets (today+yesterday for day, the last 7 for the week).
+const SNAPSHOT_TTL=600, SNAPSHOT_MEMO=30;
+let snapshotMemo=null;
 const globalQueries={
  totals:'SELECT prompt_id,copies,likes FROM mp_totals',
  daily:'SELECT prompt_id,SUM(CASE WHEN day>=? THEN copies ELSE 0 END) AS day_copies,SUM(copies) AS week_copies,SUM(CASE WHEN day>=? THEN likes ELSE 0 END) AS day_likes,SUM(likes) AS week_likes FROM mp_daily WHERE day>=? GROUP BY prompt_id'
@@ -42,24 +43,26 @@ function buildGlobal(totals,daily){
  for(const r of daily){const v=map[r.prompt_id];if(!v)continue;v.day=(r.day_copies||0)+2*(r.day_likes||0);v.week=(r.week_copies||0)+2*(r.week_likes||0)}
  return map;
 }
-async function globalCounts(db,ctx,now){
- if(countsMemo&&now-countsMemo.at<COUNTS_MEMO)return countsMemo.value;
- const cache=typeof caches!=='undefined'&&caches.default?caches.default:null;
- if(cache){try{const hit=await cache.match(COUNTS_KEY);if(hit){const value=await hit.json();countsMemo={at:now,value};return value}}catch{}}
+async function rebuildSnapshot(db,now){
  const today=Math.floor(now/DAY);
  const [t,d]=await db.batch([
   db.prepare(globalQueries.totals).bind(),
   db.prepare(globalQueries.daily).bind(today-1,today-1,today-6)
  ]);
  const value=buildGlobal(t.results,d.results);
- if(cache){
-  const write=cache.put(COUNTS_KEY,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+COUNTS_TTL}})).catch(()=>{});
-  if(ctx?.waitUntil)ctx.waitUntil(write);else await write;
- }
- countsMemo={at:now,value};
+ await db.prepare('INSERT INTO mp_snapshot(id,at,data) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,data=excluded.data').bind(now,JSON.stringify(value)).run();
  return value;
 }
-export default {async fetch(req,env,ctx){
+async function globalCounts(db,now,ttl){
+ if(snapshotMemo&&now-snapshotMemo.at<SNAPSHOT_MEMO)return snapshotMemo.value;
+ let value=null;
+ const row=await db.prepare('SELECT at,data FROM mp_snapshot WHERE id=1').bind().first();
+ if(row&&row.at<=now&&now-row.at<ttl){try{value=JSON.parse(row.data)}catch{}}
+ if(!value)value=await rebuildSnapshot(db,now);
+ snapshotMemo={at:now,value};
+ return value;
+}
+export default {async fetch(req,env){
  const url=new URL(req.url),route=url.pathname.slice(BASE.length);
  if(url.origin!==SITE||!url.pathname.startsWith(BASE))return json({error:'Not found'},404);
  if(!env.DB)return json({error:'D1 unavailable'},503);
@@ -94,8 +97,9 @@ export default {async fetch(req,env,ctx){
   }
   if(req.method==='GET'&&route==='stats'){
    const v=member||getVisitor(req)||newVisitor();
+   const ttl=env.MP_SNAPSHOT_TTL!==undefined?Number(env.MP_SNAPSHOT_TTL):SNAPSHOT_TTL;
    const [counts,liked]=await Promise.all([
-    globalCounts(env.DB,ctx,now),
+    globalCounts(env.DB,now,ttl),
     env.DB.prepare('SELECT prompt_id FROM mp_likes WHERE visitor=?').bind(v).all()
    ]);
    return json({counts,liked:liked.results.map(x=>x.prompt_id)},200,member||getVisitor(req)?undefined:cookie(v));

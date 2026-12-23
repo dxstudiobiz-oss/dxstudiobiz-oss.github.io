@@ -6,7 +6,7 @@ Dedicated Cloudflare Worker + D1 database. Does not depend on Google Analytics, 
 - Hearts: one active like per visitor/prompt (toggle; at most 5,000 active likes).
 - Weekly/24h scores: counted copies + 2 × active likes within the window (UTC day buckets: today + yesterday for the 24h board, the last 7 buckets for the week).
 - Total popularity: copies + 2 × current likes.
-- Summary tables `mp_totals` and `mp_daily` are kept exact by triggers on `mp_copies`/`mp_likes`. `GET /stats` reads only the summary (never the raw event tables), and the snapshot is memoised for 30 s per isolate and cached with the Cache API for 5 min. A full scan of `mp_copies` per page view is what exhausted the D1 free rows-read quota on 2026-12-23.
+- Summary tables `mp_totals` and `mp_daily` are kept exact by triggers on `mp_copies`/`mp_likes`. The merged board is saved in the single-row `mp_snapshot` table: `GET /stats` reads that one row (memoised in the isolate for 30 s) and rebuilds it from the summary at most once per 600 s. A full scan of `mp_copies` on every page view is what exhausted the D1 free rows-read quota on 2026-12-23.
 - Browser-local bookmarks remain separate and are never imported as likes.
 - The API requires an exact public catalog ID from `/prompts/data/popularity-ids.json`.
 - If unavailable, the static gallery still works; unavailable stats display a dash, not fake zero.
