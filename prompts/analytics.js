@@ -19,9 +19,9 @@
   try { choice = localStorage.getItem(key); } catch (e) {}
 
   function localize() {
-    var english = document.documentElement.lang === "en";
+    var l = document.documentElement.lang === "en" ? "en" : document.documentElement.lang === "ja" ? "ja" : "ko";
     [settings].concat(Array.from(panel.querySelectorAll("[data-ko][data-en]"))).forEach(function (node) {
-      node.textContent = node.dataset[english ? "en" : "ko"];
+      node.textContent = node.dataset[l] || node.dataset["ko"];
     });
   }
   localize();

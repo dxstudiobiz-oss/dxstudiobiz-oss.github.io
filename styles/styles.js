@@ -7,23 +7,23 @@
   var PAGE = 48;
   var LANG_KEY = "dxstudio.lang";
   var TAGS = {
-    "editorial": { ko: "에디토리얼", en: "Editorial" },
-    "dev-ai": { ko: "개발툴·AI", en: "Dev · AI" },
-    "fintech": { ko: "핀테크", en: "Fintech" },
-    "commerce": { ko: "커머스", en: "Commerce" },
-    "saas": { ko: "SaaS·생산성", en: "SaaS · Productivity" },
-    "design": { ko: "디자인·크리에이티브", en: "Design · Creative" },
-    "media": { ko: "미디어·게임", en: "Media · Games" },
-    "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility" },
-    "health": { ko: "헬스·교육", en: "Health · Education" }
+    "editorial": { ko: "에디토리얼", en: "Editorial", ja: "エディトリアル" },
+    "dev-ai": { ko: "개발툴·AI", en: "Dev · AI", ja: "開発ツール・AI" },
+    "fintech": { ko: "핀테크", en: "Fintech", ja: "フィンテック" },
+    "commerce": { ko: "커머스", en: "Commerce", ja: "コマース" },
+    "saas": { ko: "SaaS·생산성", en: "SaaS · Productivity", ja: "SaaS・生産性" },
+    "design": { ko: "디자인·크리에이티브", en: "Design · Creative", ja: "デザイン・クリエイティブ" },
+    "media": { ko: "미디어·게임", en: "Media · Games", ja: "メディア・ゲーム" },
+    "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility", ja: "ハードウェア・モビリティ" },
+    "health": { ko: "헬스·교육", en: "Health · Education", ja: "ヘルス・教育" }
   };
   var FILTERS = [
-    { id: "all", ko: "전체", en: "All" },
-    { id: "dark", ko: "다크", en: "Dark" },
-    { id: "light", ko: "라이트", en: "Light" }
+    { id: "all", ko: "전체", en: "All", ja: "すべて" },
+    { id: "dark", ko: "다크", en: "Dark", ja: "ダーク" },
+    { id: "light", ko: "라이트", en: "Light", ja: "ライト" }
   ];
   Object.keys(TAGS).forEach(function (id) {
-    FILTERS.push({ id: id, ko: TAGS[id].ko, en: TAGS[id].en });
+    FILTERS.push({ id: id, ko: TAGS[id].ko, en: TAGS[id].en, ja: TAGS[id].ja });
   });
   var I18N = {
     ko: {
@@ -39,8 +39,7 @@
       emptyText: "다른 검색어나 카테고리를 선택해 보세요.",
       bg: "배경", text: "텍스트", accent: "강조", font: "폰트", radius: "라운드",
       copy: "DESIGN.md 복사", copied: "복사됨 ✓", view: "전체 보기", quoteCta: "이 스타일 그대로 5만 원 원페이지 홈페이지 제작 →",
-      loading: "불러오는 중…",
-      light: "라이트", dark: "다크",
+      loading: "불러오는 중…", light: "라이트", dark: "다크",
       copiedToast: function (name) { return name + " DESIGN.md 복사됨"; },
       copyFailed: "복사에 실패했습니다. 전체 보기에서 직접 선택해 복사하세요.",
       mdLoading: "DESIGN.md 불러오는 중…",
@@ -52,7 +51,12 @@
       countColors: function (n) { return "컬러 " + n + "개"; },
       shot: "실제 홈페이지 캡처", mock: "컬러 기반 스타일 프리뷰",
       source: "출처",
-      stats: "스타일"
+      stats: "스타일",
+      fav: "찜", favSaved: "찜됨", favAddAria: "찜하기", favRemoveAria: "찜 해제",
+      favsTab: "찜한 목록", recentTab: "최근 복사",
+      emptyFavTitle: "아직 찜한 스타일이 없어요", emptyFavText: "카드의 ♡를 눌러 여기에 모아 보세요.",
+      emptyRecentTitle: "최근 복사한 스타일이 없어요", emptyRecentText: "DESIGN.md를 복사하면 여기에 최근 20개까지 자동 저장됩니다.",
+      favOnToast: function (name) { return name + " 찜함"; }, favOffToast: "찜을 해제했습니다."
     },
     en: {
       title: "Web Design Styles · DESIGN.md — DX STUDIO",
@@ -67,8 +71,7 @@
       emptyText: "Try another keyword or category.",
       bg: "Background", text: "Text", accent: "Accent", font: "Font", radius: "Radius",
       copy: "Copy DESIGN.md", copied: "Copied ✓", view: "View spec", quoteCta: "Build this style as a one-page site — $49 →",
-      loading: "Loading…",
-      light: "Light", dark: "Dark",
+      loading: "Loading…", light: "Light", dark: "Dark",
       copiedToast: function (name) { return name + " DESIGN.md copied"; },
       copyFailed: "Copy failed. Open the spec and copy it manually.",
       mdLoading: "Loading DESIGN.md…",
@@ -80,13 +83,50 @@
       countColors: function (n) { return n + " colors"; },
       shot: "Real homepage capture", mock: "Palette-driven style preview",
       source: "Source",
-      stats: "Styles"
+      stats: "Styles",
+      fav: "Save", favSaved: "Saved", favAddAria: "Save to favorites", favRemoveAria: "Remove from favorites",
+      favsTab: "Favorites", recentTab: "Recent copies",
+      emptyFavTitle: "No favorite styles yet", emptyFavText: "Tap ♡ on any card to keep it here.",
+      emptyRecentTitle: "No recently copied styles", emptyRecentText: "Copied DESIGN.md files appear here — last 20 kept.",
+      favOnToast: function (name) { return name + " saved to favorites"; }, favOffToast: "Removed from favorites."
+    },
+    ja: {
+      title: "Webデザインスタイル · DESIGN.md — DX STUDIO",
+      searchPh: "スタイル・ブランド・カラーコード・フォントを検索",
+      searchAria: "デザインスタイルを検索",
+      results: function (n) { return n + "件のスタイル"; },
+      shownOf: function (a, b) { return a + " / " + b + " 表示"; },
+      more: "もっと見る",
+      moreAria: "スタイルをもっと見る",
+      reset: "フィルターリセット",
+      emptyTitle: "検索結果がありません。",
+      emptyText: "別のキーワードやカテゴリを選んでください。",
+      bg: "背景", text: "テキスト", accent: "アクセント", font: "フォント", radius: "角丸",
+      copy: "DESIGN.mdをコピー", copied: "コピーしました ✓", view: "全体を見る", quoteCta: "このスタイルのまま5万ウォンで1ページ制作 →",
+      loading: "読み込み中…", light: "ライト", dark: "ダーク",
+      copiedToast: function (name) { return name + " のDESIGN.mdをコピーしました"; },
+      copyFailed: "コピーに失敗しました。全体表示から直接選択してコピーしてください。",
+      mdLoading: "DESIGN.mdを読み込み中…",
+      mdError: "DESIGN.mdを読み込めませんでした。しばらくしてから再試行してください。",
+      modalClose: "閉じる",
+      modalAria: function (name) { return name + " のDESIGN.md"; },
+      previewAria: function (name) { return name + " のDESIGN.mdを見る"; },
+      dialogHint: "Cursor・Claude CodeなどのAIツールにそのまま貼り付けてください。",
+      countColors: function (n) { return "カラー " + n + "色"; },
+      shot: "実際のホームページキャプチャ", mock: "カラーベースのスタイルプレビュー",
+      source: "出典",
+      stats: "スタイル",
+      fav: "お気に入り", favSaved: "お気に入り済み", favAddAria: "お気に入りに追加", favRemoveAria: "お気に入りから外す",
+      favsTab: "お気に入り", recentTab: "最近コピー",
+      emptyFavTitle: "お気に入りはまだありません", emptyFavText: "カードの ♡ を押すとここに集められます。",
+      emptyRecentTitle: "最近コピーしたスタイルはありません", emptyRecentText: "DESIGN.mdをコピーすると直近20件までここに自動保存されます。",
+      favOnToast: function (name) { return name + " をお気に入りに保存"; }, favOffToast: "お気に入りから外しました。"
     }
   };
 
   var lang = "ko";
-  try { if (window.localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch (e) {}
-  var state = { filter: "all", q: "", shown: PAGE, list: [], busy: false };
+  try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja") lang = savedLang; } catch (e) {}
+  var state = { filter: "all", q: "", shown: PAGE, list: [], busy: false, shelf: "" };
   var dialogStyle = null;
   var toastTimer = null;
   var mdCache = {};
@@ -94,6 +134,54 @@
   var moreObserver = null;
   var BY_ID = {};
   DATA.forEach(function (s) { BY_ID[s.id] = s; });
+
+  /* Favorites (♡) + recent copies — localStorage, login-free (dx_styles_favs_v1 / dx_styles_recent_v1) */
+  var FAV_KEY = "dx_styles_favs_v1", RECENT_KEY = "dx_styles_recent_v1", MAX_RECENT = 20;
+  function readLS(k, fb) { try { var v = JSON.parse(window.localStorage.getItem(k) || "null"); return v == null ? fb : v; } catch (e) { return fb; } }
+  function writeLS(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var favs = readLS(FAV_KEY, []); if (!Array.isArray(favs)) favs = [];
+  favs = favs.filter(function (id, i) { return typeof id === "string" && BY_ID[id] && favs.indexOf(id) === i; });
+  var recent = readLS(RECENT_KEY, []); if (!Array.isArray(recent)) recent = [];
+  recent = recent.filter(function (r) { return r && typeof r.id === "string" && BY_ID[r.id] && typeof r.ts === "number"; }).sort(function (a, b) { return b.ts - a.ts; });
+  var recentSeen = {}; recent = recent.filter(function (r) { if (recentSeen[r.id]) return false; recentSeen[r.id] = 1; return true; }).slice(0, MAX_RECENT);
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+  function inRecent(id) { for (var i = 0; i < recent.length; i++) if (recent[i].id === id) return true; return false; }
+  function syncFavUI() {
+    if (!grid) return;
+    var btns = grid.querySelectorAll(".st-fav");
+    Array.prototype.forEach.call(btns, function (b) {
+      var id = b.getAttribute("data-id"), on = isFav(id), st = BY_ID[id] || { name: "" };
+      b.classList.toggle("on", on); b.textContent = on ? "♥" : "♡";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var lb = (on ? t("favRemoveAria") : t("favAddAria")) + ": " + st.name;
+      b.setAttribute("aria-label", lb); b.title = lb;
+    });
+  }
+  function updateDialogFav() {
+    if (!dialogFav || !dialogStyle) return;
+    var on = isFav(dialogStyle.id);
+    dialogFav.textContent = on ? "♥ " + t("favSaved") : "♡ " + t("fav");
+    dialogFav.setAttribute("aria-pressed", on ? "true" : "false");
+    dialogFav.classList.toggle("on", on);
+  }
+  function toggleFav(id) {
+    if (!BY_ID[id]) return;
+    var i = favs.indexOf(id);
+    if (i > -1) { favs.splice(i, 1); showToast(t("favOffToast")); }
+    else { favs.unshift(id); showToast(t("favOnToast")(BY_ID[id].name)); }
+    writeLS(FAV_KEY, favs);
+    syncFavUI(); updateDialogFav(); renderShelf();
+    if (state.shelf === "favs") renderGrid();
+  }
+  function addRecent(id) {
+    if (!id || !BY_ID[id]) return;
+    recent = recent.filter(function (r) { return r.id !== id; });
+    recent.unshift({ id: id, ts: Date.now() });
+    if (recent.length > MAX_RECENT) recent = recent.slice(0, MAX_RECENT);
+    writeLS(RECENT_KEY, recent);
+    renderShelf();
+    if (state.shelf === "recent") renderGrid();
+  }
 
   var grid = document.getElementById("stGrid");
   var filtersEl = document.getElementById("stFilters");
@@ -115,11 +203,15 @@
   var dialogCopy = document.getElementById("stDialogCopy");
   var dialogQuote = document.getElementById("stDialogQuote");
   var dialogClose = document.getElementById("stDialogClose");
+  var dialogFav = document.getElementById("stDialogFav");
   var dialogCloseBtn = document.getElementById("stDialogCloseBtn");
   var toastEl = document.getElementById("stToast");
 
   function t(key) { return I18N[lang][key]; }
   function isEn() { return lang === "en"; }
+  function isJa() { return lang === "ja"; }
+  function ui(ko, en, ja) { return lang === "ko" ? ko : lang === "en" ? en : ja; }
+  function trKey(item) { return lang === "ko" ? item.ko : lang === "en" ? item.en : (item.ja || item.en); }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -163,7 +255,7 @@
 
   function previewSrc(style) { return "previews/" + style.id + ".webp"; }
   function previewAlt(style) {
-    return style.name + (isEn() ? " homepage hero preview" : " 홈페이지 히어로 미리보기");
+    return style.name + (isEn() ? " homepage hero preview" : isJa() ? " ホームページヒーロープレビュー" : " 홈페이지 히어로 미리보기");
   }
 
   function styleVars(style) {
@@ -191,7 +283,7 @@
 
   /* ------------------------------------------------------------ palette-driven mock previews (6 templates) */
   function shortTag(style) {
-    var s = isEn() ? (style.tagline || "") : (style.taglineKo || style.tagline || "");
+    var s = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
     s = String(s).replace(/[`*_]/g, "");
     return s.length > 42 ? s.slice(0, 40).replace(/\s+\S*$/, "") + "…" : s;
   }
@@ -202,7 +294,7 @@
     var tag = esc(shortTag(style));
     var h = hashNum(style.id);
     var host = esc(sourceHost(style));
-    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : (isEn() ? "Style" : "스타일"));
+    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : ui("스타일", "Style", "スタイル"));
 
     if (cat === "dashboard") {
       var bars = [52, 78, 44, 88, 64, 96, 58, 84, 72, 100].map(function (v, i) {
@@ -273,12 +365,12 @@
     /* hero — product / SaaS landing */
     return '<span class="mk mk-hero" aria-hidden="true">' +
       '<span class="mk-glow mk-glow-a"></span><span class="mk-glow mk-glow-b"></span>' +
-      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + (isEn() ? "Sign up" : "시작하기") + '</span></span>' +
+      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + ui("시작하기", "Sign up", "始める") + '</span></span>' +
       '<span class="mk-hero-body">' +
         '<span class="mk-badge">' + tagLabel + '</span>' +
-        '<span class="mk-h1">' + name + '<br><span>' + (isEn() ? "design system" : "디자인 스타일") + '</span></span>' +
+        '<span class="mk-h1">' + name + '<br><span>' + ui("디자인 스타일", "design system", "デザインスタイル") + '</span></span>' +
         '<span class="mk-sub">' + tag + '</span>' +
-        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + (isEn() ? "Get started" : "지금 시작") + '</span><span class="mk-cta mk-cta-ghost">' + (isEn() ? "Learn more" : "더 알아보기") + '</span></span>' +
+        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + ui("지금 시작", "Get started", "今すぐ始める") + '</span><span class="mk-cta mk-cta-ghost">' + ui("더 알아보기", "Learn more", "詳しく見る") + '</span></span>' +
       '</span>' +
       '<span class="mk-hero-card"><span class="mk-hc-bar"></span><span class="mk-hc-row"><i></i><i></i><i></i></span><span class="mk-hc-rows"><b></b><b></b><b></b></span></span>' +
       '</span>';
@@ -295,7 +387,7 @@
     var bgT = token(style, "bg"), textT = token(style, "text"), accT = token(style, "accent");
     var bgHex = bgT ? bgT.hex : "#111111", textHex = textT ? textT.hex : "#ffffff", accHex = accT ? accT.hex : "#2563eb";
     var radius = style.radius || "8px";
-    var title = isEn() ? style.tagline : style.taglineKo;
+    var title = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
     var themeLabel = style.theme === "dark" ? t("dark") : t("light");
     var swatches = (style.colors || []).map(function (c) {
       var label = (c[2] ? c[2] + " " : "") + c[0];
@@ -314,12 +406,12 @@
         '<span class="st-pv-img' + (style.hasPreview ? "" : " is-mock") + '">' + img +
           '<span class="st-pv-scrim" aria-hidden="true"></span>' +
           '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
-          '<span class="st-pv-zoom" aria-hidden="true">' + esc(isEn() ? "Preview" : "미리보기") + '</span>' +
+          '<span class="st-pv-zoom" aria-hidden="true">' + esc(ui("미리보기", "Preview", "プレビュー")) + '</span>' +
         "</span>" +
         '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
       "</button>" +
       '<div class="st-body">' +
-        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(themeLabel) + "</span></div>" +
+        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-card-tools"><span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(themeLabel) + '</span><button type="button" class="st-fav' + (isFav(style.id) ? " on" : "") + '" data-action="fav" data-id="' + esc(style.id) + '" aria-pressed="' + (isFav(style.id) ? "true" : "false") + '" aria-label="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '" title="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '">' + (isFav(style.id) ? "♥" : "♡") + '</button></span></div>' +
         '<p class="st-tagline">' + esc(title) + "</p>" +
         (tags ? '<div class="st-tags">' + tags + "</div>" : "") +
         '<dl class="st-keys">' +
@@ -358,9 +450,16 @@
   }
 
   function visibleStyles() {
-    return DATA.filter(function (s) {
+    var list = DATA.filter(function (s) {
+      if (state.shelf === "favs" && !isFav(s.id)) return false;
+      if (state.shelf === "recent" && !inRecent(s.id)) return false;
       return matchesFilter(s, state.filter) && matchesQuery(s, state.q);
     });
+    if (state.shelf === "recent") {
+      var rank = {}; for (var i = 0; i < recent.length; i++) rank[recent[i].id] = i;
+      list.sort(function (a, b) { return (rank[a.id] == null ? 1e9 : rank[a.id]) - (rank[b.id] == null ? 1e9 : rank[b.id]); });
+    }
+    return list;
   }
 
   function renderFilters() {
@@ -368,9 +467,17 @@
     filtersEl.innerHTML = FILTERS.map(function (f) {
       var active = f.id === state.filter;
       return '<button type="button" class="st-chip' + (active ? " is-active" : "") + '" data-filter="' + f.id +
-        '" aria-pressed="' + active + '">' + esc(isEn() ? f.en : f.ko) +
+        '" aria-pressed="' + active + '">' + esc(trKey(f)) +
         ' <span class="st-chip-n">' + filterCount(f.id) + "</span></button>";
     }).join("");
+  }
+
+  function renderShelf() {
+    var shelfEl = document.getElementById("stShelf");
+    if (!shelfEl) return;
+    shelfEl.innerHTML =
+      '<button type="button" class="st-chip st-shelf-chip' + (state.shelf === "favs" ? " is-active" : "") + '" data-shelf="favs" aria-pressed="' + (state.shelf === "favs" ? "true" : "false") + '"><span aria-hidden="true">♡</span> ' + esc(t("favsTab")) + ' <span class="st-chip-n">' + favs.length + '</span></button>' +
+      '<button type="button" class="st-chip st-shelf-chip' + (state.shelf === "recent" ? " is-active" : "") + '" data-shelf="recent" aria-pressed="' + (state.shelf === "recent" ? "true" : "false") + '"><span aria-hidden="true">↺</span> ' + esc(t("recentTab")) + ' <span class="st-chip-n">' + recent.length + '</span></button>';
   }
 
   function renderStats() {
@@ -378,9 +485,18 @@
     var dark = DATA.filter(function (s) { return s.theme === "dark"; }).length;
     var light = DATA.length - dark;
     statsEl.innerHTML =
-      '<div><strong>' + DATA.length + '</strong><span>' + (isEn() ? "Styles" : "스타일") + "</span></div>" +
-      '<div><strong>' + light + '</strong><span>' + (isEn() ? "Light" : "라이트") + "</span></div>" +
-      '<div><strong>' + dark + '</strong><span>' + (isEn() ? "Dark" : "다크") + "</span></div>";
+      '<div><strong>' + DATA.length + '</strong><span>' + esc(t("stats")) + "</span></div>" +
+      '<div><strong>' + light + '</strong><span>' + esc(t("light")) + "</span></div>" +
+      '<div><strong>' + dark + '</strong><span>' + esc(t("dark")) + "</span></div>";
+  }
+
+  function updateEmptyCopy() {
+    if (!emptyEl) return;
+    var et = emptyEl.querySelector("h3"), ep = emptyEl.querySelector("p"), er = emptyEl.querySelector("button");
+    var shelfEmpty = state.shelf && (state.shelf === "favs" ? !favs.length : !recent.length);
+    if (et) et.textContent = shelfEmpty ? t(state.shelf === "favs" ? "emptyFavTitle" : "emptyRecentTitle") : t("emptyTitle");
+    if (ep) ep.textContent = shelfEmpty ? t(state.shelf === "favs" ? "emptyFavText" : "emptyRecentText") : t("emptyText");
+    if (er) er.textContent = t("reset");
   }
 
   function updateMeta() {
@@ -434,6 +550,7 @@
   function renderDynamic() {
     renderStats();
     renderFilters();
+    renderShelf();
     renderGrid();
     var totals = Array.prototype.slice.call(document.querySelectorAll("[data-st-total]"));
     totals.forEach(function (n) { n.textContent = DATA.length; });
@@ -443,12 +560,7 @@
       searchEl.placeholder = t("searchPh");
       searchEl.setAttribute("aria-label", t("searchAria"));
     }
-    if (emptyEl) {
-      var et = emptyEl.querySelector("h3"), ep = emptyEl.querySelector("p"), er = emptyEl.querySelector("button");
-      if (et) et.textContent = t("emptyTitle");
-      if (ep) ep.textContent = t("emptyText");
-      if (er) er.textContent = t("reset");
-    }
+    updateEmptyCopy();
     if (resetEl) resetEl.textContent = t("reset");
     if (dialogCloseBtn) dialogCloseBtn.textContent = t("modalClose");
     if (dialogCopy && dialogCopy.dataset.flashing !== "1" && dialogCopy.dataset.busy !== "1") dialogCopy.textContent = t("copy");
@@ -550,6 +662,7 @@
       return copyText(text).then(function () {
         setBusy(btn, false);
         flashButton(btn);
+        addRecent(style.id);
         showToast(t("copiedToast")(style.name));
       });
     }).catch(function () {
@@ -566,7 +679,8 @@
   function fillDialog(style) {
     dialogStyle = style;
     dialogTitle.textContent = style.name + " — DESIGN.md";
-    dialogMeta.textContent = isEn() ? style.tagline : style.taglineKo;
+    dialogMeta.textContent = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
+    updateDialogFav();
     if (dialogQuote) {
       dialogQuote.href = "/quote/?style=" + encodeURIComponent(style.name) +
         (style.id ? "&sid=" + encodeURIComponent(style.id) : "") + "&topic=landing&from=styles";
@@ -640,11 +754,15 @@
     document.documentElement.dataset.lang = lang;
     document.title = t("title");
     var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-en]"));
-    nodes.forEach(function (n) { n.innerHTML = lang === "en" ? n.dataset.en : n.dataset.ko; });
+    nodes.forEach(function (n) { n.innerHTML = lang === "en" ? n.dataset.en : lang === "ja" ? (JA_BY_EN[n.dataset.en] || n.dataset.en) : n.dataset.ko; });
     var phNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en-ph]"));
-    phNodes.forEach(function (n) { n.setAttribute("placeholder", lang === "en" ? n.dataset.enPh : n.dataset.koPh); });
+    phNodes.forEach(function (n) { n.setAttribute("placeholder", lang === "en" ? n.dataset.enPh : lang === "ja" ? (JA_PH[n.dataset.enPh] || n.dataset.enPh) : n.dataset.koPh); });
     var ariaNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en-aria]"));
-    ariaNodes.forEach(function (n) { n.setAttribute("aria-label", lang === "en" ? n.dataset.enAria : n.dataset.koAria); });
+    ariaNodes.forEach(function (n) { n.setAttribute("aria-label", lang === "en" ? n.dataset.enAria : lang === "ja" ? (JA_ARIA[n.dataset.enAria] || n.dataset.enAria) : n.dataset.koAria); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ko-aria]"), function (n) {
+      var orig = n.dataset.koAria;
+      n.setAttribute("aria-label", lang === "ko" ? orig : lang === "ja" ? (JA_ARIA_KO[orig] || orig) : orig);
+    });
     var btns = Array.prototype.slice.call(document.querySelectorAll(".dx-lang button"));
     btns.forEach(function (b) {
       var on = b.dataset.lang === lang;
@@ -652,6 +770,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     renderDynamic();
+    if (lang === "ja") setTimeout(applyJaStatic, 0);
   }
 
   function initStaticLanguage() {
@@ -661,6 +780,10 @@
     phNodes.forEach(function (n) { if (!n.dataset.koPh) n.dataset.koPh = n.getAttribute("placeholder") || ""; });
     var ariaNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en-aria]"));
     ariaNodes.forEach(function (n) { if (!n.dataset.koAria) n.dataset.koAria = n.getAttribute("aria-label") || ""; });
+    Array.prototype.forEach.call(document.querySelectorAll("[aria-label]"), function (n) {
+      var v = n.getAttribute("aria-label") || "";
+      if (JA_ARIA_KO[v] && !n.hasAttribute("data-ko-aria")) n.setAttribute("data-ko-aria", v);
+    });
   }
 
   /* ------------------------------------------------------------ events */
@@ -679,12 +802,24 @@
       renderGrid();
     });
   }
+  var shelfEl = document.getElementById("stShelf");
+  if (shelfEl) shelfEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-shelf]") : null;
+    if (!b) return;
+    state.shelf = state.shelf === b.dataset.shelf ? "" : b.dataset.shelf;
+    renderShelf();
+    renderGrid();
+    updateEmptyCopy();
+  });
   function resetFilters() {
     state.filter = "all";
     state.q = "";
+    state.shelf = "";
     if (searchEl) searchEl.value = "";
     renderFilters();
+    renderShelf();
     renderGrid();
+    updateEmptyCopy();
   }
   if (resetEl) resetEl.addEventListener("click", resetFilters);
   if (emptyResetEl) emptyResetEl.addEventListener("click", resetFilters);
@@ -697,6 +832,7 @@
       var style = BY_ID[btn.dataset.id];
       if (!style) return;
       if (btn.dataset.action === "copy") copyStyle(style, btn);
+      else if (btn.dataset.action === "fav") toggleFav(btn.dataset.id);
       else if (btn.dataset.action === "view") openDialog(style);
     });
     grid.addEventListener("error", function (e) {
@@ -727,6 +863,7 @@
       copyStyle(dialogStyle, dialogCopy);
     });
   }
+  if (dialogFav) dialogFav.addEventListener("click", function () { if (dialogStyle) toggleFav(dialogStyle.id); });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) {
@@ -741,6 +878,85 @@
       try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (e) {}
       syncLanguage(b.dataset.lang);
     });
+  });
+
+
+  /* ------------------------------------------------------------ Japanese (JA) static copy + side effects */
+  var JA_BY_EN = {
+  "AI Prompts": "AIプロンプト",
+  "Launch Service": "サービス宣伝",
+  "Design Styles · DESIGN.md": "デザインスタイル · DESIGN.md",
+  "Developer Community": "開発者コミュニティ",
+  "Games · Apps": "ゲーム・アプリ",
+  "3D World Map": "3D世界地図",
+  "Channels": "運営チャンネル",
+  "Account": "アカウント",
+  "Web Design Styles": "Webデザインスタイル",
+  "Colors, type and spacing from 752 real products as a ready-made <strong>DESIGN.md</strong> — plus real homepage captures for 24 popular sites and palette-driven preview cards for every brand. Copy a card and paste it straight into Cursor, Claude Code, Codex or v0.": "実際のプロダクト<strong>752種</strong>のカラー・タイポ・余白をまとめた<strong>DESIGN.md</strong>ディレクトリ。人気24サイトは実際のホームページヒーロー画面も収録し、ほかのブランドもカラーパレットで再現したプレビューカードで紹介します。カードからコピーしてCursor・Claude Code・CodexなどのAIツールにそのまま貼り付けてください。",
+  "Build this style as a one-page site — $49 →": "このスタイルのまま5万ウォンで1ページ制作 →",
+  "Sponsor slot open · Feature your AI tool or product ($49/mo · exclusive single slot)": "スポンサー枠 空きあり · AIツール / アプリ / サービスを掲載しませんか（月$49 · 独占1枠）",
+  "Book slot →": "広告の問い合わせ →",
+  "Reference style guides — not official brand documentation.": "参考用のスタイルガイドです。各ブランドの公式ドキュメントではありません。",
+  "Open-source DESIGN.md collections: <a href=\"https://github.com/VoltAgent/awesome-design-md\" rel=\"noopener nofollow\" target=\"_blank\">VoltAgent/awesome-design-md</a> (MIT), <a href=\"https://github.com/Duply-AI/design-md\" rel=\"noopener nofollow\" target=\"_blank\">Duply-AI/design-md</a> (CC BY 4.0), <a href=\"https://github.com/WebDesignHot/design-md\" rel=\"noopener nofollow\" target=\"_blank\">WebDesignHot/design-md</a> (MIT).": "オープンソースのDESIGN.mdコレクション出典: <a href=\"https://github.com/VoltAgent/awesome-design-md\" rel=\"noopener nofollow\" target=\"_blank\">VoltAgent/awesome-design-md</a> (MIT) · <a href=\"https://github.com/Duply-AI/design-md\" rel=\"noopener nofollow\" target=\"_blank\">Duply-AI/design-md</a> (CC BY 4.0) · <a href=\"https://github.com/WebDesignHot/design-md\" rel=\"noopener nofollow\" target=\"_blank\">WebDesignHot/design-md</a> (MIT)",
+  "Turn this style into a real site": "このスタイルのまま、5万ウォンで1ページホームページ",
+  "Design direction settled. DX STUDIO builds it — a one-page site for $49, a full web/app build by quote — and LaunchDesk puts it on 1,000+ global channels.": "デザインの方向性は決まりました。1ページホームページは5万ウォン、Web・アプリ全体の制作は見積もりの相談、海外ローンチはLaunchDeskが担当します。",
+  "One-page site — $49 →": "このスタイルのまま5万ウォンで1ページ制作 →",
+  "Full build — request a quote →": "Web・アプリ全体の制作 見積もりの相談 →",
+  "LaunchDesk — 1,000+ global channels →": "LaunchDesk — グローバル1,000+チャンネルへ登録 →",
+  "New prompts · new web games · free resources only, sent rarely": "新しいプロンプト・新作Webゲーム・無料素材だけをたまにお届けします",
+  "Notify me": "通知を受け取る",
+  "About": "会社紹介",
+  "Dev blog": "開発ブログ",
+  "Get a quote": "見積もりの相談",
+  "LaunchDesk": "LaunchDesk",
+  "Terms": "利用規約",
+  "Privacy": "プライバシーポリシー",
+  "Privacy choices": "プライバシー設定",
+  "DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>": "ディエックススタジオ (DX STUDIO) · 代表 イ・グァンスン · 事業者登録番号 404-45-01177 · 大韓民国 仁川広域市 南洞区 チョンヌン大路 581, 502-314号 (ノンヒョン洞, クァンソンプラザ) · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>",
+  "Website analytics": "Webサイトのアクセス解析",
+  "Allow Google Analytics to help us improve this website? You can use every feature without it.": "サイト改善のためGoogle Analyticsを許可しますか？拒否してもすべての機能を利用できます。",
+  "Website privacy policy": "ホームページのプライバシー案内",
+  "Decline": "拒否",
+  "Allow": "許可",
+  "Paste it straight into Cursor, Claude Code, Codex or v0.": "Cursor・Claude Code・Codex・v0などにそのまま貼り付けてください。",
+  "Close": "閉じる",
+  "Copy DESIGN.md": "DESIGN.mdをコピー"
+};
+  var JA_PH = {
+  "Search styles, brands, hex codes, fonts": "スタイル・ブランド・カラーコード・フォントを検索",
+  "Email address": "メールアドレス"
+};
+  var JA_ARIA = {
+  "Close": "閉じる",
+  "Email address": "メールアドレス",
+  "Search design styles": "デザインスタイルを検索"
+};
+  var JA_ARIA_KO = {"검색 및 필터": "検索とフィルター", "스폰서 슬롯": "スポンサー枠", "카테고리": "カテゴリー", "디자인 스타일 목록": "デザインスタイル一覧", "사이트 안내": "サイト案内", "제작 및 런칭": "制作とローンチ"};
+  var JA_DX = {"프로젝트": "プロジェクト", "AI 영상 프롬프트 21,234개": "AI動画プロンプト 21,234件", "글로벌 1,000+ 채널 마케팅": "グローバル1,000+チャンネルへマーケティング", "출시 게임·앱 구경하기": "リリース済みゲーム・アプリを見る"};
+  var NEWS_JA = {"알림 신청 완료! 새 소식이 생기면 가끔만 보내드려요. (해지는 메일 회신으로)": "登録完了！新しいお知らせができたときだけ、たまにお送りします。（配信停止はメールへ返信）", "이미 구독 중이에요. 새 소식이 생기면 보내드릴게요.": "すでに登録済みです。新しいお知らせができたらお送りします。", "이메일 주소를 확인해 주세요.": "メールアドレスを確認してください。", "잠시 후 다시 시도해 주세요.": "しばらくしてからもう一度お試しください。"};
+  function applyJaStatic() {
+    if (lang !== "ja") return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dx-ko][data-dx-en]"), function (n) {
+      var j = JA_DX[n.dataset.dxKo]; if (j) n.textContent = j;
+    });
+    var sp = document.getElementById("stSponsorStats");
+    if (sp && !sp.hidden && sp.dataset.ja) sp.innerHTML = sp.dataset.ja;
+    var ni = document.querySelector(".dx-news-input");
+    if (ni) { ni.setAttribute("placeholder", "メールアドレス"); ni.setAttribute("aria-label", "メールアドレス"); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-news-msg]"), function (msg) { if (msg.textContent && NEWS_JA[msg.textContent]) msg.textContent = NEWS_JA[msg.textContent]; });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { if (lang === "ja") setTimeout(applyJaStatic, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if (window.MutationObserver) Array.prototype.forEach.call(document.querySelectorAll("[data-news-msg]"), function (msg) {
+    new MutationObserver(function () { if (lang === "ja" && msg.textContent && NEWS_JA[msg.textContent]) msg.textContent = NEWS_JA[msg.textContent]; }).observe(msg, { childList: true, characterData: true, subtree: true });
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === FAV_KEY) {
+      var f = readLS(FAV_KEY, []); favs = Array.isArray(f) ? f.filter(function (id, i) { return typeof id === "string" && BY_ID[id] && f.indexOf(id) === i; }) : [];
+      syncFavUI(); updateDialogFav(); renderShelf(); if (state.shelf === "favs") renderGrid();
+    } else if (e.key === RECENT_KEY) {
+      var r = readLS(RECENT_KEY, []); recent = Array.isArray(r) ? r.filter(function (x) { return x && typeof x.id === "string" && BY_ID[x.id] && typeof x.ts === "number"; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, MAX_RECENT) : [];
+      renderShelf(); if (state.shelf === "recent") renderGrid();
+    }
   });
 
   /* ------------------------------------------------------------ initial render + deep link */

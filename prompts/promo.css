@@ -52,3 +52,57 @@
  .mp-sponsor-copy{grid-area:2/1/3/3}
  .mp-sponsor-stats{grid-column:1/3;justify-self:start;width:auto;font-size:.73rem}
 }
+
+/* 2026-12-23 · JA language toggle (short label on narrow screens) */
+.dx-lang .dx-lang-short{display:none}
+@media(max-width:760px){
+ .dx-lang .dx-lang-full{display:none}
+ .dx-lang .dx-lang-short{display:inline}
+}
+/* 2026-12-23 · MotionPrompt favorites (♡) + recent copies shelf chips */
+.mp-shelf{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+.mp-shelf-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 12px;border:1px solid #35323f;border-radius:999px;background:#18171f;color:#c9c6d4;font-size:.82rem;font-weight:640;line-height:1;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.mp-shelf-chip:hover{border-color:#b3a3ff;color:#fff}
+.mp-shelf-chip:focus-visible{outline:2px solid #cec1ff;outline-offset:2px}
+.mp-shelf-chip.on{background:#2f2847;border-color:#9e8cf0;color:#f1ecff}
+.mp-shelf-ic{font-size:.95rem;line-height:1}
+.mp-shelf-chip.on .mp-shelf-ic{color:#ff8fb8}
+.mp-shelf-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#2b2937;color:#c9c0ff;font-size:.7rem;font-weight:720;font-variant-numeric:tabular-nums}
+.mp-shelf-chip.on .mp-shelf-count{background:#ded7ff;color:#211f2d}
+@media(max-width:760px){
+ .mp-shelf{gap:6px;margin-top:8px}
+ .mp-shelf-chip{min-height:33px;padding:6px 10px;font-size:.76rem}
+}
+/* 2026-12-23 · MotionPrompt card favorite button (top-left, opposite the ☆ bookmark) */
+.library .mp-fav{position:absolute;z-index:3;top:10px;left:10px;height:34px;width:34px;border-radius:7px;background:#121215b8;color:#fff;border:1px solid #ffffff3a;font-size:1.06rem;line-height:1;display:grid;place-items:center;padding:0;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.library .mp-fav:hover{border-color:#ff9ec8}
+.library .mp-fav.on{background:#5a2947;color:#ffc3dc;border-color:#e486b4}
+.library .mp-fav-detail.on{background:#5a2947;border-color:#e486b4;color:#ffd7e8}
+@media(max-width:760px){
+ .library .mp-fav{top:6px;left:6px;width:30px;height:30px;font-size:.98rem}
+ .library .prompt-layout .mp-fav{top:6px;left:6px;width:28px;height:28px;font-size:.92rem}
+}
+/* 2026-12-23 · MotionPrompt prompt builder / remix (100% client-side) */
+.mp-remix{margin-top:12px;border:1px solid #3a3550;border-radius:10px;background:#161523;overflow:hidden}
+.mp-remix summary{display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;font-size:.88rem;font-weight:700;color:#e9e4ff;list-style:none}
+.mp-remix summary::-webkit-details-marker{display:none}
+.mp-remix summary:after{content:"＋";margin-left:auto;color:#b9a8ff;font-weight:600}
+.mp-remix[open] summary:after{content:"－"}
+.mp-remix summary:focus-visible{outline:2px solid #cec1ff;outline-offset:-3px}
+.mp-remix-tag{flex:none;padding:2px 7px;border-radius:999px;border:1px solid #4a4368;background:#241f38;color:#c9b8ff;font-size:.64rem;font-weight:700;letter-spacing:.06em}
+.mp-remix-body{padding:0 13px 13px;display:flex;flex-direction:column;gap:10px}
+.mp-remix-field{display:flex;flex-direction:column;gap:5px;font-size:.76rem;color:#b8b4c8;min-width:0}
+.mp-remix-field input,.mp-remix-field select{width:100%;height:38px;padding:0 10px;border:1px solid #38364a;border-radius:8px;background:#101019;color:#eceaf5;font-size:.82rem}
+.mp-remix-field input:focus-visible,.mp-remix-field select:focus-visible{outline:2px solid #cec1ff;outline-offset:1px}
+.mp-remix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mp-remix-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.76rem;color:#b8b4c8;margin-top:2px}
+.mp-remix-head .secondary{padding:5px 10px;font-size:.74rem}
+.mp-remix-preview{margin:0;max-height:170px;overflow:auto;font-size:.8rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d0c15;border:1px solid #2c2a3c;border-radius:8px;padding:10px;color:#d9d6ea}
+.mp-remix-copy{align-self:flex-start}
+@media(max-width:600px){
+ .mp-remix-grid{grid-template-columns:1fr}
+ .mp-remix-copy{width:100%}
+}
+/* JA wrap fix: the model guide link has no spaces in Japanese, so let it break inside the 44px box */
+.library .quick-guide{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:760px){.library .quick-guide{max-width:56px}}
