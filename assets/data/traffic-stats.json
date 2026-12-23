@@ -1,41 +1,41 @@
 {
   "zone": "dxstudio.dev",
   "source": "Cloudflare Analytics (httpRequests1dGroups)",
-  "updated_at": "2026-12-22T23:45:16Z",
-  "updated_at_kst": "2026-12-23 08:45 KST",
+  "updated_at": "2026-12-23T23:39:21Z",
+  "updated_at_kst": "2026-12-24 08:39 KST",
   "period": {
-    "from": "2026-11-22",
-    "to": "2026-12-22",
+    "from": "2026-11-23",
+    "to": "2026-12-23",
     "days": 30,
     "timezone": "UTC"
   },
-  "days_with_data": 16,
-  "visitors": 28075,
-  "page_views": 45414,
-  "requests": 606406,
-  "bytes": 35036340614,
-  "cached_bytes": 26276208840,
-  "cached_requests": 213372,
+  "days_with_data": 17,
+  "visitors": 38672,
+  "page_views": 61673,
+  "requests": 924520,
+  "bytes": 50626929113,
+  "cached_bytes": 37193476079,
+  "cached_requests": 342551,
   "top_countries": [
     {
       "code": "JP",
-      "requests": 140276
+      "requests": 218861
     },
     {
       "code": "US",
-      "requests": 116940
+      "requests": 206610
     },
     {
       "code": "KR",
-      "requests": 112467
-    },
-    {
-      "code": "ID",
-      "requests": 58713
+      "requests": 141013
     },
     {
       "code": "HK",
-      "requests": 32019
+      "requests": 67286
+    },
+    {
+      "code": "ID",
+      "requests": 66225
     }
   ]
 }
