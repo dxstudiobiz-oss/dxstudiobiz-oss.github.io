@@ -452,6 +452,9 @@ function matchPrompts(model, tokens) {
     usedCats.set(rowCat, 1);
     globalUsed.add(`${pf}|${pk}`);
     const text = en.replace(/\r\n/g, '\n');
+    const rawRatio = String(row[ix.ratio] || '');
+    const ratioOk = /^\d{1,2}(?:\.\d+)?:\d{1,2}(?:\.\d+)?$/.test(rawRatio) && Math.max.apply(null, rawRatio.split(':').map(Number)) <= 32;
+    const durNum = Number(row[ix.duration]);
     picked.push({
       _id: row[ix.id],
       id: row[ix.id],
@@ -459,8 +462,8 @@ function matchPrompts(model, tokens) {
       model: row[ix.model],
       category: rowCat,
       tags: rowTags.filter((t) => t && !/^(Benchmark|FilmBench)$/i.test(t)).slice(0, 4),
-      ratio: row[ix.ratio] || '',
-      duration: Number.isFinite(Number(row[ix.duration])) ? Number(row[ix.duration]) : null,
+      ratio: ratioOk ? rawRatio : '',
+      duration: Number.isFinite(durNum) && durNum > 0 ? durNum : null,
       author: clean(row[ix.author] || ''),
       source: SOURCE_NAMES[row[ix.source]] || String(row[ix.source] || ''),
       sourceUrl: row[ix.sourceUrl] || '',
