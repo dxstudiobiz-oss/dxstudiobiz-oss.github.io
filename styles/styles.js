@@ -7,23 +7,23 @@
   var PAGE = 48;
   var LANG_KEY = "dxstudio.lang";
   var TAGS = {
-    "editorial": { ko: "에디토리얼", en: "Editorial", ja: "エディトリアル" },
-    "dev-ai": { ko: "개발툴·AI", en: "Dev · AI", ja: "開発ツール・AI" },
-    "fintech": { ko: "핀테크", en: "Fintech", ja: "フィンテック" },
-    "commerce": { ko: "커머스", en: "Commerce", ja: "コマース" },
-    "saas": { ko: "SaaS·생산성", en: "SaaS · Productivity", ja: "SaaS・生産性" },
-    "design": { ko: "디자인·크리에이티브", en: "Design · Creative", ja: "デザイン・クリエイティブ" },
-    "media": { ko: "미디어·게임", en: "Media · Games", ja: "メディア・ゲーム" },
-    "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility", ja: "ハードウェア・モビリティ" },
-    "health": { ko: "헬스·교육", en: "Health · Education", ja: "ヘルス・教育" }
+    "editorial": { ko: "에디토리얼", en: "Editorial", ja: "エディトリアル", zh: "编辑风" },
+    "dev-ai": { ko: "개발툴·AI", en: "Dev · AI", ja: "開発ツール・AI", zh: "开发工具 · AI" },
+    "fintech": { ko: "핀테크", en: "Fintech", ja: "フィンテック", zh: "金融科技" },
+    "commerce": { ko: "커머스", en: "Commerce", ja: "コマース", zh: "电商" },
+    "saas": { ko: "SaaS·생산성", en: "SaaS · Productivity", ja: "SaaS・生産性", zh: "SaaS · 效率" },
+    "design": { ko: "디자인·크리에이티브", en: "Design · Creative", ja: "デザイン・クリエイティブ", zh: "设计 · 创意" },
+    "media": { ko: "미디어·게임", en: "Media · Games", ja: "メディア・ゲーム", zh: "媒体 · 游戏" },
+    "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility", ja: "ハードウェア・モビリティ", zh: "硬件 · 出行" },
+    "health": { ko: "헬스·교육", en: "Health · Education", ja: "ヘルス・教育", zh: "健康 · 教育" }
   };
   var FILTERS = [
-    { id: "all", ko: "전체", en: "All", ja: "すべて" },
-    { id: "dark", ko: "다크", en: "Dark", ja: "ダーク" },
-    { id: "light", ko: "라이트", en: "Light", ja: "ライト" }
+    { id: "all", ko: "전체", en: "All", ja: "すべて", zh: "全部" },
+    { id: "dark", ko: "다크", en: "Dark", ja: "ダーク", zh: "深色" },
+    { id: "light", ko: "라이트", en: "Light", ja: "ライト", zh: "浅色" }
   ];
   Object.keys(TAGS).forEach(function (id) {
-    FILTERS.push({ id: id, ko: TAGS[id].ko, en: TAGS[id].en, ja: TAGS[id].ja });
+    FILTERS.push({ id: id, ko: TAGS[id].ko, en: TAGS[id].en, ja: TAGS[id].ja, zh: TAGS[id].zh });
   });
   var I18N = {
     ko: {
@@ -121,11 +121,43 @@
       emptyFavTitle: "お気に入りはまだありません", emptyFavText: "カードの ♡ を押すとここに集められます。",
       emptyRecentTitle: "最近コピーしたスタイルはありません", emptyRecentText: "DESIGN.mdをコピーすると直近20件までここに自動保存されます。",
       favOnToast: function (name) { return name + " をお気に入りに保存"; }, favOffToast: "お気に入りから外しました。"
+    },
+    zh: {
+      title: "网页设计风格 · DESIGN.md — DX STUDIO",
+      searchPh: "搜索风格、品牌、色号、字体",
+      searchAria: "搜索设计风格",
+      results: function (n) { return n + " 个风格"; },
+      shownOf: function (a, b) { return "显示 " + a + " / " + b; },
+      more: "加载更多",
+      moreAria: "加载更多风格",
+      reset: "重置筛选",
+      emptyTitle: "没有找到结果。",
+      emptyText: "试试其他关键词或分类。",
+      bg: "背景", text: "文字", accent: "强调色", font: "字体", radius: "圆角",
+      copy: "复制 DESIGN.md", copied: "已复制 ✓", view: "查看完整规范", quoteCta: "用这个风格做一个单页网站 — $49 →",
+      loading: "加载中…", light: "浅色", dark: "深色",
+      copiedToast: function (name) { return name + " 的 DESIGN.md 已复制"; },
+      copyFailed: "复制失败。请在完整查看中手动选择并复制。",
+      mdLoading: "正在加载 DESIGN.md…",
+      mdError: "无法加载 DESIGN.md，请稍后再试。",
+      modalClose: "关闭",
+      modalAria: function (name) { return name + " DESIGN.md"; },
+      previewAria: function (name) { return "查看 " + name + " 的 DESIGN.md"; },
+      dialogHint: "直接粘贴到 Cursor、Claude Code、Codex 或 v0 等 AI 工具中。",
+      countColors: function (n) { return "配色 " + n + " 种"; },
+      shot: "真实首页截图", mock: "基于配色的风格预览",
+      source: "来源",
+      stats: "风格",
+      fav: "收藏", favSaved: "已收藏", favAddAria: "加入收藏", favRemoveAria: "取消收藏",
+      favsTab: "我的收藏", recentTab: "最近复制",
+      emptyFavTitle: "还没有收藏的风格", emptyFavText: "点击卡片上的 ♡ 就能收藏到这里。",
+      emptyRecentTitle: "还没有最近复制的风格", emptyRecentText: "复制 DESIGN.md 后会自动保存在这里（最近 20 个）。",
+      favOnToast: function (name) { return name + " 已收藏"; }, favOffToast: "已取消收藏。"
     }
   };
 
   var lang = "ko";
-  try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja") lang = savedLang; } catch (e) {}
+  try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja" || savedLang === "zh") lang = savedLang; } catch (e) {}
   var state = { filter: "all", q: "", shown: PAGE, list: [], busy: false, shelf: "" };
   var dialogStyle = null;
   var toastTimer = null;
@@ -210,8 +242,9 @@
   function t(key) { return I18N[lang][key]; }
   function isEn() { return lang === "en"; }
   function isJa() { return lang === "ja"; }
-  function ui(ko, en, ja) { return lang === "ko" ? ko : lang === "en" ? en : ja; }
-  function trKey(item) { return lang === "ko" ? item.ko : lang === "en" ? item.en : (item.ja || item.en); }
+  function isZh() { return lang === "zh"; }
+  function ui(ko, en, ja, zh) { return lang === "ko" ? ko : lang === "en" ? en : lang === "zh" ? (zh || ja || en) : ja; }
+  function trKey(item) { return lang === "ko" ? item.ko : lang === "en" ? item.en : lang === "zh" ? (item.zh || item.en) : (item.ja || item.en); }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -255,7 +288,7 @@
 
   function previewSrc(style) { return "previews/" + style.id + ".webp"; }
   function previewAlt(style) {
-    return style.name + (isEn() ? " homepage hero preview" : isJa() ? " ホームページヒーロープレビュー" : " 홈페이지 히어로 미리보기");
+    return style.name + (isEn() ? " homepage hero preview" : isJa() ? " ホームページヒーロープレビュー" : isZh() ? " 首页主视觉预览" : " 홈페이지 히어로 미리보기");
   }
 
   function styleVars(style) {
@@ -283,7 +316,7 @@
 
   /* ------------------------------------------------------------ palette-driven mock previews (6 templates) */
   function shortTag(style) {
-    var s = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
+    var s = (isEn() || isJa() || isZh()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
     s = String(s).replace(/[`*_]/g, "");
     return s.length > 42 ? s.slice(0, 40).replace(/\s+\S*$/, "") + "…" : s;
   }
@@ -294,7 +327,7 @@
     var tag = esc(shortTag(style));
     var h = hashNum(style.id);
     var host = esc(sourceHost(style));
-    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : ui("스타일", "Style", "スタイル"));
+    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : ui("스타일", "Style", "スタイル", "风格"));
 
     if (cat === "dashboard") {
       var bars = [52, 78, 44, 88, 64, 96, 58, 84, 72, 100].map(function (v, i) {
@@ -365,12 +398,12 @@
     /* hero — product / SaaS landing */
     return '<span class="mk mk-hero" aria-hidden="true">' +
       '<span class="mk-glow mk-glow-a"></span><span class="mk-glow mk-glow-b"></span>' +
-      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + ui("시작하기", "Sign up", "始める") + '</span></span>' +
+      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + ui("시작하기", "Sign up", "始める", "开始使用") + '</span></span>' +
       '<span class="mk-hero-body">' +
         '<span class="mk-badge">' + tagLabel + '</span>' +
-        '<span class="mk-h1">' + name + '<br><span>' + ui("디자인 스타일", "design system", "デザインスタイル") + '</span></span>' +
+        '<span class="mk-h1">' + name + '<br><span>' + ui("디자인 스타일", "design system", "デザインスタイル", "设计系统") + '</span></span>' +
         '<span class="mk-sub">' + tag + '</span>' +
-        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + ui("지금 시작", "Get started", "今すぐ始める") + '</span><span class="mk-cta mk-cta-ghost">' + ui("더 알아보기", "Learn more", "詳しく見る") + '</span></span>' +
+        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + ui("지금 시작", "Get started", "今すぐ始める", "立即开始") + '</span><span class="mk-cta mk-cta-ghost">' + ui("더 알아보기", "Learn more", "詳しく見る", "了解更多") + '</span></span>' +
       '</span>' +
       '<span class="mk-hero-card"><span class="mk-hc-bar"></span><span class="mk-hc-row"><i></i><i></i><i></i></span><span class="mk-hc-rows"><b></b><b></b><b></b></span></span>' +
       '</span>';
@@ -387,7 +420,7 @@
     var bgT = token(style, "bg"), textT = token(style, "text"), accT = token(style, "accent");
     var bgHex = bgT ? bgT.hex : "#111111", textHex = textT ? textT.hex : "#ffffff", accHex = accT ? accT.hex : "#2563eb";
     var radius = style.radius || "8px";
-    var title = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
+    var title = (isEn() || isJa() || isZh()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
     var themeLabel = style.theme === "dark" ? t("dark") : t("light");
     var swatches = (style.colors || []).map(function (c) {
       var label = (c[2] ? c[2] + " " : "") + c[0];
@@ -406,7 +439,7 @@
         '<span class="st-pv-img' + (style.hasPreview ? "" : " is-mock") + '">' + img +
           '<span class="st-pv-scrim" aria-hidden="true"></span>' +
           '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
-          '<span class="st-pv-zoom" aria-hidden="true">' + esc(ui("미리보기", "Preview", "プレビュー")) + '</span>' +
+          '<span class="st-pv-zoom" aria-hidden="true">' + esc(ui("미리보기", "Preview", "プレビュー", "预览")) + '</span>' +
         "</span>" +
         '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
       "</button>" +
@@ -679,7 +712,7 @@
   function fillDialog(style) {
     dialogStyle = style;
     dialogTitle.textContent = style.name + " — DESIGN.md";
-    dialogMeta.textContent = (isEn() || isJa()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
+    dialogMeta.textContent = (isEn() || isJa() || isZh()) ? (style.tagline || style.taglineKo || "") : (style.taglineKo || style.tagline || "");
     updateDialogFav();
     if (dialogQuote) {
       dialogQuote.href = "/quote/?style=" + encodeURIComponent(style.name) +
@@ -754,14 +787,14 @@
     document.documentElement.dataset.lang = lang;
     document.title = t("title");
     var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-en]"));
-    nodes.forEach(function (n) { n.innerHTML = lang === "en" ? n.dataset.en : lang === "ja" ? (JA_BY_EN[n.dataset.en] || n.dataset.en) : n.dataset.ko; });
+    nodes.forEach(function (n) { n.innerHTML = lang === "en" ? n.dataset.en : lang === "ja" ? (JA_BY_EN[n.dataset.en] || n.dataset.en) : lang === "zh" ? (ZH_BY_EN[n.dataset.en] || n.dataset.en) : n.dataset.ko; });
     var phNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en-ph]"));
-    phNodes.forEach(function (n) { n.setAttribute("placeholder", lang === "en" ? n.dataset.enPh : lang === "ja" ? (JA_PH[n.dataset.enPh] || n.dataset.enPh) : n.dataset.koPh); });
+    phNodes.forEach(function (n) { n.setAttribute("placeholder", lang === "en" ? n.dataset.enPh : lang === "ja" ? (JA_PH[n.dataset.enPh] || n.dataset.enPh) : lang === "zh" ? (ZH_PH[n.dataset.enPh] || n.dataset.enPh) : n.dataset.koPh); });
     var ariaNodes = Array.prototype.slice.call(document.querySelectorAll("[data-en-aria]"));
-    ariaNodes.forEach(function (n) { n.setAttribute("aria-label", lang === "en" ? n.dataset.enAria : lang === "ja" ? (JA_ARIA[n.dataset.enAria] || n.dataset.enAria) : n.dataset.koAria); });
+    ariaNodes.forEach(function (n) { n.setAttribute("aria-label", lang === "en" ? n.dataset.enAria : lang === "ja" ? (JA_ARIA[n.dataset.enAria] || n.dataset.enAria) : lang === "zh" ? (ZH_ARIA[n.dataset.enAria] || n.dataset.enAria) : n.dataset.koAria); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-ko-aria]"), function (n) {
       var orig = n.dataset.koAria;
-      n.setAttribute("aria-label", lang === "ko" ? orig : lang === "ja" ? (JA_ARIA_KO[orig] || orig) : orig);
+      n.setAttribute("aria-label", lang === "ko" ? orig : lang === "ja" ? (JA_ARIA_KO[orig] || orig) : lang === "zh" ? (ZH_ARIA_KO[orig] || orig) : orig);
     });
     var btns = Array.prototype.slice.call(document.querySelectorAll(".dx-lang button"));
     btns.forEach(function (b) {
@@ -771,6 +804,7 @@
     });
     renderDynamic();
     if (lang === "ja") setTimeout(applyJaStatic, 0);
+    if (lang === "zh") setTimeout(applyZhStatic, 0);
   }
 
   function initStaticLanguage() {
@@ -782,7 +816,7 @@
     ariaNodes.forEach(function (n) { if (!n.dataset.koAria) n.dataset.koAria = n.getAttribute("aria-label") || ""; });
     Array.prototype.forEach.call(document.querySelectorAll("[aria-label]"), function (n) {
       var v = n.getAttribute("aria-label") || "";
-      if (JA_ARIA_KO[v] && !n.hasAttribute("data-ko-aria")) n.setAttribute("data-ko-aria", v);
+      if ((JA_ARIA_KO[v] || ZH_ARIA_KO[v]) && !n.hasAttribute("data-ko-aria")) n.setAttribute("data-ko-aria", v);
     });
   }
 
@@ -948,6 +982,67 @@
   if (window.MutationObserver) new MutationObserver(function () { if (lang === "ja") setTimeout(applyJaStatic, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (window.MutationObserver) Array.prototype.forEach.call(document.querySelectorAll("[data-news-msg]"), function (msg) {
     new MutationObserver(function () { if (lang === "ja" && msg.textContent && NEWS_JA[msg.textContent]) msg.textContent = NEWS_JA[msg.textContent]; }).observe(msg, { childList: true, characterData: true, subtree: true });
+  });
+  /* ------------------------------------------------------------ Chinese (ZH) static copy + side effects */
+  var ZH_BY_EN = {
+  "AI Prompts": "AI 提示词",
+  "Launch Service": "服务推广",
+  "Design Styles · DESIGN.md": "设计风格 · DESIGN.md",
+  "Developer Community": "开发者社区",
+  "Games · Apps": "游戏 · 应用",
+  "3D World Map": "3D 世界地图",
+  "Channels": "运营频道",
+  "Account": "账户",
+  "Web Design Styles": "网页设计风格",
+  "Colors, type and spacing from 752 real products as a ready-made <strong>DESIGN.md</strong> — plus real homepage captures for 24 popular sites and palette-driven preview cards for every brand. Copy a card and paste it straight into Cursor, Claude Code, Codex or v0.": "收录 752 个真实产品的配色、字体与间距，整理成可直接使用的 <strong>DESIGN.md</strong>——24 个热门网站附真实首页主视觉截图，其余品牌也提供基于配色还原的预览卡片。从卡片复制后，直接粘贴到 Cursor、Claude Code、Codex 或 v0 等 AI 工具中。",
+  "Build this style as a one-page site — $49 →": "用这个风格做一个单页网站 — $49 →",
+  "Sponsor slot open · Feature your AI tool or product ($49/mo · exclusive single slot)": "赞助位空缺 · 展示你的 AI 工具 / 应用 / 服务（每月 $49 · 独家 1 席）",
+  "Book slot →": "广告咨询 →",
+  "Reference style guides — not official brand documentation.": "仅供参考的风格指南，并非各品牌的官方文档。",
+  "Open-source DESIGN.md collections: <a href=\"https://github.com/VoltAgent/awesome-design-md\" rel=\"noopener nofollow\" target=\"_blank\">VoltAgent/awesome-design-md</a> (MIT), <a href=\"https://github.com/Duply-AI/design-md\" rel=\"noopener nofollow\" target=\"_blank\">Duply-AI/design-md</a> (CC BY 4.0), <a href=\"https://github.com/WebDesignHot/design-md\" rel=\"noopener nofollow\" target=\"_blank\">WebDesignHot/design-md</a> (MIT).": "开源 DESIGN.md 合集来源：<a href=\"https://github.com/VoltAgent/awesome-design-md\" rel=\"noopener nofollow\" target=\"_blank\">VoltAgent/awesome-design-md</a> (MIT) · <a href=\"https://github.com/Duply-AI/design-md\" rel=\"noopener nofollow\" target=\"_blank\">Duply-AI/design-md</a> (CC BY 4.0) · <a href=\"https://github.com/WebDesignHot/design-md\" rel=\"noopener nofollow\" target=\"_blank\">WebDesignHot/design-md</a> (MIT)",
+  "Turn this style into a real site": "用这个风格做一个真正的网站",
+  "Design direction settled. DX STUDIO builds it — a one-page site for $49, a full web/app build by quote — and LaunchDesk puts it on 1,000+ global channels.": "设计方向已经确定。单页网站 5 万韩元，完整网页 / 应用开发请咨询报价，海外上线交给 LaunchDesk——覆盖全球 1,000+ 渠道。",
+  "One-page site — $49 →": "单页网站 — $49 →",
+  "Full build — request a quote →": "完整开发 — 咨询报价 →",
+  "LaunchDesk — 1,000+ global channels →": "LaunchDesk — 全球 1,000+ 渠道发布 →",
+  "New prompts · new web games · free resources only, sent rarely": "新提示词 · 新网页游戏 · 只发免费资源，偶尔发送",
+  "Notify me": "通知我",
+  "About": "关于我们",
+  "Dev blog": "开发博客",
+  "Get a quote": "咨询报价",
+  "LaunchDesk": "LaunchDesk",
+  "Terms": "使用条款",
+  "Privacy": "隐私政策",
+  "Privacy choices": "隐私设置",
+  "DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>": "DX Studio（디엑스스튜디오） · 代表 Lee Kwan-Seung · 营业执照号 404-45-01177 · 韩国仁川广域市南洞区青陵大路 581, 502-314号 · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>",
+  "Website analytics": "网站访问统计",
+  "Allow Google Analytics to help us improve this website? You can use every feature without it.": "允许使用 Google Analytics 帮助我们改进网站吗？拒绝后也能使用全部功能。",
+  "Website privacy policy": "网站隐私政策",
+  "Decline": "拒绝",
+  "Allow": "允许",
+  "Paste it straight into Cursor, Claude Code, Codex or v0.": "直接粘贴到 Cursor、Claude Code、Codex 或 v0 中。",
+  "Close": "关闭",
+  "Copy DESIGN.md": "复制 DESIGN.md"
+};
+  var ZH_PH = {"Search styles, brands, hex codes, fonts": "搜索风格、品牌、色号、字体", "Email address": "邮箱地址"};
+  var ZH_ARIA = {"Close": "关闭", "Email address": "邮箱地址", "Search design styles": "搜索设计风格"};
+  var ZH_ARIA_KO = {"검색 및 필터": "搜索与筛选", "스폰서 슬롯": "赞助位", "카테고리": "分类", "디자인 스타일 목록": "设计风格列表", "사이트 안내": "网站导航", "제작 및 런칭": "制作与上线"};
+  var ZH_DX = {"프로젝트": "项目", "AI 영상 프롬프트 21,234개": "21,234 条 AI 视频提示词", "글로벌 1,000+ 채널 마케팅": "全球 1,000+ 渠道营销", "출시 게임·앱 구경하기": "看看已上架的游戏 · 应用"};
+  var NEWS_ZH = {"알림 신청 완료! 새 소식이 생기면 가끔만 보내드려요. (해지는 메일 회신으로)": "订阅成功！有新消息时我们会偶尔通知您。（回复邮件即可取消订阅）", "이미 구독 중이에요. 새 소식이 생기면 보내드릴게요.": "您已经订阅了。有新消息时我们会通知您。", "이메일 주소를 확인해 주세요.": "请检查邮箱地址。", "잠시 후 다시 시도해 주세요.": "请稍后再试。"};
+  function applyZhStatic() {
+    if (lang !== "zh") return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dx-ko][data-dx-en]"), function (n) {
+      var j = ZH_DX[n.dataset.dxKo]; if (j) n.textContent = j;
+    });
+    var sp = document.getElementById("stSponsorStats");
+    if (sp && !sp.hidden && sp.dataset.zh) sp.innerHTML = sp.dataset.zh;
+    var ni = document.querySelector(".dx-news-input");
+    if (ni) { ni.setAttribute("placeholder", "邮箱地址"); ni.setAttribute("aria-label", "邮箱地址"); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-news-msg]"), function (msg) { if (msg.textContent && NEWS_ZH[msg.textContent]) msg.textContent = NEWS_ZH[msg.textContent]; });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { if (lang === "zh") setTimeout(applyZhStatic, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if (window.MutationObserver) Array.prototype.forEach.call(document.querySelectorAll("[data-news-msg]"), function (msg) {
+    new MutationObserver(function () { if (lang === "zh" && msg.textContent && NEWS_ZH[msg.textContent]) msg.textContent = NEWS_ZH[msg.textContent]; }).observe(msg, { childList: true, characterData: true, subtree: true });
   });
   window.addEventListener("storage", function (e) {
     if (e.key === FAV_KEY) {

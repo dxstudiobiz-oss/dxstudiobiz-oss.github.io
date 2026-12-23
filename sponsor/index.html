@@ -14,6 +14,7 @@
 <link rel="alternate" hreflang="ko" href="https://dxstudio.dev/sponsor/">
 <link rel="alternate" hreflang="en" href="https://dxstudio.dev/sponsor/?lang=en">
 <link rel="alternate" hreflang="ja" href="https://dxstudio.dev/sponsor/?lang=ja">
+<link rel="alternate" hreflang="zh" href="https://dxstudio.dev/sponsor/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://dxstudio.dev/sponsor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DX STUDIO">
@@ -27,6 +28,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kivo_ix">
 <meta name="twitter:title" content="스폰서 미디어킷 — 창립 단독 스폰서 1자리 · 월 $49 | DX STUDIO">
@@ -44,7 +46,7 @@
       "url": "https://dxstudio.dev/sponsor/",
       "name": "스폰서 미디어킷 — 창립 단독 스폰서 1자리 · 월 $49 | DX STUDIO",
       "description": "MotionPrompt와 Styles 상단·상세에 창립 스폰서 1자리 한정. 월 $49, 2곳 전체 노출, 계약 기간 자유, 언제든 해지, 클릭·노출 리포트 제공.",
-      "inLanguage": ["ko", "en", "ja"],
+      "inLanguage": ["ko", "en", "ja", "zh"],
       "isPartOf": {"@type": "WebSite", "name": "DX STUDIO", "url": "https://dxstudio.dev/"},
       "publisher": {"@type": "Organization", "name": "DX STUDIO", "url": "https://dxstudio.dev/", "email": "kslee@dxstudio.dev"}
     },
@@ -128,7 +130,14 @@ html[data-lang="ja"] body.dx-directory.sponsor-page h1,
 html[data-lang="ja"] body.dx-directory.sponsor-page h2,
 html[data-lang="ja"] body.dx-directory.sponsor-page h3,
 html[data-lang="ja"] body.dx-directory.sponsor-page p,
-html[data-lang="ja"] body.dx-directory.sponsor-page li{word-break:normal;overflow-wrap:anywhere}
+html[data-lang="ja"] body.dx-directory.sponsor-page li,
+html[data-lang="zh"] body.dx-directory.sponsor-page h1,
+html[data-lang="zh"] body.dx-directory.sponsor-page h2,
+html[data-lang="zh"] body.dx-directory.sponsor-page h3,
+html[data-lang="zh"] body.dx-directory.sponsor-page p,
+html[data-lang="zh"] body.dx-directory.sponsor-page li{word-break:normal;overflow-wrap:anywhere}
+.dx-sitebar .dx-lang .dx-lang-short{display:none}
+@media(max-width:760px){.dx-sitebar .dx-lang .dx-lang-full{display:none}.dx-sitebar .dx-lang .dx-lang-short{display:inline}}
 html[data-lang="en"] .sp-hero h1,
 html[data-lang="en"] .sec-head h2,
 html[data-lang="en"] .aud h3,
@@ -408,7 +417,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       <div class="lang dx-lang" role="group" aria-label="Language">
         <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button>
       </div>
       <button class="dx-action dx-desktop" id="themeSwitch" type="button" aria-pressed="false" data-i18n="nav_theme">테마</button>
       <a class="dx-action dx-strong dx-desktop" href="/quote/?topic=sponsor" data-i18n="cta_book">이 자리 예약하기</a>
@@ -1077,6 +1087,120 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft_terms: '利用規約',
       ft_privacy: 'プライバシーポリシー',
       ft_biz_html: '<b>DX STUDIO（ディーエックススタジオ）</b> · 代表 Lee Kwan-Seung · 事業者登録番号 404-45-01177 · 仁川広域市 南東区 青陵大路 581, 502-314号室（ノンヒョン洞、クァンソンプラザ） · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>',
+      ft_copy: '© 2026 DX STUDIO'
+    },
+
+    zh: {
+      meta_title: '赞助媒体资料 — 创始独家赞助 1 席 · 每月 $49 | DX STUDIO',
+      meta_desc: '在 MotionPrompt（21,234 条 AI 视频提示词）与 Styles（752 种网页设计风格）的顶部和详情页投放创始赞助位，仅此 1 席。每月 $49，可查看实测流量、国家占比、横幅预览以及价格与条款。',
+      aria_home: 'DX STUDIO 首页',
+      nav_lang: '语言',
+      nav_site: '网站导航',
+      nav_project: '项目',
+      nav_project_aria: '项目导航',
+      nav_current: '赞助',
+      nav_theme: '主题',
+      menu_prompts_sub: 'AI 提示词',
+      menu_launch_sub: '服务推广',
+      menu_connect_sub: '开发者社区',
+      menu_games_sub: '游戏 · 应用',
+      menu_arcade_sub: '网页游戏 · 独立',
+      menu_onnuri_sub: '3D 世界地图',
+      menu_styles_sub: '设计风格 · DESIGN.md',
+      menu_channels_sub: '运营频道',
+      hero_kicker: 'SPONSOR MEDIA KIT',
+      hero_h1: 'AI 开发者每天都会打开的两个网站，创始赞助仅 1 席',
+      hero_lede: 'MotionPrompt（21,234 条 AI 视频提示词）和 Styles（752 种网页设计风格 · DESIGN.md）的顶部与详情页将展示你的独家横幅。每月 $49，覆盖两个网站的全部位置，合作期限自由。',
+      partner_prefix: '产学合作',
+      partner_u1: '仁川大学家庭企业',
+      partner_u2: '嘉泉大学家庭企业',
+      cta_book: '预订这个位置',
+      cta_email: '发邮件至 kslee@dxstudio.dev',
+      hero_note: '合作期限自由 · 随时可取消 · 提供点击与曝光报告',
+      hero_card_tag: 'FOUNDING SOLE SPONSOR',
+      per_month: '/ 月',
+      hero_card_line: '创始独家赞助 · 仅 1 席',
+      pc_li1: 'MotionPrompt + Styles 两个网站全覆盖',
+      pc_li2: '顶部 · 详情位置全部包含',
+      pc_li3: '合作期限自由 · 随时可取消',
+      pc_li4: '提供点击 · 曝光报告',
+      tr_kicker: '实测流量 · CLOUDFLARE ANALYTICS',
+      tr_h2: '这个网站现在的真实流量',
+      tr_sub: '数据来自 Cloudflare Analytics 实测值，每天自动更新并直接加载到这个页面。',
+      tr_k_visitors: '访客 · 30 天',
+      tr_sub_visitors: '每日独立访客之和',
+      tr_k_pv: '页面浏览 · 30 天',
+      tr_sub_pv: '30 天累计页面浏览',
+      tr_k_req: '请求 · 30 天',
+      tr_sub_req: '所有资源请求',
+      tr_k_days: '数据天数',
+      tr_sub_days: '30 天中有实测数据的天数',
+      unit_days: ' 天',
+      tr_pace_k: '月折算页面浏览速度',
+      tr_pace_unit: 'PV / 月',
+      tr_pace_formula: '{pv} PV ÷ {days} 天 × {period} 天 = {pace} PV',
+      tr_pace_short: '月折算 ≈ {n}',
+      tr_upd_k: '更新时间',
+      tr_live: '已实时连接',
+      tr_saved: '显示已保存的实测值',
+      tr_foot: '来源：Cloudflare Analytics (dxstudio.dev) · 时间 {from} – {to} (UTC) · 访客为每日独立访客之和，国家按请求数统计 · 每日自动更新',
+      au_kicker: '受众 · 主要国家',
+      au_h2: '访客来自哪些国家',
+      au_sub: '前 5 个国家的请求数占比。AI 开发者、设计师和网页工程师来这里寻找提示词和设计系统。',
+      au_chart_h: '各国请求占比',
+      au_chart_total: '前 5 国合计 {total} 次请求',
+      au_top3_note: '{codes} 三国占前 5 国请求的 {pct}%。',
+      au_card1_h: 'AI 开发者',
+      au_card1_p: '在 MotionPrompt 上搜索 26 个 AI 模型的 21,234 条视频和原始提示词的开发者。他们在比较 Muse Video、Seedance 2.0、Kling 3.0 Omni、Veo 3.1、Sora 2、Grok Imagine Video 等模型。',
+      au_card2_h: '设计师',
+      au_card2_p: '在 Styles 上复制由 752 个真实产品的配色、字体和间距整理成的 DESIGN.md 来使用的设计师。',
+      au_card3_h: '网页工程师',
+      au_card3_p: '把 DESIGN.md 粘贴到 Cursor、Claude Code、Codex 等 AI 工具里，制作落地页和网页应用的工程师。',
+      pv_kicker: '横幅位置预览',
+      pv_h2: '横幅实际展示的位置',
+      pv_sub: '同一个赞助横幅会出现在 MotionPrompt 和 Styles 的顶部与详情页。创始赞助仅 1 席。',
+      pv_dark: '深色界面',
+      pv_light: '浅色界面',
+      pv_1_h: 'MotionPrompt · 顶部',
+      pv_p1: '在推广栏下方、结果网格上方展示一行横幅。',
+      pv_2_h: 'MotionPrompt · 详情',
+      pv_p2: '视频提示词详情页也会展示同一个横幅。',
+      pv_3_h: 'Styles · 顶部',
+      pv_p3: '在标题和统计下方、搜索栏和风格网格上方展示一行横幅。',
+      pv_4_h: 'Styles · 详情',
+      pv_p4: 'DESIGN.md 详情页也会展示同一个横幅。',
+      mk_brand: '品牌名称',
+      mk_line: '一句话介绍你的 AI 产品',
+      mk_cta: '了解更多 →',
+      mk_only: '创始仅 1 席',
+      mk_prompts_title: 'AI 视频提示词',
+      mk_styles_title: '网页设计风格',
+      mk_styles_word: '种风格',
+      mk_prompt_line: '原始提示词',
+      pr_kicker: '价格 · 条款',
+      pr_h2: '价格与条款，完全公开',
+      pr_sub: '每月 $49 一个价格，覆盖 MotionPrompt 和 Styles 两个网站。期限自由，随时可取消，并提供点击与曝光报告。',
+      pr_eyebrow: 'FOUNDING SOLE SPONSOR',
+      pr_tag: '创始独家赞助 · 仅 1 席',
+      pr_price_sub: '每月 $49 · 两个网站全覆盖',
+      pr_note: '点击按钮后，报价咨询表单会自动填入赞助位（$49/mo · 独家 1 席）的内容。咨询后确认条款即开始投放。',
+      pr_f1_t: '两个网站全覆盖',
+      pr_f1_d: '同一个横幅会出现在 MotionPrompt 和 Styles 的顶部与详情位置。',
+      pr_f2_t: '创始独家赞助 · 仅 1 席',
+      pr_f2_d: '只出售一个位置，因此不会出现竞争广告。',
+      pr_f3_t: '合作期限自由',
+      pr_f3_d: '按月开始，想继续多久就继续多久。',
+      pr_f4_t: '随时可取消',
+      pr_f4_d: '不需要时随时可以结束。',
+      pr_f5_t: '提供点击 · 曝光报告',
+      pr_f5_d: '投放期间会提供点击与曝光报告。',
+      ft_sponsor: '赞助媒体资料',
+      ft_about: '关于我们',
+      ft_notes: '开发博客',
+      ft_quote: '咨询报价',
+      ft_terms: '使用条款',
+      ft_privacy: '隐私政策',
+      ft_biz_html: '<b>DX STUDIO（디엑스스튜디오）</b> · 代表 Lee Kwan-Seung · 营业执照号 404-45-01177 · 韩国仁川广域市南洞区青陵大路 581, 502-314号 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>',
       ft_copy: '© 2026 DX STUDIO'
     }
   };

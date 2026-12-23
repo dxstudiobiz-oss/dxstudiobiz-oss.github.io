@@ -51,10 +51,11 @@
 }
 
 /* Static header translations: shown by html[lang] (set by app.js from dxstudio.lang). */
-.l-en,.l-ja{display:none}
-html[lang^="en"] .l-ko,html[lang^="ja"] .l-ko{display:none}
+.l-en,.l-ja,.l-zh{display:none}
+html[lang^="en"] .l-ko,html[lang^="ja"] .l-ko,html[lang^="zh"] .l-ko{display:none}
 html[lang^="en"] .l-en{display:inline}
 html[lang^="ja"] .l-ja{display:inline}
+html[lang^="zh"] .l-zh{display:inline}
 
 .dx-lang .dx-lang-short{display:none}
 @media (max-width:760px){

@@ -19,7 +19,7 @@
   try { choice = localStorage.getItem(key); } catch (e) {}
 
   function localize() {
-    var l = document.documentElement.lang === "en" ? "en" : document.documentElement.lang === "ja" ? "ja" : "ko";
+    var l = document.documentElement.lang === "en" ? "en" : document.documentElement.lang === "ja" ? "ja" : document.documentElement.lang === "zh" ? "zh" : "ko";
     [settings].concat(Array.from(panel.querySelectorAll("[data-ko][data-en]"))).forEach(function (node) {
       node.textContent = node.dataset[l] || node.dataset["ko"];
     });

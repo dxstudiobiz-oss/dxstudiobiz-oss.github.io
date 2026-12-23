@@ -182,6 +182,63 @@
       hourAgo: function (n) { return n + "時間前"; },
       dayAgo: function (n) { return n + "日前"; },
       sec: function (n) { return n + "秒"; }
+    },
+    zh: {
+      title: "Prompt Trend Radar — 今日热门 AI 视频模型 | DX STUDIO",
+      desc: "在一屏中查看今天热门的 AI 视频模型（Sora 2、Veo 3.1、Kling 3.0、Seedance 2.0 等共 10 个）的 7 天搜索热度、YouTube 最新热门视频、X 实时反馈，以及 3 条可直接复制的 MotionPrompt 提示词。",
+      loading: "加载中…",
+      updated: function (t) { return "更新 " + t + " KST · 每日自动刷新"; },
+      h1: "今日热门 AI 视频模型",
+      sub: "7 天搜索热度、YouTube 最新热门视频、X 实时反馈，以及现在就能复制使用的 3 条提示词，每个模型一屏尽览。",
+      chipsAria: "选择 AI 视频模型",
+      chipUp: function (d) { return "搜索热度上升 " + d + "%"; },
+      chipDown: function (d) { return "搜索热度下降 " + d + "%"; },
+      tcTitle: "7 天搜索热度",
+      ycTitle: "最新热门视频",
+      xcTitle: "最新反馈",
+      pcTitle: "现在可以试试的提示词",
+      avgLbl: "7 天平均",
+      peakLbl: "最高",
+      keywordLbl: "搜索词",
+      vsStart: "较起始",
+      flat: "持平",
+      up: function (d) { return "▲ " + d + "%"; },
+      down: function (d) { return "▼ " + Math.abs(d) + "%"; },
+      rising: "飙升的相关搜索词",
+      top: "热门相关搜索词",
+      openTrends: "在 Google Trends 查看 ↗",
+      trendNoData: function (q) { return "最近 7 天没有“" + q + "”的搜索数据。"; },
+      ago7d: "7 天前",
+      today: "今天",
+      ytViews: "次观看",
+      ytEmpty: "近期没有热门视频。",
+      xEmpty: "目前关于这个模型的讨论很少。",
+      xSearchOn: function (q) { return "在 X 搜索“" + q + "” ↗"; },
+      promptTag: function (n) { return "从 " + n + " 条中匹配"; },
+      promptCopy: "复制",
+      promptCopied: "已复制 ✓",
+      promptStudio: "在 Studio 中打开",
+      promptView: "在 MotionPrompt 查看 ↗",
+      promptEmpty: "没有匹配的提示词。",
+      promptCopyFail: "复制失败，请再试一次。",
+      copyToast: "已复制提示词 ✓",
+      flowPromptsD: "搜索 21,234 条 AI 视频提示词",
+      flowStylesD: "752 种网页设计风格 · DESIGN.md",
+      flowSponsorD: "招募赞助位 · 每月 $49",
+      privacy: "隐私政策",
+      privacyChoices: "隐私设置",
+      consentText: "允许收集访问统计（Google Analytics）吗？拒绝后所有功能依然可以正常使用。",
+      consentAllow: "允许",
+      consentDeny: "拒绝",
+      consentPrivacy: "隐私政策",
+      themeAria: "切换主题",
+      loadError: "无法加载数据。",
+      retry: "重试",
+      justNow: "刚刚",
+      minAgo: function (n) { return n + " 分钟前"; },
+      hourAgo: function (n) { return n + " 小时前"; },
+      dayAgo: function (n) { return n + " 天前"; },
+      sec: function (n) { return n + " 秒"; }
     }
   };
 
@@ -208,7 +265,7 @@
     n = Number(n) || 0;
     if (n >= 10000) {
       try {
-        var loc = lang === "ko" ? "ko-KR" : lang === "ja" ? "ja-JP" : "en-US";
+        var loc = lang === "ko" ? "ko-KR" : lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en-US";
         return new Intl.NumberFormat(loc, { notation: "compact", maximumFractionDigits: 1 }).format(n);
       } catch (e) { return Math.round(n / 1000) + "K"; }
     }
@@ -222,7 +279,7 @@
     if (s < 3600) return T.minAgo(Math.floor(s / 60));
     if (s < 86400) return T.hourAgo(Math.floor(s / 3600));
     if (s < 86400 * 30) return T.dayAgo(Math.floor(s / 86400));
-    try { return new Date(ts).toLocaleDateString(lang === "ko" ? "ko-KR" : lang === "ja" ? "ja-JP" : "en-US", { month: "short", day: "numeric" }); } catch (e) { return ""; }
+    try { return new Date(ts).toLocaleDateString(lang === "ko" ? "ko-KR" : lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : "en-US", { month: "short", day: "numeric" }); } catch (e) { return ""; }
   }
   function initials(modelName) {
     var words = String(modelName || "").split(/[\s\-]+/).filter(function (w) { return /[A-Za-z0-9]/.test(w); });
@@ -548,7 +605,7 @@
 
   /* ---------- language ---------- */
   function applyLang(next, initial) {
-    lang = (next === "en" || next === "ja") ? next : "ko";
+    lang = (next === "en" || next === "ja" || next === "zh") ? next : "ko";
     T = I18N[lang];
     document.documentElement.lang = lang;
     try { localStorage.setItem("dxstudio.lang", lang); localStorage.setItem("mp-lang", lang); } catch (e) {}
@@ -569,7 +626,7 @@
   function initLang() {
     var saved = "";
     try { saved = localStorage.getItem("dxstudio.lang") || localStorage.getItem("mp-lang") || ""; } catch (e) {}
-    lang = saved === "en" || saved === "ja" ? saved : "ko";
+    lang = saved === "en" || saved === "ja" || saved === "zh" ? saved : "ko";
   }
 
   /* ---------- events ---------- */
