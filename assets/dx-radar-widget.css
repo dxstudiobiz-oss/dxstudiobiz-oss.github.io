@@ -1,0 +1,29 @@
+/* Live Trend Radar — slim entry bar at the top of /prompts/ linking to /radar/ */
+.mp-radar-bar{
+  display:flex;align-items:center;gap:9px;min-height:42px;
+  padding:7px max(28px,calc((100vw - 1456px)/2));
+  background:linear-gradient(90deg,#241d3f 0%,#1a1830 48%,#181a28 100%);
+  border-bottom:1px solid #3d3463;
+  color:#f3f0ff;text-decoration:none;font-size:.86rem;font-weight:660;letter-spacing:-.012em;line-height:1.25;
+  transition:background .15s,border-color .15s;
+}
+.mp-radar-bar:hover,.mp-radar-bar:focus-visible{
+  background:linear-gradient(90deg,#302556 0%,#231f42 48%,#1f2234 100%);
+  border-bottom-color:#9a86f0;color:#fff;text-decoration:none;
+}
+.mp-radar-bar:focus-visible{outline:2px solid #cec1ff;outline-offset:-2px}
+.mp-radar-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#ff5c62;box-shadow:0 0 0 0 rgba(255,92,98,.6);animation:mpRadarPulse 1.8s ease-out infinite}
+.mp-radar-k{flex:none;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#cec1ff;color:#1b1530;font-size:.7rem;font-weight:780;letter-spacing:.015em;white-space:nowrap}
+.mp-radar-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3f0ff}
+.mp-rb-en,.mp-rb-ja{display:none}
+html[lang^="en"] .mp-rb-ko,html[lang^="ja"] .mp-rb-ko{display:none}
+html[lang^="en"] .mp-rb-en{display:inline}
+html[lang^="ja"] .mp-rb-ja{display:inline}
+.mp-radar-go{flex:none;color:#cec1ff;font-weight:800}
+.mp-radar-by{margin-left:auto;flex:none;padding-left:10px;color:#a7a2c4;font-size:.72rem;font-weight:600;white-space:nowrap}
+@keyframes mpRadarPulse{0%{box-shadow:0 0 0 0 rgba(255,92,98,.6)}70%{box-shadow:0 0 0 7px rgba(255,92,98,0)}100%{box-shadow:0 0 0 0 rgba(255,92,98,0)}}
+@media(max-width:760px){
+  .mp-radar-bar{padding:7px 14px;min-height:40px;font-size:.8rem;gap:7px}
+  .mp-radar-by{display:none}
+}
+@media(prefers-reduced-motion:reduce){.mp-radar-dot{animation:none}}
