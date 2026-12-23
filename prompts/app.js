@@ -240,7 +240,7 @@ function card(x){let m=mediaMeta(x);const article=el('article','video-card'+(m.r
  const image=isImage(x);const video=image?null:el('video');
  if(image){const res=el('img');res.src=x.video;res.alt=x.title;res.loading='lazy';res.decoding='async';res.onerror=()=>{if(x.poster&&res.src!==x.poster)res.src=x.poster;else res.remove()};media.append(res)}
  else{
-  video.muted=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-hidden','true');
+  video.muted=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-hidden','true');video.setAttribute('referrerpolicy','no-referrer');
   if(x.poster){const img=el('img');img.src=x.poster;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();queuePreview(video,x,media)};media.append(img)}
   media.append(video);video.style.visibility='hidden';video.addEventListener('loadeddata',()=>{video.style.visibility='visible';if(!media.matches(':hover'))video.pause()});
   const play=el('span','play-circle','▶');play.setAttribute('aria-hidden','true');media.append(play);
@@ -414,7 +414,7 @@ function mpNext(delta){
  const detail=()=>{mpFeed.close();openDetail(x,false)};
  if(isXEmbed(x)){if(x.poster){const pic=el('img');pic.src=x.poster;pic.alt=x.title;mpStage.append(pic)}mpStage.append(mpButton(tr('상세에서 X 영상 열기','Open X video in details'),detail))}
  else if(isImage(x)){const pic=el('img');pic.src=x.video;pic.alt=x.title;pic.decoding='async';mpStage.append(pic)}
- else{const v=el('video');v.controls=true;v.muted=true;v.playsInline=true;v.loop=true;v.preload='metadata';if(x.poster)v.poster=x.poster;v.src=x.video;
+ else{const v=el('video');v.controls=true;v.muted=true;v.playsInline=true;v.loop=true;v.preload='metadata';v.setAttribute('referrerpolicy','no-referrer');if(x.poster)v.poster=x.poster;v.src=x.video;
  v.addEventListener('playing',()=>recordAction(x,'play'),{once:true});v.onerror=()=>{if(v.isConnected)mpStage.replaceChildren(mpButton(tr('재생 불가 · 원본 확인','Unavailable · see source'),detail))};mpStage.append(v);if(!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}
  const copy=mpButton(tr('프롬프트 복사','Copy prompt'),async()=>{const ok=await copyPrompt(x);copy.textContent=ok?tr('복사 완료','Copied'):tr('상세에서 확인','Open details')});
  const save=mpButton(saved.has(x.id)?tr('저장됨','Saved'):tr('저장','Save'),async()=>{await toggleSave(x.id);save.textContent=saved.has(x.id)?tr('저장됨','Saved'):tr('저장','Save')});
