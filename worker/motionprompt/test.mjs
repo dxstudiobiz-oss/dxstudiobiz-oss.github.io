@@ -1,7 +1,10 @@
 import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import worker from './worker.mjs';
+// The global snapshot is memoised per isolate for COUNTS_MEMO seconds, so each read of the
+// global board below uses a freshly loaded module to see the snapshot the next isolate would get.
+let worker=(await import('./worker.mjs')).default;
+const reload=async()=>{worker=(await import('./worker.mjs?fresh='+Date.now()+'-'+Math.random())).default};
 const dir=new URL('../../',import.meta.url).pathname;
 const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(dir+'worker/motionprompt/schema.sql','utf8'));
 const wrap={prepare(q){return {bind(...a){return {run:async()=>db.prepare(q).run(...a),all:async()=>({results:db.prepare(q).all(...a)})}}}},batch:async xs=>Promise.all(xs.map(x=>x.all()))};
@@ -15,6 +18,7 @@ r=await post(cookie,{id,action:'copy'});assert.equal((await r.json()).counts[id]
 r=await post(cookie,{id,action:'copy'});assert.equal((await r.json()).counts[id].copies,1);
 r=await post(cookie,{id,action:'like',liked:true});let j=await r.json();assert.equal(j.counts[id].likes,1);assert.equal(j.counts[id].week,3);assert.deepEqual(j.liked,[id]);
 r=await post(cookie,{id,action:'like',liked:true});assert.equal((await r.json()).counts[id].likes,1);
+await reload();
 r=await get();const cookie2=r.headers.get('set-cookie').split(';')[0];j=await r.json();assert.equal(j.counts[id].likes,1);assert.deepEqual(j.liked,[]);
 r=await post(cookie2,{id,action:'copy'});assert.equal((await r.json()).counts[id].copies,2);
 r=await post(cookie,{id,action:'like',liked:false});j=await r.json();assert.equal(j.counts[id].likes,0);assert.deepEqual(j.liked,[]);

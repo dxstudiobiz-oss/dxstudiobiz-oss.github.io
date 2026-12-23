@@ -26,7 +26,40 @@ async function stats(db,v,now,id){
  const [c,l,m]=await db.batch([db.prepare(copyQuery+where+group).bind(...args),db.prepare(likeQuery+where+group).bind(...args),db.prepare('SELECT prompt_id FROM mp_likes WHERE visitor=?'+(id?' AND prompt_id=?':'')).bind(v,...(id?[id]:[]))]);
  return {counts:merge(c.results,l.results),liked:m.results.map(x=>x.prompt_id)};
 }
-export default {async fetch(req,env){
+// Global board: mp_totals/mp_daily are kept current by triggers on mp_copies/mp_likes,
+// so a page view never scans the raw event tables. The snapshot is memoised in the isolate
+// and cached at the edge for COUNTS_TTL seconds; the 24h/7d windows follow UTC day buckets
+// (today+yesterday for day, the last 7 buckets for the week).
+const COUNTS_TTL=300, COUNTS_MEMO=30, COUNTS_KEY='https://dxstudio.dev/__motionprompt_counts_v2';
+let countsMemo=null;
+const globalQueries={
+ totals:'SELECT prompt_id,copies,likes FROM mp_totals',
+ daily:'SELECT prompt_id,SUM(CASE WHEN day>=? THEN copies ELSE 0 END) AS day_copies,SUM(copies) AS week_copies,SUM(CASE WHEN day>=? THEN likes ELSE 0 END) AS day_likes,SUM(likes) AS week_likes FROM mp_daily WHERE day>=? GROUP BY prompt_id'
+};
+function buildGlobal(totals,daily){
+ const map=Object.create(null);
+ for(const r of totals)map[r.prompt_id]={copies:r.copies||0,likes:r.likes||0,day:0,week:0};
+ for(const r of daily){const v=map[r.prompt_id];if(!v)continue;v.day=(r.day_copies||0)+2*(r.day_likes||0);v.week=(r.week_copies||0)+2*(r.week_likes||0)}
+ return map;
+}
+async function globalCounts(db,ctx,now){
+ if(countsMemo&&now-countsMemo.at<COUNTS_MEMO)return countsMemo.value;
+ const cache=typeof caches!=='undefined'&&caches.default?caches.default:null;
+ if(cache){try{const hit=await cache.match(COUNTS_KEY);if(hit){const value=await hit.json();countsMemo={at:now,value};return value}}catch{}}
+ const today=Math.floor(now/DAY);
+ const [t,d]=await db.batch([
+  db.prepare(globalQueries.totals).bind(),
+  db.prepare(globalQueries.daily).bind(today-1,today-1,today-6)
+ ]);
+ const value=buildGlobal(t.results,d.results);
+ if(cache){
+  const write=cache.put(COUNTS_KEY,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+COUNTS_TTL}})).catch(()=>{});
+  if(ctx?.waitUntil)ctx.waitUntil(write);else await write;
+ }
+ countsMemo={at:now,value};
+ return value;
+}
+export default {async fetch(req,env,ctx){
  const url=new URL(req.url),route=url.pathname.slice(BASE.length);
  if(url.origin!==SITE||!url.pathname.startsWith(BASE))return json({error:'Not found'},404);
  if(!env.DB)return json({error:'D1 unavailable'},503);
@@ -61,7 +94,11 @@ export default {async fetch(req,env){
   }
   if(req.method==='GET'&&route==='stats'){
    const v=member||getVisitor(req)||newVisitor();
-   return json(await stats(env.DB,v,now),200,member||getVisitor(req)?undefined:cookie(v));
+   const [counts,liked]=await Promise.all([
+    globalCounts(env.DB,ctx,now),
+    env.DB.prepare('SELECT prompt_id FROM mp_likes WHERE visitor=?').bind(v).all()
+   ]);
+   return json({counts,liked:liked.results.map(x=>x.prompt_id)},200,member||getVisitor(req)?undefined:cookie(v));
   }
   if(req.method==='POST'&&route==='event'){
    if(req.headers.get('Origin')!==SITE||req.headers.get('Sec-Fetch-Site')==='cross-site')return json({error:'Same-origin requests only'},403);
