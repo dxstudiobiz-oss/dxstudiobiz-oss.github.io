@@ -73,6 +73,7 @@
 
 <link rel="stylesheet" href="/prompts/analytics.css?v=20261218a">
 <link rel="stylesheet" href="/prompts/promo.css?v=20261223b">
+<link rel="stylesheet" href="/prompts/copy-nudge.css?v=20261223a">
 <link rel="stylesheet" href="/assets/dx-radar-widget.css?v=20261223b">
 <link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
 <script>if(["model","collection","category"].some(k=>new URLSearchParams(location.search).has(k)))document.documentElement.dataset.mpFiltered="true";</script>
@@ -195,8 +196,33 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 </dialog>
 <dialog id="about" aria-label="데이터 출처 및 라이선스"><div class="about-inner"><div class="detail-top"><span class="eyebrow">DATA & CREDITS</span><button id="closeAbout" class="close" aria-label="닫기">×</button></div><h2 data-zh="数据来源与使用规范">데이터 출처 및 사용 기준</h2><p data-zh="MotionPrompt 是一个收录公开 AI 视频与原始提示词的非商业资料画廊。视频通过外部原始地址或 X 官方帖子嵌入播放，本站不会重新生成内容。点击加载 X 帖子时，可能会向 X 传递连接信息。">MotionPrompt는 공개된 AI 영상과 원본 프롬프트를 찾아보는 비상업적 자료 갤러리입니다. 영상은 외부 원본 주소 또는 X 공식 게시물 임베드에서 재생되며 이 사이트에서 새로 생성하지 않습니다. X 게시물 불러오기를 누르면 X에 접속 정보가 전달될 수 있습니다.</p><div id="sourceStats"></div><h3 data-zh="搜索数据说明">검색 데이터 안내</h3><p data-zh="视频时长、画面比例、分辨率基于公开数据集标注的信息以及从实际文件读取的值，确认前会显示为未知。画廊只收录可以复制原文的资料；仅提供场景摘要、或疑似正文被截断的资料会被排除。视频以原始 URL 或 X 官方嵌入提供，每个视频能否播放取决于原始来源的状态，原作者的权利保持不变。我的使用排序基于当前浏览器中实际的查看、播放、复制与收藏记录，并非全体用户的排行。原始提示词与来源提供的英文翻译会加以区分，本站不进行翻译或重新生成。同一提示词在多个模型下生成的视频会作为模型对比单独收录。">영상 길이, 화면 비율, 해상도는 공개 데이터셋의 명시된 정보 및 실제 파일에서 읽은 값에 기반합니다. 확인 전에는 미확인으로 표시합니다. 갤러리에는 원문을 복사할 수 있는 자료만 등록합니다. 원문 대신 장면 요약만 제공되거나 본문 끝이 잘린 것으로 의심되는 자료는 제외합니다. 영상은 원본 URL 또는 X 공식 임베드로 제공되며 각 영상의 재생 가능 여부는 원본 상태에 따라 다릅니다. 원작자 권리는 별도로 유지됩니다. 내 이용순은 현재 브라우저의 실제 열람·재생·복사·저장 기록을 기준으로 합니다. 전체 이용자 인기순은 아닙니다. 원문과 출처가 제공한 영어 번역을 구분하며, 이 사이트에서 번역·재생성하지 않습니다. 동일한 프롬프트를 여러 모델로 생성한 영상은 모델 비교용으로 별도 등록합니다.</p><p data-zh="取自 APIModels 的 Muse 资料提供公开原文和直接视频链接，数据集的分类与元数据遵循 CC BY 4.0。各提示词与视频本身的权利归原作者所有，并非所有视频的版权和商业使用权限都已确认，请查看来源和作者的使用条款。侵权或删除请求可通过底部的内容举报提交。原始内容被删除或限制播放时，画廊中也可能无法播放。">APIModels에서 가져온 Muse 자료는 공개 원문과 직접 영상 링크를 제공하며, 데이터셋의 분류·메타데이터는 CC BY 4.0에 따릅니다. 각 프롬프트·영상 자체의 권리는 원작자에게 있습니다. 개별 영상의 저작권과 상업 이용 권한이 모두 확인된 것은 아닙니다. 출처와 원작자의 이용 조건을 확인해 주세요. 권리 침해 또는 삭제 요청은 하단 콘텐츠 신고로 접수할 수 있습니다. 원본이 삭제되거나 재생을 제한하면 갤러리에서도 재생되지 않을 수 있습니다.</p><p data-zh="Muse Video 2 资料来自 APIModels、BeatAPI、mofa-si 三个上游仓库（MIT），每条均保留原作者与原始 X 帖子出处，并按上游来源分别标注。仓库的策展许可为 MIT，提示词与视频本身的权利仍归原作者所有。">Muse Video 2 자료는 APIModels·BeatAPI·mofa-si의 공개 저장소(MIT)에서 수집했으며, 각 항목에 원작자와 원본 X 게시물 출처, 상위 저장소 출처를 표기했습니다. 저장소의 큐레이션 라이선스는 MIT이며 프롬프트·영상 자체의 권리는 원작자에게 있습니다.</p><button class="secondary" id="closeAboutBottom" data-zh="关闭">닫기</button></div></dialog>
 <dialog id="compareDialog" aria-label="Same prompt across models"><div class="about-inner"><div class="detail-top"><h2 data-zh="相同提示词 · Same prompt">같은 프롬프트 · Same prompt</h2><button id="closeCompare" class="close" aria-label="Close">×</button></div><div id="compareList"></div></div></dialog><div id="toast" class="toast" hidden role="status"></div>
+<dialog id="mpNudge" class="mp-nudge" aria-labelledby="mpNudgeTitle" aria-describedby="mpNudgeDesc">
+  <div class="mp-nudge-card">
+    <button type="button" class="mp-nudge-x" id="mpNudgeClose" aria-label="닫기">×</button>
+    <p class="mp-nudge-eyebrow">MotionPrompt · FREE</p>
+    <h2 id="mpNudgeTitle">이미 5개의 프롬프트를 복사했어요</h2>
+    <p class="mp-nudge-desc" id="mpNudgeDesc">무료 계정을 만들면 찜한 프롬프트와 최근 복사 기록이 계정에 저장되고, 매주 인기 신규 프롬프트 소식을 받아볼 수 있어요.</p>
+    <ul class="mp-nudge-benefits">
+      <li id="mpNudgeB1">찜 · 최근 복사 기록을 계정에 보관</li>
+      <li id="mpNudgeB2">매주 인기 신규 프롬프트 소식</li>
+    </ul>
+    <form class="mp-nudge-form" id="mpNudgeForm" novalidate>
+      <div class="mp-nudge-row">
+        <input class="mp-nudge-input" id="mpNudgeEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" aria-label="이메일 주소">
+        <button class="mp-nudge-subscribe" id="mpNudgeSubscribe" type="submit">이메일 구독</button>
+      </div>
+    </form>
+    <p class="mp-nudge-msg" id="mpNudgeMsg" role="status" aria-live="polite" hidden></p>
+    <div class="mp-nudge-actions">
+      <a class="mp-nudge-signup" id="mpNudgeSignup" href="/account/?next=/prompts/">무료 가입</a>
+      <button class="mp-nudge-dismiss" id="mpNudgeDismiss" type="button">계속 복사하기</button>
+    </div>
+    <p class="mp-nudge-note" id="mpNudgeNote">복사는 계속 무제한 무료예요.</p>
+  </div>
+</dialog>
 <script type="application/json" id="catalogManifest">{"version":"20261223a","catalog":["c00.gz","c01.gz","c02.gz","c03.gz","c04.gz","c05.gz","c06.gz"],"count":21282,"uniquePrompts":13238,"promptPacks":38,"patches":["c-muse-20261218.gz","c-muse2-20261218.gz","c-muse2-community-20261218.json","c-grok-20261219.json","c-muse-20261221.json","c-muse2-20261223.json"],"externalPrompts":0,"featuredOrder":["muse-befe996d5114ee","goku-SD2_00006","muse-516e13178b77d0","av-223ab462d05e1f","av-2cf9808cece32d","av-3a5584c2eb555b","goku-SD2_11996","muse-4e662aaf8b0652"],"models":27,"sources":10,"excludedIds":["goku-SD2_00341","goku-SD2_00456","goku-SD2_00797","goku-SD2_00828","goku-SD2_01385","goku-SD2_01407","goku-SD2_01501","goku-SD2_01760","goku-SD2_01933","goku-SD2_03670","goku-SD2_03705","goku-SD2_04382","goku-SD2_04542","goku-SD2_04926","goku-SD2_07959","goku-SD2_08123","goku-SD2_08156","goku-SD2_08243","goku-SD2_08479","goku-SD2_08511","goku-SD2_08905","goku-SD2_09203","goku-SD2_09268","goku-SD2_10027","goku-SD2_10028","goku-SD2_10029","goku-SD2_10030","goku-SD2_10031","goku-SD2_10032","goku-SD2_10033","goku-SD2_10034","goku-SD2_10035","goku-SD2_10036","goku-SD2_10037","goku-SD2_10038","goku-SD2_10039","goku-SD2_10040","goku-SD2_10041","goku-SD2_10042","goku-SD2_10043","goku-SD2_10044","goku-SD2_10045","goku-SD2_10046","goku-SD2_10047","goku-SD2_10048","goku-SD2_10050","goku-SD2_10054","goku-SD2_10055","goku-SD2_10056","goku-SD2_10057","goku-SD2_10058","goku-SD2_10059","goku-SD2_10060","goku-SD2_10061","goku-SD2_10065","goku-SD2_10070","goku-SD2_10071","goku-SD2_10073","goku-SD2_10075","goku-SD2_10077","goku-SD2_10818","goku-SD2_11895","muse-apimodels-mv053","muse2-fal-beach","muse2-fal-boat","muse2-fal-snow","muse2-fal-tea","muse2-mofa-angrytomtweets-584732","muse2-mofa-baaadas-599689","muse2-mofa-dragono64v-604030","muse2-mofa-gillesguerraz-847404","muse2-mofa-influencer-seo-129365","muse2-mofa-licoycn-174668","muse2-mofa-lonely-mh-528289","muse2-mofa-peiyuankp-280412","muse2-mofa-ronrauwerda-520191","muse2-mofa-super-builds-642864","muse2-mofa-vastxie-844198","muse2-mofa-venturetwins-266115","muse2-mofa-wolfriccardo-519391","muse2-mofa-xiemaimai610-505555","muse2-mofa-xiemaimai610-963410","muse2-mofa-yuya-bonheur-339174"],"modelCounts":{"Seedance 2.0":7845,"Ovi 11":235,"Wan 2.2 + Foley":235,"Kling 2.6":227,"Veo 3.1 Fast":234,"Seedance 1.5 Pro":232,"Wan 2.6":218,"LTX-2.3":235,"Sora 2":219,"MOVA 360p (Emu3.5)":235,"Veo 3.1 Quality":234,"Gemini Omni 1.0":66,"HappyHorse 1.0":1840,"Seedance 1.0":1543,"Muse Video":207,"Kling 3.0":515,"Grok Imagine Video":1242,"Vidu Q3 Pro":515,"Veo 3.1":1169,"Vidu Q2 Pro":654,"Kling 3.0 Omni":1169,"Hailuo 2.3":515,"HappyHorse 1.1":1169,"LTX-2":235,"MOVA 360p (NanoBanana 2)":235,"Muse Image":11,"Muse Video 2":48},"collectionCounts":{"smartphone":76,"one-take":74,"realistic-women":59,"girlfriend-pov":31,"face-closeup":36,"30s-one-take":1},"qualityRemoved":{"possible-truncated-body":63,"external-summary":20}}</script>
-<script src="/assets/dx-auth.js?v=2"></script><script src="tool-links.js?v=20261222a" defer></script><script src="app.js?v=dx25" defer></script>
+<script src="/assets/dx-auth.js?v=2"></script><script src="tool-links.js?v=20261222a" defer></script><script src="app.js?v=dx26" defer></script>
+<script src="/prompts/copy-nudge.js?v=20261223a" defer></script>
 <script src="pwa.js" defer></script>
 <script src="/assets/dx-newsletter.js?v=20261222a" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
   <h2 id="mp-analytics-title" data-ko="방문 통계" data-en="Website analytics" data-ja="アクセス解析" data-zh="访问统计">방문 통계</h2>

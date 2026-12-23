@@ -1,0 +1,105 @@
+/* MotionPrompt — soft copy nudge (5th copy). A clean card over the library dialog. */
+dialog.mp-nudge{
+  width:min(430px,calc(100vw - 28px));
+  max-width:min(430px,calc(100vw - 28px));
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  margin:auto;padding:0;overflow:auto;
+  border:1px solid #39374a;border-radius:20px;
+  background:linear-gradient(180deg,#1e1c29 0%,#16151d 100%);
+  color:#f3f1f8;
+  box-shadow:0 28px 90px #000c,0 0 0 1px #ffffff08 inset;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  letter-spacing:-.018em;line-height:1.5;word-break:keep-all;
+}
+dialog.mp-nudge::backdrop{background:#07070cd6;backdrop-filter:blur(6px)}
+dialog.mp-nudge[open]{animation:mpNudgeIn .2s ease-out}
+@keyframes mpNudgeIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.mp-nudge-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 24px 22px;min-width:0}
+.mp-nudge-x{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:#9b97ab;font-size:1.45rem;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+}
+.mp-nudge-x:hover{background:#ffffff0d;border-color:#38364a;color:#f3f1f8}
+.mp-nudge-eyebrow{
+  margin:0;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:.68rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#c9bdff;
+  background:#c9bdff1a;border:1px solid #c9bdff38;border-radius:999px;padding:4px 9px;
+}
+.mp-nudge-card h2{
+  margin:0;font-size:1.42rem;line-height:1.28;font-weight:750;letter-spacing:-.04em;color:#fbfaff;text-wrap:balance;
+  padding-right:26px;
+}
+.mp-nudge-desc{margin:0;font-size:.9rem;line-height:1.62;color:#b5b1c4;letter-spacing:-.012em;text-wrap:pretty}
+.mp-nudge-benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mp-nudge-benefits li{
+  display:flex;align-items:flex-start;gap:9px;font-size:.86rem;line-height:1.45;color:#e6e3f0;font-weight:550;
+}
+.mp-nudge-benefits li::before{
+  content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;
+  background:#c3b4ff1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9bdff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat;
+  border:1px solid #c3b4ff40;
+}
+.mp-nudge-form{margin:2px 0 0}
+.mp-nudge-row{display:flex;gap:8px;min-width:0}
+.mp-nudge-input{
+  flex:1;min-width:0;height:46px;padding:0 13px;border-radius:11px;
+  border:1px solid #3b394e;background:#0f0e16;color:#f3f1f8;font-size:.9rem;outline:0;
+}
+.mp-nudge-input::placeholder{color:#817d93;opacity:1}
+.mp-nudge-input:focus{border-color:#c3b4ff;box-shadow:0 0 0 3px #c3b4ff24}
+.mp-nudge-subscribe{
+  flex:none;height:46px;padding:0 15px;border-radius:11px;white-space:nowrap;
+  border:1px solid #c3b4ff;background:#c3b4ff;color:#171326;font-size:.88rem;font-weight:750;letter-spacing:-.02em;cursor:pointer;
+}
+.mp-nudge-subscribe:hover{background:#d6cbff;border-color:#d6cbff}
+.mp-nudge-subscribe:disabled{opacity:.55;cursor:default}
+.mp-nudge-msg{
+  margin:-4px 0 0;padding:9px 11px;border-radius:9px;font-size:.82rem;line-height:1.45;
+  border:1px solid #3b394e;background:#1a1925;color:#d6d3e2;
+}
+.mp-nudge-msg.is-ok{border-color:#3c7a62;background:#16241f;color:#a9e6c9}
+.mp-nudge-msg.is-err{border-color:#7a3c4a;background:#25161c;color:#f1b4bf}
+.mp-nudge-actions{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.mp-nudge-signup{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:11px;
+  background:linear-gradient(135deg,#cfc4ff,#a892ff);color:#171326;font-size:.92rem;font-weight:750;letter-spacing:-.02em;
+  text-decoration:none;border:1px solid #d9d0ff;
+}
+.mp-nudge-signup:hover{text-decoration:none;filter:brightness(1.06)}
+.mp-nudge-dismiss{
+  min-height:42px;padding:0 14px;border-radius:11px;border:1px solid #343246;background:transparent;
+  color:#c9c6d6;font-size:.86rem;font-weight:600;cursor:pointer;
+}
+.mp-nudge-dismiss:hover{border-color:#5a5675;color:#f3f1f8;background:#ffffff08}
+.mp-nudge-note{margin:0;text-align:center;font-size:.76rem;color:#8b879c}
+dialog.mp-nudge a:focus-visible,dialog.mp-nudge button:focus-visible,dialog.mp-nudge input:focus-visible{
+  outline:2px solid #c9bdff;outline-offset:2px;
+}
+/* Light theme readiness (the library is dark by default). */
+html[data-dx-theme="light"] dialog.mp-nudge,
+html[data-theme="light"] dialog.mp-nudge{
+  background:#ffffff;color:#1c1a26;border-color:#dcd8ea;box-shadow:0 24px 70px #1b163a2e;
+}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-card h2,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-card h2{color:#171523}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-desc,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-desc{color:#57536b}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-benefits li,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-benefits li{color:#2a2739}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-input,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-input{background:#f7f6fb;border-color:#d6d2e6;color:#1c1a26}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-dismiss,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-dismiss{border-color:#d6d2e6;color:#4c4860}
+html[data-dx-theme="light"] dialog.mp-nudge .mp-nudge-note,
+html[data-theme="light"] dialog.mp-nudge .mp-nudge-note{color:#77728a}
+@media (max-width:420px){
+  .mp-nudge-card{padding:24px 18px 18px;gap:12px}
+  .mp-nudge-card h2{font-size:1.28rem}
+  .mp-nudge-desc{font-size:.87rem}
+  .mp-nudge-subscribe{padding:0 12px;font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){
+  dialog.mp-nudge[open]{animation:none}
+}
