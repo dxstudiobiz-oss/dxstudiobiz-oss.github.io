@@ -1,0 +1,41 @@
+# DX Studio
+
+> DX Studio is an independent app and web studio at https://dxstudio.dev. We build and operate a 21,282-prompt AI video prompt library (MotionPrompt), 752 DESIGN.md web design systems (Styles), a live Prompt Trend Radar, browser games and launch services for developers.
+
+Author: DX Studio <dxstudio.biz@gmail.com>
+Site: https://dxstudio.dev
+Languages: Korean (default), English, 日本語, 中文 — switch in the header or add ?lang=ko, ?lang=en, ?lang=ja or ?lang=zh to any page URL.
+Contact: kslee@dxstudio.dev
+
+## Products
+
+- [MotionPrompt](https://dxstudio.dev/prompts/): 21,282+ AI video prompts across 27 AI models and 10 sources, with a 1-second Remix builder and favorites. Free to copy, no login required.
+- [Styles](https://dxstudio.dev/styles/): 752 DESIGN.md web design systems — real products' colors, typography and spacing collected as copyable DESIGN.md files for AI coding tools.
+- [Prompt Trend Radar](https://dxstudio.dev/radar/): Live trend dashboard across 10 video AI models — Google Trends, YouTube, X reactions and ready-to-copy prompts, updated daily.
+- [Web Arcade](https://dxstudio.dev/games/arcade/): Browser game hub — DX STUDIO arcade and web games plus indie web games (incl. Alderhoard and two 3D games by FUNI Games).
+- [Apps & Games](https://dxstudio.dev/games/): DX STUDIO's apps, games and Toss mini apps.
+- [LaunchDesk](https://dxstudio.dev/launchdesk/): Global directory submission service — one link, up to 200 global directories from 1,000+ verified channels.
+- [AppConnect](https://dxstudio.dev/app-exchange/): Developer community for app showcases, feedback and closed-test recruiting.
+- [Sponsor / Media Kit](https://dxstudio.dev/sponsor/): One exclusive sponsor slot at $49/mo; MotionPrompt Pro API early access at $9/mo (planned).
+
+## Developer resources
+
+- [Official MCP Registry — io.github.dxstudiobiz-oss/motionprompt-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dxstudiobiz-oss/motionprompt-mcp): Official MCP Registry listing, v1.0.0, status active.
+- [Serverdex — MotionPrompt MCP](https://serverdex.io/server/io-github-dxstudiobiz-oss-motionprompt-mcp): Serverdex listing — MCP #6 in AI & Agents (of 4,109).
+- [GitHub — awesome-ai-video-prompts](https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts): Open-source repository with the zero-dependency MotionPrompt MCP server.
+
+## Published articles
+
+- [Zenn (日本語)](https://zenn.dev/dxstudio/articles/7d27f7d73a24ae): 日本のアクセスが1位だったのでMotionPrompt（21,282件）とStyles（752種）を4言語＋お気に入り・Remixにした話
+- [note.com (日本語)](https://note.com/dxstudio/n/nc1d211f546dc): AI動画のプロンプト探しに使える無料ツール3選｜21,282件・27モデル・752スタイルを日本語で
+- [Qiita (日本語)](https://qiita.com/dxstudiobiz/items/14fc98fba956b97fd187): 依存関係ゼロのNode.js MCPサーバーを作って公式MCP Registryに公開し、GitHub Pagesで毎日動くトレンドレーダーを0円運用した話
+- [Hashnode (English)](https://dxstudiobiz.hashnode.dev/how-i-run-a-21-282-prompt-ai-video-library-live-trend-radar-zero-dep-mcp-server-on-0-hosting): How I Run a 21,282-Prompt AI Video Library, Live Trend Radar & Zero-Dep MCP Server on $0 Hosting
+
+## Blog
+
+- [DX STUDIO Notes](https://dxstudio.dev/notes/): Build and operations notes from the studio (Korean), with links to the external articles above.
+
+## Optional
+
+- [About](https://dxstudio.dev/about/): Studio overview and industry-academic partnerships.
+- [Quote](https://dxstudio.dev/quote/): Project quote request.

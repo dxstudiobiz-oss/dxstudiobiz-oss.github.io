@@ -160,3 +160,30 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px;background:var(--bg-
   .btn-sm{height:30px;padding:0 10px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- external publications ---------- */
+.ext-pub{margin-top:56px}
+.ext-head{border-top:1px solid var(--ink);padding-top:24px}
+.ext-eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.ext-eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+.ext-head h2{margin-top:12px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.04em;line-height:1.3}
+.ext-head p:not(.ext-eyebrow){margin-top:10px;font-size:15px;color:var(--muted);line-height:1.7;max-width:68ch}
+.ext-grid{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ext-card{display:flex;flex-direction:column;gap:10px;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:22px 22px 18px;transition:border-color .18s,transform .18s}
+.ext-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.ext-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.02em}
+.ext-plat{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid #d6defb;border-radius:999px;padding:4px 9px;line-height:1.3}
+.ext-lang{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 8px;line-height:1.3;background:#fff;font-family:var(--font)}
+.ext-card h3{margin:2px 0 0;font-size:17px;line-height:1.5;letter-spacing:-.02em;font-weight:750;word-break:normal;overflow-wrap:anywhere}
+.ext-card h3 a{transition:color .18s}
+.ext-card h3 a:hover{color:var(--accent)}
+.ext-card p{font-size:13.5px;line-height:1.65;color:var(--muted)}
+.ext-more{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink-2)}
+.ext-more:hover{color:var(--accent)}
+@media (max-width:720px){
+  .ext-pub{margin-top:44px}
+  .ext-head{padding-top:20px}
+  .ext-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ext-card{padding:18px 16px 16px}
+  .ext-card h3{font-size:16px}
+}
