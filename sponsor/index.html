@@ -218,6 +218,16 @@ html[data-dx-theme=dark] .pace-formula{color:var(--muted)}
 .live-dot.is-off::before{background:#e0b84e;box-shadow:0 0 0 3px rgba(224,184,78,.18)}
 .traffic-foot{margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--dim);letter-spacing:-.01em;word-break:break-word}
 
+/* ---------- MCP distribution chip ---------- */
+.mcp-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.mcp-chip{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:9px 13px 9px 9px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .16s ease,transform .16s ease}
+.mcp-chip:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.mcp-chip-tag{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;color:#1b1405;background:var(--gold-bright);border-radius:9px;padding:6px 9px;line-height:1.25;white-space:nowrap}
+.mcp-chip-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mcp-chip-txt b{font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.mcp-chip-txt span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;line-height:1.4;color:var(--muted)}
+.mcp-chip-cta{flex:none;font-size:13px;line-height:1;color:var(--dim)}
+
 /* ---------- countries + audience ---------- */
 .ctry-card{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px 22px}
 .ctry-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
@@ -329,6 +339,18 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
 .terms b{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.018em;color:var(--pp-ink);line-height:1.4}
 .terms p{margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--pp-muted)}
 
+/* ---------- Pro API early-access card ---------- */
+.pro-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:20px 36px;align-items:center}
+.pro-card .kicker{font-size:10.5px}
+.pro-card h2{margin-top:12px;font-size:clamp(21px,2.2vw,27px);letter-spacing:-.035em;line-height:1.25}
+.pro-sub{margin-top:10px;font-size:13.5px;line-height:1.68;color:var(--muted);max-width:62ch}
+.pro-side{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.pro-price{display:flex;align-items:baseline;gap:2px;font-family:var(--display);font-weight:800;font-size:clamp(30px,3.2vw,38px);letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pro-price .cur{font-size:.5em;align-self:flex-start;margin-top:.2em;margin-right:2px;color:var(--muted);letter-spacing:0}
+.pro-price .mo{font-family:var(--font);font-size:12.5px;font-weight:650;letter-spacing:-.01em;color:var(--muted);margin-left:6px}
+.pro-btn{width:100%;min-height:46px;font-size:14px}
+.pro-note{font-size:11.5px;line-height:1.55;color:var(--dim)}
+
 /* ---------- footer spacing ---------- */
 .sponsor-page .dx-footer{margin-top:0!important}
 
@@ -347,6 +369,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
   .pv-grid{grid-template-columns:minmax(0,1fr)}
   .aud-grid{grid-template-columns:minmax(0,1fr)}
   .price-panel{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 26px 26px}
+  .pro-card{grid-template-columns:minmax(0,1fr);gap:16px}
   .sp-section{padding:52px 0}
 }
 @media(max-width:720px){
@@ -375,6 +398,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
   .price-panel{padding:24px 18px 22px;border-radius:18px}
   .pp-ctas .btn{flex:1 1 220px}
   .terms li{padding:11px 0}
+  .mcp-chip{gap:10px;padding:9px 11px 9px 9px}
+  .pro-card{padding:20px 18px 18px;border-radius:16px}
   .sp-section{padding:42px 0}
   .sp-pricecard{max-width:none}
   .sp-footer-note{display:none}
@@ -504,6 +529,14 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
         </div>
       </div>
       <p class="traffic-foot" id="tsFoot">출처: Cloudflare Analytics (dxstudio.dev) · 기간 2026-11-22 – 2026-12-22 (UTC) · 방문자는 일별 고유 방문자 합, 국가는 요청 수 기준 · 매일 자동 갱신</p>
+
+      <div class="mcp-row">
+        <a class="mcp-chip" href="https://serverdex.io/server/io-github-dxstudiobiz-oss-motionprompt-mcp" target="_blank" rel="noopener">
+          <span class="mcp-chip-tag">MCP #6</span>
+          <span class="mcp-chip-txt"><b data-i18n="mcp_rank">Serverdex AI &amp; Agents · 4,109개 중</b><span data-i18n="mcp_registry">Official MCP Registry active</span></span>
+          <span class="mcp-chip-cta" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -702,6 +735,24 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       </div>
     </div>
   </section>
+
+  <!-- ================= PRO API · EARLY ACCESS ================= -->
+  <section class="sp-section" id="pro-api" aria-labelledby="proTitle">
+    <div class="sp-wrap">
+      <div class="pro-card">
+        <div class="pro-copy">
+          <p class="kicker" data-i18n="pro_kicker">PRO API · EARLY ACCESS</p>
+          <h2 id="proTitle" data-i18n="pro_h2">MotionPrompt Pro API · 맞춤 프롬프트 번들</h2>
+          <p class="pro-sub" data-i18n="pro_sub">같은 공개 카탈로그를 더 큰 한도와 안정적인 엔드포인트로 쓰는 Pro API, 그리고 팀·제품에 맞춘 프롬프트 번들을 준비 중입니다. 쓰실 용도를 적어 메일 주시면 얼리 액세스 자리를 열어 드립니다.</p>
+        </div>
+        <div class="pro-side">
+          <div class="pro-price"><span class="cur">$</span>9<span class="mo" data-i18n="pro_per">/ 월 예정</span></div>
+          <a class="btn btn-line pro-btn" href="mailto:kslee@dxstudio.dev?subject=MotionPrompt%20Pro%20API%20Early%20Access" data-i18n="pro_cta">얼리 액세스 신청 메일</a>
+          <p class="pro-note" data-i18n="pro_note">결제 연동 없음 · 지금은 관심 메일만 받습니다</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="dx-footer" id="contact">
@@ -802,6 +853,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_live: '실시간 연결됨',
       tr_saved: '저장된 실측값',
       tr_foot: '출처: Cloudflare Analytics (dxstudio.dev) · 기간 {from} – {to} (UTC) · 방문자는 일별 고유 방문자 합, 국가는 요청 수 기준 · 매일 자동 갱신',
+      mcp_rank: 'Serverdex AI & Agents · 4,109개 중',
+      mcp_registry: 'Official MCP Registry active',
       au_kicker: '오디언스 · 상위 국가',
       au_h2: '어느 나라에서 보고 있나',
       au_sub: '상위 5개국의 요청 수 기준 비중입니다. AI 개발자, 디자이너, 웹 엔지니어가 프롬프트와 디자인 시스템을 찾아 방문합니다.',
@@ -852,6 +905,12 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       pr_f4_d: '원하지 않으면 언제든 종료할 수 있습니다.',
       pr_f5_t: '클릭·노출 리포트 제공',
       pr_f5_d: '게재 기간 동안의 클릭과 노출 리포트를 드립니다.',
+      pro_kicker: 'PRO API · EARLY ACCESS',
+      pro_h2: 'MotionPrompt Pro API · 맞춤 프롬프트 번들',
+      pro_sub: '같은 공개 카탈로그를 더 큰 한도와 안정적인 엔드포인트로 쓰는 Pro API, 그리고 팀·제품에 맞춘 프롬프트 번들을 준비 중입니다. 쓰실 용도를 적어 메일 주시면 얼리 액세스 자리를 열어 드립니다.',
+      pro_per: '/ 월 예정',
+      pro_cta: '얼리 액세스 신청 메일',
+      pro_note: '결제 연동 없음 · 지금은 관심 메일만 받습니다',
       ft_sponsor: '스폰서 미디어킷',
       ft_about: '회사 소개',
       ft_notes: '개발 블로그',
@@ -916,6 +975,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_live: 'Live connection',
       tr_saved: 'Showing saved measurement',
       tr_foot: 'Source: Cloudflare Analytics (dxstudio.dev) · period {from} – {to} (UTC) · visitors = sum of daily unique visitors · countries by requests · auto-refreshed daily',
+      mcp_rank: 'Serverdex AI & Agents · of 4,109',
+      mcp_registry: 'Official MCP Registry active',
       au_kicker: 'AUDIENCE · TOP COUNTRIES',
       au_h2: 'Where the audience is',
       au_sub: 'Share of requests from the top five countries. AI developers, designers and web engineers come here for prompts and design systems.',
@@ -966,6 +1027,12 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       pr_f4_d: 'Stop whenever you no longer need the slot.',
       pr_f5_t: 'Click & impression report',
       pr_f5_d: 'You get a click and impression report for the period you run.',
+      pro_kicker: 'PRO API · EARLY ACCESS',
+      pro_h2: 'MotionPrompt Pro API · custom prompt bundles',
+      pro_sub: 'We are building a Pro API for the same public catalog — higher limits and a stable endpoint — plus custom prompt bundles for teams and products. Tell us what you would use it for and we will open an early-access spot for you.',
+      pro_per: '/ mo · planned',
+      pro_cta: 'Request early access',
+      pro_note: 'No checkout yet · early-access interest only',
       ft_sponsor: 'Sponsor media kit',
       ft_about: 'About',
       ft_notes: 'Dev blog',
@@ -1030,6 +1097,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_live: 'リアルタイム接続',
       tr_saved: '保存済みの実測値',
       tr_foot: '出典: Cloudflare Analytics (dxstudio.dev) · 期間 {from} – {to} (UTC) · 訪問者は日別ユニーク訪問者の合計、国はリクエスト数順 · 毎日自動更新',
+      mcp_rank: 'Serverdex AI & Agents · 4,109件中',
+      mcp_registry: 'Official MCP Registry にて active',
       au_kicker: 'オーディエンス · 上位国',
       au_h2: 'どこの国から見られているか',
       au_sub: '上位5カ国のリクエスト数に基づく比率です。AI開発者・デザイナー・Webエンジニアがプロンプトとデザインシステムを探して訪れます。',
@@ -1080,6 +1149,12 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       pr_f4_d: '不要になったらいつでも終了できます。',
       pr_f5_t: 'クリック・インプレッションレポート',
       pr_f5_d: '掲載期間のクリックとインプレッションのレポートをお届けします。',
+      pro_kicker: 'PRO API · EARLY ACCESS',
+      pro_h2: 'MotionPrompt Pro API · カスタムプロンプトバンドル',
+      pro_sub: '同じ公開カタログをより大きな上限と安定したエンドポイントで使える Pro API、そしてチーム・プロダクト向けのカスタムプロンプトバンドルを準備しています。用途を添えてメールでご連絡いただければ、アーリーアクセスの枠をご案内します。',
+      pro_per: '/ 月 · 予定',
+      pro_cta: 'アーリーアクセスを申し込む',
+      pro_note: '決済連携なし · 現在はご希望メールの受付のみ',
       ft_sponsor: 'スポンサーメディアキット',
       ft_about: '会社紹介',
       ft_notes: '開発ブログ',
@@ -1144,6 +1219,8 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_live: '已实时连接',
       tr_saved: '显示已保存的实测值',
       tr_foot: '来源：Cloudflare Analytics (dxstudio.dev) · 时间 {from} – {to} (UTC) · 访客为每日独立访客之和，国家按请求数统计 · 每日自动更新',
+      mcp_rank: 'Serverdex AI & Agents · 4,109 个中',
+      mcp_registry: 'Official MCP Registry active',
       au_kicker: '受众 · 主要国家',
       au_h2: '访客来自哪些国家',
       au_sub: '前 5 个国家的请求数占比。AI 开发者、设计师和网页工程师来这里寻找提示词和设计系统。',
@@ -1194,6 +1271,12 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       pr_f4_d: '不需要时随时可以结束。',
       pr_f5_t: '提供点击 · 曝光报告',
       pr_f5_d: '投放期间会提供点击与曝光报告。',
+      pro_kicker: 'PRO API · EARLY ACCESS',
+      pro_h2: 'MotionPrompt Pro API · 定制提示词包',
+      pro_sub: '我们正在筹备 Pro API——用更高额度和更稳定的端点使用同一个公开目录——以及面向团队和产品的定制提示词包。请写下您的用途并发送邮件，我们会为您开放早期体验名额。',
+      pro_per: '/ 月 · 预计',
+      pro_cta: '申请早期体验',
+      pro_note: '尚无支付接入 · 目前仅接收意向邮件',
       ft_sponsor: '赞助媒体资料',
       ft_about: '关于我们',
       ft_notes: '开发博客',
