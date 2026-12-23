@@ -49,6 +49,9 @@
 .dx-sitebar .dx-lang{display:flex!important;align-items:center;gap:2px;border:1px solid var(--dx-bar-line);padding:2px;border-radius:8px;background:var(--dx-bar-bg);margin:0!important}
 .dx-sitebar .dx-lang button{font-family:inherit;border:0;color:var(--dx-bar-muted);background:none;padding:5px 7px;font-size:12px;font-weight:650;border-radius:5px;cursor:pointer}
 .dx-sitebar .dx-lang button.on{color:var(--dx-bar-accent-text);background:var(--dx-bar-accent)}
+.dx-sitebar .dx-lang .dx-lang-short{display:none}
+html[data-lang="ja"] body *:not(svg):not(svg *),html[data-lang="zh"] body *:not(svg):not(svg *){word-break:normal!important;overflow-wrap:anywhere}
+@media(max-width:760px){.dx-sitebar .dx-lang .dx-lang-full{display:none}.dx-sitebar .dx-lang .dx-lang-short{display:inline}}
 .dx-sitebar .dx-account-local,.dx-sitebar .dx-prompt-actions,.dx-sitebar .dx-prompt-nav{display:flex!important;align-items:center;gap:4px;margin:0;padding:0;min-width:0;flex:none;height:auto}
 .dx-sitebar .dx-prompt-nav .nav-btn{font-size:13px;padding:8px 9px;margin:0;color:var(--dx-bar-muted);border:0;border-radius:6px;white-space:nowrap;min-height:35px}
 .dx-sitebar .dx-prompt-nav .nav-btn.active{background:var(--dx-bar-hover);color:var(--dx-bar-text)}

@@ -134,6 +134,8 @@
     h2{font-size:19px}
     footer .row{flex-direction:column;gap:6px}
   }
+.dx-lang .dx-lang-short{display:none}
+@media(max-width:760px){.dx-lang .dx-lang-full{display:none}.dx-lang .dx-lang-short{display:inline}}
 </style>
 </head>
 <body>
@@ -144,9 +146,11 @@
     <b>DX STUDIO</b>
     <span class="chip">TERMS</span>
     <div class="right">
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang dx-lang" role="group" aria-label="Language">
         <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button>
       </div>
       <a class="back" href="/" data-en="← Studio">← 스튜디오</a>
     </div>
@@ -325,10 +329,12 @@
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   nodes.forEach(function(n){ if(!n.dataset.ko){ n.dataset.ko = n.innerHTML; } });
   var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var LANGS = ['ko','en','ja','zh'];
   function set(lang, save){
+    if(LANGS.indexOf(lang) < 0) lang = 'ko';
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
-    nodes.forEach(function(n){ n.innerHTML = (lang === 'en') ? n.dataset.en : n.dataset.ko; });
+    nodes.forEach(function(n){ n.innerHTML = (lang === 'ko') ? n.dataset.ko : (n.dataset[lang] || n.dataset.en); });
     btns.forEach(function(b){
       var on = b.dataset.lang === lang;
       b.classList.toggle('on', on);
@@ -337,9 +343,11 @@
     if(save){ try{ localStorage.setItem(KEY, lang); }catch(e){} }
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.lang, true); }); });
-  var saved = null;
+  var saved = null, ql = null;
+  try{ ql = new URLSearchParams(location.search).get('lang'); }catch(e){}
   try{ saved = localStorage.getItem(KEY); }catch(e){}
-  if(saved === 'en'){ set('en', false); }
+  if(ql && LANGS.indexOf(ql) >= 0) set(ql, false);
+  else if(saved && saved !== 'ko' && LANGS.indexOf(saved) >= 0) set(saved, false);
 })();
 </script>
 </body>

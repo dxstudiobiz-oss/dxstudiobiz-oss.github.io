@@ -3,8 +3,12 @@
   "use strict";
   const menus=[...document.querySelectorAll(".dx-project-menu")];
   function updateLanguage(){
-    const english=document.documentElement.lang.toLowerCase().startsWith("en");
-    document.querySelectorAll("[data-dx-ko][data-dx-en]").forEach(node=>{node.textContent=node.dataset[english?"dxEn":"dxKo"]});
+    const lang=(document.documentElement.lang||"ko").toLowerCase();
+    const key=lang.startsWith("en")?"dxEn":lang.startsWith("ja")?"dxJa":lang.startsWith("zh")?"dxZh":null;
+    document.querySelectorAll("[data-dx-ko][data-dx-en]").forEach(node=>{
+      const pick=key?node.dataset[key]:null;
+      node.textContent=pick||(key?node.dataset.dxEn:node.dataset.dxKo);
+    });
   }
   function closeMenus(){
     menus.forEach(menu=>{menu.open=false});
