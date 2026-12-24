@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-"""Build dxstudio.dev/motion/ — UI Motion MVP (40 live presets, 6 categories).
+"""Build dxstudio.dev/motion/ — UI Motion (100 live presets, 8 categories) + /motion/{id}/ detail pages.
 
 Outputs:
-  motion/index.html   (SSR cards + JSON-LD CollectionPage/ItemList/BreadcrumbList + copy data)
-  motion/motion.css   (page base styles + every preset snippet + preview-only demo rules)
+  motion/index.html          (SSR cards + JSON-LD CollectionPage/ItemList/BreadcrumbList + copy data)
+  motion/motion.css          (page base styles + every preset snippet + preview-only demo rules)
+  motion/detail.css|js       (shared assets for detail pages, copied from scripts/motion-detail.*)
+  motion/{id}/index.html     (100 static detail pages: live preview, chips, CSS, AI prompt, prev/next, CTA)
 
 Usage: python3 scripts/build-motion.py [site_root]
 """
 import html
 import json
 import os
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from motion_presets_1 import PRESETS_1  # noqa: E402
 from motion_presets_2 import PRESETS_2  # noqa: E402
+from motion_presets_3 import PRESETS_3  # noqa: E402
+from motion_presets_4 import PRESETS_4  # noqa: E402
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 SITE = "https://dxstudio.dev"
 URL = SITE + "/motion/"
 OG = SITE + "/assets/og-dxstudio.png"
+V = "20261225b"  # asset cache buster
+LAST_MOD = "2026-12-25"
 
-PRESETS = PRESETS_1 + PRESETS_2
+PRESETS = PRESETS_1 + PRESETS_2 + PRESETS_3 + PRESETS_4
+N = len(PRESETS)
 
 CATS = [
     ("button", "Button & Hover", "버튼 · 호버", "ボタン・ホバー", "按钮 · 悬停"),
@@ -31,21 +39,24 @@ CATS = [
     ("loading", "Loading & Feedback", "로딩 · 피드백", "ローディング・フィードバック", "加载 · 反馈"),
     ("nav", "UI & Navigation", "UI · 내비게이션", "UI・ナビゲーション", "UI · 导航"),
     ("ambient", "Ambient & Hero", "앰비언트 · 히어로", "アンビエント・ヒーロー", "氛围 · 首屏"),
+    ("scroll", "Scroll & Reveal", "스크롤 · 리빌", "スクロール・リビール", "滚动 · 显现"),
+    ("data", "Data & Charts", "데이터 · 차트", "データ・チャート", "数据 · 图表"),
 ]
+NCAT = len(CATS)
 CAT = {c[0]: {"key": c[0], "en": c[1], "ko": c[2], "ja": c[3], "zh": c[4]} for c in CATS}
 
 PAGE = {
     "title": {
-        "ko": "UI 모션 프리셋 40종 · CSS·AI 프롬프트 복사 — DX STUDIO",
-        "en": "40 Live UI Motion Presets · Copy CSS & AI Prompts — DX STUDIO",
-        "ja": "UIモーション40種・ライブプリセット｜CSS・AIプロンプトをコピー — DX STUDIO",
-        "zh": "40 款 UI 动效实时预设 · 复制 CSS 与 AI 提示词 — DX STUDIO",
+        "ko": f"UI 모션 프리셋 {N}종 · CSS·AI 프롬프트 복사 — DX STUDIO",
+        "en": f"{N} Live UI Motion Presets · Copy CSS & AI Prompts — DX STUDIO",
+        "ja": f"UIモーション{N}種・ライブプリセット｜CSS・AIプロンプトをコピー — DX STUDIO",
+        "zh": f"{N} 款 UI 动效实时预设 · 复制 CSS 与 AI 提示词 — DX STUDIO",
     },
     "desc": {
-        "ko": "버튼·카드·텍스트·로딩·내비게이션·히어로 40종의 UI 모션을 실제로 움직여 보고, 정확한 duration·easing·keyframes 그대로 CSS 코드와 AI 이식 프롬프트로 1클릭 복사하세요. 의존성 0개의 순수 HTML/CSS/JS.",
-        "en": "Preview 40 live UI motion presets across buttons, cards, text, loading, navigation and hero backgrounds — then copy the exact CSS and a structured AI porting prompt in one click. Zero dependencies, pure HTML/CSS/JS.",
-        "ja": "ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーローまで40種のUIモーションを実際に動かし、正確なduration・easing・keyframesのままCSSコードとAI移植プロンプトを1クリックでコピー。依存関係ゼロの純粋なHTML/CSS/JS。",
-        "zh": "实际预览按钮、卡片、文字、加载、导航与首屏背景共 40 款 UI 动效，一键复制精确的 duration·easing·keyframes CSS 代码与结构化 AI 移植提示词。零依赖，纯 HTML/CSS/JS。",
+        "ko": f"버튼·카드·텍스트·로딩·내비게이션·히어로·스크롤 리빌·데이터 차트 {N}종의 UI 모션을 실제로 움직여 보고, 정확한 duration·easing·keyframes 그대로 CSS 코드와 AI 이식 프롬프트로 1클릭 복사하세요. 의존성 0개의 순수 HTML/CSS/JS.",
+        "en": f"Preview {N} live UI motion presets across buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts — then copy the exact CSS and a structured AI porting prompt in one click. Zero dependencies, pure HTML/CSS/JS.",
+        "ja": f"ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーロー・スクロールリビール・データチャートまで{N}種のUIモーションを実際に動かし、正確なduration・easing・keyframesのままCSSコードとAI移植プロンプトを1クリックでコピー。依存関係ゼロの純粋なHTML/CSS/JS。",
+        "zh": f"实际预览按钮、卡片、文字、加载、导航、首屏背景、滚动显现与数据图表共 {N} 款 UI 动效，一键复制精确的 duration·easing·keyframes CSS 代码与结构化 AI 移植提示词。零依赖，纯 HTML/CSS/JS。",
     },
 }
 
@@ -62,10 +73,11 @@ def prompt_for(p):
     cat = CAT[p["cat"]]
     return (
         "You are adding a production-ready UI motion to an existing web page.\n\n"
-        f"Preset: {p['name']} ({p['num']}/40 · {cat['en']})\n"
+        f"Preset: {p['name']} ({p['num']}/{N} · {cat['en']})\n"
         f"Spec: duration {p['dur']} · easing {p['ease']} · {p['metric']}\n\n"
         "Rules:\n"
         "- Keep duration, easing, keyframes and every transform / px / deg value EXACTLY as in the CSS below. Do not round them, shorten them or swap the easing for a generic ease.\n"
+        "- If the CSS includes animation-timeline or animation-range (scroll-driven reveals), keep those declarations exactly as given as well.\n"
         "- Change only colors, typography, labels, border-radius and element sizes so it matches my page.\n"
         "- Plain HTML + CSS only. No libraries, no build step.\n"
         "- Keep :focus-visible styles and add a @media (prefers-reduced-motion: reduce) fallback (animation: none; transition: none).\n\n"
@@ -79,7 +91,7 @@ def css_for_copy(p):
     cat = CAT[p["cat"]]
     return (
         f"/* UI Motion · {p['name']} ({cat['en']}) — duration {p['dur']} · easing {p['ease']} · {p['metric']}\n"
-        f"   https://dxstudio.dev/motion/#{p['id']} */\n" + p["css"]
+        f"   https://dxstudio.dev/motion/{p['id']}/ */\n" + p["css"]
     )
 
 
@@ -91,6 +103,7 @@ def card_html(p):
         p["dur"], p["ease"], p["metric"],
     ]).lower()
     demo_ms = p.get("demo_ms", 900)
+    detail = f"/motion/{p['id']}/"
     return f'''<article class="mo-card" id="{p["id"]}" data-id="{p["id"]}" data-cat="{p["cat"]}" data-demo="{p["demo"]}" data-demo-ms="{demo_ms}" data-search="{esc(search)}">
 <div class="mo-stage" data-p="{p["id"]}">
 <div class="mo-pv">{p["html"]}</div>
@@ -98,7 +111,7 @@ def card_html(p):
 </div>
 <div class="mo-body">
 <div class="mo-head"><span class="mo-cat" data-ko="{esc(cat["ko"])}" data-en="{esc(cat["en"])}" data-ja="{esc(cat["ja"])}" data-zh="{esc(cat["zh"])}">{esc(cat["ko"])}</span><span class="mo-idx" aria-hidden="true">#{p["num"]}</span></div>
-<h3 class="mo-name">{esc(p["name"])}</h3>
+<h3 class="mo-name"><a href="{detail}" aria-label="{esc(p["name"])} 상세 페이지" data-aria-ko="{esc(p["name"])} 상세 페이지" data-aria-en="{esc(p["name"])} — detail page" data-aria-ja="{esc(p["name"])} — 詳細ページ" data-aria-zh="{esc(p["name"])} — 详情页">{esc(p["name"])}</a></h3>
 <p class="mo-desc" data-ko="{esc(p["d"]["ko"])}" data-en="{esc(p["d"]["en"])}" data-ja="{esc(p["d"]["ja"])}" data-zh="{esc(p["d"]["zh"])}">{esc(p["d"]["ko"])}</p>
 <div class="mo-chips"><span class="mo-chip"><i>duration</i><code>{esc(p["dur"])}</code></span><span class="mo-chip"><i>easing</i><code>{esc(p["ease"])}</code></span><span class="mo-chip mo-chip-val"><i>px/deg</i><code>{esc(p["metric"])}</code></span></div>
 <div class="mo-actions"><button class="mo-copy mo-copy-prompt" type="button" data-copy="prompt" data-ko="AI 이식 프롬프트 복사" data-en="Copy AI porting prompt" data-ja="AI移植プロンプトをコピー" data-zh="复制 AI 移植提示词">AI 이식 프롬프트 복사</button><button class="mo-copy mo-copy-css" type="button" data-copy="css" data-ko="CSS 코드 복사" data-en="Copy CSS" data-ja="CSSコードをコピー" data-zh="复制 CSS 代码">CSS 코드 복사</button></div>
@@ -113,7 +126,7 @@ def build_jsonld():
             "@type": "ListItem",
             "position": i,
             "name": f'{p["name"]} — UI Motion {p["num"]}',
-            "url": URL + "#" + p["id"],
+            "url": f'{URL}{p["id"]}/',
             "description": p["d"]["ko"],
             "additionalProperty": [
                 {"@type": "PropertyValue", "name": "category", "value": CAT[p["cat"]]["en"]},
@@ -125,7 +138,7 @@ def build_jsonld():
     collection = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "UI 모션 프리셋 40종 · CSS·AI 프롬프트 복사",
+        "name": f"UI 모션 프리셋 {N}종 · CSS·AI 프롬프트 복사",
         "url": URL,
         "description": PAGE["desc"]["ko"],
         "inLanguage": ["ko", "en", "ja", "zh"],
@@ -145,7 +158,7 @@ def build_jsonld():
 
 
 def build_filters():
-    out = [f'<button type="button" class="mo-chipbtn is-on" data-cat="all" aria-pressed="true"><span data-ko="전체" data-en="All" data-ja="すべて" data-zh="全部">전체</span><b>{len(PRESETS)}</b></button>']
+    out = [f'<button type="button" class="mo-chipbtn is-on" data-cat="all" aria-pressed="true"><span data-ko="전체" data-en="All" data-ja="すべて" data-zh="全部">전체</span><b>{N}</b></button>']
     for key, en, ko, ja, zh in CATS:
         n = sum(1 for p in PRESETS if p["cat"] == key)
         out.append(
@@ -155,7 +168,7 @@ def build_filters():
     return "\n".join(out)
 
 
-HEADER = '''<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈" data-aria-ko="DX STUDIO 홈" data-aria-en="DX STUDIO home" data-aria-ja="DX STUDIO ホーム" data-aria-zh="DX STUDIO 首页"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts" data-dx-ja="AIプロンプト" data-dx-zh="AI 提示词">AI 프롬프트</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/" aria-current="page"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 40종 · CSS" data-dx-en="40 UI motion presets · CSS" data-dx-ja="UIモーションプリセット40種 · CSS" data-dx-zh="40 款 UI 动效预设 · CSS">UI 모션 프리셋 40종 · CSS</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service" data-dx-ja="サービス宣伝" data-dx-zh="服务推广">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community" data-dx-ja="開発者コミュニティ" data-dx-zh="开发者社区">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps" data-dx-ja="ゲーム・アプリ" data-dx-zh="游戏 · 应用">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map" data-dx-ja="3D世界地図" data-dx-zh="3D 世界地图">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels" data-dx-ja="運営チャンネル" data-dx-zh="运营频道">운영 채널</small></a></nav></details><span class="dx-current">UI Motion</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><button id="moTheme" class="dx-action mo-theme-btn" type="button" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" data-aria-ja="テーマ切替" data-aria-zh="切换主题">◐</button><a class="dx-action dx-account" href="/account/" data-ko="계정" data-en="Account" data-ja="アカウント" data-zh="账户">계정</a></div></div></header>'''
+HEADER = '''<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈" data-aria-ko="DX STUDIO 홈" data-aria-en="DX STUDIO home" data-aria-ja="DX STUDIO ホーム" data-aria-zh="DX STUDIO 首页"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts" data-dx-ja="AIプロンプト" data-dx-zh="AI 提示词">AI 프롬프트</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/" aria-current="page"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 100종 · CSS" data-dx-en="100 UI motion presets · CSS" data-dx-ja="UIモーションプリセット100種 · CSS" data-dx-zh="100 款 UI 动效预设 · CSS">UI 모션 프리셋 100종 · CSS</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service" data-dx-ja="サービス宣伝" data-dx-zh="服务推广">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community" data-dx-ja="開発者コミュニティ" data-dx-zh="开发者社区">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps" data-dx-ja="ゲーム・アプリ" data-dx-zh="游戏 · 应用">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map" data-dx-ja="3D世界地図" data-dx-zh="3D 世界地图">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels" data-dx-ja="運営チャンネル" data-dx-zh="运营频道">운영 채널</small></a></nav></details><span class="dx-current">UI Motion</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><button id="moTheme" class="dx-action mo-theme-btn" type="button" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" data-aria-ja="テーマ切替" data-aria-zh="切换主题">◐</button><a class="dx-action dx-account" href="/account/" data-ko="계정" data-en="Account" data-ja="アカウント" data-zh="账户">계정</a></div></div></header>'''
 
 PROMO = '''<nav class="mp-promo" aria-label="DX STUDIO">
   <div class="mp-promo-in">
@@ -175,6 +188,20 @@ FOOTER = '''<footer class="dx-footer" id="contact"><div class="dx-footer-inner">
   <p><a href="/privacy.html#website" data-ko="홈페이지 개인정보 안내" data-en="Website privacy policy" data-ja="サイトのプライバシー案内" data-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
   <div class="web-privacy-actions"><button id="web-analytics-deny" type="button" data-ko="거부" data-en="Decline" data-ja="拒否" data-zh="拒绝">거부</button><button id="web-analytics-allow" type="button" data-ko="허용" data-en="Allow" data-ja="許可" data-zh="允许">허용</button></div>
 </section>'''
+
+HERO_H1 = {
+    "ko": f"UI 모션 {N}종, 라이브 프리셋",
+    "en": f"{N} live UI motion presets",
+    "ja": f"UIモーション{N}種、ライブプリセット",
+    "zh": f"{N} 款 UI 动效，实时预设",
+}
+
+LEDE = {
+    "ko": f"버튼·카드·텍스트·로딩·내비게이션·히어로·스크롤 리빌·데이터 차트까지 <strong>{N}종</strong>의 모션을 실제로 움직여 보세요. 정확한 duration·easing·keyframes 그대로 <strong>CSS 코드</strong>와 <strong>AI 이식 프롬프트</strong>로 1클릭 복사해 Claude·Cursor·v0에 붙여 넣으면 끝. 전부 의존성 0개의 순수 HTML/CSS/JS입니다.",
+    "en": f"Watch <strong>{N}</strong> motions run live — buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts. Copy the exact duration, easing and keyframes as <strong>CSS</strong> or a structured <strong>AI porting prompt</strong> in one click and paste it into Claude, Cursor or v0. Zero dependencies, pure HTML/CSS/JS.",
+    "ja": f"ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーロー・スクロールリビール・データチャートまで<strong>{N}種</strong>のモーションを実際に動かせます。正確なduration・easing・keyframesのまま<strong>CSSコード</strong>と<strong>AI移植プロンプト</strong>を1クリックでコピーし、Claude・Cursor・v0に貼り付けるだけ。依存関係ゼロの純粋なHTML/CSS/JSです。",
+    "zh": f"实际预览按钮、卡片、文字、加载、导航、首屏背景、滚动显现与数据图表共 <strong>{N} 款</strong>动效。一键复制精确的 duration、easing 与 keyframes 的 <strong>CSS 代码</strong>或结构化 <strong>AI 移植提示词</strong>，粘贴到 Claude、Cursor 或 v0 即可。零依赖，纯 HTML/CSS/JS。",
+}
 
 
 def build_html():
@@ -197,7 +224,7 @@ def build_html():
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta name="author" content="DX STUDIO">
-<meta name="keywords" content="UI 모션, CSS 애니메이션, @keyframes, 마이크로 인터랙션, 버튼 호버 효과, 로딩 애니메이션, 프론트엔드 모션, Cursor, Claude, v0, AI 프롬프트, UI motion, CSS animation presets">
+<meta name="keywords" content="UI 모션, CSS 애니메이션, @keyframes, 마이크로 인터랙션, 버튼 호버 효과, 로딩 애니메이션, 스크롤 리빌, 데이터 차트 애니메이션, 프론트엔드 모션, Cursor, Claude, v0, AI 프롬프트, UI motion, CSS animation presets">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
@@ -206,7 +233,7 @@ def build_html():
 <meta property="og:description" content="{esc(PAGE["desc"]["ko"])}">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{OG}">
-<meta property="og:image:alt" content="DX STUDIO — UI Motion, 40 live CSS motion presets">
+<meta property="og:image:alt" content="DX STUDIO — UI Motion, {N} live CSS motion presets">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -223,10 +250,10 @@ def build_html():
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/index.css">
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
 <link rel="stylesheet" href="/prompts/promo.css?v=20261223a">
-<link rel="stylesheet" href="/motion/motion.css?v=20261225a">
+<link rel="stylesheet" href="/motion/motion.css?v={V}">
 <script>try{{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}}catch(e){{}}</script>
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
-<script defer src="/motion/motion.js?v=20261225a"></script>
+<script defer src="/motion/motion.js?v={V}"></script>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
 <script defer src="/assets/web-monetization.js?v=20261224b"></script>
 </head>
@@ -237,13 +264,13 @@ def build_html():
   <section class="mo-hero">
     <div class="mo-hero-copy">
       <p class="mo-eyebrow">UI MOTION — DX STUDIO</p>
-      <h1 data-ko="UI 모션 40종, 라이브 프리셋" data-en="40 live UI motion presets" data-ja="UIモーション40種、ライブプリセット" data-zh="40 款 UI 动效，实时预设">UI 모션 40종, 라이브 프리셋</h1>
-      <p class="mo-lede" data-i18n-html="1" data-ko="버튼·카드·텍스트·로딩·내비게이션·히어로까지 <strong>40종</strong>의 모션을 실제로 움직여 보세요. 정확한 duration·easing·keyframes 그대로 <strong>CSS 코드</strong>와 <strong>AI 이식 프롬프트</strong>로 1클릭 복사해 Claude·Cursor·v0에 붙여 넣으면 끝. 전부 의존성 0개의 순수 HTML/CSS/JS입니다." data-en="Watch <strong>40</strong> motions run live — buttons, cards, text, loading, navigation and hero backgrounds. Copy the exact duration, easing and keyframes as <strong>CSS</strong> or a structured <strong>AI porting prompt</strong> in one click and paste it into Claude, Cursor or v0. Zero dependencies, pure HTML/CSS/JS." data-ja="ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーローまで<strong>40種</strong>のモーションを実際に動かせます。正確なduration・easing・keyframesのまま<strong>CSSコード</strong>と<strong>AI移植プロンプト</strong>を1クリックでコピーし、Claude・Cursor・v0に貼り付けるだけ。依存関係ゼロの純粋なHTML/CSS/JSです。" data-zh="实际预览按钮、卡片、文字、加载、导航与首屏背景共 <strong>40 款</strong>动效。一键复制精确的 duration、easing 与 keyframes 的 <strong>CSS 代码</strong>或结构化 <strong>AI 移植提示词</strong>，粘贴到 Claude、Cursor 或 v0 即可。零依赖，纯 HTML/CSS/JS。">버튼·카드·텍스트·로딩·내비게이션·히어로까지 <strong>40종</strong>의 모션을 실제로 움직여 보세요. 정확한 duration·easing·keyframes 그대로 <strong>CSS 코드</strong>와 <strong>AI 이식 프롬프트</strong>로 1클릭 복사해 Claude·Cursor·v0에 붙여 넣으면 끝. 전부 의존성 0개의 순수 HTML/CSS/JS입니다.</p>
+      <h1 data-ko="{esc(HERO_H1["ko"])}" data-en="{esc(HERO_H1["en"])}" data-ja="{esc(HERO_H1["ja"])}" data-zh="{esc(HERO_H1["zh"])}">{esc(HERO_H1["ko"])}</h1>
+      <p class="mo-lede" data-i18n-html="1" data-ko="{esc(LEDE["ko"])}" data-en="{esc(LEDE["en"])}" data-ja="{esc(LEDE["ja"])}" data-zh="{esc(LEDE["zh"])}">{LEDE["ko"]}</p>
       <a class="mo-quote-link" href="/quote/?topic=landing&amp;from=motion" data-ko="이 모션 넣어서 원페이지 제작 맡기기 →" data-en="Build this motion into a one-page site →" data-ja="このモーションで1ページ制作を依頼 →" data-zh="用这个动效做一页官网 →">이 모션 넣어서 원페이지 제작 맡기기 →</a>
     </div>
     <div class="mo-stats" aria-hidden="true">
-      <div><strong>40</strong><span data-ko="라이브 프리셋" data-en="live presets" data-ja="ライブプリセット" data-zh="实时预设">라이브 프리셋</span></div>
-      <div><strong>6</strong><span data-ko="카테고리" data-en="categories" data-ja="カテゴリ" data-zh="分类">카테고리</span></div>
+      <div><strong>{N}</strong><span data-ko="라이브 프리셋" data-en="live presets" data-ja="ライブプリセット" data-zh="实时预设">라이브 프리셋</span></div>
+      <div><strong>{NCAT}</strong><span data-ko="카테고리" data-en="categories" data-ja="カテゴリ" data-zh="分类">카테고리</span></div>
       <div><strong>0</strong><span data-ko="의존성" data-en="dependencies" data-ja="依存関係" data-zh="依赖">의존성</span></div>
     </div>
   </section>
@@ -258,9 +285,9 @@ def build_html():
 {build_filters()}
     </div>
   </section>
-  <div class="mo-resultbar"><span id="moCount" role="status">40종 표시 중</span><button type="button" id="moReset" class="mo-reset" hidden data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+  <div class="mo-resultbar"><span id="moCount" role="status">{N}종 표시 중</span><button type="button" id="moReset" class="mo-reset" hidden data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
 
-  <section class="mo-grid" id="moGrid" aria-label="UI 모션 프리셋 40종" data-aria-ko="UI 모션 프리셋 40종" data-aria-en="40 UI motion presets" data-aria-ja="UIモーションプリセット40種" data-aria-zh="40 款 UI 动效预设">
+  <section class="mo-grid" id="moGrid" aria-label="UI 모션 프리셋 {N}종" data-aria-ko="UI 모션 프리셋 {N}종" data-aria-en="{N} UI motion presets" data-aria-ja="UIモーションプリセット{N}種" data-aria-zh="{N} 款 UI 动效预设">
 {cards}
   </section>
 
@@ -293,10 +320,175 @@ def build_html():
 
 def build_css():
     base = open(os.path.join(HERE, "motion-base.css"), encoding="utf-8").read().strip()
-    parts = [base, "\n/* ═══════════════════════════════════════════════════════════\n   40 UI Motion presets — copy-ready snippets + preview-only demo rules\n   ═══════════════════════════════════════════════════════════ */\n"]
+    parts = [base, f"\n/* ═══════════════════════════════════════════════════════════\n   {N} UI Motion presets — copy-ready snippets + preview-only demo rules\n   ═══════════════════════════════════════════════════════════ */\n"]
     for p in PRESETS:
         parts.append(f"\n/* ── #{p['num']} {p['name']} · {p['dur']} · {p['ease']} · {p['metric']} ── */\n{p['css']}\n{p['pv']}\n")
     return "\n".join(parts)
+
+
+def detail_title(p):
+    return f"{p['name']} UI 모션 — {p['dur']} · {p['ease']} · CSS & AI 프롬프트 복사 | DX STUDIO"
+
+
+def detail_desc(p):
+    return f"{p['d']['ko']} duration {p['dur']} · easing {p['ease']} · {p['metric']}. CSS 코드와 AI 이식 프롬프트 1클릭 복사."
+
+
+def related_for(p, limit=6):
+    same = [x for x in PRESETS if x["cat"] == p["cat"]]
+    k = next(i for i, x in enumerate(same) if x["id"] == p["id"])
+    out = same[k + 1:] + same[:k]
+    return out[:limit]
+
+
+def build_detail_html(idx, p):
+    cat = CAT[p["cat"]]
+    detail_url = f"{URL}{p['id']}/"
+    prevp = PRESETS[idx - 1] if idx > 0 else None
+    nextp = PRESETS[idx + 1] if idx < len(PRESETS) - 1 else None
+    title = detail_title(p)
+    desc = detail_desc(p)
+
+    work = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "@id": detail_url + "#creativework",
+        "name": f"{p['name']} — UI Motion preset",
+        "headline": f"{p['name']} UI 모션",
+        "url": detail_url,
+        "description": p["d"]["ko"],
+        "inLanguage": ["ko", "en", "ja", "zh"],
+        "genre": cat["en"],
+        "keywords": ", ".join(["UI motion", "CSS animation", "@keyframes", p["name"], cat["en"], p["dur"], p["ease"]]),
+        "isPartOf": {"@type": "CollectionPage", "name": f"UI 모션 프리셋 {N}종 · CSS·AI 프롬프트 복사", "url": URL},
+        "creator": {"@type": "Organization", "name": "DX STUDIO", "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "DX STUDIO", "url": SITE + "/"},
+        "datePublished": LAST_MOD,
+        "dateModified": LAST_MOD,
+        "position": idx + 1,
+        "about": {"@type": "Thing", "name": f"{p['name']} CSS animation"},
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": "category", "value": cat["en"]},
+            {"@type": "PropertyValue", "name": "duration", "value": p["dur"]},
+            {"@type": "PropertyValue", "name": "easing", "value": p["ease"]},
+            {"@type": "PropertyValue", "name": "px/deg", "value": p["metric"]},
+        ],
+    }
+    crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DX STUDIO", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "UI Motion", "item": URL},
+            {"@type": "ListItem", "position": 3, "name": p["name"], "item": detail_url},
+        ],
+    }
+    prev_link = (
+        f'<a class="md-prev" href="/motion/{prevp["id"]}/"><small>← #{prevp["num"]}</small><b>{esc(prevp["name"])}</b></a>'
+        if prevp else f'<a class="md-prev" href="/motion/"><small>← 전체 목록</small><b>UI Motion {N}종</b></a>'
+    )
+    next_link = (
+        f'<a class="md-next" href="/motion/{nextp["id"]}/"><small>#{nextp["num"]} →</small><b>{esc(nextp["name"])}</b></a>'
+        if nextp else f'<a class="md-next" href="/motion/"><small>전체 목록 →</small><b>UI Motion {N}종</b></a>'
+    )
+    rel_html = "".join(
+        f'<li><a href="/motion/{x["id"]}/"><span>{esc(x["name"])}</span><small>#{x["num"]}</small></a></li>'
+        for x in related_for(p)
+    )
+    data = jd({"id": p["id"], "prompt": prompt_for(p), "css": css_for_copy(p)})
+    demo_ms = p.get("demo_ms", 900)
+
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{esc(detail_url)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(detail_url)}">
+<meta property="og:image" content="{OG}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{OG}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{jd(work)}</script>
+<script type="application/ld+json">{jd(crumb)}</script>
+<link rel="stylesheet" href="/motion/detail.css?v={V}">
+<style>{p["css"]}
+{p["pv"]}</style>
+<script>try{{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}}catch(e){{}}</script>
+</head>
+<body class="md-page">
+<header class="md-bar"><a href="/">DX STUDIO</a><span>/</span><a href="/motion/">UI Motion</a><span>/</span><span>{esc(p["name"])}</span></header>
+<main class="md-main">
+<nav class="md-crumb" aria-label="breadcrumb"><ol><li><a href="/">DX STUDIO</a></li><li><a href="/motion/">UI Motion</a></li><li aria-current="page">{esc(p["name"])}</li></ol></nav>
+<div class="md-head">
+  <div class="md-tags"><span class="md-cat">{esc(cat["ko"])}</span><span class="md-idx">#{p["num"]} / {N}</span></div>
+  <h1>{esc(p["name"])}</h1>
+  <p class="md-desc">{esc(p["d"]["ko"])}</p>
+  <p class="md-desc-sub" lang="en"><b>EN</b>{esc(p["d"]["en"])}</p>
+  <p class="md-desc-sub" lang="ja"><b>JA</b>{esc(p["d"]["ja"])}</p>
+  <p class="md-desc-sub" lang="zh"><b>ZH</b>{esc(p["d"]["zh"])}</p>
+</div>
+<section class="md-preview" aria-label="라이브 프리뷰">
+  <div class="mo-stage md-stage" data-p="{p["id"]}" data-demo="{p["demo"]}" data-demo-ms="{demo_ms}">
+    <div class="mo-pv">{p["html"]}</div>
+    <button class="mo-replay" type="button" data-replay aria-label="재생"><i aria-hidden="true">↻</i><span>재생</span></button>
+  </div>
+</section>
+<ul class="md-chips" aria-label="모션 수치">
+  <li class="md-chip"><i>duration</i><code>{esc(p["dur"])}</code></li>
+  <li class="md-chip"><i>easing</i><code>{esc(p["ease"])}</code></li>
+  <li class="md-chip"><i>px/deg</i><code>{esc(p["metric"])}</code></li>
+</ul>
+<div class="md-actions">
+  <button class="md-btn md-btn-primary" type="button" data-copy="prompt">AI 이식 프롬프트 복사</button>
+  <button class="md-btn" type="button" data-copy="css">CSS 코드 복사</button>
+</div>
+<section class="md-section">
+  <h2>CSS 코드</h2>
+  <pre class="md-pre"><code>{esc(css_for_copy(p))}</code></pre>
+</section>
+<section class="md-section">
+  <h2>HTML</h2>
+  <pre class="md-pre"><code>{esc(p["html"])}</code></pre>
+</section>
+<details class="md-prompt">
+  <summary>AI 이식 프롬프트 미리보기</summary>
+  <pre class="md-pre"><code>{esc(prompt_for(p))}</code></pre>
+</details>
+<nav class="md-prevnext" aria-label="이전 · 다음 프리셋">{prev_link}{next_link}</nav>
+<section class="md-cta" aria-label="제작 및 견적">
+  <h2>이 모션 그대로, 5만 원 원페이지 홈페이지</h2>
+  <p>모션 방향은 정해졌습니다. <strong>{esc(p["name"])}</strong> 모션을 넣은 원페이지 홈페이지는 5만 원에, 웹·앱 전체 제작은 견적 문의로, 해외 런칭은 LaunchDesk가 맡습니다. 디자인 스타일은 <a href="/styles/">Styles</a>에서 고르세요.</p>
+  <div class="md-cta-actions">
+    <a class="md-btn md-btn-primary" href="/quote/?topic=landing&amp;from=motion-{p["id"]}">이 모션 넣어서 원페이지 제작 맡기기 →</a>
+    <a class="md-btn" href="/motion/">← UI Motion 전체 {N}종 보기</a>
+    <a class="md-btn" href="/styles/">디자인 스타일 Styles 보기</a>
+  </div>
+</section>
+<section class="md-rel">
+  <h2>{esc(cat["ko"])} 카테고리의 다른 모션</h2>
+  <ul>{rel_html}</ul>
+</section>
+<p class="md-note">모든 프리셋은 DX STUDIO가 직접 작성한 순수 CSS입니다. 외부 라이브러리·폰트·스크립트 의존성이 없습니다.</p>
+</main>
+<footer class="md-foot"><a href="/">DX STUDIO</a> · <a href="/motion/">UI Motion</a> · <a href="/styles/">Styles</a> · <a href="/quote/">견적 문의</a> · <a href="/privacy.html">개인정보처리방침</a> · © 2026 DX STUDIO</footer>
+<div id="moToast" class="mo-toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="motionData">{data}</script>
+<script defer src="/motion/detail.js?v={V}"></script>
+</body>
+</html>
+'''
 
 
 def main():
@@ -306,7 +498,14 @@ def main():
         f.write(build_html())
     with open(os.path.join(out_dir, "motion.css"), "w", encoding="utf-8") as f:
         f.write(build_css())
-    print("built motion/index.html + motion/motion.css:", len(PRESETS), "presets")
+    shutil.copyfile(os.path.join(HERE, "motion-detail.css"), os.path.join(out_dir, "detail.css"))
+    shutil.copyfile(os.path.join(HERE, "motion-detail.js"), os.path.join(out_dir, "detail.js"))
+    for idx, p in enumerate(PRESETS):
+        d = os.path.join(out_dir, p["id"])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(build_detail_html(idx, p))
+    print(f"built motion/index.html + motion.css + detail.css/js + {len(PRESETS)} detail pages:", len(PRESETS), "presets,", NCAT, "categories")
 
 
 if __name__ == "__main__":

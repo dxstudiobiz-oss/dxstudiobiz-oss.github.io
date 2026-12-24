@@ -23,8 +23,8 @@
 
   var PAGE = {
     ko: {
-      title: "UI 모션 프리셋 40종 · CSS·AI 프롬프트 복사 — DX STUDIO",
-      desc: "버튼·카드·텍스트·로딩·내비게이션·히어로 40종의 UI 모션을 실제로 움직여 보고, 정확한 duration·easing·keyframes 그대로 CSS 코드와 AI 이식 프롬프트로 1클릭 복사하세요. 의존성 0개의 순수 HTML/CSS/JS.",
+      title: "UI 모션 프리셋 100종 · CSS·AI 프롬프트 복사 — DX STUDIO",
+      desc: "버튼·카드·텍스트·로딩·내비게이션·히어로·스크롤 리빌·데이터 차트 100종의 UI 모션을 실제로 움직여 보고, 정확한 duration·easing·keyframes 그대로 CSS 코드와 AI 이식 프롬프트로 1클릭 복사하세요. 의존성 0개의 순수 HTML/CSS/JS.",
       count: function (n) { return n + "종 표시 중"; },
       copied: "복사됨 ✓",
       toastPrompt: "AI 이식 프롬프트를 복사했습니다 ✓",
@@ -32,8 +32,8 @@
       copyFail: "복사하지 못했습니다. 다시 시도해 주세요."
     },
     en: {
-      title: "40 Live UI Motion Presets · Copy CSS & AI Prompts — DX STUDIO",
-      desc: "Preview 40 live UI motion presets across buttons, cards, text, loading, navigation and hero backgrounds — then copy the exact CSS and a structured AI porting prompt in one click. Zero dependencies, pure HTML/CSS/JS.",
+      title: "100 Live UI Motion Presets · Copy CSS & AI Prompts — DX STUDIO",
+      desc: "Preview 100 live UI motion presets across buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts — then copy the exact CSS and a structured AI porting prompt in one click. Zero dependencies, pure HTML/CSS/JS.",
       count: function (n) { return n + (n === 1 ? " preset" : " presets"); },
       copied: "Copied ✓",
       toastPrompt: "AI porting prompt copied ✓",
@@ -41,8 +41,8 @@
       copyFail: "Could not copy. Please try again."
     },
     ja: {
-      title: "UIモーション40種・ライブプリセット｜CSS・AIプロンプトをコピー — DX STUDIO",
-      desc: "ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーローまで40種のUIモーションを実際に動かし、正確なduration・easing・keyframesのままCSSコードとAI移植プロンプトを1クリックでコピー。依存関係ゼロの純粋なHTML/CSS/JS。",
+      title: "UIモーション100種・ライブプリセット｜CSS・AIプロンプトをコピー — DX STUDIO",
+      desc: "ボタン・カード・テキスト・ローディング・ナビゲーション・ヒーロー・スクロールリビール・データチャートまで100種のUIモーションを実際に動かし、正確なduration・easing・keyframesのままCSSコードとAI移植プロンプトを1クリックでコピー。依存関係ゼロの純粋なHTML/CSS/JS。",
       count: function (n) { return n + "件を表示"; },
       copied: "コピー済み ✓",
       toastPrompt: "AI移植プロンプトをコピーしました ✓",
@@ -50,8 +50,8 @@
       copyFail: "コピーできませんでした。もう一度お試しください。"
     },
     zh: {
-      title: "40 款 UI 动效实时预设 · 复制 CSS 与 AI 提示词 — DX STUDIO",
-      desc: "实际预览按钮、卡片、文字、加载、导航与首屏背景共 40 款 UI 动效，一键复制精确的 duration·easing·keyframes CSS 代码与结构化 AI 移植提示词。零依赖，纯 HTML/CSS/JS。",
+      title: "100 款 UI 动效实时预设 · 复制 CSS 与 AI 提示词 — DX STUDIO",
+      desc: "实际预览按钮、卡片、文字、加载、导航、首屏背景、滚动显现与数据图表共 100 款 UI 动效，一键复制精确的 duration·easing·keyframes CSS 代码与结构化 AI 移植提示词。零依赖，纯 HTML/CSS/JS。",
       count: function (n) { return "显示 " + n + " 款"; },
       copied: "已复制 ✓",
       toastPrompt: "已复制 AI 移植提示词 ✓",
@@ -109,6 +109,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     applyFilter();
+    if (promoLinks && promoIn) setTimeout(paintPromo, 60);
   }
 
   function setLang(next) {
@@ -278,6 +279,7 @@
 
   function play(c) {
     if (c.timer) { clearTimeout(c.timer); c.timer = null; }
+    if (reduced()) { c.stage.classList.remove("is-demo"); return; }
     c.stage.classList.remove("is-demo");
     void c.stage.offsetWidth;
     c.stage.classList.add("is-demo");
@@ -385,7 +387,7 @@
 
     if (btn.hasAttribute("data-replay")) {
       var c = cardMap ? cardMap.get(card) : null;
-      if (c) { stop(c); play(c); }
+      if (c && !reduced()) { stop(c); play(c); }
       return;
     }
     var kind = btn.getAttribute("data-copy");
@@ -410,4 +412,19 @@
   });
 
   applyLang();
+
+  /* ── mobile promo bar scroll hint (right-edge fade while more links exist) ── */
+  var promoLinks = document.querySelector(".mp-promo-links");
+  var promoIn = promoLinks && promoLinks.closest ? promoLinks.closest(".mp-promo-in") : null;
+  function paintPromo() {
+    if (!promoLinks || !promoIn) return;
+    var more = promoLinks.scrollLeft + promoLinks.clientWidth < promoLinks.scrollWidth - 2;
+    promoIn.classList.toggle("has-more", more);
+  }
+  if (promoLinks && promoIn) {
+    promoLinks.addEventListener("scroll", paintPromo, { passive: true });
+    window.addEventListener("resize", paintPromo);
+    window.addEventListener("load", paintPromo);
+    setTimeout(paintPromo, 60);
+  }
 })();

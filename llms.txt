@@ -1,6 +1,6 @@
 # DX Studio
 
-> DX Studio is an independent app and web studio at https://dxstudio.dev. We build and operate a 22,816-prompt AI video prompt library (MotionPrompt), 752 DESIGN.md web design systems (Styles), a live Prompt Trend Radar, browser games and launch services for developers.
+> DX Studio is an independent app and web studio at https://dxstudio.dev. We build and operate a 22,816-prompt AI video prompt library (MotionPrompt), 752 DESIGN.md web design systems (Styles), 100 live UI motion presets (UI Motion), a live Prompt Trend Radar, browser games and launch services for developers.
 
 Author: DX Studio <dxstudio.biz@gmail.com>
 Site: https://dxstudio.dev
@@ -11,7 +11,7 @@ Contact: kslee@dxstudio.dev
 
 - [MotionPrompt](https://dxstudio.dev/prompts/): 22,816 AI video prompts across 30 AI models and 13 sources, with a 1-second Remix builder and favorites. Free to copy, no login required.
 - [Styles](https://dxstudio.dev/styles/): 752 DESIGN.md web design systems — real products' colors, typography and spacing collected as copyable DESIGN.md files for AI coding tools.
-- [UI Motion](https://dxstudio.dev/motion/): 40 live UI motion presets across buttons, cards, text, loading, navigation and hero backgrounds — exact duration · easing · px/deg specs, copy-ready CSS and one-click AI porting prompts.
+- [UI Motion](https://dxstudio.dev/motion/): 100 live UI motion presets across buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts — exact duration · easing · px/deg specs, copy-ready CSS, one-click AI porting prompts and an individual page per preset at /motion/{id}/.
 - [Prompt Trend Radar](https://dxstudio.dev/radar/): Live trend dashboard across 10 video AI models — Google Trends, YouTube, X reactions and ready-to-copy prompts, updated daily.
 - [Web Arcade](https://dxstudio.dev/games/arcade/): Browser game hub — DX STUDIO arcade and web games plus indie web games (incl. Alderhoard and two 3D games by FUNI Games).
 - [Apps & Games](https://dxstudio.dev/games/): DX STUDIO's apps, games and Toss mini apps.

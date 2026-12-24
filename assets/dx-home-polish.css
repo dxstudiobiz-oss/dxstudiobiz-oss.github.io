@@ -140,7 +140,7 @@ body.dx-homepage{
 @media(max-width:360px){.dx-homepage .dx-mobile{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.dx-homepage .dx-style-slide{transition:none!important}}
 
-/* UI Motion project card — 40 live UI motion presets. */
+/* UI Motion project card — 100 live UI motion presets. */
 .dx-homepage .dx-card-motion{grid-column:1/-1}
 .dx-homepage .dx-motion-art{--dx-sbar:clamp(24px,2.6vw,30px);position:relative;width:100%;height:100%;overflow:hidden;background:#0c0f13;isolation:isolate}
 .dx-homepage .dx-card-motion .dx-project-art{position:relative;height:auto;aspect-ratio:16/10;min-height:0;background:#0c0f13;overflow:hidden}
