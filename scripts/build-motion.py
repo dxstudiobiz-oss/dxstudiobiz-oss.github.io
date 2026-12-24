@@ -26,7 +26,7 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 SITE = "https://dxstudio.dev"
 URL = SITE + "/motion/"
 OG = SITE + "/assets/og-dxstudio.png"
-V = "20261225b"  # asset cache buster
+V = "20261225c"  # asset cache buster
 LAST_MOD = "2026-12-25"
 
 PRESETS = PRESETS_1 + PRESETS_2 + PRESETS_3 + PRESETS_4
@@ -273,6 +273,13 @@ def build_html():
       <div><strong>{NCAT}</strong><span data-ko="카테고리" data-en="categories" data-ja="カテゴリ" data-zh="分类">카테고리</span></div>
       <div><strong>0</strong><span data-ko="의존성" data-en="dependencies" data-ja="依存関係" data-zh="依赖">의존성</span></div>
     </div>
+  </section>
+
+  <section class="mo-oss" aria-label="awesome-ui-motion — MIT 오픈소스" data-aria-ko="awesome-ui-motion — MIT 오픈소스" data-aria-en="awesome-ui-motion — MIT open source" data-aria-ja="awesome-ui-motion — MITオープンソース" data-aria-zh="awesome-ui-motion — MIT 开源">
+    <svg class="mo-oss-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span class="mo-oss-name"><strong>awesome-ui-motion</strong><span class="mo-oss-tag">MIT</span></span>
+    <p class="mo-oss-desc" data-ko="100종 프리셋 전체를 오픈소스로 공개했습니다. CSS·JSON·AI 프롬프트를 내려받아 쓰세요." data-en="all 100 presets are open source. Grab the CSS, JSON and AI prompts." data-ja="100種のプリセットをすべてオープンソースで公開中。CSS・JSON・AIプロンプトを取得できます。" data-zh="全部 100 款预设已开源。可获取 CSS、JSON 与 AI 提示词。">100종 프리셋 전체를 오픈소스로 공개했습니다. CSS·JSON·AI 프롬프트를 내려받아 쓰세요.</p>
+    <a class="mo-oss-link" href="https://github.com/dxstudiobiz-oss/awesome-ui-motion" target="_blank" rel="noopener"><span class="mo-oss-long" data-ko="GitHub에서 보기" data-en="View on GitHub" data-ja="GitHubで見る" data-zh="在 GitHub 查看">GitHub에서 보기</span><span class="mo-oss-short">GitHub</span><span aria-hidden="true">→</span></a>
   </section>
 
   <section class="mo-toolbar" aria-label="검색 및 필터" data-aria-ko="검색 및 필터" data-aria-en="Search and filter" data-aria-ja="検索とフィルター" data-aria-zh="搜索与筛选">

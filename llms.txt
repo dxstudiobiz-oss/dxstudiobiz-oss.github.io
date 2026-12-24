@@ -12,6 +12,7 @@ Contact: kslee@dxstudio.dev
 - [MotionPrompt](https://dxstudio.dev/prompts/): 22,816 AI video prompts across 30 AI models and 13 sources, with a 1-second Remix builder and favorites. Free to copy, no login required.
 - [Styles](https://dxstudio.dev/styles/): 752 DESIGN.md web design systems — real products' colors, typography and spacing collected as copyable DESIGN.md files for AI coding tools.
 - [UI Motion](https://dxstudio.dev/motion/): 100 live UI motion presets across buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts — exact duration · easing · px/deg specs, copy-ready CSS, one-click AI porting prompts and an individual page per preset at /motion/{id}/.
+- [UI Motion — awesome-ui-motion (GitHub, MIT)](https://github.com/dxstudiobiz-oss/awesome-ui-motion): Open-source repository for UI Motion — 100 zero-dependency CSS/HTML motion presets with presets.css, presets.json and copy-ready AI porting prompts.
 - [Prompt Trend Radar](https://dxstudio.dev/radar/): Live trend dashboard across 10 video AI models — Google Trends, YouTube, X reactions and ready-to-copy prompts, updated daily.
 - [Web Arcade](https://dxstudio.dev/games/arcade/): Browser game hub — DX STUDIO arcade and web games plus indie web games (incl. Alderhoard and two 3D games by FUNI Games).
 - [Apps & Games](https://dxstudio.dev/games/): DX STUDIO's apps, games and Toss mini apps.
