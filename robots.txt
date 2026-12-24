@@ -1,9 +1,10 @@
 # dxstudio.dev robots.txt
-# 검색엔진·광고 크롤러(Googlebot, AdsBot-Google, Mediapartners-Google, Bingbot, Yeti, Daum 등)는 전체 허용.
-# AI 학습·대량 스크래핑 봇은 대량 데이터 경로(/prompts/data/, /styles/)를 차단한다.
-# (Cloudflare Bot Preference Sync가 켜져 있으면 그 앞에 AI 학습 크롤러 전체 차단 및 Content-Signal이 자동으로 붙는다.)
+# 검색엔진·AI 검색·인용 봇은 전체 허용(정적 SEO 페이지 /styles/{id}/, /prompts/models/{slug}/ 포함, /styles/md/ DESIGN.md 원문 열람 허용).
+# AI 학습 봇은 전체 차단하고, 대량 데이터 경로(/prompts/data/, /styles/data.js, /styles/md/)를 따로 차단한다.
+# Content-Signal: 검색 색인·AI 입력(인용/RAG)은 허용, AI 모델 학습은 거부, 사용 범위는 참조(use=reference).
+# (Cloudflare Bot Preference Sync / Managed robots.txt가 켜져 있으면 그 앞에도 비슷한 블록이 자동으로 붙는다.)
 
-# ── 검색엔진 · 광고 크롤러 (허용) ──────────────────────────────
+# ── 검색엔진 · AI 검색 · 인용 봇 (허용, DESIGN.md 열람 허용) ─────────────────
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Googlebot-News
@@ -19,13 +20,24 @@ User-agent: Daum
 User-agent: Daumoa
 User-agent: Applebot
 User-agent: DuckDuckBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Baiduspider
+User-agent: Amazonbot
+Content-Signal: search=yes,ai-train=no,ai-input=yes,use=reference
 Allow: /
+Allow: /styles/md/
+Disallow: /prompts/data/
+Disallow: /styles/data.js
+Disallow: /styles/previews/
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/
 Disallow: /app-exchange/mypage/
 
-# ── AI 학습 봇 (대량 데이터 경로 차단) ──────────────────────────
-# Cloudflare Bot Preference Sync가 앞부분에 이 봇들 전체 차단(Disallow: /)을 추가한다.
+# ── AI 학습 봇 (전체 차단 + 대량 데이터 경로 차단) ──────────────────────────
 User-agent: GPTBot
 User-agent: CCBot
 User-agent: ClaudeBot
@@ -36,27 +48,26 @@ User-agent: Diffbot
 User-agent: Omgilibot
 User-agent: Omgili
 User-agent: Google-Extended
+User-agent: GoogleOther
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
-User-agent: Amazonbot
 User-agent: cohere-ai
 User-agent: MistralAI-Training
 User-agent: Google-CloudVertexBot
 User-agent: AI2Bot
 User-agent: ImagesiftBot
 User-agent: ICC-Crawler
+Content-Signal: search=no,ai-train=no,ai-input=no,use=none
+Disallow: /
 Disallow: /prompts/data/
 Disallow: /styles/
+Disallow: /styles/data.js
+Disallow: /styles/md/
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/
 Disallow: /app-exchange/mypage/
 
-# ── AI 에이전트 · AI 검색 · 스크래퍼 (데이터 경로만 차단, 콘텐츠 페이지 허용) ──
-User-agent: ChatGPT-User
-User-agent: OAI-SearchBot
-User-agent: Claude-User
-User-agent: Claude-SearchBot
-User-agent: PerplexityBot
+# ── AI 에이전트 · 스크래퍼 (데이터 경로만 차단, 콘텐츠 페이지 허용) ──────────
 User-agent: YouBot
 User-agent: Scrapy
 User-agent: DataForSeoBot
@@ -72,8 +83,9 @@ Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/
 Disallow: /app-exchange/mypage/
 
-# ── 그 외 모든 봇 ───────────────────────────────────────────
+# ── 그 외 모든 봇 ───────────────────────────────────────────────────────────
 User-agent: *
+Content-Signal: search=yes,ai-train=no,ai-input=yes,use=reference
 Allow: /
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/

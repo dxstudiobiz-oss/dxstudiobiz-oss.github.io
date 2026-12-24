@@ -1070,6 +1070,7 @@
   });
 
   /* ------------------------------------------------------------ initial render + deep link */
+  try { var q0 = String(new URLSearchParams(window.location.search).get("q") || "").trim(); if (q0) { state.q = q0.slice(0, 120); if (searchEl) searchEl.value = state.q; } } catch (e) {}
   initStaticLanguage();
   syncLanguage(lang);
 
