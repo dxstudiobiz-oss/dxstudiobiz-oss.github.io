@@ -1,0 +1,104 @@
+name: IndexNow ping
+
+# Lightweight: runs only when sitemap.xml changes (or by manual dispatch).
+# Submits new/changed URLs from sitemap.xml to https://api.indexnow.org/indexnow
+# (Bing, Yandex, Seznam, Naver). Uses the key file at the repo root:
+#   600436a4b8f51016bdd5a1414f2cd66d.txt -> https://dxstudio.dev/600436a4b8f51016bdd5a1414f2cd66d.txt
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Optional space-separated URLs to submit (default: URLs added/changed in sitemap.xml, else all sitemap URLs)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "sitemap.xml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Submit URLs to IndexNow
+        env:
+          MANUAL_URLS: ${{ inputs.urls }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.error, urllib.request
+
+          KEY = "600436a4b8f51016bdd5a1414f2cd66d"
+          HOST = "dxstudio.dev"
+          PREFIX = f"https://{HOST}/"
+
+          def locs(xml):
+              return re.findall(r"<loc>\s*([^<]+?)\s*</loc>", xml)
+
+          cur = locs(open("sitemap.xml", encoding="utf-8").read())
+          manual = os.environ.get("MANUAL_URLS", "").split()
+          if manual:
+              urls = [u.strip() for u in manual if u.strip().startswith(PREFIX)]
+          else:
+              prev = []
+              try:
+                  out = subprocess.check_output(["git", "show", "HEAD^:sitemap.xml"], stderr=subprocess.DEVNULL)
+                  prev = locs(out.decode("utf-8"))
+              except Exception:
+                  pass
+              # new locs first; also catch entries whose <lastmod> changed
+              new_locs = [u for u in cur if u not in prev]
+              changed = []
+              prev_xml = ""
+              try:
+                  prev_xml = subprocess.check_output(["git", "show", "HEAD^:sitemap.xml"], stderr=subprocess.DEVNULL).decode("utf-8")
+              except Exception:
+                  pass
+              if prev_xml:
+                  cur_xml = open("sitemap.xml", encoding="utf-8").read()
+                  prev_blocks = dict(re.findall(r"<url>\s*<loc>\s*([^<]+?)\s*</loc>\s*<lastmod>\s*([^<]+?)\s*</lastmod>", prev_xml))
+                  for loc, lastmod in re.findall(r"<url>\s*<loc>\s*([^<]+?)\s*</loc>\s*<lastmod>\s*([^<]+?)\s*</lastmod>", cur_xml):
+                      if loc in prev_blocks and prev_blocks[loc] != lastmod:
+                          changed.append(loc)
+              urls = new_locs + [u for u in changed if u not in new_locs]
+              if not urls:
+                  urls = cur
+
+          seen = set()
+          urls = [u for u in urls if not (u in seen or seen.add(u)) and u.startswith(PREFIX)][:10000]
+          if not urls:
+              print("No URLs to submit")
+              raise SystemExit(0)
+
+          body = json.dumps({
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": f"{PREFIX}{KEY}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as res:
+                  print("IndexNow HTTP", res.status, "- submitted", len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow HTTP", e.code, e.read().decode("utf-8", "replace"))
+              raise
+          print("First:", urls[0], "Last:", urls[-1])
+          PY
