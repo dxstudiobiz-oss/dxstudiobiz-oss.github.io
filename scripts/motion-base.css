@@ -20,6 +20,7 @@ html[data-dx-theme="dark"]{
     --mo-hero:linear-gradient(118deg,#1b1730 0%,#13161c 46%,#221a15 78%,#10201c 100%);
   }
 }
+.mo-page [hidden]{display:none!important}
 body.mo-page{margin:0;background:var(--mo-bg);color:var(--mo-ink);font:450 15px/1.55 "Pretendard Variable",Pretendard,Inter,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.018em;min-height:100vh;overflow-x:clip}
 .mo-page *,.mo-page *:before,.mo-page *:after{box-sizing:border-box}
 .mo-page a{color:var(--mo-accent)}

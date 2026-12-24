@@ -223,10 +223,10 @@ def build_html():
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/index.css">
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
 <link rel="stylesheet" href="/prompts/promo.css?v=20261223a">
-<link rel="stylesheet" href="/motion/motion.css?v=20261224a">
+<link rel="stylesheet" href="/motion/motion.css?v=20261224b">
 <script>try{{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}}catch(e){{}}</script>
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
-<script defer src="/motion/motion.js?v=20261224a"></script>
+<script defer src="/motion/motion.js?v=20261224b"></script>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
 <script defer src="/assets/web-monetization.js?v=20261224b"></script>
 </head>
