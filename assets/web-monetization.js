@@ -23,7 +23,9 @@
     "/sponsor/": ["/sponsor/", "DX STUDIO — Sponsor"],
     "/sponsor/index.html": ["/sponsor/", "DX STUDIO — Sponsor"],
     "/app-exchange/": ["/app-exchange/", "AppConnect — DX STUDIO"],
-    "/app-exchange/index.html": ["/app-exchange/", "AppConnect — DX STUDIO"]
+    "/app-exchange/index.html": ["/app-exchange/", "AppConnect — DX STUDIO"],
+    "/motion/": ["/motion/", "UI Motion — DX STUDIO"],
+    "/motion/index.html": ["/motion/", "UI Motion — DX STUDIO"]
   };
   var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
   var route = routes[path] || (arcade ? ["/games/arcade/", "DX STUDIO — Mini Games"] : ["/", "DX STUDIO"]);
@@ -53,8 +55,8 @@
   }
 
   // Conversion events: only fixed event names and non-personal fields are accepted.
-  var EVENTS = ["create_order", "create_quote", "gumroad_click", "paypal_click", "sponsor_inquiry_click"];
-  var PARAMS = ["source", "topic", "package", "amount"];
+  var EVENTS = ["create_order", "create_quote", "gumroad_click", "paypal_click", "sponsor_inquiry_click", "motion_copy_prompt", "motion_copy_css"];
+  var PARAMS = ["source", "topic", "package", "amount", "preset"];
   window.dxTrack = function (event, params) {
     if (!started || choice !== "allow" || EVENTS.indexOf(event) === -1) return;
     var clean = { page_location: pageLocation };
@@ -95,7 +97,7 @@
     }
     if(location.pathname!=='/')return;
     if(!a||a.origin!==location.origin)return;
-    if(!['/prompts/','/games/','/launchdesk/','/app-exchange/','/hanbando-sky/','/channels/','/partners/','/account/'].includes(a.pathname))return;
+    if(!['/prompts/','/games/','/launchdesk/','/app-exchange/','/hanbando-sky/','/channels/','/partners/','/account/','/motion/'].includes(a.pathname))return;
     tag('event','project_click',{project_path:a.pathname,page_location:location.origin+'/'});
   });
   function save(next) {
