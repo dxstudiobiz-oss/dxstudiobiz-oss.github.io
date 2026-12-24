@@ -384,3 +384,10 @@ footer{padding-bottom:26px}
   .test-list{gap:13px}
   .test-footer-cta .button{width:100%}
 }
+
+/* Share a post: copy the /app-exchange/?post=<id> link or open an X intent. */
+#posts .post-detail .post-share{margin:-.1rem 0 .85rem;gap:.5rem .6rem}
+#posts .post-detail .post-share .button{min-height:40px}
+.post-detail .post-share{margin:-.1rem 0 .85rem;gap:.5rem .6rem;align-items:center}
+.post-share-status{font-size:.76rem;line-height:1.45}
+.post-share-status:empty{display:none}

@@ -54,14 +54,20 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(script);
   }
-  // Explicitly measure only the three opt-in library actions, not search or prompt text.
-  window.mpAnalyticsEvent = function (name, videoId, model) {
+  // Explicitly measure only the opt-in library actions (open, play, copy, official tool open), not search or prompt text.
+  window.mpAnalyticsEvent = function (name, videoId, model, tool) {
     if (!started || choice !== "allow" ||
-        !["mp_video_open","mp_video_play","mp_prompt_copy"].includes(name) ||
+        !["mp_video_open","mp_video_play","mp_prompt_copy","mp_tool_open"].includes(name) ||
         typeof videoId !== "string" || !/^[a-zA-Z0-9_-]{1,120}$/.test(videoId) ||
         typeof model !== "string" || model.length > 100) return;
+    var params = {video_id:videoId, video_model:model, page_location:location.origin + "/prompts/"};
+    if (name === "mp_tool_open") {
+      if (typeof tool !== "string" || !/^[a-zA-Z0-9_-]{1,40}$/.test(tool)) return;
+      params.model = model;
+      params.tool = tool;
+    }
     function tag() { window.dataLayer.push(arguments); }
-    tag("event", name, {video_id:videoId, video_model:model, page_location:location.origin + "/prompts/"});
+    tag("event", name, params);
   };
   function choose(next) {
     choice = next;

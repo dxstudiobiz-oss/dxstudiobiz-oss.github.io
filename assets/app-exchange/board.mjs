@@ -92,6 +92,15 @@ function diagnosisPanel(raw,basis){
   block.append(el('p',material[basis]||material.post,'muted diagnosis-basis'));
   return block;
 }
+async function copyText(text){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}}catch{}
+  try{
+    const area=document.createElement('textarea');
+    area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';
+    document.body.append(area);area.select();
+    const ok=document.execCommand('copy');area.remove();return ok;
+  }catch{return false;}
+}
 function card(p){
   p={...p,body:fixStoreText(p.body),ios:fixStoreText(p.ios),play:fixStoreText(p.play)||(p.title?.includes('썸데이')?'https://play.google.com/store/apps/details?id=com.dxstudio.spotlightlife':p.play)};
   const a=el('details',null,'card post-card');a.id='app-'+p.id;
@@ -212,6 +221,20 @@ function card(p){
   thread.append(message);
   body.append(el('p',p.body,'post-intro'));
   if(stores.childElementCount)body.append(stores);
+  const share=el('div',null,'stores post-share');
+  const shareUrl=location.origin+'/app-exchange/?post='+encodeURIComponent(p.id);
+  const copyButton=el('button','링크 복사');copyButton.type='button';
+  const shareStatus=el('span',null,'muted post-share-status');shareStatus.setAttribute('role','status');
+  copyButton.addEventListener('click',async()=>{
+    shareStatus.textContent='';
+    const ok=await copyText(shareUrl);
+    shareStatus.textContent=ok?'링크를 복사했어요.':'링크를 복사하지 못했어요. 주소창의 링크를 복사해 주세요.';
+  });
+  const xShare=el('a','X 공유','button');
+  xShare.href='https://x.com/intent/post?text='+encodeURIComponent((p.title||'')+' · AppConnect')+'&url='+encodeURIComponent(shareUrl);
+  xShare.target='_blank';xShare.rel='noopener noreferrer';
+  share.append(copyButton,xShare,shareStatus);
+  body.append(share);
   if(Number.isFinite(p.likes)){
     const likeCount=el('span',null,'post-likes-count');
     const likeStatus=el('p',null,'muted post-like-status');
@@ -793,13 +816,21 @@ async function checkLinks(){
       const u=new URL(url);
       if(u.protocol!=='https:'||u.hostname!==host||u.port||u.username||u.password)
         return {name,error:'이 스토어의 공식 앱 링크를 넣어 주세요.'};
-      const item=await request('catalog?url='+encodeURIComponent(url));
-      if(!item.title||!appIcon(item.icon))return {name,error:'스토어에서 앱과 아이콘을 확인하지 못했어요.'};
-      const loaded=await canShowIcon(item.icon);
-      const backup=catIcon(url,url);
-      const chosen=loaded?item.icon:backup&&await canShowIcon(backup)?backup:null;
-      if(!chosen)return {name,error:'앱 링크는 열리지만 아이콘을 표시하지 못했어요. 잠시 뒤 다시 확인해 주세요.'};
-      return {name,title:item.title,icon:appIcon(chosen)};
+      // Store metadata and icon problems are warnings only: the post can still go
+      // live and the card falls back to its first-letter avatar.
+      let item=null;
+      try{item=await request('catalog?url='+encodeURIComponent(url));}catch{}
+      const title=typeof item?.title==='string'?item.title.trim():'';
+      const source=item&&appIcon(item.icon);
+      let chosen=null;
+      if(source){
+        const loaded=await canShowIcon(source);
+        const backup=catIcon(url,url);
+        chosen=loaded?source:backup&&await canShowIcon(backup)?backup:null;
+      }
+      if(!title&&!chosen)return {name,warning:'앱 정보를 불러오지 못했어요. 앱 이름을 직접 적어 주세요.'};
+      if(!chosen)return {name,title,warning:'아이콘을 표시하지 못했어요. 첫 글자 아이콘으로 보여요.'};
+      return {name,title,icon:appIcon(chosen)};
     }catch(e){return {name,error:e.message==='Invalid URL'?'올바른 스토어 링크를 입력해 주세요.':e.message};}
   }));
   if(revision!==lookupVersion||signature!==URLset())return;
@@ -808,11 +839,13 @@ async function checkLinks(){
   for(const r of result){
     const row=el('div',null,'app-exchange-card-heading');
     if(r.icon)row.append(r.icon);
-    row.append(el('p',r.name+' · '+(r.error||r.title+' · 확인 완료')));
+    const state=r.error||r.warning||'확인 완료';
+    row.append(el('p',r.name+' · '+(r.title?r.title+' · ':'')+state));
     catalogBox.append(row);
   }
   if(result.some(r=>r.error))return;
-  if(!fields.title.value.trim())fields.title.value=result.find(r=>r.name==='App Store')?.title||result[0].title;
+  const named=result.find(r=>r.name==='App Store'&&r.title)||result.find(r=>r.title);
+  if(named&&!fields.title.value.trim())fields.title.value=named.title;
   checkedLinks=signature;
   publishButton.disabled=false;
 }
