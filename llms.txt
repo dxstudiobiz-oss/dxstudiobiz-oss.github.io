@@ -21,7 +21,7 @@ Contact: kslee@dxstudio.dev
 
 ## Developer resources
 
-- [Official MCP Registry — io.github.dxstudiobiz-oss/motionprompt-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dxstudiobiz-oss/motionprompt-mcp): Official MCP Registry listing, v1.0.0, status active.
+- [Official MCP Registry — io.github.dxstudiobiz-oss/motionprompt-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dxstudiobiz-oss/motionprompt-mcp): Official MCP Registry listing, v1.1.0 (22,816 prompts / 30 models), status active.
 - [Serverdex — MotionPrompt MCP](https://serverdex.io/server/io-github-dxstudiobiz-oss-motionprompt-mcp): Serverdex listing — MCP #6 in AI & Agents (of 4,109).
 - [GitHub — awesome-ai-video-prompts](https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts): Open-source repository with the zero-dependency MotionPrompt MCP server.
 

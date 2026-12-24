@@ -23,7 +23,7 @@ html[data-dx-theme="dark"]{
 .mo-page [hidden]{display:none!important}
 body.mo-page{margin:0;background:var(--mo-bg);color:var(--mo-ink);font:450 15px/1.55 "Pretendard Variable",Pretendard,Inter,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.018em;min-height:100vh;overflow-x:clip}
 .mo-page *,.mo-page *:before,.mo-page *:after{box-sizing:border-box}
-.mo-page a{color:var(--mo-accent)}
+:where(.mo-page) a{color:var(--mo-accent)}
 .mo-main{max-width:1240px;margin:0 auto;padding:28px 28px 48px}
 .mo-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:4px 0 18px;padding:26px 26px 24px;border:1px solid var(--mo-line);border-radius:20px;background:var(--mo-hero)}
 .mo-hero:before{content:"";position:absolute;top:-170px;right:-40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#7c5cff30,transparent 62%);pointer-events:none}

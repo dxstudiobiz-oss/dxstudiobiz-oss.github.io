@@ -71,8 +71,17 @@
     return v;
   }
 
+  function clearToast() {
+    if (!toastEl) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    toastEl.classList.remove("is-on");
+    toastEl.hidden = true;
+    toastEl.textContent = "";
+  }
+
   function applyLang() {
     var l = lang;
+    clearToast();
     root.lang = l;
     root.setAttribute("data-lang", l);
     var t = PAGE[l] || PAGE.ko;
