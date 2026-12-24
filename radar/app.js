@@ -16,7 +16,7 @@
       title: "Prompt Trend Radar — 오늘 뜨는 AI 영상 모델 | DX STUDIO",
       desc: "Sora 2, Veo 3.1, Kling 3.0, Seedance 2.0 등 오늘 뜨는 AI 영상 모델 10개의 7일 검색 관심도, YouTube 최신 화제 영상, X 반응, 바로 복사할 수 있는 MotionPrompt 프롬프트 3개를 한 화면에서 확인하세요.",
       loading: "불러오는 중…",
-      updated: function (t) { return "업데이트 " + t + " KST · 매일 자동 갱신"; },
+      updated: function (t) { return "업데이트 " + t + " KST"; },
       h1: "오늘 뜨는 AI 영상 모델",
       sub: "7일 검색 관심도, YouTube 최신 화제 영상, X 실시간 반응, 그리고 지금 바로 복사해 쓸 수 있는 프롬프트 3개를 모델별로 한 화면에.",
       chipsAria: "AI 영상 모델 선택",
@@ -67,13 +67,32 @@
       minAgo: function (n) { return n + "분 전"; },
       hourAgo: function (n) { return n + "시간 전"; },
       dayAgo: function (n) { return n + "일 전"; },
-      sec: function (n) { return n + "초"; }
+      sec: function (n) { return n + "초"; },
+      topline: function (name, avg, delta) { return "오늘 1위: " + name + " · 7일 관심도 " + avg + "/100 · " + delta; },
+      cta: "오늘의 브리핑 받기",
+      ctaHint: "무료 · 로그인 없음",
+      briefEyebrow: "오늘의 브리핑",
+      briefBasis: "기준",
+      briefTitle: function (name) { return "오늘의 브리핑 — " + name; },
+      briefAvg: "7일 평균",
+      briefVsStart: "시작 대비",
+      briefPeak: "최고",
+      briefKeywords: "급상승 검색어",
+      briefNoTrend: "최근 7일 검색 데이터가 없습니다.",
+      briefMedia: function (y, x) { return "YouTube 화제 영상 " + y + "개 · X 최신 반응 " + x + "개"; },
+      briefMain: "대표 프롬프트",
+      briefAlt: "대체 프롬프트",
+      briefCopyAll: "전체 복사",
+      briefShare: "X에 공유",
+      briefAllToast: "프롬프트 3개를 모두 복사했습니다 ✓",
+      briefClose: "브리핑 닫기",
+      briefShareText: function (name, avg, delta) { return "오늘 뜨는 AI 영상 모델: " + name + " (관심도 " + avg + "/100 " + delta + "). 바로 복사할 프롬프트 3개"; }
     },
     en: {
       title: "Prompt Trend Radar — Today's Trending AI Video Models | DX STUDIO",
       desc: "See today's trending AI video models — Sora 2, Veo 3.1, Kling 3.0, Seedance 2.0 and more — with 7-day Google Trends interest, latest YouTube videos, live X reactions and 3 ready-to-copy MotionPrompt prompts.",
       loading: "Loading…",
-      updated: function (t) { return "Updated " + t + " KST · refreshed daily"; },
+      updated: function (t) { return "Updated " + t + " KST"; },
       h1: "Today's Trending AI Video Models",
       sub: "7-day search interest, the latest hot YouTube videos, live reactions on X, and 3 prompts you can copy right now — one screen per model.",
       chipsAria: "Choose an AI video model",
@@ -124,13 +143,32 @@
       minAgo: function (n) { return n + "m ago"; },
       hourAgo: function (n) { return n + "h ago"; },
       dayAgo: function (n) { return n + "d ago"; },
-      sec: function (n) { return n + "s"; }
+      sec: function (n) { return n + "s"; },
+      topline: function (name, avg, delta) { return "Today's #1: " + name + " · 7-day interest " + avg + "/100 · " + delta; },
+      cta: "Get today's briefing",
+      ctaHint: "Free · no login",
+      briefEyebrow: "Today's briefing",
+      briefBasis: "Based on",
+      briefTitle: function (name) { return "Today's briefing — " + name; },
+      briefAvg: "7-day avg",
+      briefVsStart: "vs. start",
+      briefPeak: "Peak",
+      briefKeywords: "Rising queries",
+      briefNoTrend: "No Google Trends data in the last 7 days.",
+      briefMedia: function (y, x) { return y + " hot YouTube videos · " + x + " latest X reactions"; },
+      briefMain: "Main prompt",
+      briefAlt: "Alternative prompts",
+      briefCopyAll: "Copy all 3",
+      briefShare: "Share on X",
+      briefAllToast: "All 3 prompts copied ✓",
+      briefClose: "Close briefing",
+      briefShareText: function (name, avg, delta) { return "Today's trending AI video model: " + name + " (interest " + avg + "/100 " + delta + "). 3 copy-ready prompts"; }
     },
     ja: {
       title: "Prompt Trend Radar — 今日注目のAI動画モデル | DX STUDIO",
       desc: "Sora 2・Veo 3.1・Kling 3.0・Seedance 2.0 など、いま注目のAI動画モデル10種の7日間検索関心度、YouTubeの最新人気動画、Xの最新反応、すぐコピーできるMotionPromptプロンプト3件を1画面で。",
       loading: "読み込み中…",
-      updated: function (t) { return "更新 " + t + " KST · 毎日自動更新"; },
+      updated: function (t) { return "更新 " + t + " KST"; },
       h1: "今日の注目AI動画モデル",
       sub: "7日間の検索関心度、YouTubeの最新人気動画、Xのリアルタイム反応、そして今すぐコピーできるプロンプト3件をモデルごとに1画面で。",
       chipsAria: "AI動画モデルを選択",
@@ -181,13 +219,32 @@
       minAgo: function (n) { return n + "分前"; },
       hourAgo: function (n) { return n + "時間前"; },
       dayAgo: function (n) { return n + "日前"; },
-      sec: function (n) { return n + "秒"; }
+      sec: function (n) { return n + "秒"; },
+      topline: function (name, avg, delta) { return "今日の1位: " + name + " · 7日間の関心度 " + avg + "/100 · " + delta; },
+      cta: "今日のブリーフィングを見る",
+      ctaHint: "無料・ログイン不要",
+      briefEyebrow: "今日のブリーフィング",
+      briefBasis: "基準",
+      briefTitle: function (name) { return "今日のブリーフィング — " + name; },
+      briefAvg: "7日平均",
+      briefVsStart: "期間開始比",
+      briefPeak: "最高",
+      briefKeywords: "急上昇の検索語",
+      briefNoTrend: "直近7日間の検索データはありません。",
+      briefMedia: function (y, x) { return "YouTube人気動画 " + y + "件 · Xの最新反応 " + x + "件"; },
+      briefMain: "代表プロンプト",
+      briefAlt: "代替プロンプト",
+      briefCopyAll: "3件まとめてコピー",
+      briefShare: "Xでシェア",
+      briefAllToast: "プロンプト3件をすべてコピーしました ✓",
+      briefClose: "ブリーフィングを閉じる",
+      briefShareText: function (name, avg, delta) { return "今日のAI動画トレンド: " + name + "（関心度 " + avg + "/100 " + delta + "）。すぐコピーできるプロンプト3件"; }
     },
     zh: {
       title: "Prompt Trend Radar — 今日热门 AI 视频模型 | DX STUDIO",
       desc: "在一屏中查看今天热门的 AI 视频模型（Sora 2、Veo 3.1、Kling 3.0、Seedance 2.0 等共 10 个）的 7 天搜索热度、YouTube 最新热门视频、X 实时反馈，以及 3 条可直接复制的 MotionPrompt 提示词。",
       loading: "加载中…",
-      updated: function (t) { return "更新 " + t + " KST · 每日自动刷新"; },
+      updated: function (t) { return "更新 " + t + " KST"; },
       h1: "今日热门 AI 视频模型",
       sub: "7 天搜索热度、YouTube 最新热门视频、X 实时反馈，以及现在就能复制使用的 3 条提示词，每个模型一屏尽览。",
       chipsAria: "选择 AI 视频模型",
@@ -238,7 +295,26 @@
       minAgo: function (n) { return n + " 分钟前"; },
       hourAgo: function (n) { return n + " 小时前"; },
       dayAgo: function (n) { return n + " 天前"; },
-      sec: function (n) { return n + " 秒"; }
+      sec: function (n) { return n + " 秒"; },
+      topline: function (name, avg, delta) { return "今日第一: " + name + " · 7 天热度 " + avg + "/100 · " + delta; },
+      cta: "获取今日简报",
+      ctaHint: "免费 · 无需登录",
+      briefEyebrow: "今日简报",
+      briefBasis: "数据时间",
+      briefTitle: function (name) { return "今日简报 — " + name; },
+      briefAvg: "7 天平均",
+      briefVsStart: "较起始",
+      briefPeak: "最高",
+      briefKeywords: "飙升搜索词",
+      briefNoTrend: "最近 7 天没有搜索数据。",
+      briefMedia: function (y, x) { return "YouTube 热门视频 " + y + " 个 · X 最新反馈 " + x + " 条"; },
+      briefMain: "主推提示词",
+      briefAlt: "备选提示词",
+      briefCopyAll: "全部复制",
+      briefShare: "分享到 X",
+      briefAllToast: "已复制全部 3 条提示词 ✓",
+      briefClose: "关闭简报",
+      briefShareText: function (name, avg, delta) { return "今日 AI 视频热门模型：" + name + "（热度 " + avg + "/100 " + delta + "）。3 条可直接复制的提示词"; }
     }
   };
 
@@ -356,6 +432,19 @@
     } else {
       set("updatedLabel", T.loading);
     }
+    var topEl = $("heroTopline");
+    if (topEl) {
+      var top = topModel();
+      if (DATA && top) {
+        var tAvg = (top.trend && Number.isFinite(top.trend.avg)) ? top.trend.avg : 0;
+        topEl.hidden = false;
+        topEl.textContent = T.topline(top.name, tAvg, deltaText(top.trend));
+      } else {
+        topEl.hidden = true;
+      }
+    }
+    var cta = $("briefBtn"); if (cta) cta.textContent = T.cta;
+    var ctaHint = $("briefHint"); if (ctaHint) ctaHint.textContent = T.ctaHint;
     paintTheme();
   }
 
@@ -384,7 +473,8 @@
         var wanted = "";
         try { wanted = new URLSearchParams(location.search).get("model") || ""; } catch (e) {}
         var found = DATA.models.filter(function (m) { return m.id === wanted; })[0];
-        currentId = found ? found.id : DATA.models[0].id;
+        var top = topModel();
+        currentId = found ? found.id : (top || DATA.models[0]).id;
         $("radarGrid").setAttribute("aria-busy", "false");
         applyLang(lang, true);
         var m = currentModel();
@@ -402,7 +492,133 @@
 
   function currentModel() {
     if (!DATA) return null;
-    return DATA.models.filter(function (m) { return m.id === currentId; })[0] || DATA.models[0];
+    return DATA.models.filter(function (m) { return m.id === currentId; })[0] || topModel() || DATA.models[0];
+  }
+  function topModel() {
+    if (!DATA || !DATA.models || !DATA.models.length) return null;
+    var best = DATA.models[0];
+    DATA.models.forEach(function (m) {
+      var h = Number(m.heat) || 0, bh = Number(best.heat) || 0;
+      var d = (m.trend && Number.isFinite(m.trend.deltaPct)) ? m.trend.deltaPct : 0;
+      var bd = (best.trend && Number.isFinite(best.trend.deltaPct)) ? best.trend.deltaPct : 0;
+      if (h > bh || (h === bh && d > bd)) best = m;
+    });
+    return best;
+  }
+  function deltaText(t) {
+    if (!t || !Number.isFinite(t.deltaPct) || t.deltaPct === 0) return T.flat;
+    return t.deltaPct > 0 ? T.up(t.deltaPct) : T.down(t.deltaPct);
+  }
+  function deltaClass(t) {
+    if (!t || !Number.isFinite(t.deltaPct) || t.deltaPct === 0) return "flat";
+    return t.deltaPct > 0 ? "up" : "down";
+  }
+  function briefOpen() {
+    var card = $("briefCard");
+    return !!(card && !card.hidden);
+  }
+  function hideBriefing() {
+    var card = $("briefCard");
+    if (card) card.hidden = true;
+    var btn = $("briefBtn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  function briefAllText(m) {
+    var list = (m && m.prompts) || [];
+    return list.map(function (p, i) {
+      var meta = [p.model, p.ratio, p.duration ? T.sec(Math.round(p.duration)) : ""].filter(Boolean).join(" · ");
+      return "#" + (i + 1) + " " + p.title + (meta ? " (" + meta + ")" : "") + "\n" + p.prompt;
+    }).join("\n\n");
+  }
+
+  /* ---------- today's briefing (rendered only after the CTA is pressed) ---------- */
+  function renderBriefing(m) {
+    var body = $("briefBody");
+    if (!body || !m || !DATA) return;
+    var t = m.trend || null;
+    var hasTrend = !!(t && Number.isFinite(t.avg));
+    var delta = deltaText(t);
+    var html = '<div class="brief-head"><div>' +
+      '<p class="rc-eyebrow">' + esc(T.briefEyebrow) + " · " + esc(T.briefBasis) + " " + esc(DATA.updatedKst || "") + " KST</p>" +
+      '<h2 id="briefTitle">' + esc(T.briefTitle(m.name)) + "</h2></div>" +
+      '<button type="button" class="brief-close" data-act="brief-close" aria-label="' + esc(T.briefClose) + '">×</button></div>';
+
+    if (hasTrend) {
+      html += '<div class="brief-stats">' +
+        '<div class="brief-stat"><span class="brief-k">' + esc(T.briefAvg) + '</span><span class="brief-v">' + esc(t.avg) + "<small>/100</small></span></div>" +
+        '<div class="brief-stat"><span class="brief-k">' + esc(T.briefVsStart) + '</span><span class="brief-v ' + deltaClass(t) + '">' + esc(delta) + "</span></div>" +
+        '<div class="brief-stat"><span class="brief-k">' + esc(T.briefPeak) + '</span><span class="brief-v">' + esc(t.peak) + "</span></div>" +
+        "</div>";
+    } else {
+      html += '<p class="brief-line">' + esc(T.briefNoTrend) + "</p>";
+    }
+    var hasRising = !!(t && t.rising && t.rising.length);
+    var kw = hasRising ? t.rising.slice(0, 4) : ((t && t.top && t.top.length) ? t.top.slice(0, 4) : []);
+    if (hasTrend && kw.length) {
+      html += '<p class="brief-line"><b>' + esc(hasRising ? T.briefKeywords : T.top) + "</b>: " +
+        kw.map(function (q) { return esc(q.q) + " <b>" + esc(q.v) + "</b>"; }).join(" · ") + "</p>";
+    }
+    html += '<p class="brief-line">' + esc(T.briefMedia((m.youtube || []).length, (m.x || []).length)) + "</p>";
+
+    var prompts = m.prompts || [];
+    if (!prompts.length) {
+      html += '<p class="rc-empty brief-empty">' + esc(T.promptEmpty) + "</p>";
+    } else {
+      var main = prompts[0];
+      html += '<h3 class="brief-h3">' + esc(T.briefMain) + "</h3>" +
+        '<article class="brief-main">' +
+        '<p class="brief-title">' + esc(main.title) + "</p>" +
+        '<div class="brief-meta"><span class="pill model">' + esc(main.model) + "</span>" +
+        (main.ratio ? '<span class="pill">' + esc(main.ratio) + "</span>" : "") +
+        (main.duration ? '<span class="pill">' + esc(T.sec(Math.round(main.duration))) + "</span>" : "") +
+        (main.category ? '<span class="pill">' + esc(main.category) + "</span>" : "") + "</div>" +
+        '<div class="brief-text">' + esc(main.prompt) + "</div>" +
+        '<div class="brief-actions">' +
+        '<button type="button" class="btn primary" data-act="brief-copy" data-idx="0">' + esc(T.promptCopy) + "</button>" +
+        '<a class="btn link" href="' + esc(safeUrl(main.pageUrl)) + '" data-track="prompt_view">' + esc(T.promptView) + "</a>" +
+        "</div></article>";
+
+      var alts = prompts.slice(1, 3);
+      if (alts.length) {
+        html += '<h3 class="brief-h3">' + esc(T.briefAlt) + "</h3>";
+        alts.forEach(function (p, k) {
+          html += '<article class="brief-alt"><div class="brief-alt-main">' +
+            '<p class="brief-alt-title">' + esc(p.title) + "</p>" +
+            '<p class="brief-alt-ex">' + esc(p.excerpt || p.prompt) + "</p></div>" +
+            '<button type="button" class="btn ghost" data-act="brief-copy" data-idx="' + (k + 1) + '">' + esc(T.promptCopy) + "</button></article>";
+        });
+      }
+
+      var xText = T.briefShareText(m.name, hasTrend ? t.avg : 0, delta);
+      var shareUrl = "https://x.com/intent/tweet?text=" + encodeURIComponent(xText) +
+        "&url=" + encodeURIComponent("https://dxstudio.dev/radar/?model=" + encodeURIComponent(m.id));
+      html += '<div class="brief-actions brief-final">' +
+        '<button type="button" class="btn primary" data-act="brief-copyall">' + esc(T.briefCopyAll) + "</button>" +
+        '<button type="button" class="btn ghost" data-act="brief-studio" data-idx="0">' + esc(T.promptStudio) + "</button>" +
+        '<a class="btn ghost brief-share" href="' + esc(shareUrl) + '" target="_blank" rel="noopener noreferrer" data-track="x_share">' + esc(T.briefShare) + "</a>" +
+        "</div>";
+    }
+    body.innerHTML = html;
+  }
+
+  /* Main action: called only from the explicit CTA click (never on load, scroll or a timer). */
+  function openBriefing() {
+    if (!DATA) { showToast(T.loadError); return; }
+    var m = currentModel();
+    if (!m) return;
+    try { window.mindcase?.start?.(); } catch (e) {}
+    track("radar_brief_start", { model_id: m.id, model_name: m.name, lang: lang });
+    renderBriefing(m);
+    var card = $("briefCard");
+    if (card) {
+      card.hidden = false;
+      try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+      try { card.focus({ preventScroll: true }); } catch (e) {}
+    }
+    var btn = $("briefBtn");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    try { window.mindcase?.finish?.(); } catch (e) {}
+    track("radar_brief_complete", { model_id: m.id, model_name: m.name, lang: lang });
   }
 
   /* ---------- chips ---------- */
@@ -595,6 +811,7 @@
     currentId = m.id;
     renderChips();
     renderCards(m);
+    hideBriefing();
     try {
       var u = new URL(location.href);
       u.searchParams.set("model", m.id);
@@ -618,6 +835,7 @@
     if (DATA) {
       renderChips();
       renderCards(currentModel());
+      if (briefOpen()) renderBriefing(currentModel());
     } else if (initial) {
       renderSkeleton();
     }
@@ -640,6 +858,39 @@
     if (btn) {
       var act = btn.dataset.act;
       if (act === "retry") { loadData(); return; }
+      if (act === "brief") { openBriefing(); return; }
+      if (act === "brief-close") { hideBriefing(); return; }
+      if (act === "brief-copy" || act === "brief-copyall" || act === "brief-studio") {
+        var bm = currentModel();
+        var bList = (bm && bm.prompts) || [];
+        if (!bList.length) return;
+        if (act === "brief-copyall") {
+          copyText(briefAllText(bm)).then(function (ok) {
+            if (!ok) { showToast(T.promptCopyFail); return; }
+            showToast(T.briefAllToast);
+            track("radar_prompt_copy", { model_id: bm.id, video_id: "all" });
+          });
+          return;
+        }
+        var bp = bList[Number(btn.dataset.idx) || 0];
+        if (!bp) return;
+        if (act === "brief-copy") {
+          copyText(bp.prompt).then(function (ok) {
+            if (!ok) { showToast(T.promptCopyFail); return; }
+            var old = btn.textContent;
+            btn.textContent = T.promptCopied;
+            btn.classList.add("done");
+            window.setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+            showToast(T.copyToast);
+            track("radar_prompt_copy", { model_id: bm.id, video_id: bp.id });
+          });
+        } else {
+          try { sessionStorage.setItem("motionprompt-edit", bp.prompt); } catch (err) {}
+          track("radar_outbound_click", { target: "studio", host: location.hostname, model_id: bm.id });
+          window.setTimeout(function () { location.href = "/prompts/studio/"; }, 160);
+        }
+        return;
+      }
       if (act === "copy" || act === "studio") {
         var m = currentModel();
         var p = m && m.prompts ? m.prompts[Number(btn.dataset.idx)] : null;

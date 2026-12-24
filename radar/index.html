@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DX STUDIO">
 <meta property="og:title" content="Prompt Trend Radar — Today's Trending AI Video Models">
-<meta property="og:description" content="7-day search interest, latest YouTube videos, X reactions and 3 ready-to-copy prompts for today's trending AI video models. Updated daily.">
+<meta property="og:description" content="7-day search interest, latest YouTube videos, X reactions and 3 ready-to-copy prompts for today's trending AI video models.">
 <meta property="og:url" content="https://dxstudio.dev/radar/">
 <meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
 <meta property="og:image:alt" content="Prompt Trend Radar — DX STUDIO">
@@ -64,7 +64,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
-<link rel="stylesheet" href="/radar/radar.css?v=20261223c">
+<link rel="stylesheet" href="/radar/radar.css?v=20261224a">
 <script>try{var t=localStorage.getItem('dx-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
 </head>
@@ -106,7 +106,16 @@
     <p class="radar-eyebrow"><span class="radar-live" aria-hidden="true"></span><span>LIVE TREND RADAR</span><span class="radar-sep" aria-hidden="true">·</span><span id="updatedLabel">Loading…</span></p>
     <h1 id="heroTitle">Today's Trending AI Video Models</h1>
     <p class="radar-sub" id="heroSub"></p>
+    <p class="radar-topline" id="heroTopline" hidden></p>
+    <div class="radar-cta-row">
+      <button type="button" class="radar-cta" id="briefBtn" data-act="brief" aria-controls="briefCard" aria-expanded="false">오늘의 브리핑 받기</button>
+      <span class="radar-cta-hint" id="briefHint">무료 · 로그인 없음</span>
+    </div>
     <div class="radar-chips" id="modelChips" role="group" aria-label="AI video models"></div>
+  </section>
+
+  <section class="brief-card" id="briefCard" aria-labelledby="briefTitle" aria-live="polite" tabindex="-1" hidden>
+    <div id="briefBody"></div>
   </section>
 
   <section class="radar-grid" id="radarGrid" aria-busy="true">
@@ -129,7 +138,7 @@
   </section>
 
   <section class="radar-badge" aria-label="Credits">
-    <span><a href="https://mindcase.co/" target="_blank" rel="noopener noreferrer">Powered by Mindcase API</a> · Updated daily · Built by <a href="/">DX STUDIO</a></span>
+    <span><a href="https://mindcase.co/" target="_blank" rel="noopener noreferrer">Powered by Mindcase API</a> · Built by <a href="/">DX STUDIO</a></span>
   </section>
 
   <nav class="radar-flow" aria-label="More from DX STUDIO">
@@ -157,8 +166,9 @@
   </div>
 </div>
 
+<!-- MINDCASE BADGE placeholder (paste after 2026-12-26 submit): <script src="https://api.mindcase.co/badge.js" data-key="<badge_key>" defer></script> -->
 <script src="/assets/web-monetization-config.js?v=20261209a" defer></script>
-<script src="/radar/analytics.js?v=20261223a" defer></script>
-<script src="/radar/app.js?v=20261223b" defer></script>
+<script src="/radar/analytics.js?v=20261224a" defer></script>
+<script src="/radar/app.js?v=20261224a" defer></script>
 </body>
 </html>

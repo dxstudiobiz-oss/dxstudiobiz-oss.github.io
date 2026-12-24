@@ -71,10 +71,10 @@
   else if (choice === "deny") showBar(false);
   else showBar(true); // slim, non-blocking ask
 
-  // Only these four product events are measured; never query strings, prompt text or handles.
+  // Only these product events are measured; never query strings, prompt text or handles.
   window.radarTrack = function (name, params) {
     if (!started || choice !== "allow") return;
-    if (["radar_view", "radar_model_select", "radar_prompt_copy", "radar_outbound_click"].indexOf(name) === -1) return;
+    if (["radar_view", "radar_model_select", "radar_prompt_copy", "radar_outbound_click", "radar_brief_start", "radar_brief_complete"].indexOf(name) === -1) return;
     var clean = { page_location: location.origin + "/radar/" };
     Object.keys(params || {}).forEach(function (k) {
       var v = params[k];

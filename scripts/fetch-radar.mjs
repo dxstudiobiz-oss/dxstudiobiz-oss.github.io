@@ -156,10 +156,18 @@ async function mindcaseRun(apiId, params) {
   // wait=true holds up to 60s. If still running, poll the job results.
   let job = body;
   let guard = 0;
-  while (job && ['queued', 'running'].includes(job.status) && guard++ < 150) {
+  let misses = 0;
+  const pollMax = Math.max(5, Math.min(150, Number(process.env.RADAR_POLL_MAX || 150)));
+  while (job && ['queued', 'running'].includes(job.status) && guard++ < pollMax) {
     await sleep(2000);
     const polled = await apiFetch(`${API}/jobs/${job.job_id}/results`, { headers: { Authorization: `Bearer ${KEY}` } }, 1);
+    if (polled.res.status === 404) {
+      // The results endpoint is load-balanced and can briefly answer 404 while the job is still running.
+      if (++misses > 45) throw new Error(`${apiId}: poll HTTP 404 (job not visible after ${misses} tries)`);
+      continue;
+    }
     if (!polled.res.ok) throw new Error(`${apiId}: poll HTTP ${polled.res.status}`);
+    misses = 0;
     job = polled.body;
   }
   if (job.status && !['completed'].includes(job.status)) {
@@ -555,6 +563,7 @@ async function main() {
   const models = only.length ? RADAR_MODELS.filter((m) => only.includes(m.id)) : RADAR_MODELS;
   if (!models.length) throw new Error(`No models matched RADAR_MODELS=${only.join(',')}`);
   const concurrency = Math.max(1, Math.min(6, Number(process.env.RADAR_CONCURRENCY || 3)));
+  const skipX = process.env.RADAR_SKIP_X === '1';
   const errors = [];
 
   // Trends-only refresh: fills/refreshes the Google Trends card while keeping
@@ -594,25 +603,33 @@ async function main() {
   const sinceYt = ymd(nowMs - 30 * 864e5);
   const tasks = [];
   for (const model of models) {
-    tasks.push(async () => ({ kind: 'yt', model: model.id, body: await mindcaseRun('youtube/videos', { query: model.yt, maxResults: 5, onlyVideosNewerThan: sinceYt }) }));
-    tasks.push(async () => ({ kind: 'x', model: model.id, body: await mindcaseRun('twitter/tweets', { query: `${model.xQuery} -filter:retweets -filter:replies since:${sinceX}`, maxResults: 12 }) }));
+    tasks.push(async () => {
+      try {
+        return { kind: 'yt', model: model.id, body: await mindcaseRun('youtube/videos', { query: model.yt, maxResults: 5, onlyVideosNewerThan: sinceYt }) };
+      } catch (e) { return { kind: 'yt', model: model.id, error: e.message }; }
+    });
+    if (!skipX) tasks.push(async () => {
+      try {
+        return { kind: 'x', model: model.id, body: await mindcaseRun('twitter/tweets', { query: `${model.xQuery} -filter:retweets -filter:replies since:${sinceX}`, maxResults: 12 }) };
+      } catch (e) { return { kind: 'x', model: model.id, error: e.message }; }
+    });
   }
   const results = await pool(tasks, concurrency);
   const ytByModel = new Map();
   const xByModel = new Map();
-  // Map results back in task order (yt, x per model).
-  results.forEach((r, at) => {
-    const m = models[Math.floor(at / 2)];
-    const kind = at % 2 === 0 ? 'yt' : 'x';
-    if (!r.ok) { errors.push(`${m.id} ${kind}: ${r.error}`); console.error(`[radar] ${m.id} ${kind} failed:`, r.error); return; }
-    const { kind: k, model: id, body } = r.value;
-    if (k === 'yt') ytByModel.set(id, body);
-    else xByModel.set(id, body);
+  // Each task reports its own kind and model id, so task order does not matter.
+  results.forEach((r) => {
+    const v = r.ok ? r.value : null;
+    if (!v) return;
+    if (v.error) { errors.push(`${v.model} ${v.kind}: ${v.error}`); console.error(`[radar] ${v.model} ${v.kind} failed:`, v.error); return; }
+    if (v.kind === 'yt') ytByModel.set(v.model, v.body);
+    else xByModel.set(v.model, v.body);
   });
 
   // 2b) Alternate X query for models with sparse chatter (keeps the X card useful).
   const xAltByModel = new Map();
   for (const model of models) {
+    if (skipX) break;
     if (!model.xQueryAlt) continue;
     if (buildX(xByModel.get(model.id), model, nowMs).length >= 3) continue;
     try {
