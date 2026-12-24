@@ -36,7 +36,12 @@ const password='correct test phrase';
 assert.deepEqual(monthBounds(new Date('2026-12-31T15:00:00Z')).label,'2027-01');
 assert.equal(monthBounds(new Date('2026-12-31T14:59:59Z')).label,'2026-12');
 assert.equal(storeLink('https://play.google.com/store/apps/details?id=com.demo.app&referrer=a','play'),'https://play.google.com/store/apps/details?id=com.demo.app');
+assert.equal(storeLink('https://play.google.com/intl/ko/store/apps/details?id=com.demo.app&hl=ko','play'),'https://play.google.com/store/apps/details?id=com.demo.app');
 assert.equal(storeLink('https://apps.apple.com/kr/app/my-app/id12345?x=1','ios'),'https://apps.apple.com/kr/app/my-app/id12345');
+assert.equal(storeLink('https://apps.apple.com/app/id12345?l=ko','ios'),'https://apps.apple.com/app/id12345');
+assert.equal(storeLink('https://itunes.apple.com/kr/app/demo/id12345?mt=8','ios'),'https://apps.apple.com/kr/app/demo/id12345');
+assert.equal(storeLink('https://apps.apple.com.evil.example/app/id12345','ios'),false);
+assert.equal(storeLink('https://itunes.apple.com.evil.example/app/id12345','ios'),false);
 assert.equal(storeLink('https://play.google.com.evil.example/store/apps/details?id=com.demo.app','play'),false);
 assert.deepEqual((await req('ranking')).data.entries,[]);
 const a=await req('join',{name:'A 개발자',password});
@@ -60,7 +65,16 @@ const post=(title,kind='review')=>({title,body:'앱을 직접 써보신 뒤 솔�
 assert.equal((await req('posts',post('앱 A'),a.session,'https://evil.example')).status,403);
 assert.equal((await req('posts',post('앱 A'))).status,401);
 assert.equal((await req('posts',{...post('앱 A'),play:null},a.session)).status,400);
-assert.equal((await req('posts',post('앱 A'),a.session)).status,422);
+{
+  // Without a cached catalog row the server looks the listing up itself; an unreachable or invalid listing still fails clearly.
+  const beforeFetch=globalThis.fetch;
+  try{
+    globalThis.fetch=async()=>new Response('not found',{status:404});
+    const failed=await req('posts',post('앱 A'),a.session);
+    assert.equal(failed.status,422);
+    assert.match(failed.data.error,/Google Play에서 앱과 아이콘을 확인하지 못했어요/);
+  }finally{globalThis.fetch=beforeFetch;}
+}
 const cacheApp=(key)=>db.prepare('INSERT OR REPLACE INTO store_catalog VALUES (?,?,?,?)').run(key,'실제 조회를 모사한 앱','https://play-lh.googleusercontent.com/qa-icon',Math.floor(Date.now()/1000)+3600);
 for(const key of ['play:com.demo.a','play:com.demo.b','play:com.demo.b2','play:com.demo.c','ios:12345','ios:98765','play:com.demo.invite'])cacheApp(key);
 const firstPost=await req('posts',post('앱 A'),a.session);
@@ -69,6 +83,22 @@ const repeatPost=await req('posts',post('앱 A'),a.session);
 assert.equal(repeatPost.status,200);assert.equal(repeatPost.data.duplicate,true);assert.equal(repeatPost.data.id,firstPost.data.id);
 assert.equal((await req('posts',{...post('앱 A'),title:'iOS 전용 예시',ios:'https://apps.apple.com/kr/app/id98765',play:null},x.session)).status,201);
 db.prepare('DELETE FROM posts WHERE title=?').run('iOS 전용 예시');
+{
+  // A storefront-less App Store link that is missing from store_catalog is fetched and cached during POST /posts.
+  const beforeFetch=globalThis.fetch;
+  try{
+    globalThis.fetch=async(url)=>{
+      assert.match(String(url),/itunes\.apple\.com\/lookup\?.*id=55555/);
+      return Response.json({results:[{trackId:55555,trackName:'자동 조회 앱',artworkUrl100:'https://is1-ssl.mzstatic.com/image/demo.jpg'}]});
+    };
+    const lookedUp=await req('posts',{...post('앱 A'),title:'iOS 자동 조회 예시',ios:'https://apps.apple.com/app/id55555',play:null},x.session);
+    assert.equal(lookedUp.status,201);
+    assert.equal(db.prepare('SELECT icon FROM posts WHERE id=?').get(lookedUp.data.id).icon,'https://is1-ssl.mzstatic.com/image/demo.jpg');
+    assert.ok(db.prepare("SELECT 1 AS hit FROM store_catalog WHERE store_key='ios:55555' AND expires>?").get(Math.floor(Date.now()/1000)));
+    db.prepare('DELETE FROM posts WHERE id=?').run(lookedUp.data.id);
+    db.prepare("DELETE FROM store_catalog WHERE store_key='ios:55555'").run();
+  }finally{globalThis.fetch=beforeFetch;}
+}
 assert.equal((await req('posts',post('앱 B','feedback'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 B2'),b.session)).status,201);
 assert.equal((await req('posts',post('앱 C'),x.session)).status,201);

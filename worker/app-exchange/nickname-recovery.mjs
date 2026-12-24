@@ -11,8 +11,8 @@ export async function recoverNickname(env,req,email,time){
     headers:{Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'content-type':'application/json'},
     body:JSON.stringify({
       from:'DX STUDIO <'+env.MAIL_FROM+'>',to:[member.verified],
-      subject:'[DX STUDIO 앱 품앗이] 닉네임 안내',
-      text:'앱 품앗이에 로그인할 때 쓰는 닉네임은 ‘'+member.name+'’입니다.\n\n앱 품앗이: '+new URL('/app-exchange/#sign-in',env.SITE_ORIGIN).href
+      subject:'[DX STUDIO AppConnect] 닉네임 안내',
+      text:'AppConnect에 로그인할 때 쓰는 닉네임은 ‘'+member.name+'’입니다.\n\nAppConnect: '+new URL('/app-exchange/#sign-in',env.SITE_ORIGIN).href
         +'\n\n요청한 적이 없다면 이 메일을 무시해 주세요. 비밀번호는 바뀌지 않았습니다.'
     }),
     signal:AbortSignal.timeout(6500),redirect:'manual'

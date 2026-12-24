@@ -809,7 +809,7 @@
 <link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
 <script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
 <script defer src="/styles/data.js?v=20261220g"></script>
-<script defer src="/styles/styles.js?v=20261223b"></script>
+<script defer src="/styles/styles.js?v=20261224a"></script>
 <script defer src="/assets/dx-newsletter.js?v=20261222a"></script>
 </head>
 <body class="dx-directory st-page">
@@ -928,7 +928,7 @@
 </dialog>
 <div id="stToast" class="st-toast" role="status" aria-live="polite" hidden></div>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
-<script defer src="/assets/web-monetization.js?v=20261218-hub1"></script>
+<script defer src="/assets/web-monetization.js?v=20261224a"></script>
 <script>
 (function(){
   var el = document.getElementById('stSponsorStats');
@@ -938,10 +938,10 @@
     .then(function(d){
       if(!d || !(Number(d.visitors) > 0 || Number(d.requests) > 0)) return;
       var n = Number(d.visitors).toLocaleString('en-US');
-      el.dataset.ko = '30일 실측 방문자 ' + n + '명 →';
-      el.dataset.en = n + ' visitors in the last 30 days →';
-      el.dataset.ja = '30日間の実測訪問者 ' + n + '人 →';
-      el.dataset.zh = '近 30 天实测访客 ' + n + ' 位 →';
+      el.dataset.ko = '30일 실측 방문자 합계 ' + n + '명(일별 유니크 합산·중복 포함) →';
+      el.dataset.en = n + ' visitors in the last 30 days (daily uniques summed · repeat visits counted) →';
+      el.dataset.ja = '30日間の実測訪問者合計 ' + n + '人（日別ユニーク合計・再訪問含む） →';
+      el.dataset.zh = '近 30 天实测访客合计 ' + n + ' 位（每日独立访客合计·含重复访问） →';
       var lg = (document.documentElement.lang || '').toLowerCase();
       el.innerHTML = lg.indexOf('en') === 0 ? el.dataset.en : lg.indexOf('ja') === 0 ? el.dataset.ja : lg.indexOf('zh') === 0 ? el.dataset.zh : el.dataset.ko;
       el.hidden = false;

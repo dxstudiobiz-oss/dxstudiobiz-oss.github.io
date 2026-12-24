@@ -13,17 +13,33 @@
   var choice;
   try { choice = window.localStorage.getItem(key); } catch (e) {}
 
+  // Only these public routes are measured; query strings, hashes and form contents are never sent.
+  var path = window.location.pathname;
+  var routes = {
+    "/launchdesk/": ["/launchdesk/", "LaunchDesk — DX STUDIO"],
+    "/launchdesk/index.html": ["/launchdesk/", "LaunchDesk — DX STUDIO"],
+    "/quote/": ["/quote/", "DX STUDIO — Quote"],
+    "/quote/index.html": ["/quote/", "DX STUDIO — Quote"],
+    "/sponsor/": ["/sponsor/", "DX STUDIO — Sponsor"],
+    "/sponsor/index.html": ["/sponsor/", "DX STUDIO — Sponsor"],
+    "/app-exchange/": ["/app-exchange/", "AppConnect — DX STUDIO"],
+    "/app-exchange/index.html": ["/app-exchange/", "AppConnect — DX STUDIO"]
+  };
+  var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
+  var route = routes[path] || (arcade ? ["/games/arcade/", "DX STUDIO — Mini Games"] : ["/", "DX STUDIO"]);
+  var pageLocation = window.location.origin + route[0];
+
+  function tag() { window.dataLayer.push(arguments); }
+
   function enable() {
     if (started) return;
     started = true;
     window["ga-disable-" + id] = false;
     window.dataLayer = window.dataLayer || [];
-    function tag() { window.dataLayer.push(arguments); }
     tag("js", new Date());
     var referrer = "";
     try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
-    var arcade = window.location.pathname === "/games/arcade/" || window.location.pathname === "/games/arcade/index.html";
-    var safePage = {page_location: window.location.origin + (arcade?"/games/arcade/":"/"), page_referrer: referrer, page_title: arcade?"DX STUDIO — Mini Games":"DX STUDIO"};
+    var safePage = {page_location: pageLocation, page_referrer: referrer, page_title: route[1]};
     tag("config", id, Object.assign({
       send_page_view: false,
       allow_google_signals: false,
@@ -36,19 +52,50 @@
     document.head.appendChild(script);
   }
 
+  // Conversion events: only fixed event names and non-personal fields are accepted.
+  var EVENTS = ["create_order", "create_quote", "gumroad_click", "paypal_click", "sponsor_inquiry_click"];
+  var PARAMS = ["source", "topic", "package", "amount"];
+  window.dxTrack = function (event, params) {
+    if (!started || choice !== "allow" || EVENTS.indexOf(event) === -1) return;
+    var clean = { page_location: pageLocation };
+    Object.keys(params || {}).forEach(function (k) {
+      var v = params[k];
+      if (PARAMS.indexOf(k) === -1) return;
+      if (typeof v === "string") clean[k] = v.slice(0, 40);
+      else if (typeof v === "number" && isFinite(v)) clean[k] = v;
+    });
+    tag("event", event, clean);
+  };
+
   window.dxArcadeEvent = function (event, game) {
     if (!started || choice !== "allow" || !location.pathname.startsWith("/games/arcade/") ||
       !["arcade_start","arcade_finish"].includes(event) ||
       !["reaction","cat","memory","click","color","number"].includes(game)) return;
-    function tag() { window.dataLayer.push(arguments); }
     tag("event",event,{game_id:game,page_location:location.origin+"/games/arcade/"});
   };
 
   document.addEventListener('click',function(event){
-    if(!started||choice!=='allow'||location.pathname!=='/')return;
-    var a=event.target.closest('a[href]');if(!a||a.origin!==location.origin)return;
+    if(!started||choice!=='allow')return;
+    var a=event.target.closest?event.target.closest('a[href]'):null;
+    if(!a)return;
+    var raw=a.getAttribute('href')||'', sponsorPage=path==='/sponsor/'||path==='/sponsor/index.html';
+    if(sponsorPage&&/^mailto:kslee@dxstudio\.dev\?subject=/.test(raw)){
+      window.dxTrack('sponsor_inquiry_click',{source:'email'});
+      return;
+    }
+    var u;
+    try{u=new URL(a.href,window.location.origin);}catch(e){return;}
+    if(u.protocol==='mailto:')return;
+    if(u.hostname==='paypal.me'&&/^\/dxstudiobiz\/?/.test(u.pathname)){
+      window.dxTrack('paypal_click',{source:route[0]});
+    }else if(u.hostname==='dxstudio.gumroad.com'){
+      window.dxTrack('gumroad_click',{source:route[0]});
+    }else if(sponsorPage&&u.hostname===window.location.hostname&&u.pathname==='/quote/'&&u.searchParams.get('topic')==='sponsor'){
+      window.dxTrack('sponsor_inquiry_click',{source:'quote'});
+    }
+    if(location.pathname!=='/')return;
+    if(!a||a.origin!==location.origin)return;
     if(!['/prompts/','/games/','/launchdesk/','/app-exchange/','/hanbando-sky/','/channels/','/partners/','/account/'].includes(a.pathname))return;
-    function tag(){window.dataLayer.push(arguments)}
     tag('event','project_click',{project_path:a.pathname,page_location:location.origin+'/'});
   });
   function save(next) {

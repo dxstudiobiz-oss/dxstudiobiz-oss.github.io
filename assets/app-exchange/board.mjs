@@ -57,7 +57,8 @@ function storeAnchor(type,url){
   if(!url)return null;
   try{
     const u=new URL(url);
-    if(u.protocol!=='https:'||u.hostname!==(type==='ios'?'apps.apple.com':'play.google.com'))return null;
+    if(u.protocol!=='https:'||u.port||u.username||u.password||
+      (type==='ios'?(u.hostname!=='apps.apple.com'&&u.hostname!=='itunes.apple.com'):u.hostname!=='play.google.com'))return null;
     const a=el('a',type==='ios'?'App Store ↗':'Google Play ↗','button');
     a.href=u.href;a.target='_blank';a.rel='noopener noreferrer ugc';return a;
   }catch{return null;}
@@ -814,7 +815,8 @@ async function checkLinks(){
   const result=await Promise.all(entries.map(async({url,name,host})=>{
     try{
       const u=new URL(url);
-      if(u.protocol!=='https:'||u.hostname!==host||u.port||u.username||u.password)
+      if(u.protocol!=='https:'||u.port||u.username||u.password||
+        (host==='apps.apple.com'?(u.hostname!=='apps.apple.com'&&u.hostname!=='itunes.apple.com'):u.hostname!==host))
         return {name,error:'이 스토어의 공식 앱 링크를 넣어 주세요.'};
       // Store metadata and icon problems are warnings only: the post can still go
       // live and the card falls back to its first-letter avatar.

@@ -952,6 +952,7 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
       <a href="#order" data-t="nav.cta">Get listed</a>
       <a href="/privacy.html" data-t="ft.privacy">Privacy policy</a>
       <a href="/terms.html" data-t="ft.terms">Terms of service</a>
+      <button id="web-privacy-settings" type="button" hidden data-dx-ko="개인정보 설정" data-dx-en="Privacy choices" data-dx-ja="プライバシー設定" data-dx-zh="隐私设置" style="background:none;border:0;padding:0;color:#cfe0ff;font:inherit;cursor:pointer">개인정보 설정</button>
     </div>
   </div>
   <div class="wrap">
@@ -975,6 +976,17 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
     <a href="https://builtbyindies.com/products/launchdesk?utm_source=badge&utm_medium=embed&utm_campaign=live" target="_blank"><img src="https://builtbyindies.com/badge/d71ad5ca-b129-4fe0-a528-c23d4172767f.svg" alt="BuiltByIndies" height="60" /></a>
   </div>
 </footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-dx-ko="웹 방문 통계" data-dx-en="Website analytics" data-dx-ja="ウェブ訪問統計" data-dx-zh="网站访问统计">웹 방문 통계</h2>
+  <p data-dx-ko="사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요." data-dx-en="Allow Google Analytics to help us improve this website? You can use every feature without it." data-dx-ja="サイト改善のためGoogle Analyticsの利用を許可しますか？拒否してもすべての機能を利用できます。" data-dx-zh="是否允许 Google Analytics 帮助我们改进网站？拒绝后所有功能仍可正常使用。">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-dx-ko="홈페이지 개인정보 안내" data-dx-en="Website privacy policy" data-dx-ja="ホームページのプライバシー案内" data-dx-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button" data-dx-ko="거부" data-dx-en="Decline" data-dx-ja="拒否" data-dx-zh="拒绝">거부</button>
+    <button id="web-analytics-allow" type="button" data-dx-ko="허용" data-dx-en="Allow" data-dx-ja="許可" data-dx-zh="允许">허용</button>
+  </div>
+</section>
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261224a"></script>
 
 <script>
 'use strict';
@@ -2082,6 +2094,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
   }
 
   if (saved){
+    try{ if(window.dxTrack)window.dxTrack('create_order',{package:pkg,amount:info.price,source:'launchdesk'}); }catch(e){}
     try{ localStorage.setItem('launchdesk.token', saved.access_token); }catch(e){}
     $('#resultMypage').href = MYPAGE_URL + '?token=' + encodeURIComponent(saved.access_token);
     renderResult('ok');
@@ -2097,6 +2110,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
       let data = {};
       try{ data = await res.json(); }catch(e){}
       if (!res.ok || String(data.success) === 'false') throw new Error('form endpoint ' + res.status);
+      try{ if(window.dxTrack)window.dxTrack('create_order',{package:pkg,amount:info.price,source:'launchdesk-mail'}); }catch(e){}
       renderResult('mail');
     }catch(fail){
       renderResult('bad');

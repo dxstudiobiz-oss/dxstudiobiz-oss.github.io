@@ -839,10 +839,23 @@
     } else if (initial) {
       renderSkeleton();
     }
+    if (!initial) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("lang", lang);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
   }
 
   function initLang() {
-    var saved = "";
+    var q = "", saved = "";
+    try { q = String(new URLSearchParams(location.search).get("lang") || "").trim().toLowerCase(); } catch (e) {}
+    if (q === "ko" || q === "en" || q === "ja" || q === "zh") {
+      lang = q;
+      try { localStorage.setItem("dxstudio.lang", q); localStorage.setItem("mp-lang", q); } catch (e) {}
+      return;
+    }
     try { saved = localStorage.getItem("dxstudio.lang") || localStorage.getItem("mp-lang") || ""; } catch (e) {}
     lang = saved === "en" || saved === "ja" || saved === "zh" ? saved : "ko";
   }

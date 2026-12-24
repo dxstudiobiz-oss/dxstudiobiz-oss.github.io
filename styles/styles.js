@@ -157,7 +157,17 @@
   };
 
   var lang = "ko";
-  try { var savedLang = window.localStorage.getItem(LANG_KEY); if (savedLang === "en" || savedLang === "ja" || savedLang === "zh") lang = savedLang; } catch (e) {}
+  try {
+    var urlLang = "";
+    try { urlLang = String(new URLSearchParams(window.location.search).get("lang") || "").trim().toLowerCase(); } catch (e) {}
+    if (urlLang === "ko" || urlLang === "en" || urlLang === "ja" || urlLang === "zh") {
+      lang = urlLang;
+      try { window.localStorage.setItem(LANG_KEY, urlLang); } catch (e) {}
+    } else {
+      var savedLang = window.localStorage.getItem(LANG_KEY);
+      if (savedLang === "en" || savedLang === "ja" || savedLang === "zh") lang = savedLang;
+    }
+  } catch (e) {}
   var state = { filter: "all", q: "", shown: PAGE, list: [], busy: false, shelf: "" };
   var dialogStyle = null;
   var toastTimer = null;
@@ -911,6 +921,11 @@
     b.addEventListener("click", function () {
       try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (e) {}
       syncLanguage(b.dataset.lang);
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("lang", lang);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
     });
   });
 

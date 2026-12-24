@@ -439,6 +439,7 @@
         <a href="/notes/" data-en="Notes" data-ja="ブログ" data-zh="博客">노트</a>
         <a href="/privacy.html" data-en="Privacy policy" data-ja="プライバシーポリシー" data-zh="隐私政策">개인정보처리방침</a>
         <a href="/terms.html" data-en="Terms of service" data-ja="利用規約" data-zh="服务条款">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden data-dx-ko="개인정보 설정" data-dx-en="Privacy choices" data-dx-ja="プライバシー設定" data-dx-zh="隐私设置" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer">개인정보 설정</button>
       </div>
     </div>
     <div class="copyright">
@@ -450,6 +451,17 @@
     <!--/email_off-->
   </div>
 </footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-dx-ko="웹 방문 통계" data-dx-en="Website analytics" data-dx-ja="ウェブ訪問統計" data-dx-zh="网站访问统计">웹 방문 통계</h2>
+  <p data-dx-ko="사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요." data-dx-en="Allow Google Analytics to help us improve this website? You can use every feature without it." data-dx-ja="サイト改善のためGoogle Analyticsの利用を許可しますか？拒否してもすべての機能を利用できます。" data-dx-zh="是否允许 Google Analytics 帮助我们改进网站？拒绝后所有功能仍可正常使用。">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-dx-ko="홈페이지 개인정보 안내" data-dx-en="Website privacy policy" data-dx-ja="ホームページのプライバシー案内" data-dx-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button" data-dx-ko="거부" data-dx-en="Decline" data-dx-ja="拒否" data-dx-zh="拒绝">거부</button>
+    <button id="web-analytics-allow" type="button" data-dx-ko="허용" data-dx-en="Allow" data-dx-ja="許可" data-dx-zh="允许">허용</button>
+  </div>
+</section>
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261224a"></script>
 
 <script>
 (function(){
@@ -735,7 +747,7 @@
     if(trafficKicker) trafficKicker.textContent = tr('실측 트래픽 (Cloudflare 매일 자동 갱신)', 'Measured traffic (Cloudflare, refreshed daily)', '実測トラフィック（Cloudflare 毎日自動更新）', '实测流量（Cloudflare 每日自动更新）');
     if(trafficPeriod) trafficPeriod.textContent = (d.period && d.period.from && d.period.to) ? d.period.from + ' – ' + d.period.to + ' (UTC)' : '';
     var stats = [
-      { k: tr('30일 방문자', 'Visitors · 30 days', '30日間の訪問者', '30 天访客'), v: trafficNum(d.visitors) },
+      { k: tr('30일 방문자 (일별 유니크 합산)', 'Visitors · 30 days (daily unique sum)', '30日間の訪問者（日別ユニーク合計）', '30 天访客（每日独立访客合计）'), v: trafficNum(d.visitors) },
       { k: tr('페이지뷰', 'Page views', 'ページビュー', '页面浏览'), v: trafficNum(d.page_views) },
       { k: tr('요청', 'Requests', 'リクエスト', '请求'), v: trafficNum(d.requests) }
     ];
@@ -754,10 +766,10 @@
     }
     if(trafficFoot){
       trafficFoot.textContent = tr(
-        '출처: Cloudflare Analytics (dxstudio.dev) · 갱신 ' + (d.updated_at_kst || '') + ' · 방문자는 일별 고유 방문자 합, 국가는 요청 수 기준',
-        'Source: Cloudflare Analytics (dxstudio.dev) · updated ' + (d.updated_at_kst || '') + ' · visitors = daily unique visitors summed · countries by requests',
-        '出典: Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 訪問者は日別ユニーク訪問者の合計、国はリクエスト数基準',
-        '来源：Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 访客为每日独立访客之和，国家按请求数统计'
+        '출처: Cloudflare Analytics (dxstudio.dev) · 갱신 ' + (d.updated_at_kst || '') + ' · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 요청 수 기준',
+        'Source: Cloudflare Analytics (dxstudio.dev) · updated ' + (d.updated_at_kst || '') + ' · visitors = daily unique visitors summed (repeat visits counted again) · countries by requests',
+        '出典: Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 訪問者は日別ユニーク訪問者の合計（再訪問は重複計上）、国はリクエスト数基準',
+        '来源：Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 访客为每日独立访客之和（重复访问再次计数），国家按请求数统计'
       );
     }
     trafficBox.hidden = false;
@@ -806,6 +818,8 @@
       count.textContent = msg.value.length;
     }
   } else if(CTX.topic === 'landing'){
+    var ldOther = form.querySelector('input[name="ptype"][value="other"]');
+    if(ldOther) ldOther.checked = true;
     var ldBudget = document.getElementById('budget'); if(ldBudget) ldBudget.value = 'undecided';
     var ldTime = document.getElementById('timeline'); if(ldTime) ldTime.value = 'within_1m';
     if(!msg.value.trim() && prefillText()){
@@ -998,6 +1012,7 @@
       p_name: document.getElementById('name').value.trim() || null,
       p_locale: lang
     }).then(function(row){
+      try{ if(window.dxTrack) window.dxTrack('create_quote',{topic:CTX.topic||'general',source:CTX.from||'quote'}); }catch(e){}
       showOk(row);
     }).catch(function(errp){
       submitBtn.disabled = false;

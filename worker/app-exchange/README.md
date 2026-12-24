@@ -1,4 +1,4 @@
-# DX Studio 앱 품앗이 파일럿
+# DX Studio AppConnect
 
 GitHub Pages로 현재 사이트를 그대로 제공하고, Cloudflare Worker는 `/api/app-exchange/*` 하나의 경로만 처리합니다. D1이 게시글과 댓글을 보관합니다. 기존 광고·통계·LaunchDesk 코드와 라우팅을 변경하지 않습니다.
 

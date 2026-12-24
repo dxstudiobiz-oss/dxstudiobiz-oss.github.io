@@ -245,10 +245,11 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
     .then(function(d){
       if(!d || !(Number(d.visitors) > 0 || Number(d.requests) > 0)) return;
       var n = Number(d.visitors).toLocaleString('en-US');
-      el.dataset.dxKo = '30일 실측 방문자 ' + n + '명 →';
-      el.dataset.dxEn = n + ' visitors in the last 30 days →';
-      el.dataset.dxJa = '30日間の実測訪問者 ' + n + '人 →';
-      el.dataset.dxZh = '近 30 天实测访客 ' + n + ' 位 →';
+      el.dataset.dxKo = '30일 실측 방문자 합계 ' + n + '명(일별 유니크 합산·중복 포함) →';
+      el.dataset.dxEn = n + ' visitors in the last 30 days (daily uniques summed · repeat visits counted) →';
+      el.dataset.dxJa = '30日間の実測訪問者合計 ' + n + '人（日別ユニーク合計・再訪問含む） →';
+      el.dataset.dxZh = '近 30 天实测访客合计 ' + n + ' 位（每日独立访客合计·含重复访问） →';
+      el.title = 'Cloudflare Analytics 실측(일별 유니크 합산)을 매일 자동 갱신한 값';
       var lg = (document.documentElement.lang || '').toLowerCase();
       el.textContent = lg.indexOf('en') === 0 ? el.dataset.dxEn : lg.indexOf('ja') === 0 ? el.dataset.dxJa : lg.indexOf('zh') === 0 ? el.dataset.dxZh : el.dataset.dxKo;
       el.hidden = false;
@@ -264,6 +265,18 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
     try{
       var c = localStorage.getItem('dxstudio.motionprompt.analytics.v1') || localStorage.getItem('dxstudio.webAnalytics.v1');
       if(c === 'allow' && window.dataLayer && window.dataLayer.push){ (function(){ window.dataLayer.push(arguments); })('event', 'radar_outbound_click', { target: 'prompts_widget', page_location: location.origin + '/prompts/' }); }
+    }catch(e){}
+  });
+})();
+</script>
+<script>
+(function(){
+  var pack = document.querySelector('a.mp-conv-link.is-pack[href*="gumroad.com"]');
+  if(!pack) return;
+  pack.addEventListener('click', function(){
+    try{
+      var c = localStorage.getItem('dxstudio.motionprompt.analytics.v1') || localStorage.getItem('dxstudio.webAnalytics.v1');
+      if(c === 'allow' && window.dataLayer && window.dataLayer.push){ (function(){ window.dataLayer.push(arguments); })('event', 'gumroad_click', { source: 'prompts_pack', page_location: location.origin + '/prompts/' }); }
     }catch(e){}
   });
 })();

@@ -25,11 +25,12 @@ function storeLink(raw, type) {
   try {
     const u = new URL(raw);
     if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
-    if (type === 'play' && u.hostname === 'play.google.com' && u.pathname === '/store/apps/details') {
+    if (type === 'play' && u.hostname === 'play.google.com' && /^(?:\/intl\/[a-zA-Z_-]{2,6})?\/store\/apps\/details\/?$/.test(u.pathname)) {
       const id = u.searchParams.get('id');
       if (id && /^[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*)+$/.test(id)) return 'https://play.google.com/store/apps/details?id='+id;
     }
-    if (type === 'ios' && u.hostname === 'apps.apple.com' && /^\/[a-z]{2}\/app(?:\/[^/]+)?\/id\d+\/?$/.test(u.pathname)) return 'https://apps.apple.com'+u.pathname;
+    // Accept storefront-less App Store links and legacy itunes.apple.com links, then store one canonical URL.
+    if (type === 'ios' && (u.hostname === 'apps.apple.com' || u.hostname === 'itunes.apple.com') && /^(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/.test(u.pathname)) return 'https://apps.apple.com'+u.pathname.replace(/\/$/,'');
   } catch {}
   return false;
 }
@@ -571,12 +572,26 @@ async fetch(req, env, ctx){
       const title=str(body.title,2,70), description=str(body.body,10,800);
       const ios=storeLink(body.ios,'ios'), play=storeLink(body.play,'play');
       if (!title || !description || !['review','feedback'].includes(body.kind) || ios===false || play===false || !(ios||play)) return error('앱 이름, 소개, 분류와 공식 스토어 링크를 확인해 주세요.');
-      const {results:verified}=await db.prepare(`SELECT store_key,title,icon FROM store_catalog WHERE store_key IN (?,?) AND expires>?
-        ORDER BY (store_key LIKE 'ios:%') DESC`).bind(storeKey(ios,'ios'),storeKey(play,'play'),now()).all();
-      if(verified.filter(v=>v.title&&validIcon(v.icon)).length!==Number(!!ios)+Number(!!play))
-        return error('게시하기 전에 링크·아이콘 확인을 완료해 주세요.',422);
-      const cache=verified.find(v=>v.title&&validIcon(v.icon));
-      const id=crypto.randomUUID(), t=now();
+      const links=[...(ios?[{kind:'ios',key:storeKey(ios,'ios')}]:[]),...(play?[{kind:'play',key:storeKey(play,'play')}]:[])];
+      const stamp=now();
+      const {results:cached}=await db.prepare(`SELECT store_key,title,icon FROM store_catalog WHERE store_key IN (?,?) AND expires>?
+        ORDER BY (store_key LIKE 'ios:%') DESC`).bind(storeKey(ios,'ios'),storeKey(play,'play'),stamp).all();
+      const ready=new Map(cached.filter(v=>v.title&&validIcon(v.icon)).map(v=>[v.store_key,v]));
+      // A missing or expired catalog row must not block a valid app: look the listing up on the store here and cache it.
+      for(const link of links){
+        if(ready.has(link.key))continue;
+        const found=await fetchListing(link.kind,link.key);
+        if(!found?.title||!validIcon(found.icon))
+          return error(link.kind==='ios'
+            ?'App Store에서 앱과 아이콘을 확인하지 못했어요. 공개된 App Store 앱 링크인지 확인해 주세요.'
+            :'Google Play에서 앱과 아이콘을 확인하지 못했어요. 공개된 Google Play 앱 링크인지 확인해 주세요.',422);
+        await db.prepare(`INSERT INTO store_catalog(store_key,title,icon,expires) VALUES(?,?,?,?)
+          ON CONFLICT(store_key) DO UPDATE SET title=excluded.title,icon=excluded.icon,expires=excluded.expires`)
+          .bind(link.key,found.title,found.icon,stamp+86400).run();
+        ready.set(link.key,{store_key:link.key,title:found.title,icon:found.icon});
+      }
+      const cache=links.map(l=>ready.get(l.key)).find(Boolean);
+      const id=crypto.randomUUID(), t=stamp;
       const same=`person=? AND status='live' AND title=? AND body=? AND kind=? AND ios IS ? AND play IS ?`;
       const identity=[account.id,title,description,body.kind,ios,play];
       // Keep the live transition in the same transaction so the referral trigger still runs.

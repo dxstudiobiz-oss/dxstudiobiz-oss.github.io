@@ -26,7 +26,7 @@ export async function issueMail(env,kind,person,email){
       method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'content-type':'application/json'},
       body:JSON.stringify({
         from:'DX STUDIO <'+env.MAIL_FROM+'>',to:[email],
-        subject:verify?'[DX STUDIO 앱 품앗이] 이메일 확인':'[DX STUDIO 앱 품앗이] 비밀번호 재설정',
+        subject:verify?'[DX STUDIO AppConnect] 이메일 확인':'[DX STUDIO AppConnect] 비밀번호 재설정',
         text:(verify?'복구 이메일을 확인하려면':'새 비밀번호를 설정하려면')+' 아래 링크를 열어주세요.\n\n'+link.href+'\n\n링크는 20분 동안 한 번만 쓸 수 있어요. 요청한 적 없다면 이 메일을 무시해 주세요.'
       }),signal:AbortSignal.timeout(6500),redirect:'manual'
     });
