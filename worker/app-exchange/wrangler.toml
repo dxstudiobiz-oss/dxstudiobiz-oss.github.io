@@ -15,4 +15,4 @@ database_name = "dxstudio-app-exchange"
 database_id = "REPLACE_WITH_D1_ID"
 
 [triggers]
-crons = ["27 18 * * *"]
+crons = ["27 18 * * *", "*/5 * * * *"]

@@ -8,7 +8,7 @@ Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudi
 - 라우트: `dxstudio.dev/api/arcade/*` (Zone `dxstudio.dev`)
 - 프론트: `index.html` 의 `#minigames` 섹션 (카드 `🏆 TOP 10` 버튼 → 모달, 게임 종료 시 10위권 진입 판정)
 
-- 홍보 링크: 등록 시 선택 입력 `link`(https 전용, 200자, 스킴 생략 가능). **허용된 플랫폼 도메인(X·Threads·Instagram·YouTube·TikTok·LinkedIn·Facebook·GitHub·itch.io·Google Play·App Store·Discord·Notion·Substack·Medium·dxstudio.dev, 서브도메인 포함)만 허용**하고 그 밖의 호스트는 `400 bad_link`로 기본 차단합니다. 프로필·페이지 경로가 있어야 하며(github.io·itch.io·dxstudio.dev 루트는 허용), http·IP·포트·계정정보 포함 URL은 거부합니다. TOP 10 닉네임 옆 아이콘으로 표시되며 `nofollow ugc noopener` 새 탭 링크입니다. 기존 DB는 `ALTER TABLE arcade_scores ADD COLUMN link TEXT;` 마이그레이션이 필요합니다.  ## 게임 키와 정렬
+- 홍보 링크: 등록 시 선택 입력 `link`(https 전용, 200자, 스킴 생략 가능). **허용된 플랫폼 도메인(X·Threads·Instagram·YouTube·TikTok·LinkedIn·Facebook·GitHub·itch.io·Google Play·App Store·Discord·Notion·Substack·Medium·dxstudio.dev, 서브도메인 포함)만 허용**하고 그 밖의 호스트는 `400 bad_link`로 기본 차단합니다. 프로필·페이지 하위 경로가 반드시 있어야 하며(github.io·itch.io는 하위 경로 필수, dxstudio.dev 루트만 허용), http·IP·포트·계정정보·역슬래시·제어문자 포함 URL은 거부합니다. TOP 10 닉네임 옆 아이콘으로 표시되며 `nofollow ugc noopener` 새 탭 링크입니다. 기존 DB는 `ALTER TABLE arcade_scores ADD COLUMN link TEXT;` 마이그레이션이 필요합니다.  ## 게임 키와 정렬
 
 | game | 화면 게임 | score | 정렬 | 유효 범위 |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ Cloudflare Worker + D1(`dxstudio-arcade`)로 동작하며, 라우트는 `dxstudi
 - 점수: 숫자가 아니거나 유효 범위 밖(0ms, 음수, 과도한 값)이면 `400 bad_score`
 - 닉네임: NFC 정규화 후 제어문자·양방향/제로폭 문자 제거, HTML 특수문자(`< > " ' \` & \\`) 제거, 공백 정리 후 **1~12자(유니코드 문자 기준)** 만 허용. 그 외 `400 bad_nickname`. 프론트에서도 모든 닉네임을 `textContent`/이스케이프로만 렌더링
 - `POST` 는 `Origin` 헤더가 정확히 `https://dxstudio.dev` 일 때만 허용(Origin 없는 스크립트·curl 요청도 `403 bad_origin`), 본문 2KB 제한, JSON 형식 검사. GET(보드·qualify·health)은 Origin 없이도 허용
+- IP(`CF-Connecting-IP`) 기준 레이트리밋: `POST /scores` 분 10회·시간 120회(isolate 메모리 Map + Cloudflare Cache API). 초과 시 `429 rate_limited`
 - 응답은 전부 `cache-control: no-store`, `x-content-type-options: nosniff`
 - 중복 제출 방지: 한 판이 끝나 등록에 성공하면 그 결과 화면의 입력폼이 사라지고, 재전송은 서버가 같은 `(game, cid, score)` 를 중복으로 처리하지 않음
 

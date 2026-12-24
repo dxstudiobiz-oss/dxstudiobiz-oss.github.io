@@ -27,15 +27,74 @@ const SITE_ORIGIN = "https://dxstudio.dev";
 const MAX_BODY = 2048;
 const TOP_N = 10;
 
-function json(data, status = 200) {
+function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
+      ...extraHeaders,
     },
   });
+}
+
+// ---- IP 기준 레이트리밋 (POST /scores) ----
+// 1) isolate 메모리 Map: 같은 isolate 안의 고정 창 카운터
+// 2) Cloudflare Cache API: 같은 콜로의 다른 isolate까지 공유하는 2차 카운터
+// 둘 중 하나라도 한도를 넘으면 429를 돌려준다.
+const RATE_LIMITS = { scores: { minute: 10, hour: 120 } };
+const rateMem = new Map();
+
+function bumpRateMemory(scope, ip, minute, hour, limits) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  let blocked = false;
+  const specs = [
+    [`${scope}:${ip}:m:${minute}`, limits.minute, 90],
+    [`${scope}:${ip}:h:${hour}`, limits.hour, 3660],
+  ];
+  for (const [key, max, ttl] of specs) {
+    let entry = rateMem.get(key);
+    if (!entry || entry.exp <= nowSec) { entry = { n: 0, exp: nowSec + ttl }; rateMem.set(key, entry); }
+    entry.n += 1;
+    if (entry.n > max) blocked = true;
+  }
+  if (rateMem.size > 4000) {
+    for (const [k, v] of rateMem) if (v.exp <= nowSec) rateMem.delete(k);
+    if (rateMem.size > 4000) rateMem.clear();
+  }
+  return blocked;
+}
+
+async function bumpRateCache(scope, ip, minute, hour, limits) {
+  if (typeof caches === "undefined" || !caches || !caches.default) return false;
+  try {
+    const cache = caches.default;
+    let blocked = false;
+    const specs = [
+      ["m:" + minute, limits.minute, 120],
+      ["h:" + hour, limits.hour, 3660],
+    ];
+    for (const [suffix, max, ttl] of specs) {
+      const key = new Request(`https://dxstudio.dev/__ratelimit/arcade/${scope}/${encodeURIComponent(ip)}/${suffix}`);
+      const hit = await cache.match(key);
+      let n = hit ? (parseInt(await hit.text(), 10) || 0) : 0;
+      n += 1;
+      if (n > max) blocked = true;
+      await cache.put(key, new Response(String(n), { headers: { "Cache-Control": `max-age=${ttl}` } }));
+    }
+    return blocked;
+  } catch { return false; }
+}
+
+async function rateLimited(request, scope) {
+  const ip = (request.headers.get("CF-Connecting-IP") || "unknown").trim().slice(0, 64);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const minute = Math.floor(nowSec / 60), hour = Math.floor(nowSec / 3600);
+  const limits = RATE_LIMITS[scope];
+  const memBlocked = bumpRateMemory(scope, ip, minute, hour, limits);
+  const cacheBlocked = await bumpRateCache(scope, ip, minute, hour, limits);
+  return memBlocked || cacheBlocked;
 }
 
 function cleanNickname(raw) {
@@ -68,7 +127,7 @@ function cleanLink(raw) {
   let v = raw.trim();
   if (!v) return "";
   if (v.length > 200) return null;
-  if (/[\s\u0000-\u001f\u007f-\u009f]/.test(v)) return null;
+  if (/[\s\u0000-\u001f\u007f-\u009f\\]/.test(v)) return null; // 제어문자·공백·역슬래시 거부
   if (!/^https:\/\//i.test(v)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return null; // http:, javascript: 등은 거부
     v = "https://" + v;
@@ -81,9 +140,16 @@ function cleanLink(raw) {
   const h = u.hostname.toLowerCase().replace(/\.$/, "");
   if (!h.includes(".") || h === "localhost") return null;
   if (/^\d+(\.\d+){3}$/.test(h) || h.includes(":")) return null;
+  if (h === "github.io" || h === "itch.io") return null; // 베어 도메인 금지 — 계정 하위 도메인만
   if (!linkHostAllowed(h)) return null;
-  const rootOk = h === "dxstudio.dev" || h.endsWith(".github.io") || h.endsWith(".itch.io");
-  if (!rootOk && (u.pathname === "/" || u.pathname === "")) return null; // 프로필·페이지 경로 필요
+  let decoded;
+  try { decoded = decodeURIComponent(u.pathname); } catch (e) { return null; }
+  if (/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/.test(decoded)) return null;
+  const segs = u.pathname.split("/").filter(Boolean);
+  if (segs.some((s) => s === "." || s === "..")) return null;
+  // github.io·itch.io(및 그 밖의 플랫폼)는 하위 경로(프로필·프로젝트)가 반드시 있어야 한다. 자사 도메인 루트만 허용
+  if (h !== "dxstudio.dev" && segs.length < 1) return null;
+  if (u.search.length > 120) return null;
   u.hash = "";
   return u.href;
 }
@@ -191,6 +257,9 @@ async function handleQualify(env, url) {
 
 async function handlePost(request, env) {
   if (!originAllowed(request)) return json({ ok: false, error: "bad_origin" }, 403);
+  if (await rateLimited(request, "scores")) {
+    return json({ ok: false, error: "rate_limited", message: "Too many submissions. Please try again in a minute." }, 429, { "Retry-After": "60" });
+  }
   let text;
   try { text = await request.text(); } catch (e) { return json({ ok: false, error: "bad_body" }, 400); }
   if (text.length > MAX_BODY) return json({ ok: false, error: "too_large" }, 413);

@@ -8,12 +8,13 @@
 - `POST /api/launchdesk/prefill` `{url, lang}` — 앱스토어/플레이스토어/웹사이트 URL을 서버에서 읽어 제품명(`name`), 한 줄 소개(`tagline`), 설명(`description`), 카테고리(`category`), 타깃(`target`) 초안을 JSON으로 반환한다.
   - Apple App Store는 iTunes lookup API, Google Play·일반 웹사이트는 HTML 메타데이터(og/title/description/본문)를 읽는다.
   - Workers AI `@cf/meta/llama-4-scout-17b-16e-instruct`로 요약하고, AI 호출이 실패하면 페이지 메타데이터만으로 초안을 만든다.
-  - SSRF 방지: http(s)만, localhost·사설 IP·비표준 포트·리다이렉트 루프 차단, 응답 512KB 상한, 9초 타임아웃.
+  - SSRF 방지: 공개 https(443)만, localhost·사설 IPv4/IPv6·IPv4-mapped IPv6(`::ffff:…`)·`*.nip.io`/`*.sslip.io`/`*.xip.io`/`localtest.me` 등 DNS 와일드카드 차단, 리디렉트마다 재검사, 응답 512KB 상한, 9초 타임아웃.
 - `POST /api/launchdesk/upload` `{kind: 'logo'|'screenshot', dataUrl}` — PNG/JPG/WEBP/GIF(5MB 이하, 매직 바이트 검증)를 Supabase Storage 공개 버킷 `launchdesk-assets`의 `logo/…`·`screenshot/…` 경로에 업로드하고 공개 URL을 돌려준다.
 
 ## 보안·설정
 
 - `GET /api/launchdesk/health`를 뺀 모든 요청(prefill·upload·OPTIONS)은 `Origin` 헤더가 정확히 `https://dxstudio.dev`일 때만 허용한다(Origin이 없는 요청도 403).
+- IP(`CF-Connecting-IP`) 기준 레이트리밋: `prefill` 분 8회·시간 45회, `upload` 분 10회·시간 60회. isolate 메모리 Map + Cloudflare Cache API 두 겹으로 세고 초과 시 `429 rate_limited`.
 - 업로드 data URL은 전체 길이를 9MB 상한으로 검사하고 base64 길이 한도 안에서만 디코드한다(실제 5MB 이미지까지 원본 그대로 전송).
 - 시크릿은 Worker에만 둔다. 프론트엔드(정적 HTML/JS)에는 anon 공개 키(Supabase anon)만 있고 service_role·AI 키는 없다.
 - Worker 시크릿: `SUPABASE_SERVICE_ROLE` (Supabase service_role 키, Storage 업로드 전용)

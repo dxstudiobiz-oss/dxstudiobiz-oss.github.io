@@ -20,10 +20,10 @@ const CORS_HEADERS = {
   'Vary': 'Origin'
 };
 
-function json(data, status = 200) {
+function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...CORS_HEADERS }
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...CORS_HEADERS, ...extraHeaders }
   });
 }
 
@@ -43,32 +43,138 @@ const attrs = (tag) => Object.fromEntries(
   [...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(([, key, a, b]) => [key.toLowerCase(), a ?? b])
 );
 
-function isPrivateHost(hostname) {
-  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return true;
-  if (h === '::1' || h === '::' || h.startsWith('fe80:') || h.startsWith('fc') || h.startsWith('fd')) return true;
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) {
-    const p = h.split('.').map(Number);
-    if (p.some(n => n > 255)) return true;
-    if (p[0] === 0 || p[0] === 10 || p[0] === 127) return true;
-    if (p[0] === 169 && p[1] === 254) return true;
-    if (p[0] === 172 && p[1] >= 16 && p[1] <= 31) return true;
-    if (p[0] === 192 && p[1] === 168) return true;
-    if (p[0] === 100 && p[1] >= 64 && p[1] <= 127) return true;
-    if (p[0] >= 224) return true;
+// IPv4 사설·예약 대역: 0/8, 10/8, 100.64/10, 127/8, 169.254/16, 172.16/12, 192.168/16, 198.18/15, 224/4 이상
+function isPrivateIPv4(p) {
+  if (!Array.isArray(p) || p.length !== 4 || p.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+  if (p[0] === 0 || p[0] === 10 || p[0] === 127) return true;
+  if (p[0] === 169 && p[1] === 254) return true;
+  if (p[0] === 172 && p[1] >= 16 && p[1] <= 31) return true;
+  if (p[0] === 192 && p[1] === 168) return true;
+  if (p[0] === 100 && p[1] >= 64 && p[1] <= 127) return true;
+  if (p[0] === 198 && (p[1] === 18 || p[1] === 19)) return true;
+  if (p[0] >= 224) return true;
+  return false;
+}
+
+// IPv6 리터럴을 8개 16비트 그룹으로 펼친다. ::ffff:7f00:1(hex)과 ::ffff:127.0.0.1(dotted) 둘 다 처리한다.
+function ipv6Groups(literal) {
+  let h = literal.toLowerCase();
+  const dotted = h.match(/(\d{1,3}(?:\.\d{1,3}){3})$/);
+  if (dotted) {
+    const o = dotted[1].split('.').map(Number);
+    if (o.some(n => n > 255)) return null;
+    h = h.slice(0, dotted.index) + ((o[0] << 8) | o[1]).toString(16) + ':' + ((o[2] << 8) | o[3]).toString(16);
   }
+  const halves = h.split('::');
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const fill = 8 - head.length - tail.length;
+  if (halves.length === 1 ? fill !== 0 : fill < 0) return null;
+  const groups = [...head, ...Array(Math.max(fill, 0)).fill('0'), ...tail]
+    .map(g => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN));
+  if (groups.length !== 8 || groups.some(Number.isNaN)) return null;
+  return groups;
+}
+
+function isPrivateIPv6(literal) {
+  const g = ipv6Groups(literal);
+  if (!g) return true; // 해석할 수 없는 IPv6 리터럴은 차단
+  if (g.every(x => x === 0)) return true; // ::
+  if (g.slice(0, 7).every(x => x === 0) && g[7] === 1) return true; // ::1
+  if ((g[0] & 0xfe00) === 0xfc00) return true; // fc00::/7 (unique local)
+  if ((g[0] & 0xffc0) === 0xfe80) return true; // fe80::/10 (link-local)
+  if ((g[0] & 0xff00) === 0xff00) return true; // ff00::/8 (multicast)
+  const v4 = () => isPrivateIPv4([g[6] >> 8, g[6] & 0xff, g[7] >> 8, g[7] & 0xff]);
+  if (g.slice(0, 5).every(x => x === 0) && g[5] === 0xffff) return v4(); // IPv4-mapped ::ffff:0:0/96
+  if (g.slice(0, 6).every(x => x === 0) && (g[6] || g[7])) return v4(); // IPv4-compatible ::a.b.c.d
+  if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every(x => x === 0)) return v4(); // NAT64 64:ff9b::/96
+  return false;
+}
+
+// DNS 와일드카드로 사설 IP를 가리키는 이름(127.0.0.1.nip.io 등)과 로컬 전용 도메인
+const PRIVATE_HOST_SUFFIXES = ['.localhost', '.local', '.internal', '.localtest.me', '.nip.io', '.sslip.io', '.xip.io'];
+
+function isPrivateHost(hostname) {
+  const h = String(hostname || '').toLowerCase().trim().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+  if (!h || h === 'localhost') return true;
+  if (PRIVATE_HOST_SUFFIXES.some(s => h === s.slice(1) || h.endsWith(s))) return true;
+  if (h.includes(':')) return isPrivateIPv6(h);
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return isPrivateIPv4(h.split('.').map(Number));
   return false;
 }
 
 function safeTarget(raw) {
   let u;
   try { u = new URL(String(raw || '').trim()); } catch { return null; }
-  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  // 공개 https(기본 포트 443)만 허용한다. http·비표준 포트·계정정보·사설 호스트는 차단.
+  if (u.protocol !== 'https:') return null;
   if (u.username || u.password) return null;
-  if (u.port && u.port !== '80' && u.port !== '443') return null;
+  if (u.port && u.port !== '443') return null;
   if (isPrivateHost(u.hostname)) return null;
   if (u.href.length > 2048) return null;
   return u;
+}
+
+// ---- IP 기준 레이트리밋 ----
+// 1) isolate 메모리 Map: 같은 isolate 안의 고정 창 카운터
+// 2) Cloudflare Cache API: 같은 콜로의 다른 isolate까지 공유하는 2차 카운터
+// 둘 중 하나라도 한도를 넘으면 429를 돌려준다.
+const RATE_LIMITS = {
+  prefill: { minute: 8, hour: 45 },
+  upload:  { minute: 10, hour: 60 }
+};
+const rateMem = new Map();
+
+function bumpRateMemory(scope, ip, minute, hour, limits) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  let blocked = false;
+  const specs = [
+    [`${scope}:${ip}:m:${minute}`, limits.minute, 90],
+    [`${scope}:${ip}:h:${hour}`, limits.hour, 3660]
+  ];
+  for (const [key, max, ttl] of specs) {
+    let entry = rateMem.get(key);
+    if (!entry || entry.exp <= nowSec) { entry = { n: 0, exp: nowSec + ttl }; rateMem.set(key, entry); }
+    entry.n += 1;
+    if (entry.n > max) blocked = true;
+  }
+  if (rateMem.size > 4000) {
+    for (const [k, v] of rateMem) if (v.exp <= nowSec) rateMem.delete(k);
+    if (rateMem.size > 4000) rateMem.clear();
+  }
+  return blocked;
+}
+
+async function bumpRateCache(scope, ip, minute, hour, limits) {
+  if (typeof caches === 'undefined' || !caches || !caches.default) return false;
+  try {
+    const cache = caches.default;
+    let blocked = false;
+    const specs = [
+      ['m:' + minute, limits.minute, 120],
+      ['h:' + hour, limits.hour, 3660]
+    ];
+    for (const [suffix, max, ttl] of specs) {
+      const key = new Request(`https://dxstudio.dev/__ratelimit/launchdesk/${scope}/${encodeURIComponent(ip)}/${suffix}`);
+      const hit = await cache.match(key);
+      let n = hit ? (parseInt(await hit.text(), 10) || 0) : 0;
+      n += 1;
+      if (n > max) blocked = true;
+      await cache.put(key, new Response(String(n), { headers: { 'Cache-Control': `max-age=${ttl}` } }));
+    }
+    return blocked;
+  } catch { return false; }
+}
+
+async function rateLimited(request, scope) {
+  const ip = (request.headers.get('CF-Connecting-IP') || 'unknown').trim().slice(0, 64);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const minute = Math.floor(nowSec / 60), hour = Math.floor(nowSec / 3600);
+  const limits = RATE_LIMITS[scope];
+  const memBlocked = bumpRateMemory(scope, ip, minute, hour, limits);
+  const cacheBlocked = await bumpRateCache(scope, ip, minute, hour, limits);
+  return memBlocked || cacheBlocked;
 }
 
 async function fetchBounded(rawUrl, maxBytes, accept, timeoutMs = 9000) {
@@ -316,6 +422,9 @@ function decodeDataUrl(dataUrl) {
 }
 
 async function handlePrefill(request, env) {
+  if (await rateLimited(request, 'prefill')) {
+    return json({ ok: false, code: 'rate_limited', message: 'Too many requests. Please try again in a minute.' }, 429, { 'Retry-After': '60' });
+  }
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, code: 'bad_json', message: 'Invalid JSON body.' }, 400); }
   const u = safeTarget(body?.url);
@@ -355,6 +464,9 @@ async function handlePrefill(request, env) {
 }
 
 async function handleUpload(request, env) {
+  if (await rateLimited(request, 'upload')) {
+    return json({ ok: false, code: 'rate_limited', message: 'Too many uploads. Please try again in a minute.' }, 429, { 'Retry-After': '60' });
+  }
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE) {
     return json({ ok: false, code: 'not_configured', message: 'Upload is not configured.' }, 503);
   }
