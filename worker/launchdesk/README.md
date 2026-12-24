@@ -13,7 +13,8 @@
 
 ## 보안·설정
 
-- `Origin` 헤더가 있으면 `https://dxstudio.dev`만 허용한다.
+- `GET /api/launchdesk/health`를 뺀 모든 요청(prefill·upload·OPTIONS)은 `Origin` 헤더가 정확히 `https://dxstudio.dev`일 때만 허용한다(Origin이 없는 요청도 403).
+- 업로드 data URL은 전체 길이를 9MB 상한으로 검사하고 base64 길이 한도 안에서만 디코드한다(실제 5MB 이미지까지 원본 그대로 전송).
 - 시크릿은 Worker에만 둔다. 프론트엔드(정적 HTML/JS)에는 anon 공개 키(Supabase anon)만 있고 service_role·AI 키는 없다.
 - Worker 시크릿: `SUPABASE_SERVICE_ROLE` (Supabase service_role 키, Storage 업로드 전용)
 - Worker 바인딩: `AI` (Workers AI), `[vars]` `SUPABASE_URL`

@@ -11,16 +11,16 @@
  */
 
 const GAMES = {
-  shooter:  { dir: "DESC", min: 1, max: 2000000, decimals: 0 }, // Space Shooter wave/boss score
-  breakout: { dir: "DESC", min: 1, max: 2000000, decimals: 0 }, // Neon Breakout stage/combo score
-  dodge:    { dir: "DESC", min: 1, max: 1000000, decimals: 0 }, // Bullet Dodge survival + coins
-  blocks:   { dir: "DESC", min: 1, max: 5000000, decimals: 0 }, // Arcade Blocks (Tetris) score
-  reaction: { dir: "ASC", min: 50, max: 6000, decimals: 0 },   // score = average ms (lower is better)
-  cat:      { dir: "DESC", min: 1, max: 1000, decimals: 0 },    // 30s catch score
-  memory:   { dir: "DESC", min: 1, max: 500, decimals: 0 },    // cleared levels
-  click:    { dir: "DESC", min: 1, max: 500, decimals: 0 },    // clicks in 5s
-  color:    { dir: "DESC", min: 1, max: 2000, decimals: 0 },    // stroop score
-  number:   { dir: "ASC", min: 1, max: 3600, decimals: 1 },     // completion seconds (lower is better)
+  shooter:  { dir: "DESC", min: 1, max: 300000, decimals: 0 }, // Space Shooter wave/boss score
+  breakout: { dir: "DESC", min: 1, max: 300000, decimals: 0 }, // Neon Breakout stage/combo score
+  dodge:    { dir: "DESC", min: 1, max: 100000, decimals: 0 }, // Bullet Dodge survival + coins
+  blocks:   { dir: "DESC", min: 1, max: 300000, decimals: 0 }, // Arcade Blocks (Tetris) score
+  reaction: { dir: "ASC", min: 50, max: 3000, decimals: 0 },   // score = average ms (lower is better)
+  cat:      { dir: "DESC", min: 1, max: 300, decimals: 0 },    // 30s catch score
+  memory:   { dir: "DESC", min: 1, max: 100, decimals: 0 },    // cleared levels
+  click:    { dir: "DESC", min: 1, max: 200, decimals: 0 },    // clicks in 5s
+  color:    { dir: "DESC", min: 1, max: 1000, decimals: 0 },    // stroop score
+  number:   { dir: "ASC", min: 1, max: 600, decimals: 1 },     // completion seconds (lower is better)
 };
 const GAME_KEYS = Object.keys(GAMES);
 const SITE_ORIGIN = "https://dxstudio.dev";
@@ -51,7 +51,43 @@ function cleanNickname(raw) {
   return chars.join("");
 }
 
-function cleanLink(raw) { if (raw === undefined || raw === null) return ""; if (typeof raw !== "string") return null; let v = raw.trim(); if (!v) return ""; if (v.length > 200) return null; if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = "https://" + v; let u; try { u = new URL(v); } catch (e) { return null; } if (u.protocol !== "https:" && u.protocol !== "http:") return null; if (u.username || u.password) return null; const h = u.hostname.toLowerCase(); if (!h.includes(".") || h === "localhost" || h.endsWith(".local") || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.includes(":")) return null; return u.href; } function cleanCid(raw) {
+// 홍보 링크는 허용된 플랫폼(프로필·페이지)만 붙일 수 있다. 목록 밖 호스트는 기본 차단한다.
+const LINK_DOMAINS = [
+  "x.com", "twitter.com", "threads.net", "threads.com", "bsky.app",
+  "instagram.com", "youtube.com", "youtu.be", "tiktok.com",
+  "linkedin.com", "facebook.com", "github.com", "github.io", "itch.io",
+  "play.google.com", "apps.apple.com", "discord.gg", "discord.com",
+  "notion.site", "substack.com", "medium.com", "dxstudio.dev",
+];
+function linkHostAllowed(h) {
+  return LINK_DOMAINS.some((d) => h === d || h.endsWith("." + d));
+}
+function cleanLink(raw) {
+  if (raw === undefined || raw === null) return "";
+  if (typeof raw !== "string") return null;
+  let v = raw.trim();
+  if (!v) return "";
+  if (v.length > 200) return null;
+  if (/[\s\u0000-\u001f\u007f-\u009f]/.test(v)) return null;
+  if (!/^https:\/\//i.test(v)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return null; // http:, javascript: 등은 거부
+    v = "https://" + v;
+  }
+  let u;
+  try { u = new URL(v); } catch (e) { return null; }
+  if (u.protocol !== "https:") return null;
+  if (u.username || u.password) return null;
+  if (u.port) return null;
+  const h = u.hostname.toLowerCase().replace(/\.$/, "");
+  if (!h.includes(".") || h === "localhost") return null;
+  if (/^\d+(\.\d+){3}$/.test(h) || h.includes(":")) return null;
+  if (!linkHostAllowed(h)) return null;
+  const rootOk = h === "dxstudio.dev" || h.endsWith(".github.io") || h.endsWith(".itch.io");
+  if (!rootOk && (u.pathname === "/" || u.pathname === "")) return null; // 프로필·페이지 경로 필요
+  u.hash = "";
+  return u.href;
+}
+function cleanCid(raw) {
   if (typeof raw !== "string") return null;
   const s = raw.trim();
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(s)) return null;
@@ -115,8 +151,7 @@ function classify(game, score, rows) {
 
 function originAllowed(request) {
   const origin = request.headers.get("origin");
-  if (!origin) return true; // non-browser client (curl, server)
-  return origin === SITE_ORIGIN;
+  return origin === SITE_ORIGIN; // Origin 없는 요청(스크립트·curl)도 차단
 }
 
 async function handleGetAll(env) {

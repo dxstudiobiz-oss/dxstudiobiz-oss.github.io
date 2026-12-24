@@ -297,8 +297,15 @@ function sniffImage(bytes) {
   return null;
 }
 
+// data URL 전체 길이를 상한(MAX_JSON_BYTES)으로 제한하고, 정규식도 같은 길이 안에서만 동작하게 한다.
+// (이전에는 String(dataUrl).slice(0, 200)으로 base64 본문이 133바이트에서 잘렸다.)
+const DATA_URL_RE = /^data:([\w.+/-]{1,64});base64,([A-Za-z0-9+/=\s]{1,9000000})$/;
+
 function decodeDataUrl(dataUrl) {
-  const m = /^data:([\w.+/-]+);base64,([A-Za-z0-9+/=\s]+)$/m.exec(String(dataUrl || '').slice(0, 200));
+  if (typeof dataUrl !== 'string') return null;
+  const raw = dataUrl.trim();
+  if (raw.length < 24 || raw.length > MAX_JSON_BYTES) return null;
+  const m = DATA_URL_RE.exec(raw);
   if (!m) return null;
   const declared = m[1].toLowerCase();
   let bin;
@@ -391,16 +398,17 @@ async function handleUpload(request, env) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '');
     const origin = request.headers.get('Origin');
-    if (origin && origin !== ALLOWED_ORIGIN) {
+    const isHealth = path === '/api/launchdesk/health' && request.method === 'GET';
+    // health GET만 Origin 없이 허용한다. 나머지(prefill·upload·OPTIONS)는 허용 오리진을 정확히 요구한다.
+    if (!isHealth && origin !== ALLOWED_ORIGIN) {
       return new Response(JSON.stringify({ ok: false, code: 'forbidden_origin' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
     }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
-
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, '');
     try {
-      if (path === '/api/launchdesk/health' && request.method === 'GET') {
+      if (isHealth) {
         return json({ ok: true, service: 'dxstudio-launchdesk', ai: Boolean(env?.AI?.run) });
       }
       if (path === '/api/launchdesk/prefill' && request.method === 'POST') {
