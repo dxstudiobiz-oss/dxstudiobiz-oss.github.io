@@ -1,0 +1,45 @@
+/* Pixel FX — /games/pixel-fx/ (pixelfx, MIT). Builds on /assets/dx-toolkit.css */
+body.fx-page #tkDialog.tk-dialog{width:min(1080px,calc(100vw - 20px))}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:12px}
+.fx-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid var(--tk-line);border-radius:14px;background:var(--tk-card);overflow:hidden;cursor:pointer;text-align:left;color:var(--tk-ink);font:inherit;-webkit-appearance:none;appearance:none;transition:border-color .15s,transform .15s}
+.fx-card:hover{border-color:var(--tk-accent)}
+.fx-card:focus-visible{outline:2px solid var(--tk-accent);outline-offset:2px}
+.fx-card[hidden]{display:none}
+.fx-stage{position:relative;width:100%;aspect-ratio:6/5;background:#0c0d12;overflow:hidden}
+.fx-card.is-screen .fx-stage{aspect-ratio:16/9}
+.fx-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.fx-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 10px 9px;min-width:0}
+.fx-name{margin:0;font-size:.82rem;font-weight:680;letter-spacing:-.02em;color:var(--tk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fx-badge{flex:none;font:600 .64rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--tk-muted);white-space:nowrap}
+.fx-play-spin{position:absolute;inset:0;display:grid;place-items:center;color:#8f93a3;font:600 .68rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;pointer-events:none}
+/* detail */
+.fx-dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px;align-items:start;flex:none}
+.fx-dlg-stage{position:relative;border:1px solid var(--tk-line);border-radius:14px;background:#0c0d12;overflow:hidden;aspect-ratio:6/5}
+.fx-dlg-stage.is-screen{aspect-ratio:16/9}
+.fx-dlg-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.fx-dlg-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fx-dlg-info p{margin:0;font-size:.84rem;line-height:1.55;color:var(--tk-ink);overflow-wrap:anywhere}
+.fx-id{margin:0;font:650 .72rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tk-muted);overflow-wrap:anywhere}
+.fx-facts{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;margin:0;font-size:.78rem;line-height:1.5}
+.fx-facts dt{color:var(--tk-muted);font-weight:600}
+.fx-facts dd{margin:0;color:var(--tk-ink);overflow-wrap:anywhere}
+.fx-ctl{display:flex;flex-direction:column;gap:7px}
+.fx-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.fx-row>label{flex:none;min-width:52px;font-size:.72rem;font-weight:700;color:var(--tk-muted)}
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 9px;border:1px solid var(--tk-line);border-radius:8px;background:var(--tk-card);color:var(--tk-ink);font:inherit;font-size:.72rem;font-weight:650;line-height:1.2;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.fx-btn:hover{border-color:var(--tk-accent)}
+.fx-btn:focus-visible{outline:2px solid var(--tk-accent);outline-offset:2px}
+.fx-btn[aria-pressed="true"]{border-color:var(--tk-brand);background:var(--tk-brand);color:var(--tk-bg)}
+.fx-btn.is-done{border-color:var(--tk-good);background:var(--tk-good);color:var(--tk-good-ink)}
+.fx-pal{min-height:30px;padding:3px 8px;border:1px solid var(--tk-line);border-radius:8px;background:var(--tk-card);color:var(--tk-ink);font:inherit;font-size:.72rem;font-weight:650;max-width:130px}
+.fx-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.fx-dlg-info .tk-code{flex:none;max-height:210px;overflow:auto;font-size:11.5px}
+@media(max-width:760px){
+  .fx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fx-cap{padding:7px 8px 8px}
+  .fx-name{font-size:.74rem}
+  .fx-badge{font-size:.6rem}
+  .fx-dlg{grid-template-columns:1fr;gap:12px}
+  .fx-facts{grid-template-columns:64px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.fx-card,.fx-btn{transition:none}}

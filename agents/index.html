@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1186027996487922">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 코딩 서브에이전트 171종 — Claude Code·Codex 역할별 에이전트 원문·복사 | DX STUDIO</title>
+<meta name="description" content="VoltAgent/awesome-claude-code-subagents(MIT)의 Claude Code 서브에이전트 171종을 10개 카테고리로 정리한 사전. 이름·설명 검색, 모델(sonnet·haiku·inherit) 필터, frontmatter(name·description·tools·model)와 본문 전문 펼치기, 원문 마크다운·설치 명령 원클릭 복사.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="DX STUDIO">
+<meta name="keywords" content="클로드 코드 서브에이전트, claude code subagents, AI 코딩 에이전트, claude agents, subagent, codex agents, claude code agent, 서브에이전트 모음, awesome-claude-code-subagents, VoltAgent, AI 에이전트, 개발자 프롬프트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/agents/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="AI 코딩 서브에이전트 171종 — Claude Code·Codex 역할별 에이전트 원문·복사 | DX STUDIO">
+<meta property="og:description" content="VoltAgent/awesome-claude-code-subagents(MIT)의 Claude Code 서브에이전트 171종을 10개 카테고리로 정리한 사전. 이름·설명 검색, 모델(sonnet·haiku·inherit) 필터, frontmatter(name·description·tools·model)와 본문 전문 펼치기, 원문 마크다운·설치 명령 원클릭 복사.">
+<meta property="og:url" content="https://dxstudio.dev/agents/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:image:alt" content="DX STUDIO — design &amp; motion resources">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="AI 코딩 서브에이전트 171종 — Claude Code·Codex 역할별 에이전트 원문·복사 | DX STUDIO">
+<meta name="twitter:description" content="VoltAgent/awesome-claude-code-subagents(MIT)의 Claude Code 서브에이전트 171종을 10개 카테고리로 정리한 사전. 이름·설명 검색, 모델(sonnet·haiku·inherit) 필터, frontmatter(name·description·tools·model)와 본문 전문 펼치기, 원문 마크다운·설치 명령 원클릭 복사.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI 코딩 서브에이전트 171종 — Claude Code·Codex 역할별 에이전트","url":"https://dxstudio.dev/agents/","description":"VoltAgent/awesome-claude-code-subagents(MIT)의 Claude Code 서브에이전트 171종을 10개 카테고리로 정리한 사전. 이름·설명 검색, 모델(sonnet·haiku·inherit) 필터, frontmatter(name·description·tools·model)와 본문 전문 펼치기, 원문 마크다운·설치 명령 원클릭 복사.","inLanguage":["ko","en","ja","zh"],"isPartOf":{"@type":"WebSite","name":"DX STUDIO","url":"https://dxstudio.dev/"},"publisher":{"@type":"Organization","name":"DX STUDIO","url":"https://dxstudio.dev/"},"license":"https://dxstudio.dev/agents/#license","mainEntity":{"@type":"ItemList","numberOfItems":171}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DX STUDIO","item":"https://dxstudio.dev/"},{"@type":"ListItem","position":2,"name":"AI Coding Subagents","item":"https://dxstudio.dev/agents/"}]}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/index.css">
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
+<link rel="stylesheet" href="/assets/dx-toolkit.css?v=20261225a">
+<link rel="stylesheet" href="/agents/agents.css?v=20261225a">
+<script>try{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}catch(e){}</script>
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script defer src="/assets/dx-toolkit.js?v=20261225a"></script>
+<script defer src="/agents/agents.js?v=20261225a"></script>
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225b"></script>
+</head>
+<body class="tk-page ag-page">
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈" data-aria-ko="DX STUDIO 홈" data-aria-en="DX STUDIO home" data-aria-ja="DX STUDIO ホーム" data-aria-zh="DX STUDIO 首页"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts" data-dx-ja="AIプロンプト" data-dx-zh="AI 提示词">AI 프롬프트</small></a><a class="dx-project-link" href="/styles/" aria-current="page"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 100종 · CSS" data-dx-en="100 UI motion presets · CSS" data-dx-ja="UIモーションプリセット100種 · CSS" data-dx-zh="100 款 UI 动效预设 · CSS">UI 모션 프리셋 100종 · CSS</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service" data-dx-ja="サービス宣伝" data-dx-zh="服务推广">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community" data-dx-ja="開発者コミュニティ" data-dx-zh="开发者社区">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps" data-dx-ja="ゲーム・アプリ" data-dx-zh="游戏 · 应用">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map" data-dx-ja="3D世界地図" data-dx-zh="3D 世界地图">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels" data-dx-ja="運営チャンネル" data-dx-zh="运营频道">운영 채널</small></a></nav></details><span class="dx-current">Agents</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><button id="tkTheme" class="dx-action mo-theme-btn" type="button" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" data-aria-ja="テーマ切替" data-aria-zh="切换主题">◐</button><a class="dx-action dx-account" href="/account/" data-ko="계정" data-en="Account" data-ja="アカウント" data-zh="账户">계정</a></div></div></header>
+<nav class="mp-promo" aria-label="DX STUDIO">
+  <div class="mp-promo-in">
+    <span class="mp-promo-label" aria-hidden="true">DX STUDIO</span>
+    <div class="mp-promo-links">
+      <a class="mp-promo-link" href="/prompts/"><span class="mp-promo-k">MotionPrompt</span><span class="mp-promo-d" data-ko="AI 영상 프롬프트 22,816개" data-en="22,816 AI video prompts" data-ja="AI動画プロンプト22,816件" data-zh="22,816 条 AI 视频提示词">AI 영상 프롬프트 22,816개</span></a>
+      <a class="mp-promo-link" href="/styles/"><span class="mp-promo-k">Styles</span><span class="mp-promo-d" data-ko="웹 디자인 스타일 752종 · DESIGN.md" data-en="752 web design styles · DESIGN.md" data-ja="Webデザインスタイル752種・DESIGN.md" data-zh="752 种网页设计风格 · DESIGN.md">웹 디자인 스타일 752종 · DESIGN.md</span></a>
+      <a class="mp-promo-link" href="/games/"><span class="mp-promo-k">Apps &amp; Games</span><span class="mp-promo-d" data-ko="출시 게임·앱 구경하기" data-en="See our shipped games &amp; apps" data-ja="リリース済みゲーム・アプリ" data-zh="已上架的游戏 · 应用">출시 게임·앱 구경하기</span></a>
+      <a class="mp-promo-link" href="/launchdesk/"><span class="mp-promo-k">LaunchDesk</span><span class="mp-promo-d" data-ko="글로벌 1,000+ 채널 마케팅" data-en="Global 1,000+ channel marketing" data-ja="グローバル1,000+チャンネル集客" data-zh="全球 1,000+ 渠道营销">글로벌 1,000+ 채널 마케팅</span></a>
+    </div>
+  </div>
+</nav>
+<main class="tk-main" id="main">
+<section class="tk-hero">
+<div class="tk-hero-copy">
+<p class="tk-eyebrow">CLAUDE CODE SUBAGENTS — MIT LICENSE</p>
+<h1 data-ko="AI 코딩 서브에이전트 171종" data-en="171 AI coding subagents" data-ja="AIコーディングサブエージェント171種" data-zh="171 款 AI 编程子代理">AI 코딩 서브에이전트 171종</h1>
+<p class="tk-lede" data-i18n-html="1" data-ko="Claude Code·Codex 같은 AI 코딩 에이전트에 붙이는 <strong>역할별 서브에이전트 171종</strong>을 10개 카테고리로 정리했습니다. <strong>name·description·tools·model</strong> frontmatter와 본문 전문을 그대로 보고, 검색·모델 필터로 골라 <strong>원문 마크다운과 설치 명령</strong>을 원클릭으로 복사하세요." data-en="<strong>171 role-based subagents</strong> for AI coding agents like Claude Code and Codex, organized into 10 categories. Read each <strong>name, description, tools and model</strong> frontmatter with the full prompt text, then filter by search or model and copy the <strong>original markdown or install command</strong> in one click." data-ja="Claude Code や Codex などのAIコーディングエージェントに組み込む<strong>役割別サブエージェント171種</strong>を10カテゴリに整理しました。<strong>name・description・tools・model</strong> のfrontmatterと本文全文をそのまま確認し、検索・モデルフィルターで選んで<strong>原文マークダウンとインストールコマンド</strong>をワンクリックでコピーできます。" data-zh="把可接入 Claude Code、Codex 等 AI 编程代理的 <strong>171 款角色化子代理</strong>整理为 10 个分类。直接查看 <strong>name、description、tools、model</strong> frontmatter 与正文全文，用搜索和模型筛选挑好后，一键复制<strong>原文 Markdown 或安装命令</strong>。">Claude Code·Codex 같은 AI 코딩 에이전트에 붙이는 <strong>역할별 서브에이전트 171종</strong>을 10개 카테고리로 정리했습니다. <strong>name·description·tools·model</strong> frontmatter와 본문 전문을 그대로 보고, 검색·모델 필터로 골라 <strong>원문 마크다운과 설치 명령</strong>을 원클릭으로 복사하세요.</p>
+<a class="tk-quote-link" href="/prompts/" data-ko="← AI 영상 프롬프트 22,816개 보기" data-en="← 22,816 AI video prompts" data-ja="← AI動画プロンプト22,816件を見る" data-zh="← 查看 22,816 条 AI 视频提示词">← AI 영상 프롬프트 22,816개 보기</a>
+</div>
+<div class="tk-stats" aria-hidden="true">
+<div><strong>171</strong><span data-ko="서브에이전트" data-en="subagents" data-ja="サブエージェント" data-zh="个子代理">서브에이전트</span></div>
+<div><strong>10</strong><span data-ko="카테고리" data-en="categories" data-ja="カテゴリ" data-zh="个分类">카테고리</span></div>
+<div><strong>3</strong><span data-ko="모델" data-en="models" data-ja="モデル" data-zh="种模型">모델</span></div>
+<div><strong>MIT</strong><span data-ko="라이선스" data-en="license" data-ja="ライセンス" data-zh="许可">라이선스</span></div>
+</div>
+</section>
+<nav class="tk-cross" aria-label="DX STUDIO toolkit"><a href="/styles/ui-styles/">UI Styles <b>89</b></a><a href="/motion/principles/">Motion Principles <b>23</b></a><a href="/taste/">Taste <b>76·64</b></a><a href="/motion/">UI Motion <b>100</b></a><a href="/styles/game-art/">Game Art <b>20</b></a><a href="/icons/">Icons <b>2,212</b></a><a href="/games/pixel-fx/">Pixel FX <b>244</b></a><span aria-current="page">Agents <b>171</b></span><a href="/styles/">Styles <b>752</b></a></nav>
+<section class="tk-toolbar" aria-label="에이전트 검색과 필터" data-aria-ko="에이전트 검색과 필터" data-aria-en="Agent search and filters" data-aria-ja="エージェントの検索とフィルター" data-aria-zh="智能体搜索与筛选">
+  <div class="tk-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="agSearch" type="search" autocomplete="off" spellcheck="false" placeholder="이름·설명으로 검색 (예: react, security, review)" data-ph-ko="이름·설명으로 검색 (예: react, security, review)" data-ph-en="Search by name or description (e.g. react, security, review)" data-ph-ja="名前・説明で検索（例: react, security, review）" data-ph-zh="按名称或描述搜索（如 react、security、review）" aria-label="에이전트 검색" data-aria-ko="에이전트 검색" data-aria-en="Search agents" data-aria-ja="エージェント検索" data-aria-zh="搜索智能体">
+    <kbd>/</kbd>
+  </div>
+  <div class="ag-filters-row">
+    <div class="ag-flabel"><span data-ko="카테고리" data-en="Category" data-ja="カテゴリ" data-zh="分类">카테고리</span></div>
+    <div class="tk-filters" id="agCats" role="group" aria-label="카테고리" data-aria-ko="카테고리" data-aria-en="Categories" data-aria-ja="カテゴリ" data-aria-zh="分类"></div>
+    <div class="ag-flabel"><span data-ko="모델" data-en="Model" data-ja="モデル" data-zh="模型">모델</span></div>
+    <div class="tk-filters" id="agModels" role="group" aria-label="모델" data-aria-ko="모델" data-aria-en="Model" data-aria-ja="モデル" data-aria-zh="模型"></div>
+  </div>
+</section>
+<div class="tk-resultbar"><span id="agCount" aria-live="polite"></span><button type="button" id="agReset" class="tk-reset" hidden data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<div class="ag-grid" id="agGrid"></div>
+<div class="tk-empty" id="agLoading"><div class="tk-empty-icon" aria-hidden="true">⌘</div><h3 data-ko="에이전트 데이터 불러오는 중…" data-en="Loading agent data…" data-ja="エージェントデータを読み込み中…" data-zh="正在加载智能体数据…">에이전트 데이터 불러오는 중…</h3><p>VoltAgent · 171 agents</p></div>
+<div class="tk-empty" id="agEmpty" hidden><div class="tk-empty-icon" aria-hidden="true">⌕</div><h3 data-ko="검색 결과가 없습니다." data-en="Nothing matched." data-ja="該当する結果がありません。" data-zh="没有找到匹配的结果。">검색 결과가 없습니다.</h3><p data-ko="다른 이름·설명이나 카테고리·모델을 선택해 보세요." data-en="Try another name, description, category or model." data-ja="別の名前・説明やカテゴリ・モデルをお試しください。" data-zh="换个名称、描述、分类或模型试试。">다른 이름·설명이나 카테고리·모델을 선택해 보세요.</p><button type="button" onclick="document.getElementById('agReset').click()" data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<section class="tk-attr" id="license" aria-label="출처 및 라이선스">
+<h2 data-ko="출처 · 라이선스 (VoltAgent, MIT)" data-en="Source &amp; license (VoltAgent, MIT)" data-ja="出典・ライセンス（VoltAgent、MIT）" data-zh="来源与许可（VoltAgent，MIT）">출처 · 라이선스 (VoltAgent, MIT)</h2>
+<p data-ko="이 페이지의 에이전트 171종은 <strong>VoltAgent/awesome-claude-code-subagents</strong> 저장소의 <code>categories/</code> 10개 카테고리 마크다운을 frontmatter(name·description·tools·model)와 본문 전문 그대로 가져온 것입니다. 원본 172개 중 공격적 보안 테스트용 1건(<code>04-quality-security/penetration-tester.md</code>)은 제외하고 171종만 수록했습니다." data-i18n-html="1" data-en="The 171 agents here are the <strong>VoltAgent/awesome-claude-code-subagents</strong> category markdown files across 10 categories, with their name, description, tools and model frontmatter and full prompt text kept verbatim. Of the 172 original files, the single offensive-security testing agent (<code>04-quality-security/penetration-tester.md</code>) is excluded, leaving 171." data-ja="このページのエージェント171種は <strong>VoltAgent/awesome-claude-code-subagents</strong> リポジトリの <code>categories/</code> 10カテゴリのマークダウンを、frontmatter（name・description・tools・model）と本文全文そのまま取得したものです。元の172件のうち攻撃的セキュリティテスト用の1件（<code>04-quality-security/penetration-tester.md</code>）を除き、171種のみ収録しています。" data-zh="本页的 171 款智能体取自 <strong>VoltAgent/awesome-claude-code-subagents</strong> 仓库 <code>categories/</code> 10 个分类的 Markdown 文件，frontmatter（name、description、tools、model）与正文全文原样保留。原 172 个文件中排除了 1 个攻击性安全测试代理（<code>04-quality-security/penetration-tester.md</code>），共收录 171 款。">이 페이지의 에이전트 171종은 <strong>VoltAgent/awesome-claude-code-subagents</strong> 저장소의 <code>categories/</code> 10개 카테고리 마크다운을 frontmatter(name·description·tools·model)와 본문 전문 그대로 가져온 것입니다. 원본 172개 중 공격적 보안 테스트용 1건(<code>04-quality-security/penetration-tester.md</code>)은 제외하고 171종만 수록했습니다.</p>
+<div class="tk-attr-src">
+<p><strong>VoltAgent/awesome-claude-code-subagents</strong> — <span>MIT License · Copyright (c) 2025 VoltAgent</span></p>
+<p>원본: <a href="https://github.com/VoltAgent/awesome-claude-code-subagents" target="_blank" rel="noopener nofollow">github.com/VoltAgent/awesome-claude-code-subagents</a></p>
+<details><summary data-ko="MIT 라이선스 전문 보기" data-en="Show the MIT license text" data-ja="MITライセンス全文を見る" data-zh="查看 MIT 许可全文">MIT 라이선스 전문 보기</summary><pre>MIT License
+
+Copyright (c) 2025 VoltAgent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<div class="tk-attr-links"><a href="/agents/LICENSE.txt" target="_blank" rel="noopener">LICENSE 원문 파일 (LICENSE.txt)</a><a href="https://github.com/VoltAgent/awesome-claude-code-subagents" target="_blank" rel="noopener nofollow">GitHub 원본 →</a></div>
+</div>
+<p class="tk-meta">원문 설치 방법: <code>claude plugin marketplace add VoltAgent/awesome-claude-code-subagents</code> 후 <code>claude plugin install voltagent-lang</code>처럼 카테고리 플러그인을 설치하거나, 카드의 설치 명령으로 개별 파일을 <code>~/.claude/agents/</code>에 내려받습니다. 에이전트 이름·설명·본문은 원문 그대로의 영문이며, 검색·필터·복사 UI와 한국어 안내는 DX STUDIO가 새로 작성했습니다.</p>
+</section>
+<section class="tk-cta" aria-label="제작 및 견적">
+<div><h2><span data-ko="내 프로젝트에 AI 코딩 에이전트 붙이기" data-en="Wire AI coding subagents into your project" data-ja="プロジェクトにAIコーディングエージェントを" data-zh="把 AI 编程子代理接进你的项目">내 프로젝트에 AI 코딩 에이전트 붙이기</span></h2><p><span data-ko="AI 에이전트·자동화 구축은 견적 문의로, 앱·웹 제작 전반은 DX STUDIO가 맡습니다." data-en="AI agent and automation builds by quote — DX STUDIO handles the full app and web build too." data-ja="AIエージェント・自動化の構築は見積もり相談、アプリ・Web制作全般はDX STUDIOが担当します。" data-zh="AI 代理与自动化搭建按报价，应用与网页整体制作也由 DX STUDIO 负责。">AI 에이전트·자동화 구축은 견적 문의로, 앱·웹 제작 전반은 DX STUDIO가 맡습니다.</span></p></div>
+<div class="tk-cta-actions">
+<a class="tk-cta-primary" href="/quote/?from=agents">AI·자동화 제작 견적 문의 →</a>
+<a class="tk-cta-ghost" href="/prompts/">AI 프롬프트 22,816개 보기 →</a>
+</div>
+</section>
+</main>
+<footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내" data-aria-ko="사이트 안내" data-aria-en="Site navigation" data-aria-ja="サイト案内" data-aria-zh="网站导航"><a href="/about/" data-ko="회사 소개" data-en="About" data-ja="会社概要" data-zh="关于我们">회사 소개</a><a href="/notes/" data-ko="개발 블로그" data-en="Dev blog" data-ja="開発ブログ" data-zh="开发博客">개발 블로그</a><a href="/quote/" data-ko="견적 문의" data-en="Get a quote" data-ja="見積もりの相談" data-zh="咨询报价">견적 문의</a><a href="/launchdesk/" data-ko="LaunchDesk" data-en="LaunchDesk" data-ja="LaunchDesk" data-zh="LaunchDesk">LaunchDesk</a><a href="/terms.html" data-ko="이용약관" data-en="Terms" data-ja="利用規約" data-zh="服务条款">이용약관</a><a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy" data-ja="プライバシーポリシー" data-zh="隐私政策">개인정보처리방침</a><button id="web-privacy-settings" type="button" hidden data-ko="개인정보 설정" data-en="Privacy choices" data-ja="プライバシー設定" data-zh="隐私设置">개인정보 설정</button></nav><p class="biz" data-i18n-html="1" data-ko="<b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-ja="DX Studio（DX STUDIO）· 代表 イ・グァンスン · 事業者登録番号 404-45-01177 · 仁川広域市 南洞区 青能大路 581, 502-314号（論峴洞、光成プラザ）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-zh="DX Studio（DX STUDIO）· 代表 Lee Kwan-Seung · 营业执照号 404-45-01177 · 仁川广域市 南洞区 青能大路 581, 502-314室（论岘洞，光成广场）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-ko="웹 방문 통계" data-en="Website analytics" data-ja="ウェブ訪問統計" data-zh="网站访问统计">웹 방문 통계</h2>
+  <p data-ko="사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요." data-en="Allow Google Analytics to help us improve this website? You can use every feature without it." data-ja="サイト改善のためGoogle Analyticsを許可しますか？拒否してもすべての機能を使えます。" data-zh="是否允许 Google Analytics 帮助我们改进网站？拒绝也可使用全部功能。">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-ko="홈페이지 개인정보 안내" data-en="Website privacy policy" data-ja="サイトのプライバシー案内" data-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions"><button id="web-analytics-deny" type="button" data-ko="거부" data-en="Decline" data-ja="拒否" data-zh="拒绝">거부</button><button id="web-analytics-allow" type="button" data-ko="허용" data-en="Allow" data-ja="許可" data-zh="允许">허용</button></div>
+</section>
+<dialog id="tkDialog" class="tk-dialog ga-dialog" aria-labelledby="tkDialogTitle">
+<div class="tk-dialog-inner">
+<header class="tk-dialog-head"><div><h2 id="tkDialogTitle"></h2><p id="tkDialogSub"></p></div><button type="button" class="tk-x" data-close aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></header>
+<div class="tk-dialog-body" id="tkDialogBody"></div>
+<footer class="tk-dialog-foot" id="tkDialogFoot"></footer>
+</div>
+</dialog>
+<div id="tkToast" class="tk-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

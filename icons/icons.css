@@ -1,0 +1,69 @@
+/* Icon dictionary — /icons/ (Lucide, ISC). Builds on /assets/dx-toolkit.css */
+.ic-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+.ic-ctl{display:flex;align-items:center;gap:9px;min-width:0;min-height:46px;padding:7px 12px;border:1px solid var(--tk-line);border-radius:12px;background:var(--tk-card)}
+.ic-ctl>label{flex:none;font-size:.76rem;font-weight:700;color:var(--tk-muted);white-space:nowrap}
+.ic-ctl input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--tk-accent);cursor:pointer}
+.ic-ctl output{flex:none;min-width:40px;text-align:right;font:650 .76rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--tk-ink)}
+.ic-color{display:flex;align-items:center;gap:6px;min-width:0;flex:1;justify-content:flex-end}
+.ic-color input[type=color]{flex:none;width:32px;height:28px;padding:0;border:1px solid var(--tk-line);border-radius:8px;background:var(--tk-card);cursor:pointer;-webkit-appearance:none;appearance:none}
+.ic-color input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+.ic-color input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
+.ic-auto{flex:none;display:inline-flex;align-items:center;min-height:28px;padding:4px 8px;border:1px solid var(--tk-line);border-radius:8px;background:var(--tk-card);color:var(--tk-ink);font:inherit;font-size:.7rem;font-weight:660;cursor:pointer;white-space:nowrap}
+.ic-auto.is-on{border-color:var(--tk-accent);background:var(--tk-accent-soft);color:var(--tk-accent)}
+.ic-sw{flex:none;width:22px;height:22px;padding:0;border:1px solid var(--tk-line);border-radius:6px;background:var(--c);cursor:pointer}
+.ic-sw.is-on{outline:2px solid var(--tk-accent);outline-offset:1px}
+/* shelf: favorites + recent copies */
+.ic-shelf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:0}
+.ic-shelf:empty{display:none}
+.ic-shelfbtn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 11px;border:1px solid var(--tk-line);border-radius:999px;background:var(--tk-card);color:var(--tk-ink);font:inherit;font-size:.78rem;font-weight:650;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.ic-shelfbtn:hover{border-color:var(--tk-accent)}
+.ic-shelfbtn.is-on{border-color:var(--tk-brand);background:var(--tk-brand);color:var(--tk-bg)}
+.ic-shelfbtn b{font-weight:650;opacity:.7;font-variant-numeric:tabular-nums}
+.ic-shelflabel{font-size:.72rem;font-weight:700;color:var(--tk-muted);margin-left:4px}
+.ic-shelfbtn.ic-recent{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;font-weight:600}
+/* grid + card */
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ic-card{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:11px 11px 11px;border:1px solid var(--tk-line);border-radius:14px;background:var(--tk-card);box-shadow:0 1px 2px #17181b08,0 10px 26px -22px #17181b40}
+.ic-prev{display:grid;place-items:center;width:100%;height:84px;padding:6px;border:1px solid transparent;border-radius:11px;background:var(--tk-soft);color:var(--tk-ink);cursor:zoom-in;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.ic-prev:hover{border-color:var(--tk-accent)}
+.ic-prev:focus-visible{outline:2px solid var(--tk-accent);outline-offset:2px}
+.ic-prev svg{display:block;flex:none}
+.ic-fav{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--tk-line);border-radius:8px;background:var(--tk-card);color:var(--tk-muted);font-size:15px;line-height:1;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.ic-fav:hover{border-color:var(--tk-accent);color:var(--tk-ink)}
+.ic-fav[aria-pressed="true"]{border-color:#e4a1bd;background:#5a29471a;color:#d1437a}
+html[data-dx-theme="dark"] .ic-fav[aria-pressed="true"]{background:#5a29474d;color:#ff9fc4;border-color:#8a4a68}
+.ic-name{margin:0;font:650 .8rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.01em;color:var(--tk-ink);overflow-wrap:anywhere}
+.ic-cat{margin:0;color:var(--tk-muted);font-size:.68rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:auto}
+.ic-actions .tk-btn{min-height:32px;padding:4px 2px;font-size:.7rem;border-radius:8px}
+.ic-more{display:flex;justify-content:center;margin:18px 0 0}
+.ic-more .tk-btn{min-width:200px;min-height:42px;border-radius:999px}
+/* detail dialog */
+.ic-dialog{width:min(780px,calc(100vw - 20px))}
+.ic-dlg-top{display:flex;align-items:center;gap:16px;min-width:0;flex:none}
+.ic-dlg-prev{flex:none;display:grid;place-items:center;width:118px;height:118px;border:1px solid var(--tk-line);border-radius:16px;background:var(--tk-soft);color:var(--tk-ink)}
+.ic-dlg-meta{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ic-dlg-meta h3{margin:0;font:680 1rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.ic-dlg-comp{margin:0;color:var(--tk-muted);font-size:.82rem;overflow-wrap:anywhere}
+.ic-code{display:flex;flex-direction:column;gap:6px;min-width:0;flex:none}
+.ic-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ic-code-head .tk-btn{min-height:30px;padding:4px 10px;font-size:.72rem}
+.ic-dialog .tk-code{max-height:220px;overflow:auto}
+.ic-uses{margin:0;padding-left:18px;color:var(--tk-muted);font-size:.82rem;line-height:1.6}
+@media(max-width:760px){
+  .ic-controls{grid-template-columns:1fr}
+  .ic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ic-card{padding:9px 9px 10px;border-radius:12px}
+  .ic-prev{height:70px}
+  .ic-fav{top:13px;right:13px;width:26px;height:26px;font-size:14px}
+  .ic-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ic-actions .tk-btn{min-height:30px;font-size:.68rem}
+  .ic-name{font-size:.74rem}
+  .ic-dlg-prev{width:88px;height:88px}
+  .ic-dlg-prev svg{width:64px;height:64px}
+}
+@media(max-width:360px){
+  .ic-grid{grid-template-columns:1fr}
+  .ic-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.ic-prev,.ic-fav,.ic-shelfbtn{transition:none}}
