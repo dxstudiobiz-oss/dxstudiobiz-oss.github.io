@@ -1,0 +1,61 @@
+/* Game Art Styles 20 — /styles/game-art/ (© 2026 DX Studio). Builds on /assets/dx-toolkit.css */
+.tk-grid.ga-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.ga-card{padding:10px 10px 12px;gap:0}
+.ga-thumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--tk-soft);aspect-ratio:1/1;cursor:zoom-in;-webkit-appearance:none;appearance:none}
+.ga-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ga-card:hover .ga-thumb img,.ga-card:focus-within .ga-thumb img{transform:scale(1.04)}
+.ga-thumb:focus-visible{outline:2px solid var(--tk-accent);outline-offset:2px}
+.ga-no{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#0e0f14b8;color:#fff;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ga-zoom{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#fff;color:#15161a;font:660 11px/1 "Pretendard Variable",Pretendard,Inter,system-ui,sans-serif;box-shadow:0 4px 14px #00000026;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;pointer-events:none}
+.ga-card:hover .ga-zoom,.ga-card:focus-within .ga-zoom{opacity:1;transform:translateY(0)}
+.ga-card:focus-within .ga-thumb:focus-visible~.ga-body .ga-title{color:var(--tk-ink)}
+.ga-body{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;padding:11px 4px 0}
+.ga-title{font-size:1rem;line-height:1.3}
+.ga-line{margin:0;color:var(--tk-muted);font-size:.79rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ga-genres{gap:4px}
+.ga-genres .tk-chip{font-size:.66rem;min-height:20px;padding:1px 7px}
+.ga-pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:2px 0 0}
+.ga-sw{display:flex;align-items:center;gap:5px;min-width:0;min-height:26px;padding:3px 5px;border:1px solid var(--tk-line);border-radius:7px;background:var(--tk-card);color:var(--tk-ink);font:inherit;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.ga-sw:hover{border-color:var(--tk-accent)}
+.ga-sw:focus-visible{outline:2px solid var(--tk-accent);outline-offset:2px}
+.ga-sw i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #00000026}
+.ga-sw code{min-width:0;font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.01em;color:var(--tk-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ga-sw.is-done{border-color:var(--tk-good);background:color-mix(in srgb,var(--tk-good) 12%,var(--tk-card))}
+.ga-card .tk-actions{padding-top:2px}
+.ga-card .tk-btn{font-size:.76rem;min-height:36px;padding:7px 8px}
+.ga-cc{margin:0;color:var(--tk-muted);font-size:.64rem;line-height:1.4;opacity:.82}
+/* dialog */
+.ga-dialog{width:min(960px,calc(100vw - 20px))}
+.ga-dialog .tk-dialog-body{gap:10px}
+.ga-dlg{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+.ga-dlg-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ga-dlg-info p{margin:0}
+.ga-dlg-info h3{margin:4px 0 0}
+.ga-big{margin:0;width:100%}
+.ga-big img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--tk-line)}
+.ga-big figcaption{margin-top:6px;color:var(--tk-muted);font-size:.72rem;text-align:center}
+.ga-dlg-pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ga-dlg-pal .ga-sw{flex-direction:column;align-items:stretch;gap:6px;padding:6px;text-align:center}
+.ga-dlg-pal .ga-sw i{width:100%;height:46px;border-radius:8px}
+.ga-dlg-pal .ga-sw code{text-align:center;font-size:11px}
+.ga-dlg-lic{margin:2px 0 0;padding:10px 12px;border:1px solid var(--tk-line);border-radius:10px;background:var(--tk-soft);color:var(--tk-muted);font-size:.76rem;line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:720px){
+  .ga-dlg{grid-template-columns:1fr;gap:12px}
+  .ga-big{max-width:min(100%,400px);margin:0 auto}
+}
+/* license box */
+.ga-license{margin:26px 0 0;padding:16px 20px;border:1px solid var(--tk-line);border-radius:16px;background:var(--tk-card);text-align:center}
+.ga-license-line{margin:0 0 6px;font-size:.86rem;line-height:1.55;color:var(--tk-ink);overflow-wrap:anywhere}
+.ga-license-help{margin:0;font-size:.78rem;line-height:1.55;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+@media(hover:none){.ga-zoom{display:none}}
+@media(max-width:1080px){.tk-grid.ga-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:880px){.tk-grid.ga-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.tk-grid.ga-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:480px){
+  .tk-grid.ga-grid{grid-template-columns:1fr;gap:14px}
+  .ga-pal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ga-dlg-pal{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .ga-dlg-pal .ga-sw i{height:34px}
+  .ga-dlg-pal .ga-sw code{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){.ga-thumb img,.ga-zoom,.ga-sw{transition:none!important}.ga-card:hover .ga-thumb img{transform:none}}

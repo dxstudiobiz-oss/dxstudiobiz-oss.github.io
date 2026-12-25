@@ -1,6 +1,6 @@
 # DX Studio
 
-> DX Studio is an independent app and web studio at https://dxstudio.dev. We build and operate a 22,816-prompt AI video prompt library (MotionPrompt), 752 DESIGN.md web design systems (Styles), 100 live UI motion presets (UI Motion), a UI Styles dictionary, Motion Principles and Taste design directions, a live Prompt Trend Radar, browser games and launch services for developers.
+> DX Studio is an independent app and web studio at https://dxstudio.dev. We build and operate a 22,816-prompt AI video prompt library (MotionPrompt), 752 DESIGN.md web design systems (Styles), 100 live UI motion presets (UI Motion), a UI Styles dictionary, Motion Principles, Taste design directions and 20 game art styles, a live Prompt Trend Radar, browser games and launch services for developers.
 
 Author: DX Studio <dxstudio.biz@gmail.com>
 Site: https://dxstudio.dev
@@ -12,6 +12,7 @@ Contact: kslee@dxstudio.dev
 - [MotionPrompt](https://dxstudio.dev/prompts/): 22,816 AI video prompts across 30 AI models and 13 sources, with a 1-second Remix builder and favorites. Free to copy, no login required.
 - [Styles](https://dxstudio.dev/styles/): 752 DESIGN.md web design systems — real products' colors, typography and spacing collected as copyable DESIGN.md files for AI coding tools.
 - [UI Styles dictionary](https://dxstudio.dev/styles/ui-styles/): 89 UI styles with keywords, colors, CSS variables and copy-ready AI prompts, plus 194 color palettes, 74 font pairings and 141 UX rules — search, filter and copy in one click. Data from nextlevelbuilder/ui-ux-pro-max-skill (MIT).
+- [Game Art Styles](https://dxstudio.dev/styles/game-art/): 20 SFW game art style illustrations (1024×1024, © 2026 DX Studio, images non-redistributable) with 5-color palettes (HEX) and copy-ready English style prompts — style prompt text free to use with attribution.
 - [UI Motion](https://dxstudio.dev/motion/): 100 live UI motion presets across buttons, cards, text, loading, navigation, hero backgrounds, scroll reveals and data charts — exact duration · easing · px/deg specs, copy-ready CSS, one-click AI porting prompts and an individual page per preset at /motion/{id}/.
 - [UI Motion — awesome-ui-motion (GitHub, MIT)](https://github.com/dxstudiobiz-oss/awesome-ui-motion): Open-source repository for UI Motion — 100 zero-dependency CSS/HTML motion presets with presets.css, presets.json and copy-ready AI porting prompts.
 - [Motion Principles](https://dxstudio.dev/motion/principles/): 23 motion principles from emilkowalski/skills (MIT) + 20 GSAP motion recipes from ui-ux-pro-max-skill (MIT) — easing, duration, spring and interrupt cheat sheet with copy-ready AI prompts. Original SKILL.md files (English) at /motion/principles/skills/.

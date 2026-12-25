@@ -54,6 +54,7 @@ CROSS = [
     ("principles", "/motion/principles/", "Motion Principles", "23"),
     ("taste", "/taste/", "Taste", "76·64"),
     ("motion", "/motion/", "UI Motion", "100"),
+    ("game-art", "/styles/game-art/", "Game Art", "20"),
     ("styles", "/styles/", "Styles", "752"),
 ]
 
