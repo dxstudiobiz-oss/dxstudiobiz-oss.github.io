@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍 — DX STUDIO 노트</title>
+<meta name="description" content="Google Play 평점 3.85★·미답변 1~2★ 리뷰 14건에 리뷰 언어로 정직한 답글을 달자 한 사용자가 4분 만에 별점을 1★→5★로 올렸습니다. 그 1★가 달린 진짜 원인이었던 앱 안 문구와 옛 답글 정리, 두 스토어의 In-App Review를 부르는 시점과 조건을 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/dual-store-review-honest-copy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍">
+<meta property="og:description" content="Google Play 평점 3.85★·미답변 1~2★ 리뷰 14건에 리뷰 언어로 정직한 답글을 달자 한 사용자가 4분 만에 별점을 1★→5★로 올렸습니다. 그 1★가 달린 진짜 원인이었던 앱 안 문구와 옛 답글 정리, 두 스토어의 In-App Review를 부르는 시점과 조건을 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/dual-store-review-honest-copy/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍",
+  "description": "Google Play 평점 3.85★·미답변 1~2★ 리뷰 14건에 리뷰 언어로 정직한 답글을 달자 한 사용자가 4분 만에 별점을 1★→5★로 올렸습니다. 그 1★가 달린 진짜 원인이었던 앱 안 문구와 옛 답글 정리, 두 스토어의 In-App Review를 부르는 시점과 조건을 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/dual-store-review-honest-copy/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍", "item": "https://dxstudio.dev/notes/dual-store-review-honest-copy/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">운영 노트</p>
+    <h1>앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍</h1>
+    <p class="lede">Play Console 평점 3.85★, 미답변 1~2★ 리뷰 14건. 답글을 다는 데 7분, 한 사용자가 별점을 1★에서 5★로 올리는 데 4분이 걸렸습니다. 별점을 움직인 것은 답글이었지만 애초에 1★가 달린 이유는 스토어가 아니라 앱 안의 문구였습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 9분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">1★→5★ 역전과 In-App Review 타이밍</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>앱 평점이 낮을 때 가장 빠르게 떠오르는 방법은 좋은 리뷰를 모으는 일입니다. 그런데 1★ 리뷰를 직접 읽어 보면 <strong>"앱이 약속한 것과 실제가 다르다"</strong>는 불만이 대부분입니다. 이 글은 DX STUDIO가 운영하는 방치형 마이닝 게임에서 실제로 해 본 순서 — 1★ 리뷰 답글, 모순된 옛 답글 정리, 앱 안 문구 수정, In-App Review 연결 — 과 그 결과를 정리한 기록입니다.</p>
+
+<h2>1. 출발점 — 평점 3.85★, 미답변 1~2★ 14건</h2>
+<p>2026년 12월 25일 Play Console 기준 기본 평점은 <strong>3.85★</strong>, 사용자 232명, 리뷰가 있는 평점 127개였습니다. 별점 2개 이하 + 답장 없음 필터로 13건, 필터에서 빠진 1건을 검색으로 더해 14건이 답변을 기다리고 있었습니다. 작성일은 2025년 11월부터 2026년 12월까지였고, 언어는 영어 12건·인도네시아어 2건이었습니다.</p>
+<p>내용을 읽어 보면 "scam", "no withdrawal", "wallet disabled", "boosters are only for display"처럼 <strong>출금과 지갑을 약속한 것 같다</strong>는 불만이 반복됩니다. 별점을 깎은 이유가 기능 자체가 아니라 기대와 실제의 차이였다는 뜻입니다.</p>
+
+<h2>2. 답글 — 변명 없이, 사실만, 리뷰를 쓴 언어로</h2>
+<p>14건 전부에 리뷰를 쓴 언어 그대로 답했습니다. 길이는 242~333자로 Play 답글 한도(350자) 안에 맞췄습니다. 규칙은 네 가지였습니다.</p>
+<ul>
+<li>있는 사실만 적는다. "현재 온체인 출금은 지원하지 않으며, 게임 길드·NFT·시즌 보상 생태계로 운영된다."</li>
+<li>"곧 열립니다", "상장 예정", "수익 보장" 같은 미래 약속은 0건.</li>
+<li>계정·버그 문의는 지원 이메일로 안내하고, 계정 세부는 공개 답글에 쓰지 않는다.</li>
+<li>다른 사용자가 읽는다는 전제로, 반박하지 않고 차분하게 쓴다.</li>
+</ul>
+<p>답글을 게시한 시각은 17:10~17:17이었습니다. 17:13에 답글이 달린 한 사용자가 <strong>17:17, 4분 뒤에 별점을 1★에서 5★로 바꿨습니다</strong>("업데이트됨" 표시). 한 명의 사례이지 평균이 올랐다는 증거는 아닙니다. 다만 "사기"라는 리뷰에 "사기가 아니다"라고 맞받는 대신 사실과 문의 창구를 적었더니 반응이 바뀌었다는 점은 기록해 둘 만합니다.</p>
+
+<h2>3. 옛 답글 10건과 스토어 설명</h2>
+<p>신규 답글을 달면서 과거 답글을 전부 훑어 모순을 찾았습니다. "Withdrawals are temporarily suspended(출금이 일시 중단됐고 곧 재개된다는 뉘앙스)", "지갑 연동이 추후 업데이트에서 열린다", 구 버전 민트 주소, 내용 없는 링크 답글 등 <strong>열 개</strong>였습니다. 모두 현재 동작과 반대되는 약속이어서 하나씩 사실대로 고쳤습니다. 옛 답글은 새 답글보다 오래 노출되므로, 정직한 답글을 달기 전에 옛 답글부터 대조해야 합니다.</p>
+<p>스토어 설명도 바꿨습니다. 짧은 설명은 <em>Idle mining simulation with guilds, NFT boxes and season rewards. No cash-out.</em>(78자), 자세한 설명 끝에는 <em>On-chain withdrawals or cash-outs are not currently supported.</em> 한 줄을 넣어 여섯 개 변경사항을 제출했습니다. 앱 이름에 토큰·민트·NFT가 들어가면 사용자는 출금이나 수익을 기대합니다. 그 기대를 설명 첫 줄에서 꺾어 주는 편이 1★를 줄입니다.</p>
+
+<h2>4. 진짜 원인은 앱 안의 문구였다</h2>
+<p>리뷰의 근거를 코드에서 찾아보니 스토어가 아니라 앱 화면이었습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>화면</th><th>있던 문구·동작</th><th>바꾼 것</th></tr></thead>
+<tbody>
+<tr><td>온보딩</td><td>"JUDGE NFTs can be withdrawn on-chain", "Connect Wallet &amp; Withdraw"</td><td>"Collect NFT Boxes", "Guilds &amp; Seasons"로 교체, "On-chain withdrawals are not available." 명시</td></tr>
+<tr><td>지갑</td><td>출금 플래그가 꺼져 있어도 "Withdraw XPLX" 버튼 표시. 플래그는 배너에만 적용, 기본값 true·값이 없으면 true</td><td>플래그를 배너와 섹션 모두에 적용, 기본값 false(fail-closed). 꺼져 있으면 Withdraw·Deposit·Raydium 구매 안내 숨김</td></tr>
+<tr><td>토큰 안내</td><td>출금 불가 안내가 구매·입금 버튼 아래에 작게</td><td>꺼져 있으면 계약 주소와 안내만 표시</td></tr>
+</tbody></table></div>
+<p>핵심 원칙은 <strong>fail-closed</strong>입니다. 서버 값이 없거나 읽기에 실패하면 위험한 기능은 숨기는 쪽이 기본이어야 합니다. "출금은 곧 열린다"는 문구를 앱에서 지우고 나면, 스토어 설명·앱 내 문구·답글이 같은 말을 하게 됩니다.</p>
+
+<h2>5. In-App Review — 성공 직후, 조건을 붙여서</h2>
+<p>그 전까지 앱에는 리뷰 요청 코드가 없었습니다. <code>in_app_review ^2.0.12</code>를 붙여 다음 조건을 한 서비스에 모았습니다.</p>
+<ul>
+<li>첫 실행 시각을 기록해 <strong>설치 후 2일이 지난</strong> 사용자에게만</li>
+<li>요청은 <strong>1회</strong>(maxRequests=1), 30일 쿨다운</li>
+<li><code>isAvailable()</code> 확인 뒤 <code>requestReview()</code>, 동시 호출 방지, 예외는 전부 삼켜 앱 흐름에 영향 없음</li>
+<li>부르는 시점은 성공 직후만: 채굴 보상 수령, 시즌 보상 수령(광고 시청 경로 제외), 일괄 수령, 길드 세금 수령, 스테이킹 보상 수령</li>
+</ul>
+<p>피해야 할 시점은 광고가 끝난 직후, 오류·결제 실패 직후, 앱을 막 연 순간입니다. 그리고 iOS·Android 모두 팝업 노출 여부와 횟수는 OS가 정합니다. 요청해도 팝업이 안 뜰 수 있고, 앱이 그 여부를 알 수도 없습니다(iOS는 같은 사용자에게 365일 동안 최대 3회). 그래서 "리뷰 달아 주세요" 버튼보다 <strong>언제 부르느냐</strong>가 전부입니다. 리뷰를 대가로 보상을 주는 인센티브 리뷰는 계정 정지 사유이므로 처음부터 제외했습니다.</p>
+
+<h2>6. 두 스토어를 함께 본다</h2>
+<p>2026년 12월 20일 App Store Connect를 "모든 국가 또는 지역" 필터로 풀어 iOS 앱 8종을 전수 조회했습니다. 평가가 있던 앱은 2종뿐이었고, 한 앱은 4.9★·평가 9개(텍스트 리뷰 7건 중 5건이 초대 코드 홍보 스팸), 다른 앱은 1.0★·평가 1개(글 없음)였습니다. 평가 수가 적은 앱은 <strong>1★ 한 개가 평점 전체를 끌어내리므로</strong>, 많은 이벤트보다 In-App Review를 제대로 부르는 일이 먼저입니다. iOS는 국가별 필터를 풀어야 해외 평가가 보이니 두 콘솔의 숫자를 나란히 두고 봐야 합니다.</p>
+
+<h2>체크리스트</h2>
+<ul class="check">
+<li>미답변 1~2★ 리뷰가 0건인가. 답글은 리뷰를 쓴 언어로 썼는가.</li>
+<li>답글에 "곧·예정·보장" 같은 미래 약속이 없는가.</li>
+<li>옛 답글 중 현재 동작과 반대되는 내용이 없는가.</li>
+<li>스토어 설명 첫 줄과 앱 첫 화면이 같은 말을 하는가.</li>
+<li>위험한 기능은 값이 없거나 실패하면 숨기는가(fail-closed).</li>
+<li>In-App Review는 설치 2일 이후·1회·쿨다운 조건으로, 성공 직후에만 부르는가.</li>
+<li>광고·에러·결제 실패 직후에는 부르지 않는가.</li>
+<li>가짜·인센티브 리뷰 요청이 0건인가.</li>
+</ul>
+<p>관련 글: <a href="/notes/app-store-review-checklist/">App Store·Google Play 심사 제출 전 체크리스트</a>, <a href="/notes/ios-android-simultaneous-release/">iOS·Android 동시 출시 — 메타데이터·개인정보·심사 차이</a>, <a href="/notes/adsense-low-value-content/">애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트</a>.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/mobile-3d-map-dpr-pitch-optimization/">← 이전 글: 모바일 지도·캔버스 렌더 최적화 실측</a>
+      <a href="/notes/video-model-prompt-structure/">다음 글: Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 구조 비교 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

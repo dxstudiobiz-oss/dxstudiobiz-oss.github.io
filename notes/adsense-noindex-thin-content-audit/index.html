@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측 — DX STUDIO 노트</title>
+<meta name="description" content="같은 템플릿으로 찍어낸 자동 생성 868페이지(전체 946개의 91.8%)를 삭제하지 않고 noindex,follow로 색인에서만 빼고, 사이트맵을 89개 URL로 다시 쓴 과정과 배포 후 확인한 숫자를 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/adsense-noindex-thin-content-audit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측">
+<meta property="og:description" content="같은 템플릿으로 찍어낸 자동 생성 868페이지(전체 946개의 91.8%)를 삭제하지 않고 noindex,follow로 색인에서만 빼고, 사이트맵을 89개 URL로 다시 쓴 과정과 배포 후 확인한 숫자를 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/adsense-noindex-thin-content-audit/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측",
+  "description": "같은 템플릿으로 찍어낸 자동 생성 868페이지(전체 946개의 91.8%)를 삭제하지 않고 noindex,follow로 색인에서만 빼고, 사이트맵을 89개 URL로 다시 쓴 과정과 배포 후 확인한 숫자를 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/adsense-noindex-thin-content-audit/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측", "item": "https://dxstudio.dev/notes/adsense-noindex-thin-content-audit/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">운영 노트</p>
+    <h1>자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측</h1>
+    <p class="lede">사이트맵에 URL이 946개 있었는데 그중 91.8%인 868개가 하나의 템플릿으로 찍어낸 상세 페이지였습니다. 이틀 만에 15배로 불어난 이 페이지들을 지우지 않고 검색 색인에서만 빼고 사이트맵을 89개로 줄인 과정과, 정리 뒤에 확인한 숫자를 그대로 적었습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 9분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">자동 생성 868p noindex·사이트맵 946→89</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>검색이나 광고 심사에서 "가치가 별로 없는 콘텐츠"라는 답을 받으면 흔히 나오는 대응은 글자 수를 늘리는 것입니다. 그런데 DX STUDIO에서 실제로 문제가 된 페이지는 글자가 1,700자 안팎이나 있었습니다. 다만 <strong>같은 템플릿에 데이터만 갈아 끼운 752장</strong>이었습니다. 이 글은 사이트맵의 URL을 946개에서 89개로 줄이고 자동 생성 868페이지를 색인에서만 내린 날의 운영 기록입니다.</p>
+
+<h2>1. 946개 중 868개가 템플릿 생성 페이지</h2>
+<p>정리 직전의 sitemap.xml에는 URL이 946개 있었습니다. 유형별로 세어 보면 세 가지가 전체의 91.8%를 차지했습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>유형</th><th>개수</th><th>처리</th></tr></thead>
+<tbody>
+<tr><td>/styles/{브랜드}/</td><td>752</td><td>noindex,follow + 사이트맵 제외</td></tr>
+<tr><td>/motion/{id}/</td><td>100</td><td>noindex,follow + 사이트맵 제외</td></tr>
+<tr><td>/prompts/v/{id}/</td><td>16</td><td>noindex,follow + 사이트맵 제외</td></tr>
+<tr><td><strong>자동 생성 합계</strong></td><td><strong>868 (91.8%)</strong></td><td>색인에서 제외</td></tr>
+<tr><td>유지하는 페이지</td><td>78</td><td>허브·프롬프트 원문 모델 30·노트·게임·서비스·약관</td></tr>
+</tbody></table></div>
+<p>세 유형은 HTML 뼈대가 같고 값만 바꿔 끼우는 상세 페이지였습니다. <code>/styles/{브랜드}/</code>는 색상 표와 CSS 코드 위주로 1,700자 안팎, <code>/motion/{id}/</code>도 같은 형식이었습니다. 글자 수만 보면 얇지 않지만, 사람이 새로 쓴 문장이 아니라 데이터에서 자동으로 채운 내용이었습니다. 검색엔진이 말하는 <strong>대량 자동 생성 페이지</strong>의 전형입니다.</p>
+<p>반대로 남긴 78개에는 이유가 있었습니다. <code>/styles/</code>·<code>/motion/</code> 같은 허브는 검색·필터 UI와 안내 글이 있고, 모델 페이지 30개는 프롬프트 원문이 HTML에 직접 들어 있으며, <code>/notes/</code> 기사는 사람이 실측해서 쓴 글입니다.</p>
+
+<h2>2. 문제는 개수가 아니라 증가 속도였다</h2>
+<p>URL 946개 자체보다 짧은 기간의 폭증이 더 나쁜 신호였습니다. 사이트맵은 열흘 남짓 18개에서 멈춰 있다가, 이틀 사이에 15배로 불었습니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>시점</th><th>sitemap URL</th><th>무슨 일이 있었나</th></tr></thead>
+<tbody>
+<tr><td>12월 17일</td><td>18</td><td>노트 10편 시점</td></tr>
+<tr><td>12월 24일 22:57</td><td>837</td><td>스타일 752 + 모델 30 + v 16 추가</td></tr>
+<tr><td>12월 25일 01:04</td><td>937</td><td>모션 100 상세 추가</td></tr>
+<tr><td>12월 25일 22:41</td><td>946</td><td>도구 섹션 5곳 추가</td></tr>
+<tr><td>정리 후</td><td><strong>89</strong></td><td>868개 noindex + 사이트맵 제외</td></tr>
+</tbody></table></div>
+<p>도구 성격의 페이지를 늘리는 일 자체는 잘못이 아닙니다. 다만 <strong>심사·색인 작업과 겹치는 시기에</strong> 같은 템플릿 페이지 수백 장을 한꺼번에 올리면, 크롤러와 심사자에게 보이는 사이트의 첫인상이 그 템플릿이 됩니다. 새 섹션은 심사가 끝난 뒤에 열어도 늦지 않습니다.</p>
+
+<h2>3. 삭제하지 않고 noindex,follow로만 내린다</h2>
+<p>868개 페이지에 <code>&lt;meta name="robots" content="noindex,follow"&gt;</code>를 넣었습니다. <code>noindex</code>는 검색 결과에서 빼고, <code>nofollow</code> 대신 <code>follow</code>를 남겨 페이지 안의 링크 신호는 허브로 계속 흐르게 했습니다. 파일을 지우지 않았기 때문에 기존 링크가 404가 되지 않고, 주소를 직접 연 사람에게는 그대로 보입니다. 868개 중 중복 적용은 0건이었습니다.</p>
+<p>어떤 페이지를 남길지의 기준은 하나였습니다. <strong>이 페이지에 사람이 쓴 설명이나 원문 데이터가 HTML로 직접 들어 있는가.</strong> 디자인된 허브(<code>/styles/</code>, <code>/styles/ui-styles/</code>, <code>/styles/game-art/</code>, <code>/motion/</code>, <code>/motion/principles/</code>, <code>/taste/</code>)는 남기고, 자동 생성 상세 868개만 뺐습니다. 이 기준을 쓰면 다음에 페이지를 추가할 때도 "이건 허브인가, 상세인가"를 먼저 묻게 됩니다.</p>
+
+<h2>4. 사이트맵은 목록이 아니라 크롤링 허가서다</h2>
+<p>sitemap.xml에서 868개의 <code>&lt;url&gt;</code> 블록을 지워 946개에서 89개로 다시 썼습니다. XML 파서로 <code>&lt;loc&gt;</code> 개수가 정확히 89개인지 확인했습니다. 사이트맵은 사이트의 모든 URL 목록이 아니라 "이 페이지는 크롤링할 가치가 있다"는 선언이므로, 색인에서 뺀 페이지는 사이트맵에서도 빼야 합니다.</p>
+<p>sitemap.xml이 바뀌면 자동으로 도는 IndexNow 워크플로는 변경된 URL 21개를 제출하고 HTTP 200을 받았습니다.</p>
+
+<h2>5. 크롤러가 도구의 실제 데이터를 보게</h2>
+<p>robots.txt가 Googlebot을 포함한 모든 크롤러에게 <code>/prompts/data/</code>와 <code>/styles/data.js</code>를 막고 있었습니다. 22,816개 프롬프트와 스타일 데이터가 통째로 크롤러에게 안 보였고, 크롤러가 보는 도구 페이지는 소개문 몇 줄뿐인 껍데기였습니다. Googlebot 그룹에서 막힌 두 경로를 열었고, GPTBot 등 AI 학습용 봇 차단은 그대로 유지했습니다.</p>
+<p>같은 맥락에서 도구 페이지 5곳(아이콘 2,212종·토큰 960종·에이전트 171종·패턴 251종·픽셀 이펙트 244종)에는 "어디서 가져왔고 어떻게 골랐는지, 어떻게 쓰는지"를 적은 300~400자 해설을 붙였습니다. 데이터를 남의 서버에서 복제해 보여 주는 화면이 아니라, 선별 기준과 활용법이 있는 도구로 보이게 하려는 것입니다.</p>
+
+<h2>6. 광고 코드는 색인 페이지에만</h2>
+<p>AdSense 스니펫(<code>adsbygoogle.js?client=ca-pub-…</code>)을 색인을 유지한 88개 페이지의 <code>&lt;head&gt;</code>에 한 번씩 넣었고, noindex 페이지 868개에는 넣지 않았습니다. 검색에 남기려는 페이지에만 광고 슬롯을 두면 "광고를 붙이려고 만든 페이지"라는 인상을 줄이고, 크롤링 예산도 아낍니다. 루트의 <code>ads.txt</code>는 그대로 정상 응답(200)이었습니다.</p>
+
+<h2>7. 배포 뒤 확인한 것</h2>
+<ul class="check">
+<li>sitemap.xml의 <code>&lt;loc&gt;</code> = 89개 (XML 파싱).</li>
+<li><code>/styles/linear/</code>·<code>/motion/magnetic-press/</code>·<code>/prompts/v/…</code> → <code>noindex,follow</code>, 광고 코드 0개.</li>
+<li><code>/</code>·<code>/notes/</code>·<code>/icons/</code>·<code>/editorial-policy/</code> → <code>index,follow</code>, 광고 코드 1개.</li>
+<li>robots.txt·ads.txt HTTP 200, Googlebot 사용자 에이전트로 확인.</li>
+<li>390px 뷰포트 29페이지 가로 넘침 0px.</li>
+<li>재검토 요청은 색인이 반영될 시간(최소 3~7일)을 두고 따로 했다.</li>
+</ul>
+
+<h2>정리 — 얇은 콘텐츠를 줄이는 순서</h2>
+<ol>
+<li>사이트맵 URL을 유형별로 센다. 자동 생성 상세가 절반을 넘으면 그게 사이트의 얼굴이다.</li>
+<li>템플릿 생성 페이지는 지우지 말고 <code>noindex,follow</code>로 색인에서만 뺀다.</li>
+<li>사이트맵은 크롤링할 가치가 있는 페이지만 남겨 다시 쓴다.</li>
+<li>robots.txt가 도구의 실제 데이터를 크롤러에게 막고 있지 않은지 확인한다.</li>
+<li>직접 쓴 해설과 편집 원칙 같은 신뢰 페이지를 늘리고, 허브와 서로 링크한다.</li>
+<li>색인 반영을 기다린 뒤 재검토를 요청한다. 심사는 보통 8~9일, 길면 2~4주가 걸린다.</li>
+</ol>
+<p>관련 글: <a href="/notes/adsense-low-value-content/">애드센스 '가치가 별로 없는 콘텐츠' 점검 체크리스트</a>, <a href="/notes/multilingual-static-site-seo-geo/">다국어 정적 사이트의 SEO·GEO 설계</a>, <a href="/notes/consent-ga4-monetization-slot/">동의 기반 GA4와 수익화 슬롯</a>. 사이트의 편집 기준은 <a href="/editorial-policy/">편집 원칙</a>에 정리해 두었습니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/mobile-3d-map-dpr-pitch-optimization/">다음 글: 모바일 지도·캔버스 렌더 최적화 실측 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

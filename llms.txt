@@ -44,7 +44,10 @@ Contact: kslee@dxstudio.dev
 
 ## Blog
 
-- [DX STUDIO Notes](https://dxstudio.dev/notes/): 20 in-depth notes from the studio (Korean) — measured guides on AI video prompts, design systems, mobile web, open-source UI, store launches and SEO/GEO, with links to the external articles above.
+- [DX STUDIO Notes](https://dxstudio.dev/notes/): 23 in-depth notes from the studio (Korean) — measured guides on AI video prompts, design systems, mobile web, open-source UI, store launches and SEO/GEO, with links to the external articles above.
+- [자동 생성 868페이지를 noindex로 내린 이유 — 사이트맵 946→89 정리 실측](https://dxstudio.dev/notes/adsense-noindex-thin-content-audit/): 같은 템플릿으로 찍어낸 자동 생성 868페이지(전체 946개의 91.8%)를 삭제하지 않고 noindex,follow로 색인에서만 빼고, 사이트맵을 89개 URL로 다시 쓴 과정과 배포 후 확인한 숫자를 정리했습니다.
+- [모바일 웹 지도·캔버스 렉 줄이기 — DPR 3→1.0·타일 56% 절감·blur 제거 실측](https://dxstudio.dev/notes/mobile-3d-map-dpr-pitch-optimization/): 390×844·DPR 3 휴대폰에서 WebGL 지도 화면이 끊긴 원인을 프레임 단위로 측정해 고친 기록. pixelRatio 3→1.0(픽셀 1/9), pitch 83°→72°·정지 프레임 타일 87→38(−56%), 건물 기본 OFF, blur·매 프레임 DOM 쓰기 제거까지 수치로 정리했습니다.
+- [앱 평점 1★→5★ 역전 사례로 본 스토어 문구 정직성과 In-App Review 타이밍](https://dxstudio.dev/notes/dual-store-review-honest-copy/): Google Play 평점 3.85★·미답변 1~2★ 리뷰 14건에 리뷰 언어로 정직한 답글을 달자 한 사용자가 4분 만에 별점을 1★→5★로 올렸습니다. 그 1★가 달린 진짜 원인이었던 앱 안 문구와 옛 답글 정리, 두 스토어의 In-App Review를 부르는 시점과 조건을 정리했습니다.
 - [Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교](https://dxstudio.dev/notes/video-model-prompt-structure/): MotionPrompt에 공개된 모델별 프롬프트 원문을 같은 기준으로 측정해 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5가 요구하는 프롬프트 구조의 차이를 정리했습니다. 평균 단어 수, 샷 번호, 카메라·조명·소리 어휘 비율 실측.
 - [AI 영상 프롬프트에서 카메라 워크·조명·종횡비 실패를 줄이는 체크리스트](https://dxstudio.dev/notes/video-prompt-camera-lighting-checklist/): AI 영상 프롬프트에서 카메라 워크·조명·종횡비를 글로 못 박는 방법을, MotionPrompt 공개 프롬프트 2,657편의 어휘 비율과 비율·길이 데이터로 정리한 체크리스트입니다.
 - [DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법](https://dxstudio.dev/notes/design-md-brand-system/): 실제 제품 752종의 DESIGN.md 데이터에서 뽑은 기본값(폰트·라운드·굵기·컬러 역할)을 근거로, 브랜드 무드 한 줄에서 타이포 스케일·간격·토큰까지 DESIGN.md 한 장을 설계하는 순서를 정리했습니다.
