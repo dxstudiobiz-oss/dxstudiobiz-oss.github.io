@@ -176,3 +176,14 @@ body.dx-homepage{
 @media(prefers-reduced-motion:reduce){
  .dx-homepage .dxm-btn,.dx-homepage .dxm-word,.dx-homepage .dxm-count,.dx-homepage .dxm-blob,.dx-homepage .dxm-orb{animation:none!important}
 }
+
+/* Taste project card (dxstudio.dev/taste/) */
+.dx-homepage .dx-taste-art{display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%;height:100%;padding:16px 18px;background:linear-gradient(135deg,#f5f1ff 0%,#ffffff 46%,#eefaf5 100%);color:#16181c}
+.dx-homepage .dx-taste-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.dx-homepage .dx-taste-sw i{display:block;height:26px;border-radius:7px;box-shadow:inset 0 0 0 1px #00000014}
+.dx-homepage .dx-taste-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dx-homepage .dx-taste-row b{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:.86;letter-spacing:-.045em;font-weight:700;color:#16181c}
+.dx-homepage .dx-taste-row em{font-style:normal;font-size:11px;font-weight:650;line-height:1.35;color:#5b5f69;text-align:right}
+html[data-dx-theme="dark"] .dx-homepage .dx-taste-art{background:linear-gradient(135deg,#1b1730 0%,#13161c 46%,#10201c 100%);color:#f0f1f5}
+html[data-dx-theme="dark"] .dx-homepage .dx-taste-row b{color:#f0f1f5}
+html[data-dx-theme="dark"] .dx-homepage .dx-taste-row em{color:#a3a7b3}

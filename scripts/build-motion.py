@@ -26,7 +26,7 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 SITE = "https://dxstudio.dev"
 URL = SITE + "/motion/"
 OG = SITE + "/assets/og-dxstudio.png"
-V = "20261225c"  # asset cache buster
+V = "20261225d"  # asset cache buster
 LAST_MOD = "2026-12-25"
 
 PRESETS = PRESETS_1 + PRESETS_2 + PRESETS_3 + PRESETS_4
@@ -281,6 +281,12 @@ def build_html():
     <p class="mo-oss-desc" data-ko="100종 프리셋 전체를 오픈소스로 공개했습니다. CSS·JSON·AI 프롬프트를 내려받아 쓰세요." data-en="all 100 presets are open source. Grab the CSS, JSON and AI prompts." data-ja="100種のプリセットをすべてオープンソースで公開中。CSS・JSON・AIプロンプトを取得できます。" data-zh="全部 100 款预设已开源。可获取 CSS、JSON 与 AI 提示词。">100종 프리셋 전체를 오픈소스로 공개했습니다. CSS·JSON·AI 프롬프트를 내려받아 쓰세요.</p>
     <a class="mo-oss-link" href="https://github.com/dxstudiobiz-oss/awesome-ui-motion" target="_blank" rel="noopener"><span class="mo-oss-long" data-ko="GitHub에서 보기" data-en="View on GitHub" data-ja="GitHubで見る" data-zh="在 GitHub 查看">GitHub에서 보기</span><span class="mo-oss-short">GitHub</span><span aria-hidden="true">→</span></a>
   </section>
+
+  <nav class="mo-sub" aria-label="모션 리소스" data-aria-ko="모션 리소스" data-aria-en="Motion resources" data-aria-ja="モーションリソース" data-aria-zh="动效资源">
+    <a href="/motion/principles/"><strong>Motion Principles <b>23</b></strong><span data-ko="Emil Kowalski 모션 원칙 23종 + 레시피 20종" data-en="23 Emil Kowalski motion principles + 20 recipes" data-ja="Emil Kowalski モーション原則23種＋レシピ20種" data-zh="23 条 Emil Kowalski 动效原则 + 20 套配方">Emil Kowalski 모션 원칙 23종 + 레시피 20종</span></a>
+    <a href="/taste/"><strong>Taste <b>76·64</b></strong><span data-ko="디자인 방향 76종 · 팔레트 64종 · 타이포 60종" data-en="76 design directions · 64 palettes · 60 type systems" data-ja="デザイン方向76種・パレット64種・タイポ60種" data-zh="76 种设计方向 · 64 套配色 · 60 套字体">디자인 방향 76종 · 팔레트 64종 · 타이포 60종</span></a>
+    <a href="/styles/ui-styles/"><strong>UI Styles <b>89</b></strong><span data-ko="UI 스타일 사전 · 팔레트 194 · 타이포 74 · UX 규칙 141" data-en="89 UI styles · 194 palettes · 74 font pairings · 141 UX rules" data-ja="UIスタイル辞典・パレット194・タイポ74・UXルール141" data-zh="89 种 UI 风格 · 194 套配色 · 74 组字体 · 141 条 UX 规则">UI 스타일 사전 · 팔레트 194 · 타이포 74 · UX 규칙 141</span></a>
+  </nav>
 
   <section class="mo-toolbar" aria-label="검색 및 필터" data-aria-ko="검색 및 필터" data-aria-en="Search and filter" data-aria-ja="検索とフィルター" data-aria-zh="搜索与筛选">
     <div class="mo-search">

@@ -335,3 +335,12 @@ body.st-modal-open{overflow:hidden}
 }
 /* JA: keep-all blocks Japanese line breaks (no spaces), so restore normal wrapping in JA mode */
 html[lang="ja"] .st-lede,html[lang="ja"] .st-tagline,html[lang="ja"] .st-credit,html[lang="ja"] .st-cta p,html[lang="ja"] .st-sponsor-copy{word-break:normal;overflow-wrap:anywhere}
+
+/* Toolkit links: UI Styles dictionary, Taste, Motion Principles */
+.st-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.st-tools a{display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 14px;border:1px solid #e1e0e8;border-radius:14px;background:#fff;color:#18191e;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.st-tools a:hover{border-color:#6250bc;box-shadow:0 8px 20px -14px #17181b55}
+.st-tools a:focus-visible{outline:2px solid #6250bc;outline-offset:2px}
+.st-tools strong{font-size:.9rem;font-weight:720;letter-spacing:-.02em;line-height:1.3}
+.st-tools span{font-size:.76rem;color:#62646f;line-height:1.45;word-break:keep-all}
+@media(max-width:760px){.st-tools{grid-template-columns:1fr;gap:8px}}

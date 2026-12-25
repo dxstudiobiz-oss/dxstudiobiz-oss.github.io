@@ -1,0 +1,45 @@
+/* Taste — /taste/ (taste-skill library JSON, MIT). Builds on /assets/dx-toolkit.css */
+.ts-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.ts-no{margin-right:auto;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tk-muted);letter-spacing:.02em}
+.ts-en{display:block;margin-top:2px;font-size:.74rem;font-weight:600;color:var(--tk-muted);letter-spacing:0}
+.ts-line{margin:0;color:var(--tk-muted);font-size:.83rem;line-height:1.5;overflow-wrap:anywhere}
+.ts-line strong,.tk-sub strong{color:var(--tk-ink);font-weight:700;margin-right:4px}
+.ts-code{font:600 .68rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tk-muted);background:var(--tk-chip);padding:5px 7px;border-radius:6px}
+.ts-meta{margin:0;color:var(--tk-muted);font-size:.72rem;line-height:1.4;overflow-wrap:anywhere}
+/* direction preview — pure CSS mini page using the paired sample palette */
+.ts-pv{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--tk-line);background:var(--pv-bg);color:var(--pv-ink)}
+.ts-pv-bar{display:flex;align-items:center;gap:4px;padding:7px 9px;background:var(--pv-surface);color:var(--pv-ink)}
+.ts-pv-bar i{width:5px;height:5px;border-radius:50%;background:var(--pv-muted);opacity:.7}
+.ts-pv-bar em{margin-left:auto;font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted)}
+.ts-pv-body{display:flex;flex-direction:column;gap:6px;padding:15px 14px 14px;min-height:108px;background:var(--pv-bg);color:var(--pv-ink)}
+.ts-pv-body b{font-size:1.02rem;line-height:1.18;letter-spacing:-.025em;font-weight:720;color:var(--pv-ink);overflow-wrap:anywhere}
+.ts-pv-body span{font-size:.7rem;line-height:1.45;color:var(--pv-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ts-pv-cta{align-self:flex-start;margin-top:2px;font-style:normal;font-size:.62rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--pv-accent);color:var(--pv-accent-ink)}
+.ts-pv small{padding:5px 9px;font-size:.58rem;color:var(--pv-muted);background:var(--pv-surface);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* palette preview */
+.tp-pv{border-radius:12px;overflow:hidden;border:1px solid var(--tk-line);background:var(--p-bg);color:var(--p-ink);padding:12px;display:flex;flex-direction:column;gap:8px}
+.tp-pv-surface{background:var(--p-surface);border-radius:9px;padding:11px 12px;display:flex;flex-direction:column;gap:2px}
+.tp-pv-surface b{font-size:1.3rem;font-weight:780;letter-spacing:-.04em;color:var(--p-ink);line-height:1.1}
+.tp-pv-surface span{font-size:.7rem;color:var(--p-muted)}
+.tp-pv-row{display:flex;gap:8px;align-items:center}
+.tp-btn{font-style:normal;font-size:.64rem;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--p-accent);color:var(--p-accent-ink);white-space:nowrap}
+.tp-field{flex:1;font-style:normal;font-size:.64rem;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--p-f-bg);color:var(--p-f-ink);border:1px solid var(--p-muted);min-width:0}
+.tp-sw-strip{display:inline-flex;gap:3px;margin-left:auto}
+.tp-sw-strip i{width:14px;height:14px;border-radius:4px;border:1px solid #0000001f}
+/* type preview */
+.tt-pv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--tk-soft);border:1px solid var(--tk-line);min-width:0}
+.tt-pv em{font-style:normal;font-size:2.4rem;line-height:1;letter-spacing:-.03em;color:var(--tk-ink);flex:none}
+.tt-pv div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tt-pv b{font-size:.85rem;color:var(--tk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-pv span{font-size:.72rem;color:var(--tk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-pv small{font-size:.62rem;color:var(--tk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* dialog extras */
+.ts-dlg-pv{max-width:420px}
+.ts-dlg-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts-dlg-cols>div{min-width:0}
+.tk-dialog-body .ts-pv-body{min-height:0}
+@media(max-width:560px){
+  .ts-dlg-cols{grid-template-columns:1fr}
+  .tp-card .tk-actions{flex-wrap:wrap}
+  .tp-card .tk-actions .tk-btn{flex:1 1 40%}
+}
