@@ -25,10 +25,34 @@
     "/app-exchange/": ["/app-exchange/", "AppConnect — DX STUDIO"],
     "/app-exchange/index.html": ["/app-exchange/", "AppConnect — DX STUDIO"],
     "/motion/": ["/motion/", "UI Motion — DX STUDIO"],
-    "/motion/index.html": ["/motion/", "UI Motion — DX STUDIO"]
+    "/motion/index.html": ["/motion/", "UI Motion — DX STUDIO"],
+    "/motion/principles/": ["/motion/principles/", "Motion Principles — DX STUDIO"],
+    "/motion/principles/index.html": ["/motion/principles/", "Motion Principles — DX STUDIO"],
+    "/styles/": ["/styles/", "Styles — DX STUDIO"],
+    "/styles/index.html": ["/styles/", "Styles — DX STUDIO"],
+    "/styles/ui-styles/": ["/styles/ui-styles/", "UI Styles — DX STUDIO"],
+    "/styles/ui-styles/index.html": ["/styles/ui-styles/", "UI Styles — DX STUDIO"],
+    "/styles/game-art/": ["/styles/game-art/", "Game Art — DX STUDIO"],
+    "/styles/game-art/index.html": ["/styles/game-art/", "Game Art — DX STUDIO"],
+    "/styles/linear/": ["/styles/linear/", "Linear — Styles · DX STUDIO"],
+    "/styles/linear/index.html": ["/styles/linear/", "Linear — Styles · DX STUDIO"],
+    "/taste/": ["/taste/", "Taste — DX STUDIO"],
+    "/taste/index.html": ["/taste/", "Taste — DX STUDIO"],
+    "/games/": ["/games/", "Apps & Games — DX STUDIO"],
+    "/games/index.html": ["/games/", "Apps & Games — DX STUDIO"],
+    "/channels/": ["/channels/", "Channels — DX STUDIO"],
+    "/channels/index.html": ["/channels/", "Channels — DX STUDIO"],
+    "/notes/": ["/notes/", "Notes — DX STUDIO"],
+    "/notes/index.html": ["/notes/", "Notes — DX STUDIO"]
   };
   var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
-  var route = routes[path] || (arcade ? ["/games/arcade/", "DX STUDIO — Mini Games"] : ["/", "DX STUDIO"]);
+  var note = path.match(/^\/notes\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  var route = routes[path];
+  if (!route && !arcade && note) {
+    var noteTitle = (document.title || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    route = ["/notes/" + note[1] + "/", noteTitle || "Notes — DX STUDIO"];
+  }
+  if (!route) route = arcade ? ["/games/arcade/", "DX STUDIO — Mini Games"] : ["/", "DX STUDIO"];
   var pageLocation = window.location.origin + route[0];
 
   function tag() { window.dataLayer.push(arguments); }

@@ -1228,3 +1228,21 @@ html[data-dx-theme="dark"] .mo-page .dx-sitebar,html[data-dx-theme="dark"] .dx-s
 @keyframes m100-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .mo-stage .m100-track{animation:none}
 .mo-stage.is-demo .m100-track{animation:m100-scroll 8000ms linear infinite}
+
+/* 2026-12-25 · Sponsor slot on UI Motion (same $49 slot as MotionPrompt and Styles) */
+.mo-sponsor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 18px;padding:8px 12px;border:1px dashed var(--mo-line);border-radius:12px;background:var(--mo-card)}
+.mo-sponsor-tag{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--mo-line);border-radius:999px;background:var(--mo-soft);color:var(--mo-muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;line-height:1.2}
+.mo-sponsor-copy{margin:0;flex:1 1 260px;min-width:0;color:var(--mo-muted);font-size:.82rem;font-weight:600;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.mo-sponsor-cta{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--mo-line);border-radius:999px;background:var(--mo-accent-soft);color:var(--mo-accent);font-size:.78rem;font-weight:680;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.mo-sponsor-cta:hover{border-color:var(--mo-accent);background:var(--mo-soft)}
+.mo-sponsor-cta:focus-visible,.mo-sponsor-stats:focus-visible{outline:2px solid var(--mo-accent);outline-offset:2px}
+.mo-sponsor-stats{flex:1 0 100%;display:inline-flex;align-items:center;gap:5px;width:auto;max-width:100%;color:var(--mo-accent);font-size:.75rem;font-weight:650;line-height:1.35;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+.mo-sponsor-stats:hover{text-decoration:underline;text-underline-offset:3px}
+.mo-sponsor-stats[hidden]{display:none}
+@media(max-width:760px){
+ .mo-sponsor{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;padding:8px 10px;margin:-4px 0 14px}
+ .mo-sponsor-tag{grid-area:1/1;align-self:center}
+ .mo-sponsor-cta{grid-area:1/2;justify-self:end;align-self:center}
+ .mo-sponsor-copy{grid-area:2/1/3/3}
+ .mo-sponsor-stats{grid-column:1/3;justify-self:start}
+}

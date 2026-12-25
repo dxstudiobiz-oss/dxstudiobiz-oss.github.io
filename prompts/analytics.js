@@ -69,6 +69,15 @@
     function tag() { window.dataLayer.push(arguments); }
     tag("event", name, params);
   };
+  // Cross-link clicks from /prompts/ to other DX STUDIO resources. Fixed slugs and placements only.
+  var CROSS_TARGETS = ["ui-motion", "styles", "ui-styles", "taste", "game-art", "launchdesk", "sponsor", "apps-games", "arcade"];
+  var CROSS_PLACES = ["top", "mid", "bottom"];
+  window.mpCrossClick = function (target, placement) {
+    if (!started || choice !== "allow") return;
+    if (CROSS_TARGETS.indexOf(target) === -1 || CROSS_PLACES.indexOf(placement) === -1) return;
+    function tag() { window.dataLayer.push(arguments); }
+    tag("event", "prompts_cross_click", {cross_target: target, placement: placement, page_location: location.origin + "/prompts/"});
+  };
   function choose(next) {
     choice = next;
     try { localStorage.setItem(key, next); } catch (e) {}

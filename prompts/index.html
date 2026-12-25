@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="library.css?v=20261223a">
 
 <link rel="stylesheet" href="/prompts/analytics.css?v=20261218a">
-<link rel="stylesheet" href="/prompts/promo.css?v=20261223c">
+<link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
 <link rel="stylesheet" href="/prompts/copy-nudge.css?v=20261223a">
 <link rel="stylesheet" href="/assets/dx-radar-widget.css?v=20261223b">
 <link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
@@ -100,25 +100,45 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 <body class="library">
 <header class="dx-sitebar dx-dark"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/" aria-current="page"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 100종 · CSS" data-dx-en="100 UI motion presets · CSS" data-dx-ja="UIモーションプリセット100種 · CSS" data-dx-zh="100 款 UI 动效预设 · CSS">UI 모션 프리셋 100종 · CSS</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">MotionPrompt</span></div><div class="dx-local-controls"><nav class="top-nav dx-prompt-nav" aria-label="프롬프트 탐색"><button id="allNav" class="nav-btn active">탐색 <span class="nav-count" id="navCount">22,816</span></button><button id="savedNav" class="nav-btn">☆ 저장함 <span id="savedCount"></span></button></nav><div class="dx-prompt-actions"><a href="/prompts/studio/" class="dx-action dx-desktop" id="studioLink">프롬프트 만들기</a><button id="installApp" class="dx-action" hidden>앱 설치</button><button id="aboutBtn" class="dx-action dx-desktop">데이터 안내</button><a id="dxProfile" class="dx-action" href="/account/">로그인</a><div class="dx-lang mp-lang" id="langGroup" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div></div></div></div></header>
 <a class="mp-radar-bar" id="mpRadarBar" href="/radar/"><span class="mp-radar-dot" aria-hidden="true"></span><span class="mp-radar-k">Live Trend Radar</span><span class="mp-radar-t"><span class="mp-rb-ko">지금 뜨는 AI 영상 모델 보기</span><span class="mp-rb-en">See today&#39;s trending AI video models</span><span class="mp-rb-ja">いま話題のAI動画モデルを見る</span><span class="mp-rb-zh">查看今日热门的 AI 视频模型</span></span><span class="mp-radar-go" aria-hidden="true">→</span><span class="mp-radar-by">Updated daily · Mindcase API</span></a>
-<nav class="mp-promo" aria-label="DX STUDIO">
-  <div class="mp-promo-in">
-    <span class="mp-promo-label" aria-hidden="true">DX STUDIO</span>
-    <div class="mp-promo-links">
-      <a class="mp-promo-link" href="/games/">
-        <span class="mp-promo-k" data-dx-ko="Apps &amp; Games" data-dx-en="Apps &amp; Games">Apps &amp; Games</span>
-        <span class="mp-promo-d" data-dx-ko="출시 게임·앱 구경하기" data-dx-en="See our shipped games &amp; apps">출시 게임·앱 구경하기</span>
+<nav class="mpx-rail" aria-label="DX STUDIO">
+  <div class="mpx-rail-in">
+    <span class="mpx-rail-label" aria-hidden="true">DX STUDIO</span>
+    <div class="mpx-rail-track">
+      <a class="mpx-chip" href="/motion/" data-mp-cross="ui-motion" data-mp-place="top">
+        <span class="mpx-chip-k">UI Motion <b>100</b></span>
+        <span class="mpx-chip-d" data-dx-ko="UI 모션 프리셋 100종" data-dx-en="100 UI motion presets" data-dx-ja="UIモーションプリセット100種" data-dx-zh="100 款 UI 动效预设">UI 모션 프리셋 100종</span>
       </a>
-      <a class="mp-promo-link" href="/games/arcade/">
-        <span class="mp-promo-k" data-dx-ko="오락실 미니게임 4종" data-dx-en="Arcade · 4 mini games">오락실 미니게임 4종</span>
-        <span class="mp-promo-d" data-dx-ko="설치 없이 브라우저에서 바로" data-dx-en="Play in your browser, no install">설치 없이 브라우저에서 바로</span>
+      <a class="mpx-chip" href="/styles/" data-mp-cross="styles" data-mp-place="top">
+        <span class="mpx-chip-k">Styles <b>752</b></span>
+        <span class="mpx-chip-d" data-dx-ko="웹 디자인 스타일 · DESIGN.md" data-dx-en="Web design styles · DESIGN.md" data-dx-ja="Webデザインスタイル · DESIGN.md" data-dx-zh="网页设计风格 · DESIGN.md">웹 디자인 스타일 · DESIGN.md</span>
       </a>
-      <a class="mp-promo-link" href="/launchdesk/">
-        <span class="mp-promo-k">LaunchDesk</span>
-        <span class="mp-promo-d" data-dx-ko="글로벌 1,000+ 채널 마케팅" data-dx-en="Global 1,000+ channel marketing">글로벌 1,000+ 채널 마케팅</span>
+      <a class="mpx-chip" href="/styles/ui-styles/" data-mp-cross="ui-styles" data-mp-place="top">
+        <span class="mpx-chip-k">UI Styles <b>89</b></span>
+        <span class="mpx-chip-d" data-dx-ko="UI 스타일 사전 · 팔레트 194" data-dx-en="UI style dictionary · 194 palettes" data-dx-ja="UIスタイル辞典 · パレット194" data-dx-zh="UI 风格辞典 · 194 套配色">UI 스타일 사전 · 팔레트 194</span>
       </a>
-      <a class="mp-promo-link" href="/styles/">
-        <span class="mp-promo-k">Styles</span>
-        <span class="mp-promo-d" data-dx-ko="웹 디자인 스타일 752종 · DESIGN.md 복사" data-dx-en="752 web design styles · copyable DESIGN.md">웹 디자인 스타일 752종 · DESIGN.md 복사</span>
+      <a class="mpx-chip" href="/taste/" data-mp-cross="taste" data-mp-place="top">
+        <span class="mpx-chip-k">Taste <b>76</b></span>
+        <span class="mpx-chip-d" data-dx-ko="디자인 방향 · 팔레트 64" data-dx-en="Design directions · 64 palettes" data-dx-ja="デザイン方向 · パレット64" data-dx-zh="设计方向 · 64 套配色">디자인 방향 · 팔레트 64</span>
+      </a>
+      <a class="mpx-chip" href="/styles/game-art/" data-mp-cross="game-art" data-mp-place="top">
+        <span class="mpx-chip-k">Game Art <b>20</b></span>
+        <span class="mpx-chip-d" data-dx-ko="게임 아트 스타일 · 영문 프롬프트" data-dx-en="Game art styles · copy prompts" data-dx-ja="ゲームアートスタイル · プロンプト" data-dx-zh="游戏美术风格 · 提示词">게임 아트 스타일 · 영문 프롬프트</span>
+      </a>
+      <a class="mpx-chip" href="/games/" data-mp-cross="apps-games" data-mp-place="top">
+        <span class="mpx-chip-k">Apps &amp; Games</span>
+        <span class="mpx-chip-d" data-dx-ko="출시 게임·앱 모음" data-dx-en="Shipped games &amp; apps" data-dx-ja="リリース済みゲーム・アプリ" data-dx-zh="已上架的游戏 · 应用">출시 게임·앱 모음</span>
+      </a>
+      <a class="mpx-chip" href="/games/arcade/" data-mp-cross="arcade" data-mp-place="top">
+        <span class="mpx-chip-k">Arcade <b>4</b></span>
+        <span class="mpx-chip-d" data-dx-ko="브라우저 미니게임 4종" data-dx-en="4 browser mini games" data-dx-ja="ブラウザミニゲーム4種" data-dx-zh="4 款浏览器小游戏">브라우저 미니게임 4종</span>
+      </a>
+      <a class="mpx-chip" href="/launchdesk/" data-mp-cross="launchdesk" data-mp-place="top">
+        <span class="mpx-chip-k">LaunchDesk</span>
+        <span class="mpx-chip-d" data-dx-ko="글로벌 1,000+ 채널 마케팅" data-dx-en="Global 1,000+ channel marketing" data-dx-ja="グローバル1,000+チャンネル集客" data-dx-zh="全球 1,000+ 渠道营销">글로벌 1,000+ 채널 마케팅</span>
+      </a>
+      <a class="mpx-chip mpx-chip-sponsor" href="/sponsor/" data-mp-cross="sponsor" data-mp-place="top">
+        <span class="mpx-chip-k">Sponsor</span>
+        <span class="mpx-chip-d" data-dx-ko="미디어킷 · 월 $49" data-dx-en="Media kit · $49/mo" data-dx-ja="メディアキット · 月$49" data-dx-zh="媒体资料 · 每月 $49">미디어킷 · 월 $49</span>
       </a>
     </div>
   </div>
@@ -169,6 +189,64 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
     <div class="grid" id="grid" aria-live="polite"><article class="video-card boot-card portrait-card" data-boot-card><a href="/prompts/#video=muse-befe996d5114ee" class="media boot-media" aria-label="Overhead Chin-Rest Selfie Micro-Expression Close-Up"><img src="https://img.museaigen.com/datasite/covers/26c3bddf-f18e-40bf-9b7a-43a0b8d3475f.webp" alt="" loading="eager" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>9:16</span><span>7초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Muse Video</span></div><a class="card-title" href="/prompts/#video=muse-befe996d5114ee">Overhead Chin-Rest Selfie Micro-Expression Close-Up</a><p class="prompt-preview">Realistic live-action selfie video with raw phone front-camera look: clear image, real skin texture, slight noise; no beauty filters, no soft focus, no over-smoothing. A young adul</p><div class="card-bottom"><span>Awesome Muse Prompts</span><a href="/prompts/#video=muse-befe996d5114ee" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card" data-boot-card><a href="/prompts/#video=goku-SD2_00006" class="media boot-media" aria-label="Night Street Racing Cinematic Sequence"><img src="https://huggingface.co/datasets/GokuScraper/seedance-2-prompts-datasets/resolve/main/seedance-2/covers/SD2_00006.jpg" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>16:9</span><span>12.08초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Seedance 2.0</span></div><a class="card-title" href="/prompts/#video=goku-SD2_00006">Night Street Racing Cinematic Sequence</a><p class="prompt-preview">cinematic street racing sequence at night, a focused driver inside a high-performance car grips the steering wheel, intense eye focus, city lights reflecting on windshield, tension</p><div class="card-bottom"><span>Goku OpenLab</span><a href="/prompts/#video=goku-SD2_00006" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card portrait-card" data-boot-card><a href="/prompts/#video=muse-516e13178b77d0" class="media boot-media" aria-label="Warm Smile by Breezy White Curtains"><img src="https://img.museaigen.com/datasite/covers/6ccdd6ad-4cea-4baf-9129-3a22cdffe710.webp" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>9:16</span><span>7.03초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Muse Video</span></div><a class="card-title" href="/prompts/#video=muse-516e13178b77d0">Warm Smile by Breezy White Curtains</a><p class="prompt-preview">Photorealistic handheld smartphone video in soft natural daylight. The young woman in front of sheer white curtains blinks naturally as a gentle breeze sways the fabric and lifts f</p><div class="card-bottom"><span>Awesome Muse Prompts</span><a href="/prompts/#video=muse-516e13178b77d0" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card" data-boot-card><a href="/prompts/#video=av-223ab462d05e1f" class="media boot-media" aria-label="Rabbit Thumps and Freezes"><img src="/prompts/posters/av-223ab462d05e1f.jpg" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>16:9</span><span>10.04초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Kling 2.6</span></div><a class="card-title" href="/prompts/#video=av-223ab462d05e1f">Rabbit Thumps and Freezes</a><p class="prompt-preview">A quiet garden shot shows a rabbit nibbling grass with tiny quick bites that make faint crunching sounds. A sudden distant noise makes the rabbit freeze, ears upright, then it thum</p><div class="card-bottom"><span>Microsoft AVGen-Bench</span><a href="/prompts/#video=av-223ab462d05e1f" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card" data-boot-card><a href="/prompts/#video=av-2cf9808cece32d" class="media boot-media" aria-label="Squirrel Cracks a Nut on a Branch"><img src="/prompts/posters/av-2cf9808cece32d.jpg" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>16:9</span><span>8초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Veo 3.1 Fast</span></div><a class="card-title" href="/prompts/#video=av-2cf9808cece32d">Squirrel Cracks a Nut on a Branch</a><p class="prompt-preview">A telephoto shot of a squirrel perched on a tree branch in a park with soft wind and distant birds. The squirrel holds a nut between its paws and gnaws; the shell cracks with small</p><div class="card-bottom"><span>Microsoft AVGen-Bench</span><a href="/prompts/#video=av-2cf9808cece32d" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card" data-boot-card><a href="/prompts/#video=av-3a5584c2eb555b" class="media boot-media" aria-label="Makeup Destruction (Compact Powder)"><img src="/prompts/posters/av-3a5584c2eb555b.jpg" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>16:9</span><span>12.1초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Sora 2</span></div><a class="card-title" href="/prompts/#video=av-3a5584c2eb555b">Makeup Destruction (Compact Powder)</a><p class="prompt-preview">Top-down view of a pristine, untouched pink blush compact. A metal spatula digs into the center. The pressed powder fractures into loose dust and chunks. The spatula spreads and cr</p><div class="card-bottom"><span>Microsoft AVGen-Bench</span><a href="/prompts/#video=av-3a5584c2eb555b" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card" data-boot-card><a href="/prompts/#video=goku-SD2_11996" class="media boot-media" aria-label="Louis Vuitton California Dream Commercial"><img src="https://huggingface.co/datasets/GokuScraper/seedance-2-prompts-datasets/resolve/main/seedance-2/covers/2/SD2_11996.jpg" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>16:9</span><span>30.08초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Seedance 2.0</span></div><a class="card-title" href="/prompts/#video=goku-SD2_11996">Louis Vuitton California Dream Commercial</a><p class="prompt-preview">LOUIS VUITTON &quot;CALIFORNIA DREAM&quot; EDP 100ML — 30-Second Commercial Video Prompt Phase 1: Visual &amp; Sensory Asset Definition Product: Louis Vuitton California Dream flacon. Clear heav</p><div class="card-bottom"><span>Goku OpenLab</span><a href="/prompts/#video=goku-SD2_11996" class="copy-card">원문 보기</a></div></div></article><article class="video-card boot-card portrait-card" data-boot-card><a href="/prompts/#video=muse-4e662aaf8b0652" class="media boot-media" aria-label="Black-Top Girl One-Take Window Phone Selfie"><img src="https://img.museaigen.com/datasite/covers/a0a2b796-d582-443b-8b87-af8a0a199772.webp" alt="" loading="lazy" decoding="async"><span class="play-circle" aria-hidden="true">▶</span><div class="media-tags"><span>9:16</span><span>7.76초</span></div></a><div class="card-info"><div class="card-meta"><span class="model-badge">Muse Video</span></div><a class="card-title" href="/prompts/#video=muse-4e662aaf8b0652">Black-Top Girl One-Take Window Phone Selfie</a><p class="prompt-preview">Generate an 8.00-second, 9:16, 30 fps live-action phone selfie video at 540×960 in a single continuous take. Daytime. A young adult woman stands between a large window and a bed in</p><div class="card-bottom"><span>Awesome Muse Prompts</span><a href="/prompts/#video=muse-4e662aaf8b0652" class="copy-card">원문 보기</a></div></div></article></div>
     <div id="empty" class="empty" hidden><div class="empty-icon">⌕</div><h3 id="emptyTitle">검색 결과가 없습니다.</h3><p id="emptyText">검색어 또는 필터를 변경해 보세요.</p><a id="emptyGuide" class="empty-guide" href="https://github.com/museaigen/awesome-muse-prompts" target="_blank" rel="noopener noreferrer" data-zh="官方模型指南" hidden>공식 모델 안내</a><button class="primary" id="emptyReset">필터 초기화</button></div>
     <div id="pagination" class="pagination"></div>
+    <template id="mpxMidTpl">
+  <section class="mpx-mid" aria-label="DX STUDIO">
+    <div class="mpx-mid-copy">
+      <p class="mpx-eyebrow">DX STUDIO · DESIGN &amp; MOTION</p>
+      <p class="mpx-mid-title" data-dx-ko="마음에 든 프롬프트, 화면까지 이어서" data-dx-en="Found a prompt? Carry it into the interface." data-dx-ja="気に入ったプロンプトを、UIまで。" data-dx-zh="看中提示词？把它延伸到界面里。">마음에 든 프롬프트, 화면까지 이어서</p>
+    </div>
+    <div class="mpx-mid-links">
+      <a class="mpx-pill" href="/motion/" data-mp-cross="ui-motion" data-mp-place="mid">UI Motion <b>100</b></a>
+      <a class="mpx-pill" href="/styles/" data-mp-cross="styles" data-mp-place="mid">Styles <b>752</b></a>
+      <a class="mpx-pill" href="/styles/ui-styles/" data-mp-cross="ui-styles" data-mp-place="mid">UI Styles <b>89</b></a>
+      <a class="mpx-pill" href="/taste/" data-mp-cross="taste" data-mp-place="mid">Taste <b>76</b></a>
+      <a class="mpx-pill" href="/styles/game-art/" data-mp-cross="game-art" data-mp-place="mid">Game Art <b>20</b></a>
+    </div>
+  </section>
+</template>
+    <section class="mpx-bot" aria-label="DX STUDIO">
+      <div class="mpx-bot-head">
+        <p class="mpx-eyebrow">DX STUDIO</p>
+        <p class="mpx-bot-title" data-dx-ko="이 프롬프트 다음에 쓸 자료들" data-dx-en="More DX STUDIO resources for your next build" data-dx-ja="このプロンプトの次に使う資料" data-dx-zh="提示词之后的下一步资料">이 프롬프트 다음에 쓸 자료들</p>
+      </div>
+      <div class="mpx-bot-grid">
+        <a class="mpx-card" href="/motion/" data-mp-cross="ui-motion" data-mp-place="bottom">
+          <span class="mpx-card-k">UI Motion <b>100</b></span>
+          <span class="mpx-card-d" data-dx-ko="CSS·AI 프롬프트 1클릭 복사" data-dx-en="Copy CSS or an AI porting prompt" data-dx-ja="CSS・AIプロンプトを1クリックコピー" data-dx-zh="一键复制 CSS 或 AI 移植提示词">CSS·AI 프롬프트 1클릭 복사</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card" href="/styles/" data-mp-cross="styles" data-mp-place="bottom">
+          <span class="mpx-card-k">Styles <b>752</b></span>
+          <span class="mpx-card-d" data-dx-ko="웹 디자인 스타일 · DESIGN.md 복사" data-dx-en="752 web design styles · copyable DESIGN.md" data-dx-ja="Webデザインスタイル · DESIGN.mdコピー" data-dx-zh="752 种网页设计风格 · 复制 DESIGN.md">웹 디자인 스타일 · DESIGN.md 복사</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card" href="/styles/ui-styles/" data-mp-cross="ui-styles" data-mp-place="bottom">
+          <span class="mpx-card-k">UI Styles <b>89</b></span>
+          <span class="mpx-card-d" data-dx-ko="UI 스타일 사전 · 팔레트 194" data-dx-en="89 UI styles · 194 palettes" data-dx-ja="UIスタイル辞典 · パレット194" data-dx-zh="89 种 UI 风格 · 194 套配色">UI 스타일 사전 · 팔레트 194</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card" href="/taste/" data-mp-cross="taste" data-mp-place="bottom">
+          <span class="mpx-card-k">Taste <b>76</b></span>
+          <span class="mpx-card-d" data-dx-ko="디자인 방향 76 · 팔레트 64 · 타이포 60" data-dx-en="76 design directions · 64 palettes · 60 type systems" data-dx-ja="デザイン方向76・パレット64・タイポ60" data-dx-zh="76 种设计方向 · 64 套配色 · 60 套字体">디자인 방향 76 · 팔레트 64 · 타이포 60</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card" href="/styles/game-art/" data-mp-cross="game-art" data-mp-place="bottom">
+          <span class="mpx-card-k">Game Art <b>20</b></span>
+          <span class="mpx-card-d" data-dx-ko="게임 아트 스타일 20 · 영문 프롬프트" data-dx-en="20 game art styles · copy prompts" data-dx-ja="ゲームアートスタイル20種 · プロンプト" data-dx-zh="20 种游戏美术风格 · 提示词">게임 아트 스타일 20 · 영문 프롬프트</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card" href="/launchdesk/" data-mp-cross="launchdesk" data-mp-place="bottom">
+          <span class="mpx-card-k">LaunchDesk</span>
+          <span class="mpx-card-d" data-dx-ko="글로벌 1,000+ 채널 마케팅" data-dx-en="Global 1,000+ channel marketing" data-dx-ja="グローバル1,000+チャンネル集客" data-dx-zh="全球 1,000+ 渠道营销">글로벌 1,000+ 채널 마케팅</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpx-card mpx-card-sponsor" href="/sponsor/" data-mp-cross="sponsor" data-mp-place="bottom">
+          <span class="mpx-card-k">Sponsor</span>
+          <span class="mpx-card-d" data-dx-ko="스폰서 미디어킷 · 월 $49" data-dx-en="Sponsor media kit · $49/mo" data-dx-ja="スポンサー媒体資料 · 月$49" data-dx-zh="赞助媒体资料 · 每月 $49">스폰서 미디어킷 · 월 $49</span>
+          <span class="mpx-card-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
     <a class="mp-quote-cta mp-quote-cta-end" href="/quote/?from=prompts"><span id="endQuoteCta">이 프롬프트로 영상·AI 서비스를 만드시나요? 제작 견적 문의 →</span></a>
     <section class="dx-news" aria-labelledby="mpNewsCopy">
       <form class="dx-news-form" data-news-form data-source="prompts" novalidate>
@@ -218,7 +296,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
   </div>
 </dialog>
 <script type="application/json" id="catalogManifest">{"version":"20261224a","catalog":["c00.gz","c01.gz","c02.gz","c03.gz","c04.gz","c05.gz","c06.gz"],"count":22816,"uniquePrompts":14772,"promptPacks":41,"patches":["c-muse-20261218.gz","c-muse2-20261218.gz","c-muse2-community-20261218.json","c-grok-20261219.json","c-muse-20261221.json","c-muse2-20261223.json","c-sd25-20261224.gz","c-ofox-20261224.gz","c-lemgen-20261224.gz"],"externalPrompts":0,"featuredOrder":["muse-befe996d5114ee","goku-SD2_00006","muse-516e13178b77d0","av-223ab462d05e1f","av-2cf9808cece32d","av-3a5584c2eb555b","goku-SD2_11996","muse-4e662aaf8b0652"],"models":30,"sources":13,"excludedIds":["goku-SD2_00341","goku-SD2_00456","goku-SD2_00797","goku-SD2_00828","goku-SD2_01385","goku-SD2_01407","goku-SD2_01501","goku-SD2_01760","goku-SD2_01933","goku-SD2_03670","goku-SD2_03705","goku-SD2_04382","goku-SD2_04542","goku-SD2_04926","goku-SD2_07959","goku-SD2_08123","goku-SD2_08156","goku-SD2_08243","goku-SD2_08479","goku-SD2_08511","goku-SD2_08905","goku-SD2_09203","goku-SD2_09268","goku-SD2_10027","goku-SD2_10028","goku-SD2_10029","goku-SD2_10030","goku-SD2_10031","goku-SD2_10032","goku-SD2_10033","goku-SD2_10034","goku-SD2_10035","goku-SD2_10036","goku-SD2_10037","goku-SD2_10038","goku-SD2_10039","goku-SD2_10040","goku-SD2_10041","goku-SD2_10042","goku-SD2_10043","goku-SD2_10044","goku-SD2_10045","goku-SD2_10046","goku-SD2_10047","goku-SD2_10048","goku-SD2_10050","goku-SD2_10054","goku-SD2_10055","goku-SD2_10056","goku-SD2_10057","goku-SD2_10058","goku-SD2_10059","goku-SD2_10060","goku-SD2_10061","goku-SD2_10065","goku-SD2_10070","goku-SD2_10071","goku-SD2_10073","goku-SD2_10075","goku-SD2_10077","goku-SD2_10818","goku-SD2_11895","muse-apimodels-mv053","muse2-fal-beach","muse2-fal-boat","muse2-fal-snow","muse2-fal-tea","muse2-mofa-angrytomtweets-584732","muse2-mofa-baaadas-599689","muse2-mofa-dragono64v-604030","muse2-mofa-gillesguerraz-847404","muse2-mofa-influencer-seo-129365","muse2-mofa-licoycn-174668","muse2-mofa-lonely-mh-528289","muse2-mofa-peiyuankp-280412","muse2-mofa-ronrauwerda-520191","muse2-mofa-super-builds-642864","muse2-mofa-vastxie-844198","muse2-mofa-venturetwins-266115","muse2-mofa-wolfriccardo-519391","muse2-mofa-xiemaimai610-505555","muse2-mofa-xiemaimai610-963410","muse2-mofa-yuya-bonheur-339174"],"modelCounts":{"Seedance 2.0":8200,"Ovi 11":235,"Wan 2.2 + Foley":235,"Kling 2.6":227,"Veo 3.1 Fast":234,"Seedance 1.5 Pro":232,"Wan 2.6":218,"LTX-2.3":235,"Sora 2":219,"MOVA 360p (Emu3.5)":235,"Veo 3.1 Quality":234,"Gemini Omni 1.0":66,"HappyHorse 1.0":1840,"Seedance 1.0":1543,"Muse Video":207,"Kling 3.0":515,"Grok Imagine Video":1242,"Vidu Q3 Pro":515,"Veo 3.1":1169,"Vidu Q2 Pro":654,"Kling 3.0 Omni":1169,"Hailuo 2.3":515,"HappyHorse 1.1":1169,"LTX-2":235,"MOVA 360p (NanoBanana 2)":235,"Muse Image":11,"Muse Video 2":48,"Seedance 2.5":860,"Hailuo 3":180,"Wan 3.0":139},"collectionCounts":{"smartphone":76,"one-take":74,"realistic-women":59,"girlfriend-pov":31,"face-closeup":36,"30s-one-take":1},"qualityRemoved":{"possible-truncated-body":63,"external-summary":20}}</script>
-<script src="/assets/dx-auth.js?v=2"></script><script src="tool-links.js?v=20261224a" defer></script><script src="app.js?v=dx29" defer></script>
+<script src="/assets/dx-auth.js?v=2"></script><script src="tool-links.js?v=20261224a" defer></script><script src="app.js?v=dx30" defer></script>
 <script src="/prompts/copy-nudge.js?v=20261223a" defer></script>
 <script src="pwa.js" defer></script>
 <script src="/assets/dx-newsletter.js?v=20261222a" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
@@ -231,7 +309,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
   </div>
 </section>
 <script src="/assets/web-monetization-config.js?v=20261209a" defer></script>
-<script src="/prompts/analytics.js?v=20261224a" defer></script>
+<script src="/prompts/analytics.js?v=20261225a" defer></script>
 <script>
 (function(){
   var el = document.getElementById('mpSponsorStats');
@@ -275,6 +353,17 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
       if(c === 'allow' && window.dataLayer && window.dataLayer.push){ (function(){ window.dataLayer.push(arguments); })('event', 'gumroad_click', { source: 'prompts_pack', page_location: location.origin + '/prompts/' }); }
     }catch(e){}
   });
+})();
+</script>
+<script>
+(function(){
+  function onCross(event){
+    var a = event.target && event.target.closest ? event.target.closest('a[data-mp-cross]') : null;
+    if(!a) return;
+    try{ if(typeof window.mpCrossClick === 'function') window.mpCrossClick(a.getAttribute('data-mp-cross'), a.getAttribute('data-mp-place') || 'top'); }catch(err){}
+  }
+  document.addEventListener('click', onCross, true);
+  document.addEventListener('auxclick', function(e){ if(e.button === 1) onCross(e); }, true);
 })();
 </script>
 </body></html>
