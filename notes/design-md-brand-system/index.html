@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법 — DX STUDIO 노트</title>
+<meta name="description" content="실제 제품 752종의 DESIGN.md 데이터에서 뽑은 기본값(폰트·라운드·굵기·컬러 역할)을 근거로, 브랜드 무드 한 줄에서 타이포 스케일·간격·토큰까지 DESIGN.md 한 장을 설계하는 순서를 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/design-md-brand-system/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법">
+<meta property="og:description" content="실제 제품 752종의 DESIGN.md 데이터에서 뽑은 기본값(폰트·라운드·굵기·컬러 역할)을 근거로, 브랜드 무드 한 줄에서 타이포 스케일·간격·토큰까지 DESIGN.md 한 장을 설계하는 순서를 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/design-md-brand-system/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법",
+  "description": "실제 제품 752종의 DESIGN.md 데이터에서 뽑은 기본값(폰트·라운드·굵기·컬러 역할)을 근거로, 브랜드 무드 한 줄에서 타이포 스케일·간격·토큰까지 DESIGN.md 한 장을 설계하는 순서를 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/design-md-brand-system/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법", "item": "https://dxstudio.dev/notes/design-md-brand-system/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">가이드</p>
+    <h1>DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법</h1>
+    <p class="lede">DESIGN.md는 사람이 읽고 AI가 그대로 따르는 디자인 기준 문서입니다. 752종의 스타일 데이터에서 공통값을 뽑아 보고, 무드 한 줄 → 역할 기반 컬러 → 타입 스케일 → 간격·라운드 → Do/Don&#x27;t 순으로 한 장을 완성하는 방법을 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 8분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">DESIGN.md로 무드·타이포 설계</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>AI 코딩 도구에 화면을 맡기면 색과 둥글기가 매번 달라집니다. 기준 문서를 주지 않았기 때문입니다. <strong>DESIGN.md</strong>는 그 기준을 한 장에 적어 두는 파일이고, DX STUDIO의 <a href="/styles/">Styles</a> 페이지에는 실제 제품 752종의 DESIGN.md가 들어 있습니다. 이 글은 그중 하나를 골라 <em>내 브랜드용</em>으로 바꿔 쓰는 순서를 정리합니다.</p>
+
+<h2>1. 무드 한 줄에서 시작한다</h2>
+<p>752종 데이터를 보면 모든 DESIGN.md가 태그라인 한 줄로 시작합니다. Linear는 "Midnight precision instrument(한밤의 정밀 계기판)"입니다. 무드 한 줄이 정해지면 이후 결정(다크/라이트, 강조색 수, 자간)이 한 방향으로 모입니다. 반대로 무드가 없으면 컬러 팔레트만 늘어놓게 됩니다.</p>
+
+<h2>2. 752종에서 뽑은 기본값</h2>
+<p>2026년 12월 기준 752종의 분포는 이렇습니다. 테마는 라이트 535종·다크 217종, 세리프 계열은 63종입니다. 대표 폰트는 Inter가 91종으로 압도적이고 Geist·Poppins·Inter Display가 뒤를 잇습니다. 카드 라운드는 12px 254종, 8px 164종, 16px 96종 순이며 0px(각진)도 45종 있습니다. 기본 굵기는 700이 244종, 400이 146종, 500이 126종, 600이 114종입니다. 이 숫자들은 "흔히 쓰는 값"의 기준선으로, 내 브랜드가 기본형에서 벗어날지 말지 판단하는 데 씁니다.</p>
+
+<h2>3. 역할 기반 컬러 8개</h2>
+<p>스타일 페이지는 컬러를 HEX가 아니라 역할로 분류합니다 — <code>bg</code>(배경), <code>surface</code>(표면), <code>text</code>(본문), <code>muted</code>(보조 텍스트), <code>accent</code>(강조), <code>action</code>(주요 액션), <code>border</code>(보더), <code>brand</code>(브랜드). Linear의 예를 보면 배경 #08090a, 표면 #0f1011, 본문 #ffffff, 보조 #8a8f98, 강조·액션 #e4f222 한 가지입니다. 강조색을 주요 액션 하나에만 쓰는 규칙이 함께 적혀 있습니다.</p>
+<pre><code>:root {
+  --color-bg: #08090a;      --color-surface: #0f1011;
+  --color-text: #ffffff;    --color-muted: #8a8f98;
+  --color-accent: #e4f222;  --color-action: #e4f222;
+  --color-action-text: #08090a;
+  --radius-card: 12px;
+  --font-display: "Inter Variable", system-ui, sans-serif;
+}</code></pre>
+
+<h2>4. 타입 스케일 5단계</h2>
+<p>타이포는 화면 역할별로 다섯 줄이면 충분합니다 — display, heading, subheading, body, caption. Linear는 display 72px/굵기 510/행간 1.0/자간 -0.022em, heading 48px, subheading 24px, body 16px/400/1.5, caption 13px입니다. 핵심은 <strong>48px 이상에서만 자간을 조인다</strong>는 식의 규칙을 숫자로 적는 것입니다. 폰트는 display와 body 두 개, 필요하면 mono 하나까지로 제한합니다.</p>
+
+<h2>5. 간격과 라운드</h2>
+<p>간격도 숫자로 고정합니다. 기본 단위(base unit)는 4px, 최대 너비 1200px, 섹션 간격 96px, 카드 패딩 24px, 요소 간격 8px처럼 다섯 값이면 대부분의 화면이 정리됩니다. 라운드는 카드·버튼·입력·배지·필 형태별로 하나씩만 정해 두면, AI가 화면마다 다른 둥글기를 쓰는 일이 사라집니다.</p>
+
+<h2>6. Do / Don't와 붙여넣기</h2>
+<p>마지막 두 섹션은 해도 되는 것과 하지 말아야 할 것입니다. 예를 들어 "헤어라인 보더(#23252a)로 표면을 구분하고 그림자를 쓰지 않는다", "강조색은 화면당 하나의 액션에만 쓴다"처럼 검증 가능한 문장으로 적습니다. 완성한 DESIGN.md는 프로젝트 규칙 문서(CLAUDE.md, .cursorrules)와 함께 넣거나, <a href="/styles/linear/">Styles 상세 페이지</a>에서 "DESIGN.md 원문 복사"로 시작해 값만 바꿔도 됩니다.</p>
+
+<h2>7. 만든 뒤 검증</h2>
+<ul class="check">
+<li>본문 텍스트와 배경의 명도 대비가 충분한가 (WCAG AA 기준 4.5:1).</li>
+<li>강조색이 주요 액션 외의 장식에 쓰이지 않았는가.</li>
+<li>폰트 패밀리가 2~3개 이하로 유지되는가.</li>
+<li>라운드·간격 값이 토큰에만 존재하고, 임의 값을 쓰지 않았는가.</li>
+<li>Do/Don't 문장이 "예쁘게" 같은 추상어 없이 검증 가능한가.</li>
+</ul>
+
+<h2>8. 카드 하나에서 내 브랜드로 옮기는 예</h2>
+<p>가장 빠른 길은 마음에 드는 스타일 카드 하나를 고르는 것입니다. 예를 들어 Linear 카드를 골랐다면 <code>/styles/md/linear.md</code>를 열어 Overview·Colors·Typography·Spacing &amp; Shape·Do·Don't·CSS Variables 일곱 섹션을 복사한 뒤, 값을 아래 순서로 바꿉니다. 첫째 무드 한 줄을 내 브랜드 문장으로, 둘째 컬러 HEX 다섯 개(배경·표면·본문·보조·액션)를 제품 색으로, 셋째 폰트 패밀리와 타입 표 다섯 줄을 내 폰트로, 넷째 라운드·간격 값과 Do/Don't 문장을 내 규칙으로 바꿉니다. 리스트에 남은 스타일 이름과 사이트 주소는 모두 지우는 것도 잊지 않습니다.</p>
+<p>이때 카드에 남아 있는 "Linear" 같은 이름을 그대로 두면 AI가 원본 페이지의 이미지를 상상해 다른 색을 섞어 넣는 수가 있습니다. 복사본의 제목을 내 브랜드 이름으로 바꿔 두면 그 문제가 사라집니다.</p>
+
+<h2>정리</h2>
+<p>DESIGN.md의 값어치는 예쁜 팔레트가 아니라 <strong>반복 가능한 결정</strong>에 있습니다. 무드 한 줄, 역할 8개, 타입 5단계, 간격 5값, Do/Don't 몇 줄이면 새 화면마다 "요즘 느낌으로"를 다시 설명하지 않아도 됩니다. 752종 전체를 비교하려면 <a href="/styles/">Styles</a>, DESIGN.md를 어떻게 모았는지는 <a href="/notes/styles-752-design-md/">752종 DESIGN.md 정리 글</a>에 있습니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/video-prompt-camera-lighting-checklist/">← 이전 글: 카메라 워크·조명·종횡비 체크리스트</a>
+      <a href="/notes/mobile-web-390-canvas-dpr/">다음 글: 390px 레이아웃·Canvas·DPR 캡 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

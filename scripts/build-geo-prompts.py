@@ -366,6 +366,8 @@ def enrich_v_pages(rows, F):
             {'@type': 'ListItem', 'position': 4, 'name': title, 'item': url},
         ]}
         head_ins = f'<script type="application/ld+json">{jd(cw)}</script><script type="application/ld+json">{jd(bc)}</script>'
+        if 'name="robots"' not in s:
+            s = s.replace('</head>', '<meta name="robots" content="noindex,follow"></head>', 1)
         s = s.replace('</head>', head_ins + f'<style>{extra_css}</style></head>', 1)
         nav = (f'<nav class="bc" aria-label="breadcrumb"><a href="/">DX STUDIO</a> / <a href="/prompts/">MotionPrompt</a> / '
                f'<a href="/prompts/models/{esc(slugs[model])}/">{esc(model)}</a> / {esc(title)}</nav>')

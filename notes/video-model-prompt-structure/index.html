@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교 — DX STUDIO 노트</title>
+<meta name="description" content="MotionPrompt에 공개된 모델별 프롬프트 원문을 같은 기준으로 측정해 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5가 요구하는 프롬프트 구조의 차이를 정리했습니다. 평균 단어 수, 샷 번호, 카메라·조명·소리 어휘 비율 실측.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/video-model-prompt-structure/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교">
+<meta property="og:description" content="MotionPrompt에 공개된 모델별 프롬프트 원문을 같은 기준으로 측정해 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5가 요구하는 프롬프트 구조의 차이를 정리했습니다. 평균 단어 수, 샷 번호, 카메라·조명·소리 어휘 비율 실측.">
+<meta property="og:url" content="https://dxstudio.dev/notes/video-model-prompt-structure/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교",
+  "description": "MotionPrompt에 공개된 모델별 프롬프트 원문을 같은 기준으로 측정해 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5가 요구하는 프롬프트 구조의 차이를 정리했습니다. 평균 단어 수, 샷 번호, 카메라·조명·소리 어휘 비율 실측.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/video-model-prompt-structure/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교", "item": "https://dxstudio.dev/notes/video-model-prompt-structure/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">가이드</p>
+    <h1>Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교</h1>
+    <p class="lede">같은 장면을 부탁해도 모델마다 프롬프트를 받는 방식이 다릅니다. MotionPrompt에 원문이 공개된 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 프롬프트를 같은 기준으로 측정해, 모델별로 어떤 구조가 쓰이는지 숫자로 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 8분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 구조 비교</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>AI 영상 모델은 이름이 달라도 프롬프트를 받아들이는 방식은 제각각입니다. 같은 장면을 부탁해도 Veo 3.1은 샷을 번호로 끊어 쓴 글이 잘 먹히고, Sora 2는 70단어 남짓한 한 문단이 평균입니다. "어느 모델이 글을 더 길게 요구하는가"를 감이 아니라 숫자로 확인하려고, MotionPrompt에 공개된 프롬프트 원문을 같은 기준으로 측정했습니다.</p>
+
+<h2>측정 기준</h2>
+<p>표본은 <a href="/prompts/models/veo-3-1/">Veo 3.1</a>, <a href="/prompts/models/kling-3-0/">Kling 3.0</a>, <a href="/prompts/models/sora-2/">Sora 2</a>, <a href="/prompts/models/seedance-2-5/">Seedance 2.5</a> 모델 페이지에 원문이 공개된 프롬프트입니다. 2026년 12월 25일 기준 Veo 3.1 1,169편, Kling 3.0 515편, Sora 2 219편, Seedance 2.5 754편(공개 패치 기준)입니다. 라이브러리 전체로는 영상 22,816편·모델 30종·출처 13곳입니다.</p>
+<p>각 프롬프트 원문에서 단어 수(공백 분리), 샷 번호 표기("Shot 1"), 카메라 어휘(camera·close-up·low-angle·eye-level·tracking), 조명 어휘(lighting), 소리 어휘(audio·sound·sfx), 대사 따옴표("), 시간 구간 표기((0-4s) 형태)가 나타나는 비율을 쟀습니다.</p>
+
+<h2>숫자로 본 네 모델</h2>
+<div class="tbl"><table>
+<thead><tr><th>지표</th><th>Veo 3.1</th><th>Kling 3.0</th><th>Sora 2</th><th>Seedance 2.5</th></tr></thead>
+<tbody>
+<tr><td>원문 표본</td><td>1,169</td><td>515</td><td>219</td><td>754</td></tr>
+<tr><td>평균 단어 수</td><td>160</td><td>188</td><td>71</td><td>414</td></tr>
+<tr><td>중앙값</td><td>136</td><td>173</td><td>68</td><td>350</td></tr>
+<tr><td>"Shot 1" 명시</td><td>90%</td><td>78%</td><td>9%</td><td>8%</td></tr>
+<tr><td>camera 단어</td><td>51%</td><td>55%</td><td>12%</td><td>87%</td></tr>
+<tr><td>close-up</td><td>40%</td><td>35%</td><td>25%</td><td>40%</td></tr>
+<tr><td>low-angle</td><td>31%</td><td>25%</td><td>1%</td><td>21%</td></tr>
+<tr><td>eye-level</td><td>33%</td><td>40%</td><td>0%</td><td>2%</td></tr>
+<tr><td>조명(lighting)</td><td>12%</td><td>15%</td><td>2%</td><td>59%</td></tr>
+<tr><td>소리(audio/sound)</td><td>2%</td><td>2%</td><td>37%</td><td>43%</td></tr>
+<tr><td>대사 따옴표</td><td>45%</td><td>34%</td><td>31%</td><td>16%</td></tr>
+</tbody></table></div>
+
+<h2>Veo 3.1 — 샷 번호와 구도 어휘</h2>
+<p>Veo 3.1 원문의 90%가 "Shot 1:" 형식으로 시작합니다. 한 프롬프트 안에 Shot 1, Shot 2, Shot 3을 나열하고, 샷마다 카메라 위치(eye-level 33%, low-angle 31%)와 구도(rule-of-thirds)를 문장으로 박아 넣습니다. 평균 160단어·중앙값 136단어로 2~3샷이 대부분입니다. 대사가 인용부호로 들어간 프롬프트가 45%로 네 모델 중 가장 많고, 조명 어휘는 12%로 적습니다. 길이가 확인된 40편은 모두 8초였습니다.</p>
+<pre><code>Shot 1: A bustling city street at night ... the camera follows
+from a low angle outside the vehicle ... rule-of-thirds composition.
+Shot 2: Inside the moving minibus, the camera rapidly pushes in ...</code></pre>
+<p>8초 안에 2~3개의 샷을 넣고, 각 샷 첫머리에 카메라 높이와 구도를 적는 것이 기본형입니다. 대사를 쓸 때는 "그가 말한다" 대신 따옴표로 실제 문장을 넣는 쪽이 표본의 다수입니다. 카메라 어휘도 camera(51%)·tracking(23%)·close-up(40%)처럼 한두 단어로 끝나는 경우가 많아, 긴 수식어보다 위치와 거리만 정확히 적는 편이 표본의 문법에 가깝습니다.</p>
+
+<h2>Kling 3.0 — 더 긴 인물 묘사, 15초</h2>
+<p>평균 188단어·중앙값 173단어로 Veo 3.1보다 깁니다. "Shot 1" 표기는 78%, eye-level이 40%, tracking이 21%로 카메라를 고정하거나 따라가는 표현이 눈에 띄고, low-angle은 25%, close-up은 35%입니다. 길이가 확인된 40편은 모두 15초로 Veo 3.1의 두 배 가까운 길이입니다. 등장인물의 나이·체형·복장·표정을 한 문단으로 먼저 설명하고, 그다음 샷을 나열하는 순서가 반복됩니다. 대사 따옴표가 34%로 Veo 3.1(45%)보다 적고, 조명 어휘는 15%로 조금 더 자주 나옵니다.</p>
+
+<h2>Sora 2 — 70단어 한 문단, 소리 중심</h2>
+<p>Sora 2는 평균 71단어·중앙값 68단어로 표본 중 가장 짧습니다. "Shot 1" 9%, camera 12%로 샷 번호와 카메라 어휘를 거의 쓰지 않습니다. 대신 소리 어휘가 37%로 Veo 3.1·Kling 3.0(각 2%)의 18배입니다. "The audio captures the gritty, sandy scraping sound..."처럼 질감과 소리를 한 문단에 같이 적는 식입니다. 길이가 확인된 18편의 평균은 12.1초입니다.</p>
+
+<h2>Seedance 2.5 — 최장문, 카메라·조명 밀도 최고</h2>
+<p>평균 414단어·중앙값 350단어로 네 모델 중 가장 깁니다. camera 87%, lighting 59%, tracking 32%, audio 43%로 밀도도 가장 높습니다. "15s, 7-shot montage"처럼 길이와 샷 수를 첫 줄에 못 박고, "Sequence:" 뒤에 동작을 화살표로 나열하는 형식이 자주 보입니다. 시간 구간 표기((0-4s) 형태)가 6%로 유일하게 나타나고, "Image1", "@character" 같은 참조 토큰도 19%입니다. 비율 메타데이터가 있는 693편 중 16:9가 567편, 9:16이 96편이었습니다.</p>
+
+<h2>모델별로 이렇게 씁니다</h2>
+<div class="tbl"><table>
+<thead><tr><th>모델</th><th>첫 줄에 적을 것</th><th>분량</th><th>중심 어휘</th></tr></thead>
+<tbody>
+<tr><td>Veo 3.1</td><td>Shot 1: 장소·시간</td><td>130~160단어, 2~3샷</td><td>샷 번호·카메라 높이·구도·대사 인용</td></tr>
+<tr><td>Kling 3.0</td><td>장소와 인물 외형</td><td>170~190단어</td><td>인물 묘사·eye-level·tracking·15초 구성</td></tr>
+<tr><td>Sora 2</td><td>한 문단 장면 설명</td><td>70단어 전후</td><td>질감·소리·단순한 동작</td></tr>
+<tr><td>Seedance 2.5</td><td>길이·샷 수(15s, 7-shot)</td><td>350~420단어</td><td>카메라·조명·Sequence 단계·참조 토큰</td></tr>
+</tbody></table></div>
+
+<h2>정리</h2>
+<p>측정 결과는 "좋은 프롬프트"의 정답이 아니라, 각 모델 카탈로그에서 실제로 자주 쓰인 문법을 보여 줍니다. Veo 3.1·Kling 3.0은 샷을 번호로 나누고 카메라·구도를 적는 쪽, Sora 2는 짧게 질감과 소리를 적는 쪽, Seedance 2.5는 길게 카메라와 조명을 명시하는 쪽이 기본값에 가깝습니다. 새 모델로 넘어갈 때는 이 차이를 먼저 맞추고, 문장 스타일은 그다음에 다듬는 편이 시행착오가 적습니다.</p>
+<p><a href="/prompts/models/">모델별 프롬프트 30종 전체 보기 →</a> · <a href="/prompts/">MotionPrompt 영상 프롬프트 22,816편 검색 →</a></p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/video-prompt-camera-lighting-checklist/">다음 글: 카메라 워크·조명·종횡비 체크리스트 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법 — DX STUDIO 노트</title>
+<meta name="description" content="동의 전에는 Google에 아무 요청도 보내지 않는 1차 동의 GA4 구현 — dxstudio.webAnalytics.v1 저장 키, ga-disable, 쿠키 삭제, 고정 이벤트 화이트리스트, adsbygoogle 코드·ads.txt·google-adsense-account 메타까지 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/consent-ga4-monetization-slot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법">
+<meta property="og:description" content="동의 전에는 Google에 아무 요청도 보내지 않는 1차 동의 GA4 구현 — dxstudio.webAnalytics.v1 저장 키, ga-disable, 쿠키 삭제, 고정 이벤트 화이트리스트, adsbygoogle 코드·ads.txt·google-adsense-account 메타까지 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/consent-ga4-monetization-slot/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법",
+  "description": "동의 전에는 Google에 아무 요청도 보내지 않는 1차 동의 GA4 구현 — dxstudio.webAnalytics.v1 저장 키, ga-disable, 쿠키 삭제, 고정 이벤트 화이트리스트, adsbygoogle 코드·ads.txt·google-adsense-account 메타까지 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/consent-ga4-monetization-slot/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법", "item": "https://dxstudio.dev/notes/consent-ga4-monetization-slot/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">개발 노트</p>
+    <h1>정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법</h1>
+    <p class="lede">정적 웹게임과 인터랙티브 툴에 방문 통계와 광고를 붙일 때, 동의 전에는 Google에 아무 요청도 나가지 않게 만드는 방법을 DX STUDIO가 web-monetization.js에 구현한 그대로 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 9분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">동의 기반 GA4와 수익화 슬롯</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>정적 사이트에 GA4를 붙이는 일은 스크립트 한 줄이면 끝나지만, 방문자의 동의를 받은 뒤에만 측정하려면 순서가 달라집니다. DX STUDIO는 <code>/assets/web-monetization.js</code>에서 <strong>"동의 전에는 Google에 아무 요청도 보내지 않는다"</strong>를 첫 줄 원칙으로 두고, 같은 페이지에 광고 슬롯도 함께 붙입니다.</p>
+
+<h2>1. 동의 패널과 저장 키</h2>
+<p>페이지 아래 숨김 패널(<code>#web-privacy</code>)과 푸터의 설정 버튼(<code>#web-privacy-settings</code>)을 둡니다. 선택은 <code>localStorage</code>의 <code>dxstudio.webAnalytics.v1</code>에 <code>allow</code> 또는 <code>deny</code>로 저장합니다. 저장된 값이 없으면 패널을 보여 주고, <code>allow</code>일 때만 GA를 켭니다. 측정 ID는 <code>window.DX_WEB_METRICS.measurementId</code>에서 읽고, <code>G-</code> 형식과 <code>location.origin === 'https://dxstudio.dev'</code>일 때만 동작합니다.</p>
+
+<h2>2. 켤 때: 안전한 페이지 주소만 보낸다</h2>
+<p><code>enable()</code>은 gtag 스크립트를 그때 처음 추가합니다. config 옵션은 <code>send_page_view:false</code>, <code>allow_google_signals:false</code>, <code>allow_ad_personalization_signals:false</code>로 두고, <code>page_view</code> 이벤트를 직접 보냅니다. 보내는 주소는 <code>origin + 공개 라우트</code>로 만든 값이라 쿼리 문자열·해시·폼 내용은 실리지 않습니다. 라우트는 고정 목록(도구 허브·노트 등)이고, 노트는 <code>/notes/&lt;slug&gt;/</code> 형식만 허용하며, 목록에 없는 경로는 <code>/</code>로 묶습니다. 리퍼러도 출처(origin)만 남깁니다.</p>
+<pre><code>tag("config", id, {
+  send_page_view: false,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false,
+  page_location: pageLocation, page_referrer: referrer, page_title: route[1]
+});
+tag("event", "page_view", { page_location: pageLocation, ... });</code></pre>
+
+<h2>3. 거부했을 때: 요청을 끄고 쿠키를 지운다</h2>
+<p>거부를 누르면 <code>window["ga-disable-" + id] = true</code>로 GA를 끄고, 이미 스크립트가 시작된 상태라면 <code>_ga</code>와 <code>_ga_&lt;ID 뒷자리&gt;</code> 쿠키를 <code>Max-Age=0</code>으로 지운 뒤 페이지를 다시 불러옵니다. 설정 버튼으로 언제든 패널을 다시 열 수 있습니다.</p>
+
+<h2>4. 이벤트는 화이트리스트로만</h2>
+<p>자유롭게 이벤트를 보내면 개인정보가 섞이기 쉽습니다. 그래서 허용한 이름만 받습니다 — <code>create_order</code>, <code>create_quote</code>, <code>gumroad_click</code>, <code>paypal_click</code>, <code>sponsor_inquiry_click</code>, <code>motion_copy_prompt</code>, <code>motion_copy_css</code> 일곱 개입니다. 파라미터도 <code>source</code>·<code>topic</code>·<code>package</code>·<code>amount</code>·<code>preset</code> 다섯 개만, 문자열은 40자로 잘라 받습니다. 아케이드 게임 이벤트는 <code>arcade_start</code>·<code>arcade_finish</code> 두 개와 게임 ID 여섯 개로 따로 제한합니다.</p>
+
+<h2>5. 수익화 슬롯</h2>
+<ul>
+<li><code>&lt;head&gt;</code>에 표준 AdSense 코드 한 줄: <code>adsbygoogle.js?client=ca-pub-…</code> (<code>async</code>, <code>crossorigin="anonymous"</code>). 페이지마다 정확히 한 번, 중복 금지.</li>
+<li>소유 확인용 <code>&lt;meta name="google-adsense-account"&gt;</code>, 사이트 루트의 <code>/ads.txt</code>, 앱 광고용 <code>/app-ads.txt</code>는 역할을 나눠 둡니다.</li>
+<li><code>noindex</code> 페이지에는 광고 코드를 넣지 않고, 색인 유지 페이지의 head에만 넣습니다.</li>
+<li>광고는 분석 동의와 별개 규칙으로 다뤄야 합니다. 지역별 광고 동의 요구사항은 Google의 최신 안내를 확인하십시오.</li>
+</ul>
+
+<h2>6. 새 정적 페이지에 붙이는 순서</h2>
+<ol>
+<li>푸터에 설정 버튼(<code>#web-privacy-settings</code>)과 숨김 패널(<code>#web-privacy</code>)을 넣습니다.</li>
+<li><code>web-monetization-config.js</code>로 측정 ID를 정의하고, <code>web-monetization.js</code>를 <code>defer</code>로 읽습니다.</li>
+<li>새 경로를 라우트 목록에 추가합니다(목록에 없으면 <code>/</code>로 묶임).</li>
+<li>전환 이벤트가 필요하면 <code>window.dxTrack("고정된_이름", {source:"..."})</code>을 호출합니다.</li>
+<li><code>&lt;head&gt;</code>에 AdSense 코드를 한 번, <code>ads.txt</code>를 유지하고, 색인 안 하는 페이지에는 코드를 넣지 않습니다.</li>
+</ol>
+
+<h2>체크리스트</h2>
+<ul class="check">
+<li>동의 전에 googletagmanager·google-analytics 쪽 요청이 0건인가.</li>
+<li>쿼리·해시·폼 값이 페이지 주소에 실리지 않는가.</li>
+<li>거부 시 쿠키를 지우고 GA를 끄는가.</li>
+<li>이벤트 이름·파라미터가 고정 화이트리스트인가.</li>
+<li>AdSense 코드가 head에 한 번만 들어갔는가.</li>
+<li><code>/ads.txt</code>·<code>/app-ads.txt</code>가 루트에서 HTTP 200으로 열리는가.</li>
+<li>거부 선택이 저장되고, 새로고침해도 GA가 켜지지 않는가.</li>
+</ul>
+
+<h2>정리</h2>
+<p>동의 기반 측정은 "배너를 다는 일"이 아니라 <strong>요청을 언제 보내고 무엇을 보내지 않는지</strong>를 코드로 정하는 일입니다. 이 구조를 한 번 만들어 두면 새 정적 도구 페이지에도 같은 두 스크립트(<code>web-monetization-config.js</code>·<code>web-monetization.js</code>)와 숨김 패널 몇 줄만 붙이면 됩니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/multilingual-static-site-seo-geo/">← 이전 글: 다국어 정적 사이트 SEO·GEO</a>
+      <a href="/notes/rebrand-diagonal-cut-dx/">다음 글: DX STUDIO 브랜드 마크 — 골드 슬래시 모노그램 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

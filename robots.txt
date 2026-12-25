@@ -4,7 +4,7 @@
 # Content-Signal: 검색 색인·AI 입력(인용/RAG)은 허용, AI 모델 학습은 거부, 사용 범위는 참조(use=reference).
 # (Cloudflare Bot Preference Sync / Managed robots.txt가 켜져 있으면 그 앞에도 비슷한 블록이 자동으로 붙는다.)
 
-# ── 검색엔진 · AI 검색 · 인용 봇 (허용, DESIGN.md 열람 허용) ─────────────────
+# ── 검색엔진 · AI 검색 · 인용 봇 (허용, DESIGN.md 열람 허용, /prompts/data/·/styles/data.js 허용) ──
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Googlebot-News
@@ -30,8 +30,6 @@ User-agent: Amazonbot
 Content-Signal: search=yes,ai-train=no,ai-input=yes,use=reference
 Allow: /
 Allow: /styles/md/
-Disallow: /prompts/data/
-Disallow: /styles/data.js
 Disallow: /styles/previews/
 Disallow: /launchdesk/mypage.html
 Disallow: /launchdesk/report/

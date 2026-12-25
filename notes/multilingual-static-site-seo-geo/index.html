@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow — DX STUDIO 노트</title>
+<meta name="description" content="한 HTML 안에서 KO·EN·JA·ZH를 바꾸는 정적 사이트의 SEO·GEO 설계 — og:locale·JSON-LD inLanguage, sitemap 축소(946→89), IndexNow 자동 핑, llms.txt, robots.txt Content-Signal을 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/multilingual-static-site-seo-geo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow">
+<meta property="og:description" content="한 HTML 안에서 KO·EN·JA·ZH를 바꾸는 정적 사이트의 SEO·GEO 설계 — og:locale·JSON-LD inLanguage, sitemap 축소(946→89), IndexNow 자동 핑, llms.txt, robots.txt Content-Signal을 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/multilingual-static-site-seo-geo/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow",
+  "description": "한 HTML 안에서 KO·EN·JA·ZH를 바꾸는 정적 사이트의 SEO·GEO 설계 — og:locale·JSON-LD inLanguage, sitemap 축소(946→89), IndexNow 자동 핑, llms.txt, robots.txt Content-Signal을 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/multilingual-static-site-seo-geo/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow", "item": "https://dxstudio.dev/notes/multilingual-static-site-seo-geo/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">개발 노트</p>
+    <h1>다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow</h1>
+    <p class="lede">언어 네 개를 운영하는 정적 사이트에서 검색엔진과 AI 검색에 어떻게 보이는지가 설계의 출발점입니다. DX STUDIO가 dxstudio.dev를 KO·EN·JA·ZH로 운영하며 적용한 방식 — 언어 전환, sitemap, llms.txt, IndexNow, robots.txt를 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 9분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">다국어 정적 사이트 SEO·GEO</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>정적 사이트에서 다국어를 운영하는 방법은 크게 둘입니다. 언어별 URL을 따로 두는 방식(<code>/ja/...</code>)과, 한 HTML 안에서 문장을 바꾸는 방식입니다. DX STUDIO는 후자를 택했습니다. 이 선택이 검색엔진과 AI 검색에 어떤 결과를 낳는지, 그리고 나머지 SEO·GEO 요소(sitemap·llms.txt·IndexNow·robots.txt)를 어떻게 붙였는지 정리합니다.</p>
+
+<h2>1. 한 URL 안에서 언어를 바꾸는 구조</h2>
+<p>각 문장 요소에 <code>data-ko</code>·<code>data-en</code>·<code>data-ja</code>·<code>data-zh</code>를 붙이고, 스크립트가 선택한 언어로 <code>innerHTML</code>을 바꿉니다. 선택은 <code>?lang=ja</code> 쿼리나 <code>localStorage</code>의 <code>dxstudio.lang</code> 값으로 유지되고, <code>document.title</code>과 <code>meta description</code>도 언어별로 바꿔 줍니다. HTML 소스에는 기본 언어(한국어)가 들어가 있어, 스크립트를 실행하지 않는 크롤러는 한국어 본문을 봅니다.</p>
+
+<h2>2. 검색엔진에 보이는 것</h2>
+<ul>
+<li><code>&lt;html lang="ko"&gt;</code>와 JSON-LD의 <code>inLanguage</code>를 기본 언어로 둡니다.</li>
+<li><code>og:locale</code>은 <code>ko_KR</code>, <code>og:locale:alternate</code>로 <code>en_US</code>·<code>ja_JP</code>·<code>zh_CN</code>을 함께 적습니다.</li>
+<li>언어별로 제목·설명이 바뀌므로 <code>document.title</code>과 description을 언어 설정에서 다시 씁니다.</li>
+</ul>
+<p>핵심은 <strong>한 URL은 한 언어로 색인된다</strong>는 점입니다. 일본어 검색 결과에 노출되려면 일본어 크롤러가 일본어 URL을 보거나, 한 페이지에서 언어가 바뀐다는 사실을 크롤러가 이해해야 합니다. 언어별 검색 노출이 목표라면 언어별 URL + <code>hreflang</code>이 정석이고, 한 페이지 유지가 목표라면 AI 검색·인용(GEO)과 도구 사용 경험을 우선하는 편이 낫습니다.</p>
+<p>이 사이트는 도구 성격이 강해 후자를 골랐습니다. 대신 검색 결과에 노출된 일본어 사용자가 들어와도 화면이 한국어로 먼저 뜨지 않도록, 저장된 언어나 <code>?lang=ja</code>이 있으면 그 언어로 바로 그립니다. 홈페이지나 기사처럼 언어별 검색이 중요한 페이지에만 별도 언어 URL을 두는 방법도 섞어 쓸 수 있습니다.</p>
+
+<h2>3. sitemap — 얇은 자동 생성 페이지는 색인에서 뺀다</h2>
+<p>URL 수가 늘면 색인 품질 판단에서 불리해집니다. dxstudio.dev의 sitemap은 한때 946개였고, 그중 868개가 스타일 상세 752·모션 상세 100·프롬프트 상세 16이었습니다. 이 페이지들에 <code>&lt;meta name="robots" content="noindex,follow"&gt;</code>를 붙이고 sitemap에서 제거해 <strong>946 → 89개</strong>로 줄였습니다. 페이지는 그대로 남아 있어 링크·탐색은 그대로이고, 검색 색인과 심사 가중치만 정리됩니다.</p>
+<ul>
+<li>남긴 것: 홈, 허브(styles·motion·prompts·games·notes), 모델별 정적 페이지 30, 노트 기사 20, 게임·도구·신뢰 페이지.</li>
+<li>바꾼 것: noindex 페이지에는 AdSense 스크립트를 넣지 않습니다.</li>
+<li>sitemap은 XML 파서로 매번 검증하고, <code>lastmod</code>는 내용이 바뀐 페이지만 갱신합니다.</li>
+</ul>
+
+<h2>4. IndexNow — sitemap이 바뀌면 자동으로 알린다</h2>
+<p>GitHub Actions가 <code>sitemap.xml</code> 변경을 감지하면, 이전 커밋과 비교해 새로 생기거나 <code>lastmod</code>가 바뀐 URL을 <code>https://api.indexnow.org/indexnow</code>로 보냅니다. 인증용 키 파일은 사이트 루트(<code>/600436a4b8f51016bdd5a1414f2cd66d.txt</code>)에 있고, 요청 본문에 host·key·keyLocation·urlList를 담습니다. 수동 실행 입력으로 특정 URL만 보낼 수도 있습니다.</p>
+
+<h2>5. llms.txt — AI 검색을 위한 목차</h2>
+<p><a href="/llms.txt">llms.txt</a>는 AI 검색·인용 도구가 사이트를 요약할 때 읽는 마크다운 목차입니다. 맨 위에 사이트 한 줄 소개와 Author·Site·Languages·Contact를 적고, 제품마다 이름·URL·규모(예: 프롬프트 22,816편, 스타일 752종, 아이콘 2,212종)를 한 줄로 적습니다. 외부 발행 기사와 블로그, 소개·견적 링크도 묶어 둡니다. 수치가 바뀌면 본문과 함께 갱신합니다.</p>
+<p>글을 새로 추가하면 llms.txt의 Blog 항목과 Notes 링크도 같이 고칩니다. AI 검색이 "이 사이트엔 이런 글이 있다"를 알려면 목차가 실제 URL과 같은 목록을 가리켜야 하기 때문입니다.</p>
+
+<h2>6. robots.txt의 Content-Signal</h2>
+<p>검색·AI 검색·인용 봇은 허용하고, AI 학습 봇은 차단하는 그룹을 나눕니다. 각 그룹 머리에 <code>Content-Signal: search=yes,ai-train=no,ai-input=yes,use=reference</code>처럼 의도를 적고, Googlebot 등 검색엔진에는 렌더링에 필요한 <code>/prompts/data/</code>·<code>/styles/data.js</code>도 허용합니다. AI 학습 봇에는 <code>Disallow: /</code>를 그대로 둡니다.</p>
+
+<h2>체크리스트</h2>
+<ul class="check">
+<li>언어별 <code>title</code>·<code>description</code>이 실제로 바뀌는가.</li>
+<li><code>og:locale</code>·<code>inLanguage</code>가 언어 상태와 맞는가.</li>
+<li>sitemap URL 수가 내용 있는 페이지 수와 맞는가.</li>
+<li>noindex 페이지가 sitemap에 남아 있지 않은가.</li>
+<li>sitemap이 바뀌면 IndexNow로 알리는가.</li>
+<li>llms.txt의 수치가 실제와 같은가.</li>
+<li>robots.txt에서 검색엔진과 AI 학습 봇 그룹이 분리돼 있는가.</li>
+</ul>
+
+<h2>정리</h2>
+<p>다국어 정적 사이트의 SEO·GEO는 언어 전환 방식 하나를 고른 순간부터 나머지가 정해집니다. dxstudio.dev는 한 URL 안에서 언어를 바꾸는 쪽을 택하고, sitemap을 얇게 유지하며, IndexNow·llms.txt·Content-Signal로 검색과 AI 검색 모두에 같은 기준을 알립니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/ios-android-simultaneous-release/">← 이전 글: iOS·Android 동시 출시 체크리스트</a>
+      <a href="/notes/consent-ga4-monetization-slot/">다음 글: 동의 기반 GA4와 수익화 슬롯 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

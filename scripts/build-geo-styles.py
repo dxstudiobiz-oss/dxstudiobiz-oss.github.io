@@ -175,7 +175,7 @@ def build_style(style, by_cat, md_exists):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DX STUDIO">

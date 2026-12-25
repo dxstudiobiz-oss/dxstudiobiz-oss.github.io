@@ -44,9 +44,20 @@ Contact: kslee@dxstudio.dev
 
 ## Blog
 
-- [DX STUDIO Notes](https://dxstudio.dev/notes/): Build and operations notes from the studio (Korean), with links to the external articles above.
+- [DX STUDIO Notes](https://dxstudio.dev/notes/): 20 in-depth notes from the studio (Korean) — measured guides on AI video prompts, design systems, mobile web, open-source UI, store launches and SEO/GEO, with links to the external articles above.
+- [Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5 — 영상 프롬프트 구조 실측 비교](https://dxstudio.dev/notes/video-model-prompt-structure/): MotionPrompt에 공개된 모델별 프롬프트 원문을 같은 기준으로 측정해 Veo 3.1·Kling 3.0·Sora 2·Seedance 2.5가 요구하는 프롬프트 구조의 차이를 정리했습니다. 평균 단어 수, 샷 번호, 카메라·조명·소리 어휘 비율 실측.
+- [AI 영상 프롬프트에서 카메라 워크·조명·종횡비 실패를 줄이는 체크리스트](https://dxstudio.dev/notes/video-prompt-camera-lighting-checklist/): AI 영상 프롬프트에서 카메라 워크·조명·종횡비를 글로 못 박는 방법을, MotionPrompt 공개 프롬프트 2,657편의 어휘 비율과 비율·길이 데이터로 정리한 체크리스트입니다.
+- [DESIGN.md로 브랜드 무드와 타이포 시스템을 설계하는 법](https://dxstudio.dev/notes/design-md-brand-system/): 실제 제품 752종의 DESIGN.md 데이터에서 뽑은 기본값(폰트·라운드·굵기·컬러 역할)을 근거로, 브랜드 무드 한 줄에서 타이포 스케일·간격·토큰까지 DESIGN.md 한 장을 설계하는 순서를 정리했습니다.
+- [모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙](https://dxstudio.dev/notes/mobile-web-390-canvas-dpr/): 390px 뷰포트에서 가로 넘침 0px를 만드는 법, Canvas 해상도 DPR 캡(3x 대비 픽셀 56% 절감), IntersectionObserver와 단일 rAF 루프로 화면 밖 애니메이션을 멈추는 원칙을 실제 코드 수치와 함께 정리했습니다.
+- [Lucide 2,212 · Open Props 960 · UI Motion 100 — 오픈소스 UI 3종 실전 조합](https://dxstudio.dev/notes/open-source-ui-icon-token-motion/): Lucide 아이콘 2,212종(ISC), Open Props CSS 변수 960종(MIT), UI Motion 프리셋 100종을 한 화면에 조합하는 규칙을 데이터 통계(이징 분포·duration 중앙값 700ms·토큰 카테고리)와 함께 정리했습니다.
+- [픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략](https://dxstudio.dev/notes/pixel-fx-intersectionobserver/): pixelfx(MIT) 픽셀 아트 이펙트 244종을 갤러리와 웹게임에 붙일 때 쓴 전략 — rootMargin 200px IntersectionObserver, 화면 밖 재생기 해제, 단일 rAF 루프, dt 상한 0.1초, prefers-reduced-motion 처리.
+- [Fabric 프롬프트 패턴 251종과 서브에이전트 171종을 프론트엔드 개발에 쓰는 법](https://dxstudio.dev/notes/fabric-subagent-frontend-workflow/): Fabric 프롬프트 패턴 251종(23개 prefix)과 Claude Code 서브에이전트 171종(10개 카테고리)을 한 사이클로 묶어 프론트엔드 개발에 쓰는 방법 — 역할·모델 선택, 원문 유지, 제외한 보안 계열 설명.
+- [iOS App Store·Google Play 동시 출시 — 메타데이터·개인정보·심사 차이 체크리스트](https://dxstudio.dev/notes/ios-android-simultaneous-release/): 같은 앱을 iOS App Store와 Google Play에 동시에 출시할 때 콘솔마다 다르게 요구하는 메타데이터, 개인정보(App Privacy·Data safety), 계정 삭제, 광고·추적(app-ads.txt·ATT), 심사 메모를 순서대로 정리한 체크리스트.
+- [다국어 정적 사이트(KO·EN·JA·ZH)의 SEO·GEO 설계 — sitemap·llms.txt·IndexNow](https://dxstudio.dev/notes/multilingual-static-site-seo-geo/): 한 HTML 안에서 KO·EN·JA·ZH를 바꾸는 정적 사이트의 SEO·GEO 설계 — og:locale·JSON-LD inLanguage, sitemap 축소(946→89), IndexNow 자동 핑, llms.txt, robots.txt Content-Signal을 정리했습니다.
+- [정적 웹게임·인터랙티브 툴에 동의 기반 GA4와 수익화 슬롯을 붙이는 법](https://dxstudio.dev/notes/consent-ga4-monetization-slot/): 동의 전에는 Google에 아무 요청도 보내지 않는 1차 동의 GA4 구현 — dxstudio.webAnalytics.v1 저장 키, ga-disable, 쿠키 삭제, 고정 이벤트 화이트리스트, adsbygoogle 코드·ads.txt·google-adsense-account 메타까지 정리했습니다.
 
 ## Optional
 
 - [About](https://dxstudio.dev/about/): Studio overview and industry-academic partnerships.
 - [Quote](https://dxstudio.dev/quote/): Project quote request.
+- [Editorial policy](https://dxstudio.dev/editorial-policy/): How DX STUDIO writes, sources, verifies and corrects content — data sources and open-source licenses, curation criteria, review cycle, advertising separation and corrections contact (kslee@dxstudio.dev, dxstudio.biz@gmail.com).

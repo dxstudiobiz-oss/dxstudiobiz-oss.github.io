@@ -418,7 +418,7 @@ def build_detail_html(idx, p):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{esc(detail_url)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DX STUDIO">

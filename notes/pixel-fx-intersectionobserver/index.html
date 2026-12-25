@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략 — DX STUDIO 노트</title>
+<meta name="description" content="pixelfx(MIT) 픽셀 아트 이펙트 244종을 갤러리와 웹게임에 붙일 때 쓴 전략 — rootMargin 200px IntersectionObserver, 화면 밖 재생기 해제, 단일 rAF 루프, dt 상한 0.1초, prefers-reduced-motion 처리.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/pixel-fx-intersectionobserver/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략">
+<meta property="og:description" content="pixelfx(MIT) 픽셀 아트 이펙트 244종을 갤러리와 웹게임에 붙일 때 쓴 전략 — rootMargin 200px IntersectionObserver, 화면 밖 재생기 해제, 단일 rAF 루프, dt 상한 0.1초, prefers-reduced-motion 처리.">
+<meta property="og:url" content="https://dxstudio.dev/notes/pixel-fx-intersectionobserver/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략",
+  "description": "pixelfx(MIT) 픽셀 아트 이펙트 244종을 갤러리와 웹게임에 붙일 때 쓴 전략 — rootMargin 200px IntersectionObserver, 화면 밖 재생기 해제, 단일 rAF 루프, dt 상한 0.1초, prefers-reduced-motion 처리.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/pixel-fx-intersectionobserver/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략", "item": "https://dxstudio.dev/notes/pixel-fx-intersectionobserver/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">개발 노트</p>
+    <h1>픽셀 아트 이펙트 244종을 웹게임에 가볍게 붙이는 IntersectionObserver 전략</h1>
+    <p class="lede">픽셀 아트 이펙트 244종을 한 화면에 띄우면 캔버스 244개가 동시에 돌게 됩니다. 화면에 보이는 것만 재생하고, 나가면 버리는 IntersectionObserver 전략으로 이 비용을 줄이는 방법을 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 8분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">PixelFX IntersectionObserver 전략</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p><a href="/games/pixel-fx/">픽셀 아트 이펙트 갤러리</a>에는 코드로 그리는 이펙트 244종이 캔버스 위에서 실시간으로 재생됩니다. 244개 캔버스가 모두 동시에 60fps로 돌면 모바일에서는 브라우저가 버티지 못합니다. 그래서 갤러리와 웹게임에서 함께 쓰는 전략은 하나입니다. <strong>화면에 보이는 것만 재생하고, 벗어나면 즉시 버린다.</strong></p>
+
+<h2>데이터 — 244종, 21개 카테고리</h2>
+<p>원본은 <strong>patch-gg/pixelfx</strong>(MIT + NOTICE)의 <code>src/core/</code> 15개 파일과 <code>src/fx/</code> 266개 파일(효과 244종 + 공용 헬퍼)입니다. 카테고리는 moves 12·fire 12·explosions 12·water 12·melee 12·sci-fi 12·arcane 12·shadow 12·weather 12·ui 12·critters 12, projectiles 13·status 13·nature 13, ice 10·lightning 11·impacts 11·pickups 11·spawn &amp; death 10·holy 10·transitions 10으로 21개이며, 팔레트 27종이 함께 들어 있습니다. 각 이펙트에는 한 번 재생 길이(duration)와 반복(loop) 여부가 메타데이터로 붙어 있습니다.</p>
+
+<h2>1. 화면에 보일 때만 재생기를 만든다</h2>
+<p>카드 하나당 재생기 객체를 미리 만들지 않습니다. <code>IntersectionObserver</code>로 카드를 감시하다가 화면에 들어올 때(<code>rootMargin: "200px"</code> — 미리 200px 앞당겨 준비) 재생기를 만들고, 나가면 <code>dispose</code>로 캔버스 크기를 0으로 되돌리고 참조를 끊습니다. 필터로 카드가 숨겨지는 순간에도 같은 처리를 합니다.</p>
+<pre><code>const io = new IntersectionObserver((entries) =&gt; {
+  for (const e of entries) {
+    const t = tiles.find((x) =&gt; x.fig === e.target);
+    if (!t) continue;
+    t.visible = e.isIntersecting;
+    if (t.visible) ensurePlayer(t); else disposePlayer(t);
+  }
+}, { rootMargin: "200px" });
+tiles.forEach((t) =&gt; io.observe(t.fig));</code></pre>
+<p>해제할 때는 재생기 참조만 버리지 않고 <code>canvas.width = 0; canvas.height = 0;</code>을 먼저 실행합니다. 캔버스의 뒤영역(backing store)을 실제로 반환하는 가장 짧은 방법입니다. 화면 밖 카드 수십 장이 같은 메모리를 잡고 있으면 해상도가 높은 일부 이펙트는 몇십 MB를 그냥 묻어 둡니다.</p>
+
+<h2>2. 루프는 하나, 시간 간격에는 상한</h2>
+<p>재생기마다 <code>requestAnimationFrame</code>을 걸면 타이머가 244개 생깁니다. 대신 페이지에 루프를 하나만 두고, 매 프레임 <code>visible</code>인 재생기만 <code>tick(dt)</code>합니다. <code>dt</code>는 <code>Math.min(0.1, (now - last) / 1000)</code>로 잘라, 탭이 백그라운드에 있다 돌아올 때 한 번에 큰 시간이 들어와 애니메이션이 튀는 것을 막습니다.</p>
+<pre><code>let last = performance.now();
+function frameLoop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  for (const t of tiles)
+    if (t.visible &amp;&amp; t.player &amp;&amp; !t.fig.hidden) t.player.tick(dt);
+  requestAnimationFrame(frameLoop);
+}</code></pre>
+
+<h2>3. 모션을 줄이는 사람에게는 hover로</h2>
+<p><code>prefers-reduced-motion: reduce</code>이면 자동 재생을 끄고, <code>pointerenter</code>로 손을 올린 카드만 재생합니다. 상세 모달이 열려 있으면 그리드 카드는 쉬고 모달 하나만 돌립니다.</p>
+
+<h2>4. 웹게임에 붙일 때</h2>
+<p>게임 본체에서는 이펙트를 화면 하나에 여러 개 띄우게 됩니다. 그때도 규칙은 같습니다 — 동시에 재생 중인 인스턴스 수를 상한(예: 24개)으로 두고, 상한을 넘으면 가장 오래된 일회성 이펙트부터 버립니다. 보스나 피격처럼 중요한 순간의 이펙트는 상한과 별도로 항상 재생합니다.</p>
+<ul>
+<li><strong>일회성 타격</strong>: duration이 짧은 explosions·impacts·melee 계열을 한 번 재생하고 끝내면 됩니다.</li>
+<li><strong>지속 상태</strong>: loop 이펙트(fire·status 계열)는 캐릭터에 붙여 1개만.</li>
+<li><strong>팔레트 교체</strong>: 같은 불 이펙트도 팔레트 27종 중 무엇을 고르느냐로 속성(ice·arcane·holy 등)을 바꿉니다.</li>
+<li><strong>캔버스 해상도</strong>: 픽셀 아트는 원본 해상도가 낮으므로 CSS로 확대하고 <code>image-rendering: pixelated</code>를 씁니다. 전체 화면 효과만 DPR 2 상한을 적용합니다.</li>
+</ul>
+
+<h2>5. 체크리스트</h2>
+<ul class="check">
+<li>이펙트마다 재생기를 미리 만들지 않았는가.</li>
+<li>화면 밖으로 나간 재생기를 <code>dispose</code>하는가.</li>
+<li>rAF 루프가 페이지에 하나인가.</li>
+<li><code>dt</code>에 상한을 두었는가.</li>
+<li>필터·탭 숨김에서 재생이 멈추는가.</li>
+<li><code>prefers-reduced-motion</code>에서 hover 재생으로 바꾸는가.</li>
+<li>해제 시 <code>canvas.width = 0</code>으로 캔버스 메모리를 반환하는가.</li>
+</ul>
+
+<h2>정리</h2>
+<p>픽셀 아트 이펙트는 "무거운 라이브러리"가 아니라 <strong>화면 밖에서 쉬게 만들어 주면 가벼운 자원</strong>입니다. 재생기 생성·해제, 공용 루프, dt 상한 세 가지가 핵심이고, 전체 목록과 팔레트는 <a href="/games/pixel-fx/">픽셀 아트 이펙트 244종</a>에서 바로 재생해 볼 수 있습니다. 모바일 레이아웃·DPR 원칙은 <a href="/notes/mobile-web-390-canvas-dpr/">390px Canvas/DPR 글</a>에 이어서 정리했습니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/open-source-ui-icon-token-motion/">← 이전 글: Lucide·Open Props·UI Motion 조합</a>
+      <a href="/notes/fabric-subagent-frontend-workflow/">다음 글: Fabric 패턴·서브에이전트 워크플로 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙 — DX STUDIO 노트</title>
+<meta name="description" content="390px 뷰포트에서 가로 넘침 0px를 만드는 법, Canvas 해상도 DPR 캡(3x 대비 픽셀 56% 절감), IntersectionObserver와 단일 rAF 루프로 화면 밖 애니메이션을 멈추는 원칙을 실제 코드 수치와 함께 정리했습니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="DX STUDIO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/notes/mobile-web-390-canvas-dpr/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙">
+<meta property="og:description" content="390px 뷰포트에서 가로 넘침 0px를 만드는 법, Canvas 해상도 DPR 캡(3x 대비 픽셀 56% 절감), IntersectionObserver와 단일 rAF 루프로 화면 밖 애니메이션을 멈추는 원칙을 실제 코드 수치와 함께 정리했습니다.">
+<meta property="og:url" content="https://dxstudio.dev/notes/mobile-web-390-canvas-dpr/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/notes/notes.css?v=20261222-notes1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙",
+  "description": "390px 뷰포트에서 가로 넘침 0px를 만드는 법, Canvas 해상도 DPR 캡(3x 대비 픽셀 56% 절감), IntersectionObserver와 단일 rAF 루프로 화면 밖 애니메이션을 멈추는 원칙을 실제 코드 수치와 함께 정리했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DX STUDIO",
+    "url": "https://dxstudio.dev/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dxstudio.dev/assets/logo-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dxstudio.dev/notes/mobile-web-390-canvas-dpr/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://dxstudio.dev/"}, {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://dxstudio.dev/notes/"}, {"@type": "ListItem", "position": 3, "name": "모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙", "item": "https://dxstudio.dev/notes/mobile-web-390-canvas-dpr/"}]}
+</script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/assets/web-monetization.css?v=20261225a">
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">개발 블로그</span></div><div class="dx-local-controls"><a class="dx-action" href="/notes/">글 목록</a><a class="dx-action dx-desktop" href="/quote/">견적 문의</a></div></div></header>
+
+<main>
+<article class="article wrap">
+  <header class="article-head">
+    <p class="eyebrow">개발 노트</p>
+    <h1>모바일 웹 390px 레이아웃·Canvas/WebGL — DPR 캡으로 끊김을 줄이는 원칙</h1>
+    <p class="lede">휴대폰 화면은 390px 안팎이고, DPR은 3에 이릅니다. 그 안에서 390px 레이아웃이 넘치지 않게 하고 Canvas·WebGL이 끊기지 않게 하는 방법을, DX STUDIO가 웹게임과 인터랙티브 페이지에 실제로 쓴 코드 기준으로 정리했습니다.</p>
+    <div class="article-meta">
+      <span><b>DX STUDIO</b></span>
+      <span><time datetime="2026-12-26">2026년 12월 26일</time></span>
+      <span>약 9분</span>
+    </div>
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span><a href="/notes/">개발 블로그</a><span>/</span><span aria-current="page">390px 레이아웃·Canvas·DPR 캡</span>
+    </nav>
+  </header>
+
+  <div class="prose">
+<p>모바일 화면 폭은 360~430px, 대표값으로는 390px을 기준으로 잡는 편이 단순합니다. 이 폭에서 문제는 두 갈래로 나뉩니다. 하나는 <strong>레이아웃이 화면 밖으로 넘치는 것</strong>, 다른 하나는 <strong>Canvas·WebGL 애니메이션이 끊기는 것</strong>입니다. DX STUDIO가 웹게임과 인터랙티브 페이지를 만들며 실제로 적용한 코드를 기준으로 원칙을 정리했습니다.</p>
+
+<h2>1. 검사 기준은 390px, 넘침은 0px</h2>
+<p>먼저 재는 값은 하나입니다. <code>document.documentElement.scrollWidth - window.innerWidth</code>가 0이면 가로 넘침이 없습니다. 0보다 크면 넘치는 요소를 찾습니다. 실제로 넘침을 만드는 원인은 대부분 세 가지입니다.</p>
+<ul>
+<li>flex·grid 자식에 <code>min-width:0</code>이 없어 긴 단어·URL이 칸을 밀어내는 경우</li>
+<li><code>width:100vw</code>와 스크롤바 폭이 겹치는 경우</li>
+<li>절대 위치 장식 요소가 컨테이너 밖으로 나가는 경우</li>
+</ul>
+<p>해결도 짧습니다. 긴 문자열에는 <code>overflow-wrap:anywhere</code>, 컨테이너에는 <code>overflow-x:clip</code>, flex·grid 자식에는 <code>min-width:0</code>. 버튼·링크의 터치 영역은 최소 44px, 하단 고정 바는 <code>env(safe-area-inset-bottom)</code>을 더해 안전 영역을 비웁니다.</p>
+
+<h2>2. DPR 캡 — 3x 화면에서 픽셀 수를 56% 줄인다</h2>
+<p>390×844 전체를 덮는 Canvas는 CSS 픽셀 기준 약 32.9만 화소입니다. DPR 3인 기기에서 그대로 3배로 그리면 1170×2532 = 약 296만 픽셀, DPR을 2로 제한하면 780×1688 = 약 132만 픽셀로 줄어듭니다. 3x 대비 44% 수준, <strong>픽셀 수로는 56% 감소</strong>입니다. DX STUDIO의 웹게임들도 <code>DPR = Math.min(2, window.devicePixelRatio || 1)</code>로 상한을 둡니다.</p>
+<pre><code>const DPR = Math.min(2, window.devicePixelRatio || 1);
+canvas.width  = Math.round(cssW * DPR);
+canvas.height = Math.round(cssH * DPR);
+ctx.setTransform(DPR, 0, 0, DPR, 0, 0);</code></pre>
+<p>DPR 2에서도 텍스트가 아니라 픽셀 아트·도형을 그리는 화면이라면 충분히 선명합니다. 선명도가 아쉬울 때는 전체를 올리는 대신 중요한 영역만 고해상도로 그립니다.</p>
+
+<h2>3. 화면 밖 애니메이션은 재우고, 루프는 하나만</h2>
+<p>픽셀 아트 이펙트 갤러리(244개 캔버스)는 <code>IntersectionObserver</code>로 카드가 화면 근처(<code>rootMargin: "200px"</code>)에 들어올 때만 재생기를 만들고, 나가면 버립니다. 그리고 모든 재생기를 도는 <code>requestAnimationFrame</code> 루프는 <strong>하나만</strong> 둡니다. 루프 안에서는 <code>dt = Math.min(0.1, (now - last) / 1000)</code>처럼 시간 간격에 상한을 둡니다. 탭이 백그라운드에 있다 돌아올 때 한 프레임에 큰 dt가 들어와 물리 계산이 튀는 것을 막기 위해서입니다.</p>
+<p>홈의 스타일 카드 데크도 같은 원리입니다. <code>IntersectionObserver</code> 임계값 0.2로 화면에 보일 때만 타이머를 켜고, <code>pointerenter</code>·<code>focusin</code>에서 멈추며, <code>visibilitychange</code>와 <code>prefers-reduced-motion</code>을 함께 감시합니다. 입력이나 스크롤이 45초 동안 없으면 스스로 멈춥니다.</p>
+
+<h2>4. 모션을 줄이는 사람을 먼저 본다</h2>
+<p><code>prefers-reduced-motion: reduce</code>가 켜져 있으면 자동 재생을 끄고, 사용자가 직접 카드에 손을 올렸을 때만 이펙트를 재생하는 식으로 바꿉니다. 장식용 애니메이션은 이 조건 하나로 대부분 정리됩니다.</p>
+
+<h2>5. 큰 정적 HTML 다루기</h2>
+<p>DX STUDIO의 웹게임 중 일부는 인라인 에셋을 포함해 HTML 한 파일이 2~6MB에 이릅니다. 첫 화면에 필요 없는 데이터는 <code>&lt;script type="module"&gt;</code>·<code>defer</code>로 미루고, 이미지에는 <code>width</code>·<code>height</code>·<code>loading="lazy"</code>·<code>decoding="async"</code>를 붙이고, 긴 목록은 <code>content-visibility:auto</code>로 화면 밖 렌더링을 건너뜁니다.</p>
+
+<h2>6. 점검 스니펫</h2>
+<p>점검은 390×844 뷰포트를 먼저 띄워 놓고, 페이지를 위아래로 끝까지 스크롤하며 넘침을 재는 순서로 합니다. 넘치는 요소가 보이면 그 부모부터 <code>min-width:0</code>·<code>overflow-wrap</code>·<code>overflow-x:clip</code>을 하나씩 적용하며 다시 잽니다.</p>
+<pre><code>// 390px 뷰포트에서 가로 넘침 확인
+const over = document.documentElement.scrollWidth - window.innerWidth;
+if (over > 0) {
+  document.querySelectorAll("body *").forEach((el) =&gt; {
+    const r = el.getBoundingClientRect();
+    if (r.width &amp;&amp; r.right > window.innerWidth + 1) console.log(el, r.right);
+  });
+}</code></pre>
+
+<h2>정리</h2>
+<ul class="check">
+<li>390px에서 <code>scrollWidth - innerWidth</code>가 0인가.</li>
+<li>Canvas 해상도에 DPR 상한(2)을 두었는가.</li>
+<li>화면 밖 캔버스는 정지·해제하는가 (IntersectionObserver).</li>
+<li>rAF 루프가 컴포넌트마다 하나씩 있지 않은가 (가능하면 공용 1개).</li>
+<li>dt에 상한(0.1초)을 두었는가.</li>
+<li><code>prefers-reduced-motion</code>과 <code>visibilitychange</code>를 처리했는가.</li>
+<li>터치 영역 44px, 안전 영역 <code>env(safe-area-inset-*)</code>를 반영했는가.</li>
+<li>2MB를 넘는 정적 HTML은 화면에 필요 없는 스크립트·스타일을 <code>defer</code>로 미뤘는가.</li>
+</ul>
+<p>같은 방법을 적용한 페이지가 <a href="/games/pixel-fx/">픽셀 아트 이펙트 갤러리</a>이고, 구현 전략은 <a href="/notes/pixel-fx-intersectionobserver/">IntersectionObserver 전략 글</a>에 따로 정리했습니다.</p>
+  </div>
+
+  <footer class="article-foot">
+    <div class="nav-prev">
+      <a href="/notes/design-md-brand-system/">← 이전 글: DESIGN.md로 무드·타이포 설계</a>
+      <a href="/notes/open-source-ui-icon-token-motion/">다음 글: Lucide·Open Props·UI Motion 조합 →</a>
+    </div>
+    <a class="back" href="/notes/">노트 전체 보기</a>
+    <p class="article-note">이 글은 DX STUDIO가 직접 작성했습니다. 정정이나 질문은 <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>로 보내 주세요.</p>
+  </footer>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="DX STUDIO 홈">
+          <img class="mark" src="/assets/brand/01-monogram-slash-badge.svg" width="34" height="34" alt="">
+          <span class="brand-t"><b>DX STUDIO</b><span>앱 · 웹 스튜디오</span></span>
+        </a>
+        <p>앱과 미니앱, 웹 프로젝트를 만들고 운영합니다. 대한민국.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">홈</a>
+        <a href="/about/">스튜디오</a>
+        <a href="/games/">Apps &amp; Games</a>
+        <a href="/launchdesk/">LaunchDesk</a>
+        <a href="/notes/">개발 블로그</a>
+        <a href="/quote/">견적 신청</a>
+        <a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <button id="web-privacy-settings" type="button" hidden>개인정보 설정</button>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DX STUDIO. 모든 권리 보유.</span>
+      <span>모든 작품은 자체 기획·개발·출시합니다.</span>
+    </div>
+    <p class="biz"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p>
+  </div>
+</footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title">웹 방문 통계</h2>
+  <p>사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions">
+    <button id="web-analytics-deny" type="button">거부</button>
+    <button id="web-analytics-allow" type="button">허용</button>
+  </div>
+</section>
+
+
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</body>
+</html>
