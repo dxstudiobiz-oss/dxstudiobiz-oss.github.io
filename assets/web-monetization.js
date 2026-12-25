@@ -49,7 +49,11 @@
     "/games/pixel-fx/": ["/games/pixel-fx/", "Pixel FX — DX STUDIO"],
     "/games/pixel-fx/index.html": ["/games/pixel-fx/", "Pixel FX — DX STUDIO"],
     "/agents/": ["/agents/", "Agents — DX STUDIO"],
-    "/agents/index.html": ["/agents/", "Agents — DX STUDIO"]
+    "/agents/index.html": ["/agents/", "Agents — DX STUDIO"],
+    "/prompts/patterns/": ["/prompts/patterns/", "Patterns — DX STUDIO"],
+    "/prompts/patterns/index.html": ["/prompts/patterns/", "Patterns — DX STUDIO"],
+    "/tokens/": ["/tokens/", "Tokens — DX STUDIO"],
+    "/tokens/index.html": ["/tokens/", "Tokens — DX STUDIO"]
   };
   var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
   var note = path.match(/^\/notes\/([a-z0-9-]+)\/(?:index\.html)?$/);

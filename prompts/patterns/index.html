@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1186027996487922">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabric 프롬프트 패턴 251종 — AI 워크플로 패턴 원문·복사 | DX STUDIO</title>
+<meta name="description" content="danielmiessler/Fabric(MIT)의 AI 프롬프트 패턴 251종을 이름 prefix 기준 23개 카테고리로 정리한 사전. analyze_·extract_·create_·summarize_ 패턴의 system.md·user.md 원문을 실시간 검색으로 찾고, system.md와 fabric -p &lt;이름&gt; 명령을 원클릭으로 복사하세요. 보안 공격 계열 16종은 제외.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="DX STUDIO">
+<meta name="keywords" content="Fabric 패턴, fabric patterns, danielmiesser fabric, AI 프롬프트 패턴, analyze_claims, extract_wisdom, summarize, system.md, fabric -p, 프롬프트 엔지니어링, CLI AI, 개발자 프롬프트, 오픈소스 프롬프트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dxstudio.dev/prompts/patterns/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="Fabric 프롬프트 패턴 251종 — AI 워크플로 패턴 원문·복사 | DX STUDIO">
+<meta property="og:description" content="danielmiessler/Fabric(MIT)의 AI 프롬프트 패턴 251종을 이름 prefix 기준 23개 카테고리로 정리한 사전. analyze_·extract_·create_·summarize_ 패턴의 system.md·user.md 원문을 실시간 검색으로 찾고, system.md와 fabric -p &lt;이름&gt; 명령을 원클릭으로 복사하세요. 보안 공격 계열 16종은 제외.">
+<meta property="og:url" content="https://dxstudio.dev/prompts/patterns/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:image:alt" content="DX STUDIO — design &amp; motion resources">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="Fabric 프롬프트 패턴 251종 — AI 워크플로 패턴 원문·복사 | DX STUDIO">
+<meta name="twitter:description" content="danielmiessler/Fabric(MIT)의 AI 프롬프트 패턴 251종을 이름 prefix 기준 23개 카테고리로 정리한 사전. analyze_·extract_·create_·summarize_ 패턴의 system.md·user.md 원문을 실시간 검색으로 찾고, system.md와 fabric -p &lt;이름&gt; 명령을 원클릭으로 복사하세요. 보안 공격 계열 16종은 제외.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Fabric 프롬프트 패턴 251종 — AI 워크플로 패턴","url":"https://dxstudio.dev/prompts/patterns/","description":"danielmiessler/Fabric(MIT)의 AI 프롬프트 패턴 251종을 이름 prefix 기준 23개 카테고리로 정리한 사전. analyze_·extract_·create_·summarize_ 패턴의 system.md·user.md 원문을 실시간 검색으로 찾고, system.md와 fabric -p <이름> 명령을 원클릭으로 복사하세요. 보안 공격 계열 16종은 제외.","inLanguage":["ko","en","ja","zh"],"isPartOf":{"@type":"WebSite","name":"DX STUDIO","url":"https://dxstudio.dev/"},"publisher":{"@type":"Organization","name":"DX STUDIO","url":"https://dxstudio.dev/"},"license":"https://dxstudio.dev/prompts/patterns/#license","mainEntity":{"@type":"ItemList","numberOfItems":251}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DX STUDIO","item":"https://dxstudio.dev/"},{"@type":"ListItem","position":2,"name":"MotionPrompt","item":"https://dxstudio.dev/prompts/"},{"@type":"ListItem","position":3,"name":"Fabric Patterns","item":"https://dxstudio.dev/prompts/patterns/"}]}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/index.css">
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
+<link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
+<link rel="stylesheet" href="/assets/dx-toolkit.css?v=20261225a">
+<link rel="stylesheet" href="/prompts/patterns/patterns.css?v=20261225a">
+<script>try{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}catch(e){}</script>
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script defer src="/assets/dx-toolkit.js?v=20261225a"></script>
+<script defer src="/prompts/patterns/patterns.js?v=20261225a"></script>
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</head>
+<body class="tk-page pt-page">
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈" data-aria-ko="DX STUDIO 홈" data-aria-en="DX STUDIO home" data-aria-ja="DX STUDIO ホーム" data-aria-zh="DX STUDIO 首页"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts" data-dx-ja="AIプロンプト" data-dx-zh="AI 提示词">AI 프롬프트</small></a><a class="dx-project-link" href="/styles/" aria-current="page"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 100종 · CSS" data-dx-en="100 UI motion presets · CSS" data-dx-ja="UIモーションプリセット100種 · CSS" data-dx-zh="100 款 UI 动效预设 · CSS">UI 모션 프리셋 100종 · CSS</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service" data-dx-ja="サービス宣伝" data-dx-zh="服务推广">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community" data-dx-ja="開発者コミュニティ" data-dx-zh="开发者社区">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps" data-dx-ja="ゲーム・アプリ" data-dx-zh="游戏 · 应用">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map" data-dx-ja="3D世界地図" data-dx-zh="3D 世界地图">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels" data-dx-ja="運営チャンネル" data-dx-zh="运营频道">운영 채널</small></a></nav></details><span class="dx-current">Patterns</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><button id="tkTheme" class="dx-action mo-theme-btn" type="button" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" data-aria-ja="テーマ切替" data-aria-zh="切换主题">◐</button><a class="dx-action dx-account" href="/account/" data-ko="계정" data-en="Account" data-ja="アカウント" data-zh="账户">계정</a></div></div></header>
+<nav class="mp-promo" aria-label="DX STUDIO">
+  <div class="mp-promo-in">
+    <span class="mp-promo-label" aria-hidden="true">DX STUDIO</span>
+    <div class="mp-promo-links">
+      <a class="mp-promo-link" href="/prompts/"><span class="mp-promo-k">MotionPrompt</span><span class="mp-promo-d" data-ko="AI 영상 프롬프트 22,816개" data-en="22,816 AI video prompts" data-ja="AI動画プロンプト22,816件" data-zh="22,816 条 AI 视频提示词">AI 영상 프롬프트 22,816개</span></a>
+      <a class="mp-promo-link" href="/styles/"><span class="mp-promo-k">Styles</span><span class="mp-promo-d" data-ko="웹 디자인 스타일 752종 · DESIGN.md" data-en="752 web design styles · DESIGN.md" data-ja="Webデザインスタイル752種・DESIGN.md" data-zh="752 种网页设计风格 · DESIGN.md">웹 디자인 스타일 752종 · DESIGN.md</span></a>
+      <a class="mp-promo-link" href="/games/"><span class="mp-promo-k">Apps &amp; Games</span><span class="mp-promo-d" data-ko="출시 게임·앱 구경하기" data-en="See our shipped games &amp; apps" data-ja="リリース済みゲーム・アプリ" data-zh="已上架的游戏 · 应用">출시 게임·앱 구경하기</span></a>
+      <a class="mp-promo-link" href="/launchdesk/"><span class="mp-promo-k">LaunchDesk</span><span class="mp-promo-d" data-ko="글로벌 1,000+ 채널 마케팅" data-en="Global 1,000+ channel marketing" data-ja="グローバル1,000+チャンネル集客" data-zh="全球 1,000+ 渠道营销">글로벌 1,000+ 채널 마케팅</span></a>
+    </div>
+  </div>
+</nav>
+<main class="tk-main" id="main">
+<section class="tk-hero">
+<div class="tk-hero-copy">
+<p class="tk-eyebrow">FABRIC PATTERNS — MIT LICENSE</p>
+<h1 data-ko="Fabric 프롬프트 패턴 251종" data-en="251 Fabric prompt patterns" data-ja="Fabricプロンプトパターン251種" data-zh="251 款 Fabric 提示词模式">Fabric 프롬프트 패턴 251종</h1>
+<p class="tk-lede" data-i18n-html="1" data-ko="danielmiessler/Fabric의 <strong>AI 워크플로 패턴 251종</strong>을 이름 prefix(<code>analyze_</code>·<code>extract_</code>·<code>create_</code>·<code>summarize_</code>)로 자동 분류했습니다. 카드를 눌러 <strong>system.md·user.md 원문</strong>을 보고, <strong>system.md 복사</strong>와 <code>fabric -p &lt;이름&gt;</code> 명령을 원클릭으로 가져가세요." data-en="<strong>251 AI workflow patterns</strong> from danielmiessler/Fabric, auto-grouped by name prefix (<code>analyze_</code>, <code>extract_</code>, <code>create_</code>, <code>summarize_</code>). Open a card to read the <strong>verbatim system.md and user.md</strong>, then copy <strong>system.md</strong> or the <code>fabric -p &lt;name&gt;</code> command in one click." data-ja="danielmiessler/Fabric の<strong>AIワークフローパターン251種</strong>を名前のprefix（<code>analyze_</code>・<code>extract_</code>・<code>create_</code>・<code>summarize_</code>）で自動分類しました。カードを開いて<strong>system.md・user.mdの原文</strong>を確認し、<strong>system.mdコピー</strong>と <code>fabric -p &lt;名前&gt;</code> コマンドをワンクリックで取得できます。" data-zh="把 danielmiessler/Fabric 的 <strong>251 款 AI 工作流模式</strong>按名称前缀（<code>analyze_</code>、<code>extract_</code>、<code>create_</code>、<code>summarize_</code>）自动分类。点击卡片查看 <strong>system.md 与 user.md 原文</strong>，一键复制 <strong>system.md</strong> 和 <code>fabric -p &lt;名称&gt;</code> 命令。">danielmiessler/Fabric의 <strong>AI 워크플로 패턴 251종</strong>을 이름 prefix(<code>analyze_</code>·<code>extract_</code>·<code>create_</code>·<code>summarize_</code>)로 자동 분류했습니다. 카드를 눌러 <strong>system.md·user.md 원문</strong>을 보고, <strong>system.md 복사</strong>와 <code>fabric -p &lt;이름&gt;</code> 명령을 원클릭으로 가져가세요.</p>
+<a class="tk-quote-link" href="/prompts/" data-ko="← AI 영상 프롬프트 22,816개 보기" data-en="← 22,816 AI video prompts" data-ja="← AI動画プロンプト22,816件を見る" data-zh="← 查看 22,816 条 AI 视频提示词">← AI 영상 프롬프트 22,816개 보기</a>
+</div>
+<div class="tk-stats" aria-hidden="true">
+<div><strong>251</strong><span data-ko="패턴" data-en="patterns" data-ja="パターン" data-zh="款模式">패턴</span></div>
+<div><strong>23</strong><span data-ko="카테고리" data-en="categories" data-ja="カテゴリ" data-zh="个分类">카테고리</span></div>
+<div><strong>10</strong><span data-ko="user.md 본문" data-en="user.md texts" data-ja="user.md 本文" data-zh="user.md 正文">user.md 본문</span></div>
+<div><strong>MIT</strong><span data-ko="라이선스" data-en="license" data-ja="ライセンス" data-zh="许可">라이선스</span></div>
+</div>
+</section>
+<nav class="tk-cross" aria-label="DX STUDIO toolkit"><a href="/styles/ui-styles/">UI Styles <b>89</b></a><a href="/motion/principles/">Motion Principles <b>23</b></a><a href="/taste/">Taste <b>76·64</b></a><a href="/motion/">UI Motion <b>100</b></a><a href="/styles/game-art/">Game Art <b>20</b></a><a href="/icons/">Icons <b>2,212</b></a><a href="/games/pixel-fx/">Pixel FX <b>244</b></a><a href="/agents/">Agents <b>171</b></a><span aria-current="page">Patterns <b>251</b></span><a href="/tokens/">Tokens <b>960</b></a><a href="/styles/">Styles <b>752</b></a></nav>
+<section class="tk-toolbar" aria-label="패턴 검색과 카테고리" data-aria-ko="패턴 검색과 카테고리" data-aria-en="Pattern search and categories" data-aria-ja="パターン検索とカテゴリ" data-aria-zh="模式搜索与分类">
+  <div class="tk-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="ptSearch" type="search" autocomplete="off" spellcheck="false" placeholder="이름·설명으로 검색 (예: analyze_claims, wisdom, email)" data-ph-ko="이름·설명으로 검색 (예: analyze_claims, wisdom, email)" data-ph-en="Search by name or description (e.g. analyze_claims, wisdom, email)" data-ph-ja="名前・説明で検索（例: analyze_claims, wisdom, email）" data-ph-zh="按名称或描述搜索（如 analyze_claims、wisdom、email）" aria-label="패턴 검색" data-aria-ko="패턴 검색" data-aria-en="Search patterns" data-aria-ja="パターン検索" data-aria-zh="搜索模式">
+    <kbd>/</kbd>
+  </div>
+  <div class="pt-flabel"><span data-ko="카테고리 (이름 prefix 자동 분류)" data-en="Categories (auto-grouped by name prefix)" data-ja="カテゴリ（名前prefixで自動分類）" data-zh="分类（按名称前缀自动归类）">카테고리 (이름 prefix 자동 분류)</span></div>
+  <div class="tk-filters" id="ptCats" role="group" aria-label="카테고리" data-aria-ko="카테고리" data-aria-en="Categories" data-aria-ja="カテゴリ" data-aria-zh="分类"></div>
+</section>
+<div class="tk-resultbar"><span id="ptCount" aria-live="polite"></span><button type="button" id="ptReset" class="tk-reset" hidden data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<div class="pt-grid" id="ptGrid"></div>
+<div class="tk-empty" id="ptLoading"><div class="tk-empty-icon" aria-hidden="true">⌘</div><h3 data-ko="패턴 데이터 불러오는 중…" data-en="Loading pattern data…" data-ja="パターンデータを読み込み中…" data-zh="正在加载模式数据…">패턴 데이터 불러오는 중…</h3><p>Fabric · 251 patterns</p></div>
+<div class="tk-empty" id="ptEmpty" hidden><div class="tk-empty-icon" aria-hidden="true">⌕</div><h3 data-ko="검색 결과가 없습니다." data-en="Nothing matched." data-ja="該当する結果がありません。" data-zh="没有找到匹配的结果。">검색 결과가 없습니다.</h3><p data-ko="다른 이름·설명이나 카테고리를 선택해 보세요." data-en="Try another name, description or category." data-ja="別の名前・説明やカテゴリをお試しください。" data-zh="换个名称、描述或分类试试。">다른 이름·설명이나 카테고리를 선택해 보세요.</p><button type="button" onclick="document.getElementById('ptReset').click()" data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<section class="tk-attr" id="license" aria-label="출처 및 라이선스">
+<h2 data-ko="출처 · 라이선스 (danielmiessler/Fabric, MIT)" data-en="Source &amp; license (danielmiessler/Fabric, MIT)" data-ja="出典・ライセンス（danielmiessler/Fabric、MIT）" data-zh="来源与许可（danielmiessler/Fabric，MIT）">출처 · 라이선스 (danielmiessler/Fabric, MIT)</h2>
+<p data-i18n-html="1" data-ko="이 페이지의 패턴 251종은 <strong>danielmiessler/Fabric</strong> 저장소 <code>data/patterns/</code>의 <code>system.md</code>와 <code>user.md</code>를 원문 그대로 가져온 것입니다. 원본 267종 중 보안 분석·공격 계열 16종은 제외하고 251종만 수록했습니다. 한 줄 설명은 원본 <code>pattern_explanations.md</code>에서 가져왔고, 검색·카테고리·복사 UI와 한국어 안내는 DX STUDIO가 새로 작성했습니다." data-en="The 251 patterns here are the <code>system.md</code> and <code>user.md</code> files from <code>data/patterns/</code> in the <strong>danielmiessler/Fabric</strong> repository, kept verbatim. Of the 267 originals, 16 security-analysis and offensive-security patterns are excluded, leaving 251. One-line summaries come from the original <code>pattern_explanations.md</code>; the search, category and copy UI and Korean guidance were newly written by DX STUDIO." data-ja="このページのパターン251種は <strong>danielmiessler/Fabric</strong> リポジトリ <code>data/patterns/</code> の <code>system.md</code>・<code>user.md</code> を原文のまま収録したものです。元の267件のうちセキュリティ分析・攻撃系16件を除き、251件のみ掲載しています。1行説明は元の <code>pattern_explanations.md</code> から取得し、検索・カテゴリ・コピーUIと韓国語案内は DX STUDIO が新たに作成しました。" data-zh="本页的 251 款模式取自 <strong>danielmiessler/Fabric</strong> 仓库 <code>data/patterns/</code> 的 <code>system.md</code> 与 <code>user.md</code>，原文照录。原 267 款中排除了 16 款安全分析与攻击类模式，共收录 251 款。一句话说明来自原 <code>pattern_explanations.md</code>；搜索、分类、复制界面与韩语说明由 DX STUDIO 新写。">이 페이지의 패턴 251종은 <strong>danielmiessler/Fabric</strong> 저장소 <code>data/patterns/</code>의 <code>system.md</code>와 <code>user.md</code>를 원문 그대로 가져온 것입니다. 원본 267종 중 보안 분석·공격 계열 16종은 제외하고 251종만 수록했습니다. 한 줄 설명은 원본 <code>pattern_explanations.md</code>에서 가져왔고, 검색·카테고리·복사 UI와 한국어 안내는 DX STUDIO가 새로 작성했습니다.</p>
+<details class="pt-excluded"><summary data-ko="제외한 보안 분석·공격 계열 16종 보기" data-en="Show the 16 excluded security patterns" data-ja="除外したセキュリティ系16件を見る" data-zh="查看排除的 16 款安全类模式">제외한 보안 분석·공격 계열 16종 보기</summary><p><code>analyze_malware</code>, <code>analyze_threat_report_cmds</code>, <code>create_network_threat_landscape</code>, <code>create_sigma_rules</code>, <code>create_stride_threat_model</code>, <code>create_threat_scenarios</code>, <code>extract_ctf_writeup</code>, <code>extract_poc</code>, <code>create_report_finding</code>, <code>improve_report_finding</code>, <code>t_red_team_thinking</code>, <code>t_threat_model_plans</code>, <code>write_hackerone_report</code>, <code>write_nuclei_template_rule</code>, <code>write_semgrep_rule</code>, <code>greybeard_secure_prompt_engineer</code></p></details>
+<div class="tk-attr-src">
+<p><strong>danielmiessler/Fabric</strong> — <span>MIT License · Copyright (c) 2012-2024 Scott Chacon and others</span></p>
+<p>원본: <a href="https://github.com/danielmiessler/Fabric" target="_blank" rel="noopener nofollow">github.com/danielmiessler/Fabric</a></p>
+<details><summary data-ko="MIT 라이선스 전문 보기" data-en="Show the MIT license text" data-ja="MITライセンス全文を見る" data-zh="查看 MIT 许可全文">MIT 라이선스 전문 보기</summary><pre>MIT License
+
+Copyright (c) 2012-2024 Scott Chacon and others
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+<div class="tk-attr-links"><a href="/prompts/patterns/LICENSE.txt" target="_blank" rel="noopener">LICENSE 원문 파일 (LICENSE.txt)</a><a href="https://github.com/danielmiessler/Fabric/tree/main/data/patterns" target="_blank" rel="noopener nofollow">GitHub data/patterns →</a></div>
+</div>
+<p class="tk-meta">사용법: <code>fabric -p analyze_claims</code>처럼 패턴 이름을 붙여 실행하고, 텍스트는 표준 입력이나 <code>--text</code> 인자로 넘깁니다. 패턴 목록은 <code>fabric --updatepatterns</code>로 최신화할 수 있습니다. 원본 user.md 51개 중 대부분은 빈 파일이라 내용이 있는 10개만 user.md 본문으로 함께 표시합니다. 패턴 본문은 원문 그대로의 영문이며, 검색·카테고리·복사 UI와 한국어 안내는 DX STUDIO가 새로 작성했습니다.</p>
+</section>
+<section class="tk-cta" aria-label="제작 및 견적">
+<div><h2><span data-ko="내 업무에 Fabric 패턴 붙이기" data-en="Put Fabric patterns to work in your workflow" data-ja="業務にFabricパターンを組み込む" data-zh="把 Fabric 模式接入你的工作流">내 업무에 Fabric 패턴 붙이기</span></h2><p><span data-ko="AI 워크플로·CLI 자동화 구축은 견적 문의로, 앱·웹 제작 전반은 DX STUDIO가 맡습니다." data-en="AI workflow and CLI automation builds by quote — DX STUDIO handles the full app and web build too." data-ja="AIワークフロー・CLI自動化の構築は見積もり相談、アプリ・Web制作全般はDX STUDIOが担当します。" data-zh="AI 工作流与 CLI 自动化搭建按报价，应用与网页整体制作也由 DX STUDIO 负责。">AI 워크플로·CLI 자동화 구축은 견적 문의로, 앱·웹 제작 전반은 DX STUDIO가 맡습니다.</span></p></div>
+<div class="tk-cta-actions">
+<a class="tk-cta-primary" href="/quote/?from=patterns">AI·자동화 제작 견적 문의 →</a>
+<a class="tk-cta-ghost" href="/prompts/">AI 프롬프트 22,816개 보기 →</a>
+</div>
+</section>
+</main>
+<footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내" data-aria-ko="사이트 안내" data-aria-en="Site navigation" data-aria-ja="サイト案内" data-aria-zh="网站导航"><a href="/about/" data-ko="회사 소개" data-en="About" data-ja="会社概要" data-zh="关于我们">회사 소개</a><a href="/notes/" data-ko="개발 블로그" data-en="Dev blog" data-ja="開発ブログ" data-zh="开发博客">개발 블로그</a><a href="/quote/" data-ko="견적 문의" data-en="Get a quote" data-ja="見積もりの相談" data-zh="咨询报价">견적 문의</a><a href="/launchdesk/" data-ko="LaunchDesk" data-en="LaunchDesk" data-ja="LaunchDesk" data-zh="LaunchDesk">LaunchDesk</a><a href="/terms.html" data-ko="이용약관" data-en="Terms" data-ja="利用規約" data-zh="服务条款">이용약관</a><a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy" data-ja="プライバシーポリシー" data-zh="隐私政策">개인정보처리방침</a><button id="web-privacy-settings" type="button" hidden data-ko="개인정보 설정" data-en="Privacy choices" data-ja="プライバシー設定" data-zh="隐私设置">개인정보 설정</button></nav><p class="biz" data-i18n-html="1" data-ko="<b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-ja="DX Studio（DX STUDIO）· 代表 イ・グァンスン · 事業者登録番号 404-45-01177 · 仁川広域市 南洞区 青能大路 581, 502-314号（論峴洞、光成プラザ）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-zh="DX Studio（DX STUDIO）· 代表 Lee Kwan-Seung · 营业执照号 404-45-01177 · 仁川广域市 南洞区 青能大路 581, 502-314室（论岘洞，光成广场）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-ko="웹 방문 통계" data-en="Website analytics" data-ja="ウェブ訪問統計" data-zh="网站访问统计">웹 방문 통계</h2>
+  <p data-ko="사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요." data-en="Allow Google Analytics to help us improve this website? You can use every feature without it." data-ja="サイト改善のためGoogle Analyticsを許可しますか？拒否してもすべての機能を使えます。" data-zh="是否允许 Google Analytics 帮助我们改进网站？拒绝也可使用全部功能。">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-ko="홈페이지 개인정보 안내" data-en="Website privacy policy" data-ja="サイトのプライバシー案内" data-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions"><button id="web-analytics-deny" type="button" data-ko="거부" data-en="Decline" data-ja="拒否" data-zh="拒绝">거부</button><button id="web-analytics-allow" type="button" data-ko="허용" data-en="Allow" data-ja="許可" data-zh="允许">허용</button></div>
+</section>
+<dialog id="tkDialog" class="tk-dialog ga-dialog" aria-labelledby="tkDialogTitle">
+<div class="tk-dialog-inner">
+<header class="tk-dialog-head"><div><h2 id="tkDialogTitle"></h2><p id="tkDialogSub"></p></div><button type="button" class="tk-x" data-close aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></header>
+<div class="tk-dialog-body" id="tkDialogBody"></div>
+<footer class="tk-dialog-foot" id="tkDialogFoot"></footer>
+</div>
+</dialog>
+<div id="tkToast" class="tk-toast" role="status" aria-live="polite" hidden></div>
+<dialog id="tkDialog" class="tk-dialog ga-dialog" aria-labelledby="tkDialogTitle">
+<div class="tk-dialog-inner">
+<header class="tk-dialog-head"><div><h2 id="tkDialogTitle"></h2><p id="tkDialogSub"></p></div><button type="button" class="tk-x" data-close aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></header>
+<div class="tk-dialog-body" id="tkDialogBody"></div>
+<footer class="tk-dialog-foot" id="tkDialogFoot"></footer>
+</div>
+</dialog>
+<div id="tkToast" class="tk-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
