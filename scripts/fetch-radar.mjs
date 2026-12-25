@@ -355,6 +355,25 @@ function loadCatalog() {
   return catalogCache;
 }
 
+/* Live catalog counts shown next to the radar data (measured from the repo, never hard-coded). */
+function countStyles() {
+  try {
+    const raw = fs.readFileSync(path.join(ROOT, 'styles', 'data.js'), 'utf8');
+    const a = raw.indexOf('['), b = raw.lastIndexOf(']');
+    if (a < 0 || b <= a) return null;
+    const n = JSON.parse(raw.slice(a, b + 1)).length;
+    return Number.isFinite(n) ? n : null;
+  } catch { return null; }
+}
+
+function countMotion() {
+  try {
+    const dir = path.join(ROOT, 'motion');
+    return fs.readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).length;
+  } catch { return null; }
+}
+
 function loadPromptFile(name) {
   if (promptFileCache.has(name)) return promptFileCache.get(name);
   const file = path.join(ROOT, 'prompts', 'data', `${name}.gz`);
@@ -674,6 +693,8 @@ async function main() {
     source: 'Mindcase API',
     modelCount: outModels.length,
     promptPool: loadCatalog().promptCount,
+    styles: countStyles(),
+    motion: countMotion(),
     models: outModels,
   };
   if (errors.length) out.errors = errors.slice(0, 10);
@@ -683,7 +704,7 @@ async function main() {
   if (errors.length) console.log(`[radar] warnings (${errors.length}): ${errors.slice(0, 5).join(' | ')}`);
 }
 
-export { loadCatalog, matchPrompts, buildTrend, buildYouTube, buildX, trendTokens, resolvePoster };
+export { loadCatalog, countStyles, countMotion, matchPrompts, buildTrend, buildYouTube, buildX, trendTokens, resolvePoster };
 
 const isEntry = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isEntry) {
