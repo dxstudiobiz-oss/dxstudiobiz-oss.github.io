@@ -72,7 +72,7 @@
 <link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
 <link rel="stylesheet" href="/prompts/copy-nudge.css?v=20261223a">
 <link rel="stylesheet" href="/assets/dx-radar-widget.css?v=20261223b">
-<link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261222a">
+<link rel="stylesheet" href="/assets/dx-newsletter.css?v=20261226a">
 <link rel="stylesheet" href="/assets/dx-affiliate.css?v=20261226a">
 <script>if(["model","collection","category"].some(k=>new URLSearchParams(location.search).has(k)))document.documentElement.dataset.mpFiltered="true";</script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
@@ -207,6 +207,16 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
       </ul>
       <p class="dx-aff-note" data-aff-ko="일부 링크는 제휴 링크입니다. 구매 시 스튜디오 운영에 수수료가 발생합니다." data-aff-en="Some links are affiliate links; DX Studio may earn a commission at no extra cost to you." data-aff-ja="一部のリンクはアフィリエイトリンクです。ご購入により DX STUDIO に手数料が発生することがあります（追加費用はかかりません）。" data-aff-zh="部分链接为推广链接；通过链接购买时 DX STUDIO 可能获得佣金，您无需支付额外费用。">일부 링크는 제휴 링크입니다. 구매 시 스튜디오 운영에 수수료가 발생합니다.</p>
     </section>
+    <section class="dx-news" aria-labelledby="mpNewsCopyTop">
+      <form class="dx-news-form" data-news-form data-source="prompts-top" novalidate>
+        <p class="dx-news-copy" id="mpNewsCopyTop" data-news-copy-ko="매주 터지는 AI 영상 프롬프트 5선 받아보기" data-news-copy-en="Get 5 AI video prompts that blow up every week" data-news-copy-ja="毎週バズるAI動画プロンプト5選を受け取る" data-news-copy-zh="每周获取 5 条正在爆火的 AI 视频提示词">매주 터지는 AI 영상 프롬프트 5선 받아보기</p>
+        <div class="dx-news-row">
+          <input class="dx-news-input" type="email" name="email" inputmode="email" autocomplete="email" required placeholder="이메일 주소" aria-label="이메일 주소" data-news-ph-ko="이메일 주소" data-news-ph-en="Email address" data-news-ph-ja="メールアドレス" data-news-ph-zh="邮箱地址" data-news-aria-ko="이메일 주소" data-news-aria-en="Email address" data-news-aria-ja="メールアドレス" data-news-aria-zh="邮箱地址">
+          <button class="dx-news-btn" type="submit" data-news-submit><span data-news-btn-ko="받아보기" data-news-btn-en="Subscribe" data-news-btn-ja="受け取る" data-news-btn-zh="订阅">받아보기</span></button>
+        </div>
+        <p class="dx-news-msg" data-news-msg role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
     <div class="mp-conv" role="note">
       <p class="mp-conv-title" data-dx-ko="AI 영상·서비스 만드셨나요?" data-dx-en="Built an AI video or service?">AI 영상·서비스 만드셨나요?</p>
       <div class="mp-conv-actions">
@@ -313,10 +323,10 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
     <a class="mp-quote-cta mp-quote-cta-end" href="/quote/?from=prompts"><span id="endQuoteCta">이 프롬프트로 영상·AI 서비스를 만드시나요? 제작 견적 문의 →</span></a>
     <section class="dx-news" aria-labelledby="mpNewsCopy">
       <form class="dx-news-form" data-news-form data-source="prompts" novalidate>
-        <p class="dx-news-copy" id="mpNewsCopy" data-dx-ko="새 프롬프트 · 신작 웹게임 · 무료 자료만 가끔 보내드려요" data-dx-en="New prompts · new web games · free resources only, sent rarely">새 프롬프트 · 신작 웹게임 · 무료 자료만 가끔 보내드려요</p>
+        <p class="dx-news-copy" id="mpNewsCopy" data-news-copy-ko="매주 터지는 AI 영상 프롬프트 5선 받아보기" data-news-copy-en="Get 5 AI video prompts that blow up every week" data-news-copy-ja="毎週バズるAI動画プロンプト5選を受け取る" data-news-copy-zh="每周获取 5 条正在爆火的 AI 视频提示词">매주 터지는 AI 영상 프롬프트 5선 받아보기</p>
         <div class="dx-news-row">
-          <input class="dx-news-input" type="email" name="email" inputmode="email" autocomplete="email" required placeholder="이메일 주소" aria-label="이메일 주소" data-news-ph-ko="이메일 주소" data-news-ph-en="Email address" data-news-aria-ko="이메일 주소" data-news-aria-en="Email address">
-          <button class="dx-news-btn" type="submit" data-news-submit><span data-dx-ko="알림 받기" data-dx-en="Notify me">알림 받기</span></button>
+          <input class="dx-news-input" type="email" name="email" inputmode="email" autocomplete="email" required placeholder="이메일 주소" aria-label="이메일 주소" data-news-ph-ko="이메일 주소" data-news-ph-en="Email address" data-news-ph-ja="メールアドレス" data-news-ph-zh="邮箱地址" data-news-aria-ko="이메일 주소" data-news-aria-en="Email address" data-news-aria-ja="メールアドレス" data-news-aria-zh="邮箱地址">
+          <button class="dx-news-btn" type="submit" data-news-submit><span data-news-btn-ko="받아보기" data-news-btn-en="Subscribe" data-news-btn-ja="受け取る" data-news-btn-zh="订阅">받아보기</span></button>
         </div>
         <p class="dx-news-msg" data-news-msg role="status" aria-live="polite" hidden></p>
       </form>
@@ -375,7 +385,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 <script defer src="/assets/dx-affiliate.js?v=20261226a"></script><script src="app.js?v=dx31" defer></script>
 <script src="/prompts/copy-nudge.js?v=20261223a" defer></script>
 <script src="pwa.js" defer></script>
-<script src="/assets/dx-newsletter.js?v=20261222a" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
+<script src="/assets/dx-newsletter.js?v=20261226a" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
   <h2 id="mp-analytics-title" data-ko="방문 통계" data-en="Website analytics" data-ja="アクセス解析" data-zh="访问统计">방문 통계</h2>
   <p data-ko="MotionPrompt 개선을 위해 Google Analytics 사용을 허용하시겠습니까? 거부해도 모든 기능을 이용할 수 있습니다." data-en="Allow Google Analytics to help improve MotionPrompt? All features remain available if you decline." data-ja="MotionPrompt の改善のため Google Analytics の使用を許可しますか？拒否してもすべての機能を利用できます。" data-zh="允许 Google Analytics 帮助我们改进 MotionPrompt 吗？拒绝后也能使用全部功能。">MotionPrompt 개선을 위해 Google Analytics 사용을 허용하시겠습니까? 거부해도 모든 기능을 이용할 수 있습니다.</p>
   <a href="/privacy.html#website" data-ko="개인정보처리방침" data-en="Privacy policy" data-ja="プライバシーポリシー" data-zh="隐私政策">개인정보처리방침</a>

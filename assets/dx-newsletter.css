@@ -40,6 +40,52 @@ body.library .dx-news-msg.is-err{color:#ff9b8a}
 body.st-page .dx-news{border-color:#e6e4ef;background:linear-gradient(118deg,#faf8ff 0%,#ffffff 55%,#fffaf5 100%)}
 body.st-page .dx-news-msg.is-ok{color:#1d7a46}
 
+/* /home/ — studio hub (light + dx-theme dark) */
+body.dx-homepage .dx-news{margin:26px 0 0;border-color:#e2e2e8;background:#ffffff;color:#55576a}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news{border-color:#34313f;background:#17161e;color:#b8b4c4}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-input{border-color:#35323f;background:#1f1e25;color:#f2f0f4}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-input::placeholder{color:#7f7b8f}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-input:focus-visible,html[data-dx-theme="dark"] body.dx-homepage .dx-news-btn:focus-visible{outline-color:#cec1ff}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-btn{border-color:#ded7ff;background:#ded7ff;color:#211f2d}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-btn:hover{background:#efebff}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-msg.is-ok{color:#9ee6b0}
+html[data-dx-theme="dark"] body.dx-homepage .dx-news-msg.is-err{color:#ff9b8a}
+
+/* /agents/ · /tokens/ · /taste/ (tk-page) and /motion/ (mo-page) — dark only, same tokens as dx-affiliate */
+html[data-dx-theme="dark"] body.tk-page .dx-news,
+html[data-dx-theme="dark"] body.mo-page .dx-news{border-color:#262a34;background:#13161c;color:#a3a7b3}
+html[data-dx-theme="dark"] body.tk-page .dx-news-input,
+html[data-dx-theme="dark"] body.mo-page .dx-news-input{border-color:#333949;background:#1d222c;color:#e4e7f0}
+html[data-dx-theme="dark"] body.tk-page .dx-news-input::placeholder,
+html[data-dx-theme="dark"] body.mo-page .dx-news-input::placeholder{color:#8f95a5}
+html[data-dx-theme="dark"] body.tk-page .dx-news-input:focus-visible,
+html[data-dx-theme="dark"] body.tk-page .dx-news-btn:focus-visible,
+html[data-dx-theme="dark"] body.mo-page .dx-news-input:focus-visible,
+html[data-dx-theme="dark"] body.mo-page .dx-news-btn:focus-visible{outline-color:#aba0ff}
+html[data-dx-theme="dark"] body.tk-page .dx-news-btn,
+html[data-dx-theme="dark"] body.mo-page .dx-news-btn{border-color:#aba0ff;background:#aba0ff;color:#14121f}
+html[data-dx-theme="dark"] body.tk-page .dx-news-msg.is-ok,
+html[data-dx-theme="dark"] body.mo-page .dx-news-msg.is-ok{color:#7ddba0}
+html[data-dx-theme="dark"] body.tk-page .dx-news-msg.is-err,
+html[data-dx-theme="dark"] body.mo-page .dx-news-msg.is-err{color:#ff9b8a}
+@media(prefers-color-scheme:dark){
+  html:not([data-dx-theme="light"]) body.tk-page .dx-news,
+  html:not([data-dx-theme="light"]) body.mo-page .dx-news{border-color:#262a34;background:#13161c;color:#a3a7b3}
+  html:not([data-dx-theme="light"]) body.tk-page .dx-news-input,
+  html:not([data-dx-theme="light"]) body.mo-page .dx-news-input{border-color:#333949;background:#1d222c;color:#e4e7f0}
+  html:not([data-dx-theme="light"]) body.tk-page .dx-news-input::placeholder,
+  html:not([data-dx-theme="light"]) body.mo-page .dx-news-input::placeholder{color:#8f95a5}
+  html:not([data-dx-theme="light"]) body.tk-page .dx-news-btn,
+  html:not([data-dx-theme="light"]) body.mo-page .dx-news-btn{border-color:#aba0ff;background:#aba0ff;color:#14121f}
+  html:not([data-dx-theme="light"]) body.tk-page .dx-news-msg.is-ok,
+  html:not([data-dx-theme="light"]) body.mo-page .dx-news-msg.is-ok{color:#7ddba0}
+}
+/* /notes/ · /games/ — own light pages, keep the shared bar aligned to their .wrap */
+body .dx-news{margin:24px 0 0}
+body.dx-homepage .dx-news{margin:26px 0 0}
+body.st-page .dx-news,body.library .dx-news,.dx-arcade .dx-news{margin:14px 0 0}
+.dx-arcade .dx-news{margin:20px 0 30px}
+
 @media(max-width:640px){
   .dx-news{padding:9px 11px}
   .dx-news-copy{flex-basis:100%;font-size:.77rem}

@@ -1,5 +1,7 @@
-/* DX STUDIO — email notify bar. Calls the Supabase RPC subscribe_newsletter with the public anon key.
-   No login, no tracking. The table itself is closed to anon (RPC only). */
+/* DX STUDIO — weekly newsletter capture bar ("매주 터지는 AI 영상 프롬프트 5선").
+   Calls the Supabase RPC subscribe_newsletter with the public anon key.
+   No login, no tracking. The table itself is closed to anon (RPC only).
+   Copy / button / placeholder / aria / status messages switch with html[lang] (ko/en/ja/zh). */
 (function () {
   "use strict";
   var ENDPOINT = "https://czloroteotthrhzhgzuj.supabase.co/rest/v1/rpc/subscribe_newsletter";
@@ -9,16 +11,16 @@
 
   var MSG = {
     subscribed: {
-      ko: "알림 신청 완료! 새 소식이 생기면 가끔만 보내드려요. (해지는 메일 회신으로)",
-      en: "You're in! We only send occasional updates — reply to unsubscribe.",
-      ja: "通知登録が完了しました。新しいニュースがあるときだけ時々お送りします。（配信停止はメール返信で）",
-      zh: "订阅成功！有新消息时我们会偶尔发送。（回复邮件即可取消订阅）"
+      ko: "구독 완료! 매주 AI 영상 프롬프트 5선만 골라 보내드려요. (해지는 메일 하단 링크)",
+      en: "You're in! Every week we send just 5 AI video prompts. (Unsubscribe link in every email.)",
+      ja: "登録完了！毎週AI動画プロンプト5選だけをお届けします。（解除はメール内リンクから）",
+      zh: "订阅成功！每周只发送 5 条 AI 视频提示词。（可通过邮件底部链接退订）"
     },
     already: {
-      ko: "이미 구독 중이에요. 새 소식이 있으면 보내드릴게요.",
-      en: "You're already on the list — we'll be in touch.",
-      ja: "すでに登録済みです。新しいお知らせがあればお送りします。",
-      zh: "您已经订阅了。有新消息时我们会通知您。"
+      ko: "이미 구독 중이에요. 다음 5선을 보내드릴게요.",
+      en: "You're already subscribed — the next 5 prompts are on the way.",
+      ja: "すでに登録済みです。次の5選をお送りします。",
+      zh: "您已经订阅了，下一期 5 条提示词马上发送。"
     },
     invalid: {
       ko: "이메일 주소를 확인해 주세요.",
@@ -42,6 +44,14 @@
     return "ko";
   }
 
+  /* data-news-copy-ko / -en / -ja / -zh (same for data-news-btn-*) → pick by html[lang] */
+  function loc(node, prefix, l) {
+    var v = node.getAttribute(prefix + "-" + l);
+    if (!v) v = node.getAttribute(prefix + "-en");
+    if (!v) v = node.getAttribute(prefix + "-ko");
+    return v;
+  }
+
   function applyLang() {
     var l = lang();
     forms.forEach(function (form) {
@@ -53,6 +63,16 @@
         var arZh = input.dataset.newsAriaZh || input.getAttribute("data-zh-aria") || input.dataset.newsAriaEn;
         if (input.dataset.newsPhKo) input.setAttribute("placeholder", l === "en" ? input.dataset.newsPhEn : l === "ja" ? phJa : l === "zh" ? phZh : input.dataset.newsPhKo);
         if (input.dataset.newsAriaKo) input.setAttribute("aria-label", l === "en" ? input.dataset.newsAriaEn : l === "ja" ? arJa : l === "zh" ? arZh : input.dataset.newsAriaKo);
+      }
+      var copy = form.querySelector("[data-news-copy-ko]");
+      if (copy) {
+        var c = loc(copy, "data-news-copy", l);
+        if (c && copy.textContent !== c) copy.textContent = c;
+      }
+      var btnLabel = form.querySelector("[data-news-btn-ko]");
+      if (btnLabel) {
+        var b = loc(btnLabel, "data-news-btn", l);
+        if (b && btnLabel.textContent !== b) btnLabel.textContent = b;
       }
       var msg = form.querySelector("[data-news-msg]");
       if (msg && msg.dataset.state && MSG[msg.dataset.state]) msg.textContent = MSG[msg.dataset.state][l];
@@ -70,6 +90,13 @@
 
   function valid(email) {
     return /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/i.test(email);
+  }
+
+  function trackSignup(source) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", "newsletter_signup", { source: source || "dxstudio" });
+      else if (window.dataLayer && typeof window.dataLayer.push === "function") window.dataLayer.push(["event", "newsletter_signup", { source: source || "dxstudio" }]);
+    } catch (ex) {}
   }
 
   forms.forEach(function (form) {
@@ -98,6 +125,7 @@
           if (res.ok && res.data && res.data.ok) {
             setMsg(form, res.data.status === "already" ? "already" : "subscribed", "ok");
             try { localStorage.setItem("dx-newsletter-sub", "1"); } catch (ex) {}
+            trackSignup(form.dataset.source || "dxstudio");
             form.reset();
           } else if (res.data && res.data.message === "invalid_email") {
             setMsg(form, "invalid", "err");

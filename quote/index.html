@@ -497,6 +497,14 @@
 
   function tr(ko, en, ja, zh){ return lang === 'en' ? en : lang === 'ja' ? ja : lang === 'zh' ? zh : ko; }
 
+  /* Featured Top Listing plan label (?topic=sponsor&plan=featured29|featured49|featured99) */
+  function planLabel(code){
+    if(code === 'featured29') return tr('Featured Listing · 1개 사이트 ($29 / 30일)', 'Featured Listing · 1 site ($29 / 30 days)', 'Featured Listing · 1サイト（$29 / 30日）', 'Featured Listing · 1 个网站（$29 / 30 天）');
+    if(code === 'featured49') return tr('Featured Top Listing · 3개 사이트 ($49 / 30일)', 'Featured Top Listing · 3 sites ($49 / 30 days)', 'Featured Top Listing · 3サイト（$49 / 30日）', 'Featured Top Listing · 3 个网站（$49 / 30 天）');
+    if(code === 'featured99') return tr('Featured Top Listing PLUS ($99 / 30일)', 'Featured Top Listing PLUS ($99 / 30 days)', 'Featured Top Listing PLUS（$99 / 30日）', 'Featured Top Listing PLUS（$99 / 30 天）');
+    return '';
+  }
+
   function docTitle(l){
     if(typeof CTX !== 'undefined' && CTX && CTX.topic === 'sponsor') return TOPIC_TITLES.sponsor[l] || TOPIC_TITLES.sponsor.ko;
     if(typeof CTX !== 'undefined' && CTX && CTX.topic === 'landing') return TOPIC_TITLES.landing[l] || TOPIC_TITLES.landing.ko;
@@ -616,7 +624,9 @@
     if(from !== 'styles' && from !== 'prompts') from = style ? 'styles' : '';
     var topic = clean(p.get('topic'), 20).toLowerCase();
     if(topic !== 'sponsor' && topic !== 'landing') topic = '';
-    return { style: style, sid: sid, from: from, topic: topic };
+    var plan = clean(p.get('plan'), 20).toLowerCase();
+    if(plan !== 'featured29' && plan !== 'featured49' && plan !== 'featured99') plan = '';
+    return { style: style, sid: sid, from: from, topic: topic, plan: plan };
   })();
   var CTX_ACTIVE = !!(CTX.style || CTX.topic || CTX.from === 'styles' || CTX.from === 'prompts');
   document.title = docTitle(lang);
@@ -631,7 +641,7 @@
     if(CTX.topic === 'sponsor'){
       return {
         kicker: tr('문의 유형', 'Inquiry type', 'お問い合わせの種類', '咨询类型'),
-        style: tr('스폰서 슬롯 광고 · 월 $49 (1자리 단독)', 'Sponsor slot · $49/mo (exclusive single slot)', 'スポンサー枠広告 · 月$49（1枠独占）', '赞助位广告 · 每月 $49（独家 1 席）'),
+        style: planLabel(CTX.plan) || tr('스폰서 슬롯 광고 · 월 $49 (1자리 단독)', 'Sponsor slot · $49/mo (exclusive single slot)', 'スポンサー枠広告 · 月$49（1枠独占）', '赞助位广告 · 每月 $49（独家 1 席）'),
         note: tr('MotionPrompt · Styles 스폰서 자리', 'Sponsor slot on MotionPrompt · Styles', 'MotionPrompt · Styles のスポンサー枠', 'MotionPrompt · Styles 赞助位'),
         back: CTX.from === 'styles' ? 'Styles →' : 'MotionPrompt →',
         backHref: CTX.from === 'styles' ? '/styles/' : '/prompts/'
@@ -704,7 +714,7 @@
       zh: {type:'咨询类型', sponsor:'赞助位广告（每月 $49 · 独家 1 席）', landing:'单页网站制作（5 万韩元）', style:'风格', source:'来源', head:'[来源信息]'}
     };
     var d = D[lang] || D.ko;
-    if(CTX.topic === 'sponsor') parts.push(d.type + ': ' + d.sponsor);
+    if(CTX.topic === 'sponsor') parts.push(d.type + ': ' + (planLabel(CTX.plan) || d.sponsor));
     if(CTX.topic === 'landing') parts.push(d.type + ': ' + d.landing);
     if(CTX.style) parts.push(d.style + ': ' + CTX.style + (CTX.sid ? ' (/styles/#' + CTX.sid + ')' : ''));
     if(!CTX.topic) parts.push(d.source + ': ' + src);
@@ -794,12 +804,15 @@
   /* 스폰서·원페이지 문의: 유형·예산·제목·본문 프리필 */
   var prefillValue = '';
   function prefillText(){
-    if(CTX.topic === 'sponsor') return {
-      ko: '스폰서 슬롯 광고를 문의합니다. (월 $49 · 1자리 단독)\n\n노출할 제품·서비스:\n링크:\n희망 시작일:',
-      en: 'I would like to book the sponsor slot ($49/mo · exclusive single slot).\n\nProduct / service:\nLink:\nPreferred start:',
-      ja: 'スポンサー枠広告を希望します。（月$49 · 1枠独占）\n\n掲載する製品・サービス:\nリンク:\n希望開始日:',
-      zh: '我想咨询赞助位广告。（每月 $49 · 独家 1 席）\n\n要展示的产品或服务：\n链接：\n希望开始日期：'
-    }[lang] || '';
+    if(CTX.topic === 'sponsor'){
+      var spPlan = planLabel(CTX.plan);
+      return {
+        ko: '스폰서 슬롯 광고를 문의합니다. (' + (spPlan || '월 $49 · 1자리 단독') + ')\n\n노출할 제품·서비스:\n링크:\n희망 시작일:',
+        en: 'I would like to book the sponsor slot (' + (spPlan || '$49/mo · exclusive single slot') + ').\n\nProduct / service:\nLink:\nPreferred start:',
+        ja: 'スポンサー枠広告を希望します。（' + (spPlan || '月$49 · 1枠独占') + '）\n\n掲載する製品・サービス:\nリンク:\n希望開始日:',
+        zh: '我想咨询赞助位广告。（' + (spPlan || '每月 $49 · 独家 1 席') + '）\n\n要展示的产品或服务：\n链接：\n希望开始日期：'
+      }[lang] || '';
+    }
     if(CTX.topic === 'landing') return {
       ko: (CTX.style ? '이 스타일 그대로 원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n' : '원페이지 홈페이지 제작(5만 원)을 문의합니다.\n\n') + '원페이지 용도:\n준비된 내용·문구:\n도메인:\n참고 링크:',
       en: 'I would like a one-page website build ($49).\n\nWhat the page is for:\nCopy / content ready?:\nDomain:\nReference links:',
