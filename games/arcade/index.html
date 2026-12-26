@@ -403,7 +403,7 @@
     .ag-desc{margin:0;color:#b8bdf0;font-size:13px;line-height:1.55;min-height:40px}
     .ag-stage{position:relative;border-radius:14px;overflow:hidden;background:#05050f;border:1px solid #23234a;box-shadow:inset 0 0 28px rgba(0,0,0,.7)}
     .ag-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
-    .ag-canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
+    .ag-canvas{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
     #ag-shooter-canvas{aspect-ratio:480/400}
     #ag-breakout-canvas{aspect-ratio:480/360}
     #ag-dodge-canvas{aspect-ratio:480/400}
@@ -416,7 +416,9 @@
     .ag-start:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6100}
     .ag-keys{display:flex;flex-wrap:wrap;gap:6px;margin:0}
     .ag-key{font-family:var(--mono);font-size:10.5px;font-weight:800;color:#aab0e8;background:#14142e;border:1px solid #2b2b55;border-radius:6px;padding:3px 7px;white-space:nowrap}
-    .ag-pad-btns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:2px}
+    .ag-pad-btns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:2px;transition:opacity .2s}
+    .ag-pad-btns.off{opacity:.38}
+    .ag-pad-btns.off button{cursor:default}
     .ag-pad-btns button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;height:46px;border-radius:11px;border:1px solid #2b4a6e;background:#10203a;color:#9fe8ff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;padding:0;box-shadow:0 3px 0 #0a1626}
     .ag-pad-btns button:active,.ag-pad-btns button.on{transform:translateY(2px);background:#1d3a63;box-shadow:0 1px 0 #0a1626}
     .ag-card .mg-rank-btn{font-size:11px}
@@ -960,7 +962,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
-</script><script>window.DXAR_I18N={ja:{"점": " 点", "홍보 링크 열기": "プロモリンクを開く", "TOP 10 확인 중…": "TOP 10 確認中…", "랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.": "ランキングサーバーに接続できませんでした。しばらくしてから再度お試しください。", "10위 커트라인 ": "10位カットライン ", "아쉽지만 TOP 10 밖이에요.": "残念ながら TOP 10 圏外です。", "위": "位", "진입": "ランクイン", "닉네임 1~12자": "ニックネーム 1〜12文字", "닉네임": "ニックネーム", "홍보 링크 (선택) — X · Threads · YouTube · GitHub 등": "プロモリンク（任意） — X · Threads · YouTube · GitHub など", "홍보 링크 (선택)": "プロモリンク（任意）", "닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.": "ニックネームの横にアイコンとして表示されます。空欄でも登録できます。", "등록 중…": "登録中…", "등록": "登録", "등록 완료!": "登録完了！", "TOP 10 보드 보기": "TOP 10 ボードを見る", "명예의 전당 TOP 10": "殿堂 TOP 10", "닫기": "閉じる", "게임을 끝내고 10위 안에 들면 닉네임 옆에 X·Threads·홈페이지 링크를 붙일 수 있어요.": "ゲームを終えて10位以内に入ると、ニックネームの横にX・Threads・ホームページのリンクを付けられます。", "1~10위": "1〜10位", "랭킹을 불러오지 못했어요.": "ランキングを読み込めませんでした。", "다시 시도": "再試行", "랭킹 불러오는 중…": "ランキング読み込み中…", "내 기록": "自分の記録", "아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!": "まだ記録がありません。最初の主役になりましょう！", "닉네임은 1~12자로 입력해 주세요.": "ニックネームは1〜12文字で入力してください。", "허용된 링크만 붙일 수 있어요 — X · Threads · YouTube · GitHub 등": "許可されたリンクのみ設定できます — X · Threads · YouTube · GitHub など", "사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.": "使用できないニックネームです。別の名前に変えて入力してください。", "등록에 실패했어요. 잠시 후 다시 시도해 주세요.": "登録に失敗しました。しばらくしてから再度お試しください。", "네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.": "ネットワークエラーで登録できませんでした。再度お試しください。", "최고 기록 ": "最高記録 ", "실드 파괴!": "シールド破壊！", "더블샷!": "ダブルショット！", "실드 ON!": "シールド ON！", "편대를 격파하고 보스를 잡아라": "編隊を撃破してボスを倒せ", "시작 버튼 또는 화면 탭": "スタートボタンまたは画面タップ", "새 최고 기록!": "新記録！", "다시 시작 버튼을 누르세요": "もう一度プレイボタンを押してください", "멀티볼!": "マルチボール！", "와이드 패들!": "ワイドパドル！", "레이저!": "レーザー！", "벽돌을 깨고 파워업을 모아라": "ブロックを砕いてパワーアップを集めろ", "탄막과 레이저를 피하고 코인을 모아라": "弾幕とレーザーを避けてコインを集めろ", "생존 ": "生存 ", "코인 ": "コイン ", "니어미스 ": "ニアミス ", "네온 테트리스 — 라인을 지워라": "ネオンテトリス — ラインを消せ", "레벨 ": "レベル ", "라인 ": "ライン ", "소리 켜짐": "サウンド ON", "소리 꺼짐": "サウンド OFF", "재시작": "リスタート", "다시 시작": "もう一度", "시작": "スタート", "찜 해제": "お気に入り解除", "찜하기": "お気に入りに追加", "검색 결과가 없어요": "検索結果がありません", "아직 찜한 게임이 없어요": "お気に入りのゲームはまだありません", "게임 카드의 ♡를 눌러 여기에 모아 보세요.": "ゲームカードの ♡ を押すとここに集められます。", "최근 플레이한 게임이 없어요": "最近プレイしたゲームはありません", "게임을 플레이하면 여기에 기록됩니다.": "ゲームをプレイするとここに記録されます。", "게임이 없어요": "ゲームがありません"},zh:{"점": " 分", "홍보 링크 열기": "打开推广链接", "TOP 10 확인 중…": "正在查询 TOP 10…", "랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.": "无法连接排行榜服务器，请稍后再试。", "10위 커트라인 ": "第 10 名门槛 ", "아쉽지만 TOP 10 밖이에요.": "很遗憾，未进入 TOP 10。", "위": "名", "진입": "入榜", "닉네임 1~12자": "昵称 1~12 个字", "닉네임": "昵称", "홍보 링크 (선택) — X · Threads · YouTube · GitHub 등": "推广链接（选填） — X · Threads · YouTube · GitHub 等", "홍보 링크 (선택)": "推广链接（选填）", "닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.": "会以图标形式显示在昵称旁。留空也可以登记。", "등록 중…": "登记中…", "등록": "登记", "등록 완료!": "登记完成！", "TOP 10 보드 보기": "查看 TOP 10 榜单", "명예의 전당 TOP 10": "名人堂 TOP 10", "닫기": "关闭", "게임을 끝내고 10위 안에 들면 닉네임 옆에 X·Threads·홈페이지 링크를 붙일 수 있어요.": "游戏结束后进入前 10 名，即可在昵称旁附上 X、Threads 或个人主页链接。", "1~10위": "第 1~10 名", "랭킹을 불러오지 못했어요.": "无法加载排行榜。", "다시 시도": "重试", "랭킹 불러오는 중…": "正在加载排行榜…", "내 기록": "我的记录", "아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!": "还没有记录，快来成为第一位主角吧！", "닉네임은 1~12자로 입력해 주세요.": "请输入 1~12 个字的昵称。", "허용된 링크만 붙일 수 있어요 — X · Threads · YouTube · GitHub 등": "只能添加允许的链接 — X · Threads · YouTube · GitHub 等", "사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.": "该昵称不可用，请换一个名字重新输入。", "등록에 실패했어요. 잠시 후 다시 시도해 주세요.": "登记失败，请稍后再试。", "네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.": "网络错误导致无法登记，请重试。", "최고 기록 ": "最高纪录 ", "실드 파괴!": "护盾破碎！", "더블샷!": "双发！", "실드 ON!": "护盾开启！", "편대를 격파하고 보스를 잡아라": "击破编队，打败 Boss", "시작 버튼 또는 화면 탭": "点开始按钮或点击屏幕", "새 최고 기록!": "新纪录！", "다시 시작 버튼을 누르세요": "请再按一次开始按钮", "멀티볼!": "多球！", "와이드 패들!": "加宽挡板！", "레이저!": "激光！", "벽돌을 깨고 파워업을 모아라": "击碎砖块，收集道具", "탄막과 레이저를 피하고 코인을 모아라": "躲避弹幕和激光，收集金币", "생존 ": "生存 ", "코인 ": "金币 ", "니어미스 ": "擦弹 ", "네온 테트리스 — 라인을 지워라": "霓虹俄罗斯方块 — 消除方块行", "레벨 ": "等级 ", "라인 ": "行数 ", "소리 켜짐": "声音开启", "소리 꺼짐": "声音关闭", "재시작": "重新开始", "다시 시작": "再玩一次", "시작": "开始", "찜 해제": "取消收藏", "찜하기": "加入收藏", "검색 결과가 없어요": "没有找到结果", "아직 찜한 게임이 없어요": "还没有收藏的游戏", "게임 카드의 ♡를 눌러 여기에 모아 보세요.": "点击游戏卡片上的 ♡ 即可收藏到这里。", "최근 플레이한 게임이 없어요": "还没有最近玩过的游戏", "게임을 플레이하면 여기에 기록됩니다.": "玩过的游戏会记录在这里。", "게임이 없어요": "没有游戏"}};window.DXAR_T=function(ko,en){var l=(document.documentElement.lang||"ko").slice(0,2);if(l==="en")return en;if(l==="ja"||l==="zh"){var d=window.DXAR_I18N[l];return (d&&d[ko]!==undefined)?d[ko]:en;}return ko;};</script><div class="arcade-modal" id="arcadeModal" hidden>
+</script><script>window.DXAR_I18N={ja:{"점": " 点", "홍보 링크 열기": "プロモリンクを開く", "TOP 10 확인 중…": "TOP 10 確認中…", "랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.": "ランキングサーバーに接続できませんでした。しばらくしてから再度お試しください。", "10위 커트라인 ": "10位カットライン ", "아쉽지만 TOP 10 밖이에요.": "残念ながら TOP 10 圏外です。", "위": "位", "진입": "ランクイン", "닉네임 1~12자": "ニックネーム 1〜12文字", "닉네임": "ニックネーム", "홍보 링크 (선택) — X · Threads · YouTube · GitHub 등": "プロモリンク（任意） — X · Threads · YouTube · GitHub など", "홍보 링크 (선택)": "プロモリンク（任意）", "닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.": "ニックネームの横にアイコンとして表示されます。空欄でも登録できます。", "등록 중…": "登録中…", "등록": "登録", "등록 완료!": "登録完了！", "TOP 10 보드 보기": "TOP 10 ボードを見る", "명예의 전당 TOP 10": "殿堂 TOP 10", "닫기": "閉じる", "게임을 끝내고 10위 안에 들면 닉네임 옆에 X·Threads·홈페이지 링크를 붙일 수 있어요.": "ゲームを終えて10位以内に入ると、ニックネームの横にX・Threads・ホームページのリンクを付けられます。", "1~10위": "1〜10位", "랭킹을 불러오지 못했어요.": "ランキングを読み込めませんでした。", "다시 시도": "再試行", "랭킹 불러오는 중…": "ランキング読み込み中…", "내 기록": "自分の記録", "아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!": "まだ記録がありません。最初の主役になりましょう！", "닉네임은 1~12자로 입력해 주세요.": "ニックネームは1〜12文字で入力してください。", "허용된 링크만 붙일 수 있어요 — X · Threads · YouTube · GitHub 등": "許可されたリンクのみ設定できます — X · Threads · YouTube · GitHub など", "사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.": "使用できないニックネームです。別の名前に変えて入力してください。", "등록에 실패했어요. 잠시 후 다시 시도해 주세요.": "登録に失敗しました。しばらくしてから再度お試しください。", "네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.": "ネットワークエラーで登録できませんでした。再度お試しください。", "최고 기록 ": "最高記録 ", "실드 파괴!": "シールド破壊！", "더블샷!": "ダブルショット！", "실드 ON!": "シールド ON！", "편대를 격파하고 보스를 잡아라": "編隊を撃破してボスを倒せ", "시작 버튼을 눌러 플레이": "スタートボタンを押してプレイ", "새 최고 기록!": "新記録！", "다시 시작 버튼을 누르세요": "もう一度プレイボタンを押してください", "멀티볼!": "マルチボール！", "와이드 패들!": "ワイドパドル！", "레이저!": "レーザー！", "벽돌을 깨고 파워업을 모아라": "ブロックを砕いてパワーアップを集めろ", "탄막과 레이저를 피하고 코인을 모아라": "弾幕とレーザーを避けてコインを集めろ", "생존 ": "生存 ", "코인 ": "コイン ", "니어미스 ": "ニアミス ", "네온 테트리스 — 라인을 지워라": "ネオンテトリス — ラインを消せ", "레벨 ": "レベル ", "라인 ": "ライン ", "소리 켜짐": "サウンド ON", "소리 꺼짐": "サウンド OFF", "재시작": "リスタート", "다시 시작": "もう一度", "시작": "スタート", "찜 해제": "お気に入り解除", "찜하기": "お気に入りに追加", "검색 결과가 없어요": "検索結果がありません", "아직 찜한 게임이 없어요": "お気に入りのゲームはまだありません", "게임 카드의 ♡를 눌러 여기에 모아 보세요.": "ゲームカードの ♡ を押すとここに集められます。", "최근 플레이한 게임이 없어요": "最近プレイしたゲームはありません", "게임을 플레이하면 여기에 기록됩니다.": "ゲームをプレイするとここに記録されます。", "게임이 없어요": "ゲームがありません"},zh:{"점": " 分", "홍보 링크 열기": "打开推广链接", "TOP 10 확인 중…": "正在查询 TOP 10…", "랭킹 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.": "无法连接排行榜服务器，请稍后再试。", "10위 커트라인 ": "第 10 名门槛 ", "아쉽지만 TOP 10 밖이에요.": "很遗憾，未进入 TOP 10。", "위": "名", "진입": "入榜", "닉네임 1~12자": "昵称 1~12 个字", "닉네임": "昵称", "홍보 링크 (선택) — X · Threads · YouTube · GitHub 등": "推广链接（选填） — X · Threads · YouTube · GitHub 等", "홍보 링크 (선택)": "推广链接（选填）", "닉네임 옆에 아이콘으로 붙어요. 비워도 등록할 수 있어요.": "会以图标形式显示在昵称旁。留空也可以登记。", "등록 중…": "登记中…", "등록": "登记", "등록 완료!": "登记完成！", "TOP 10 보드 보기": "查看 TOP 10 榜单", "명예의 전당 TOP 10": "名人堂 TOP 10", "닫기": "关闭", "게임을 끝내고 10위 안에 들면 닉네임 옆에 X·Threads·홈페이지 링크를 붙일 수 있어요.": "游戏结束后进入前 10 名，即可在昵称旁附上 X、Threads 或个人主页链接。", "1~10위": "第 1~10 名", "랭킹을 불러오지 못했어요.": "无法加载排行榜。", "다시 시도": "重试", "랭킹 불러오는 중…": "正在加载排行榜…", "내 기록": "我的记录", "아직 기록이 없습니다. 첫 번째 주인공이 되어보세요!": "还没有记录，快来成为第一位主角吧！", "닉네임은 1~12자로 입력해 주세요.": "请输入 1~12 个字的昵称。", "허용된 링크만 붙일 수 있어요 — X · Threads · YouTube · GitHub 등": "只能添加允许的链接 — X · Threads · YouTube · GitHub 等", "사용할 수 없는 닉네임이에요. 다른 이름으로 다시 입력해 주세요.": "该昵称不可用，请换一个名字重新输入。", "등록에 실패했어요. 잠시 후 다시 시도해 주세요.": "登记失败，请稍后再试。", "네트워크 오류로 등록하지 못했어요. 다시 시도해 주세요.": "网络错误导致无法登记，请重试。", "최고 기록 ": "最高纪录 ", "실드 파괴!": "护盾破碎！", "더블샷!": "双发！", "실드 ON!": "护盾开启！", "편대를 격파하고 보스를 잡아라": "击破编队，打败 Boss", "시작 버튼을 눌러 플레이": "请点击开始按钮开始", "새 최고 기록!": "新纪录！", "다시 시작 버튼을 누르세요": "请再按一次开始按钮", "멀티볼!": "多球！", "와이드 패들!": "加宽挡板！", "레이저!": "激光！", "벽돌을 깨고 파워업을 모아라": "击碎砖块，收集道具", "탄막과 레이저를 피하고 코인을 모아라": "躲避弹幕和激光，收集金币", "생존 ": "生存 ", "코인 ": "金币 ", "니어미스 ": "擦弹 ", "네온 테트리스 — 라인을 지워라": "霓虹俄罗斯方块 — 消除方块行", "레벨 ": "等级 ", "라인 ": "行数 ", "소리 켜짐": "声音开启", "소리 꺼짐": "声音关闭", "재시작": "重新开始", "다시 시작": "再玩一次", "시작": "开始", "찜 해제": "取消收藏", "찜하기": "加入收藏", "검색 결과가 없어요": "没有找到结果", "아직 찜한 게임이 없어요": "还没有收藏的游戏", "게임 카드의 ♡를 눌러 여기에 모아 보세요.": "点击游戏卡片上的 ♡ 即可收藏到这里。", "최근 플레이한 게임이 없어요": "还没有最近玩过的游戏", "게임을 플레이하면 여기에 기록됩니다.": "玩过的游戏会记录在这里。", "게임이 없어요": "没有游戏"}};window.DXAR_T=function(ko,en){var l=(document.documentElement.lang||"ko").slice(0,2);if(l==="en")return en;if(l==="ja"||l==="zh"){var d=window.DXAR_I18N[l];return (d&&d[ko]!==undefined)?d[ko]:en;}return ko;};</script><div class="arcade-modal" id="arcadeModal" hidden>
   <div class="arcade-modal-backdrop" data-arcade-close></div>
   <div class="arcade-modal-card" role="dialog" aria-modal="true" aria-labelledby="arcadeModalTitle">
     <div class="arcade-modal-head">
@@ -1197,7 +1199,9 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
     function played(game){try{window.dxArcadeEvent?.("arcade_start",game)}catch{}try{var n=(parseInt(localStorage.getItem("dxmg-plays")||"0",10)||0)+1;localStorage.setItem("dxmg-plays",String(n));}catch(e){}}
     var langHooks=[];
     function onLang(fn){langHooks.push(fn);}
-    window.DXMG={el:el,t:t,updBest:updBest,celebrate:celebrate,played:played,onLang:onLang};
+    /* Vertical page scroll stays native (touch-action:pan-y) until a game is actually playing. */
+    function lockScroll(cv,on){if(cv)cv.style.touchAction=on?"none":"pan-y";}
+    window.DXMG={el:el,t:t,updBest:updBest,celebrate:celebrate,played:played,onLang:onLang,lockScroll:lockScroll};
     if(window.MutationObserver){
       new MutationObserver(function(){
         langHooks.forEach(function(fn){try{fn();}catch(e){}});
@@ -1353,12 +1357,14 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
 
       function start(){
         S=fresh();S.state="playing";S.banner="READY";S.bannerT=0.9;S.waveDelay=0.5;
+        MG.lockScroll(cv,true);
         if(panelBox)panelBox.innerHTML="";
         fit(cv);startBtn();MG.played(G);SFX.levelup();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
       }
       function gameOver(){
         if(S.state==="over")return;
         S.state="over";S.shake=0;cancelAnimationFrame(raf);
+        MG.lockScroll(cv,false);
         S.newBest=recordOver(G,S.score,stage);
         SFX.gameover();bestLabel();startBtn();render();
         try{rank.finish(G,S.score,panelDraw);}catch(e){}
@@ -1604,7 +1610,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
         ctx.fillStyle="rgba(4,4,14,.5)";ctx.fillRect(0,0,W,H);
         glowText(ctx,"SPACE SHOOTER",W/2,H/2-30,32,"#9fe8ff","#22d3ee","center");
         glowText(ctx,t("편대를 격파하고 보스를 잡아라","Clear the waves and destroy the boss"),W/2,H/2+10,13,"#b8bdf0","#b8bdf0","center");
-        glowText(ctx,t("시작 버튼 또는 화면 탭","Press START or tap the screen"),W/2,H/2+40,12,"#ffe45e","#ffe45e","center");
+        glowText(ctx,t("시작 버튼을 눌러 플레이","Press START to play"),W/2,H/2+40,12,"#ffe45e","#ffe45e","center");
       }
       function drawOver(){
         ctx.fillStyle="rgba(4,4,14,.72)";ctx.fillRect(0,0,W,H);
@@ -1654,12 +1660,10 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function resize(){fit(cv);if(S.state!=="playing")render();}
       btn.addEventListener("click",start);
       cv.addEventListener("pointerdown",function(e){
+        if(S.state!=="playing")return;
         e.preventDefault();
-        if(S.state==="idle")start();
-        if(S.state==="playing"){
-          S.drag=true;S.dragX=ptr(cv,e,W,H).x;
-          try{cv.setPointerCapture(e.pointerId);}catch(err){}
-        }
+        S.drag=true;S.dragX=ptr(cv,e,W,H).x;
+        try{cv.setPointerCapture(e.pointerId);}catch(err){}
       });
       cv.addEventListener("pointermove",function(e){
         if(!S.drag||S.state!=="playing")return;
@@ -1736,12 +1740,14 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function launchAll(){for(var i=0;i<S.balls.length;i++)launchBall(S.balls[i]);}
       function start(){
         S=fresh();S.state="playing";S.stage=1;buildStage(1);resetBall();
+        MG.lockScroll(cv,true);
         if(panelBox)panelBox.innerHTML="";
         fit(cv);startBtn();MG.played(G);SFX.levelup();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
       }
       function gameOver(){
         if(S.state==="over")return;
         S.state="over";S.shake=0;cancelAnimationFrame(raf);
+        MG.lockScroll(cv,false);
         S.newBest=recordOver(G,S.score,stage);
         SFX.gameover();bestLabel();startBtn();render();
         try{rank.finish(G,S.score,panelDraw);}catch(e){}
@@ -1946,7 +1952,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
         ctx.fillStyle="rgba(4,4,14,.55)";ctx.fillRect(0,0,W,H);
         glowText(ctx,"NEON BREAKOUT",W/2,H/2-30,32,"#ff9bd0","#ff4fa3","center");
         glowText(ctx,t("벽돌을 깨고 파워업을 모아라","Smash the bricks and grab power-ups"),W/2,H/2+8,13,"#b8bdf0","#b8bdf0","center");
-        glowText(ctx,t("시작 버튼 또는 화면 탭","Press START or tap the screen"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
+        glowText(ctx,t("시작 버튼을 눌러 플레이","Press START to play"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
       }
       function drawOver(){
         ctx.fillStyle="rgba(4,4,14,.72)";ctx.fillRect(0,0,W,H);
@@ -1990,13 +1996,11 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function resize(){fit(cv);if(S.state!=="playing")render();}
       btn.addEventListener("click",start);
       cv.addEventListener("pointerdown",function(e){
+        if(S.state!=="playing")return;
         e.preventDefault();
-        if(S.state==="idle")start();
-        if(S.state==="playing"){
-          S.drag=true;S.pointerX=ptr(cv,e,W,H).x;
-          try{cv.setPointerCapture(e.pointerId);}catch(err){}
-          if(S.serveT>0)launchAll();
-        }
+        S.drag=true;S.pointerX=ptr(cv,e,W,H).x;
+        try{cv.setPointerCapture(e.pointerId);}catch(err){}
+        if(S.serveT>0)launchAll();
       });
       cv.addEventListener("pointermove",function(e){
         if(S.state!=="playing")return;
@@ -2046,12 +2050,14 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function curScore(){return Math.floor(S.time*10)+S.coins*50+S.near*2;}
       function start(){
         S=fresh();S.state="playing";S.banner=t("SURVIVE!","SURVIVE!");S.bannerT=1.0;
+        MG.lockScroll(cv,true);
         if(panelBox)panelBox.innerHTML="";
         fit(cv);startBtn();MG.played(G);SFX.levelup();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
       }
       function gameOver(){
         if(S.state==="over")return;
         S.state="over";S.shake=18;S.score=curScore();cancelAnimationFrame(raf);
+        MG.lockScroll(cv,false);
         spawnParticles(S.particles,S.px,S.py,36,["#22d3ee","#fff","#ffe45e","#ff4fa3"],300,4,0.8);
         S.newBest=recordOver(G,S.score,stage);
         SFX.hurt();SFX.gameover();bestLabel();startBtn();render();
@@ -2221,7 +2227,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
         ctx.fillStyle="rgba(4,4,14,.55)";ctx.fillRect(0,0,W,H);
         glowText(ctx,"BULLET DODGE",W/2,H/2-30,32,"#fff3a0","#ffe45e","center");
         glowText(ctx,t("탄막과 레이저를 피하고 코인을 모아라","Dodge bullets and lasers, grab the coins"),W/2,H/2+8,13,"#b8bdf0","#b8bdf0","center");
-        glowText(ctx,t("시작 버튼 또는 화면 탭","Press START or tap the screen"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
+        glowText(ctx,t("시작 버튼을 눌러 플레이","Press START to play"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
       }
       function drawOver(){
         ctx.fillStyle="rgba(4,4,14,.72)";ctx.fillRect(0,0,W,H);
@@ -2273,13 +2279,11 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function resize(){fit(cv);if(S.state!=="playing")render();}
       btn.addEventListener("click",start);
       cv.addEventListener("pointerdown",function(e){
+        if(S.state!=="playing")return;
         e.preventDefault();
-        if(S.state==="idle")start();
-        if(S.state==="playing"){
-          var p=ptr(cv,e,W,H);
-          S.drag=true;S.dragOff.x=S.tx-p.x;S.dragOff.y=S.ty-p.y;
-          try{cv.setPointerCapture(e.pointerId);}catch(err){}
-        }
+        var p=ptr(cv,e,W,H);
+        S.drag=true;S.dragOff.x=S.tx-p.x;S.dragOff.y=S.ty-p.y;
+        try{cv.setPointerCapture(e.pointerId);}catch(err){}
       });
       cv.addEventListener("pointermove",function(e){
         if(!S.drag||S.state!=="playing")return;
@@ -2341,7 +2345,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
           dropT:0,dropInterval:0.82,soft:false,holdDir:0,holdT:0,particles:[],pops:[],shake:0,banner:"",bannerT:0,newBest:false,time:0};
       }
       S=fresh();
-      function startBtn(){setStart(btn,S.state==="playing"?"재시작":(S.state==="over"?"다시 시작":"시작"),S.state==="playing"?"RESTART":(S.state==="over"?"PLAY AGAIN":"START"));}
+      function startBtn(){setStart(btn,S.state==="playing"?"재시작":(S.state==="over"?"다시 시작":"시작"),S.state==="playing"?"RESTART":(S.state==="over"?"PLAY AGAIN":"START"));if(pad)pad.classList.toggle("off",S.state!=="playing");}
       function panelDraw(){if(panelBox)panelBox.innerHTML=rank.panel(G);}
       function bestLabel(){refreshBestLabel(G,"ag-blocks-best","점"," pts");}
       function pullType(){if(!S.bag.length)S.bag=shuffled();return S.bag.pop();}
@@ -2364,6 +2368,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function rotCCW(m){var n=m.length,o=[];for(var r=0;r<n;r++){o.push([]);for(var c=0;c<n;c++)o[r].push(m[c][n-1-r]);}return o;}
       function start(){
         S=fresh();S.state="playing";
+        MG.lockScroll(cv,true);
         S.nextType=pullType();
         spawnNext();
         if(panelBox)panelBox.innerHTML="";
@@ -2378,6 +2383,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       function gameOver(){
         if(S.state==="over")return;
         S.state="over";S.shake=0;cancelAnimationFrame(raf);
+        MG.lockScroll(cv,false);
         S.newBest=recordOver(G,S.score,stage);
         SFX.gameover();bestLabel();startBtn();render();
         try{rank.finish(G,S.score,panelDraw);}catch(e){}
@@ -2512,7 +2518,7 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
         ctx.fillStyle="rgba(4,4,14,.55)";ctx.fillRect(0,0,W,H);
         glowText(ctx,"ARCADE BLOCKS",W/2,H/2-30,30,"#b7ffd6","#7dffb2","center");
         glowText(ctx,t("네온 테트리스 — 라인을 지워라","Neon Tetris — clear the lines"),W/2,H/2+8,13,"#b8bdf0","#b8bdf0","center");
-        glowText(ctx,t("시작 버튼 또는 화면 탭","Press START or tap the screen"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
+        glowText(ctx,t("시작 버튼을 눌러 플레이","Press START to play"),W/2,H/2+36,12,"#ffe45e","#ffe45e","center");
       }
       function drawOver(){
         ctx.fillStyle="rgba(4,4,14,.72)";ctx.fillRect(0,0,W,H);
@@ -2608,9 +2614,8 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
         Array.prototype.forEach.call(padBtns,function(pb){
           var act=pb.getAttribute("data-act");
           pb.addEventListener("pointerdown",function(e){
-            e.preventDefault();
-            if(S.state==="idle")start();
             if(S.state!=="playing")return;
+            e.preventDefault();
             pb.classList.add("on");
             try{pb.setPointerCapture(e.pointerId);}catch(err){}
             if(act==="left"){move(-1);S.holdDir=-1;S.holdT=0.17;}
@@ -2634,9 +2639,8 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       // canvas swipe + tap
       var sw=null;
       cv.addEventListener("pointerdown",function(e){
-        e.preventDefault();
-        if(S.state==="idle")start();
         if(S.state!=="playing")return;
+        e.preventDefault();
         sw={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,st:performance.now(),moved:false};
         try{cv.setPointerCapture(e.pointerId);}catch(err){}
       });
