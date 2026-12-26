@@ -1,5 +1,6 @@
 /* DX STUDIO — shared affiliate tool strip (dx-affiliate.js handles lang + click event).
-   Used on /prompts/, /agents/, /tokens/, /styles/, /motion/, /prompts/patterns/.
+   Used on /prompts/, /agents/, /tokens/, /styles/, /motion/, /prompts/patterns/,
+   the home page (/index.html) and /prompts/models/* guide pages.
    Links always point at /go/{slug}/ with rel="sponsored nofollow noopener noreferrer". */
 .dx-aff{
   --dxa-bg:#ffffff;--dxa-ink:#17181c;--dxa-muted:#5b5f69;--dxa-line:#e2e2e8;
@@ -49,3 +50,9 @@ html[data-dx-theme="dark"] body.mo-page .dx-aff{--dxa-bg:#13161c;--dxa-ink:#f0f1
   html:not([data-dx-theme="light"]) body.tk-page .dx-aff,
   html:not([data-dx-theme="light"]) body.mo-page .dx-aff{--dxa-bg:#13161c;--dxa-ink:#f0f1f5;--dxa-muted:#a3a7b3;--dxa-line:#262a34;--dxa-chip:#1d222c;--dxa-chip-ink:#e4e7f0;--dxa-chip-line:#333949;--dxa-accent:#aba0ff;--dxa-note:#8f95a5}
 }
+/* MotionPrompt model guide pages (/prompts/models/*) are always dark (prompts/style.css :root). */
+body.guide-body .dx-aff{--dxa-bg:#141824;--dxa-ink:#f0f1f5;--dxa-muted:#a3a7b3;--dxa-line:#272d3c;--dxa-chip:#1a1f2d;--dxa-chip-ink:#e4e7f0;--dxa-chip-line:#333949;--dxa-accent:#aba0ff;--dxa-note:#8f95a5}
+/* DX STUDIO home (/index.html) — follows the green directory palette in dx-home-polish.css. */
+body.dx-homepage .dx-aff{--dxa-bg:#ffffff;--dxa-ink:#171b20;--dxa-muted:#565c64;--dxa-line:#dedfda;--dxa-chip:#f5f5f2;--dxa-chip-ink:#1f2a24;--dxa-chip-line:#d9dbd4;--dxa-accent:#253c32;--dxa-note:#6b7079;margin:22px 0 4px;border-radius:14px}
+html[data-dx-theme="dark"] body.dx-homepage .dx-aff{--dxa-bg:#1d2421;--dxa-ink:#f2f4ee;--dxa-muted:#c5cec8;--dxa-line:#37423d;--dxa-chip:#242d29;--dxa-chip-ink:#f1f4ef;--dxa-chip-line:#46534d;--dxa-accent:#c9e4d3;--dxa-note:#a9b3ad}
+@media(max-width:760px){body.dx-homepage .dx-aff{margin-top:16px}}
