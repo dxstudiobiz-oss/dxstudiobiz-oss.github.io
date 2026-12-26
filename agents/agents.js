@@ -47,7 +47,8 @@
   var AGENTS = [], CATS = [], CATMAP = {};
   var state = { q: "", cat: "all", model: "all" };
   var elSearch = $("#agSearch"), elCats = $("#agCats"), elModels = $("#agModels"), elGrid = $("#agGrid"),
-    elCount = $("#agCount"), elReset = $("#agReset"), elEmpty = $("#agEmpty"), elLoading = $("#agLoading");
+    elCount = $("#agCount"), elReset = $("#agReset"), elEmpty = $("#agEmpty"), elLoading = $("#agLoading"),
+    elPanel = document.getElementById("agPanelCoding");
 
   function byId(id) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i]; return null; }
   function catTitle(id) { return CATMAP[id] ? CATMAP[id].title : id; }
@@ -142,6 +143,7 @@
     var tag = (e.target && e.target.tagName) || "";
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
     if (!elSearch) return;
+    if (elPanel && elPanel.hidden) return;
     e.preventDefault(); elSearch.focus();
   });
   elCats.addEventListener("click", function (e) {
