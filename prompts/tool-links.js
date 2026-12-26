@@ -7,6 +7,15 @@
  * at once — no other file needs editing.
  *
  * status: official = plain official tool page. No affiliate / referral code yet.
+ *
+ * 2026-12-26 — approved affiliate tools (11) are listed below with
+ * `affiliate: true` and point at the site's own redirect pages
+ * https://dxstudio.dev/go/{slug}/ (noindex,nofollow; the partner URL lives in
+ * that page, so a link change is a one-file edit there). app.js already sets
+ * rel="sponsored nofollow noopener noreferrer" when affiliate is true and
+ * adds the 1-line disclosure (일부 도구 링크는 제휴 링크입니다. / Some tool links
+ * are affiliate links.) next to the button. A catalog model only shows the
+ * button once it is mapped to one of these keys in `models` below.
  */
 window.DX_TOOL_LINKS = {
   tools: {
@@ -24,7 +33,20 @@ window.DX_TOOL_LINKS = {
     museImage:  { name: "fal.ai · Muse Image", url: "https://fal.ai/muse-image",                       affiliate: false },
     happyhorse: { name: "HappyHorse",          url: "https://www.happyhorse.com/",                     affiliate: false },
     ovi:        { name: "Ovi",                 url: "https://aaxwaz.github.io/Ovi/",                   affiliate: false },
-    mova:       { name: "MOVA",                url: "https://github.com/OpenMOSS/MOVA",                affiliate: false }
+    mova:       { name: "MOVA",                url: "https://github.com/OpenMOSS/MOVA",                affiliate: false },
+
+    /* ── 승인된 제휴 툴 (2026-12-26 · 11개) — /go/{slug}/ 리다이렉트 경유, rel="sponsored nofollow noopener noreferrer" ── */
+    pixverse:   { name: "PixVerse",   url: "https://dxstudio.dev/go/pixverse/",    affiliate: true },
+    pixeldojo:  { name: "Pixel Dojo", url: "https://dxstudio.dev/go/pixeldojo/",   affiliate: true },
+    elevenlabs: { name: "ElevenLabs", url: "https://dxstudio.dev/go/elevenlabs/",  affiliate: true },
+    akool:      { name: "AKOOL",      url: "https://dxstudio.dev/go/akool/",       affiliate: true },
+    railway:    { name: "Railway",    url: "https://dxstudio.dev/go/railway/",     affiliate: true },
+    make:       { name: "Make",       url: "https://dxstudio.dev/go/make/",        affiliate: true },
+    bolt:       { name: "Bolt.new",   url: "https://dxstudio.dev/go/bolt/",        affiliate: true },
+    submagic:   { name: "Submagic",   url: "https://dxstudio.dev/go/submagic/",    affiliate: true },
+    opusclip:   { name: "OpusClip",   url: "https://dxstudio.dev/go/opusclip/",    affiliate: true },
+    higgsfield: { name: "Higgsfield", url: "https://dxstudio.dev/go/higgsfield/",  affiliate: true },
+    firecrawl:  { name: "Firecrawl",  url: "https://dxstudio.dev/go/firecrawl/",   affiliate: true }
   },
   /* catalog model name → tool key (unlisted model = button hidden) */
   models: {
