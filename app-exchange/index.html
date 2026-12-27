@@ -61,8 +61,8 @@
 </script>
 <script src="/assets/dx-auth.js?v=2"></script><script type="module" src="/assets/app-exchange/board.mjs?v=dx5"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=rank-1"></script>
-<link rel="stylesheet" href="/assets/dx-platform.css?v=20261227a">
-<script defer src="/assets/dx-platform.js?v=20261223-i18n4"></script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261227b">
+<script defer src="/assets/dx-platform.js?v=20261227b"></script>
 <link rel="stylesheet" href="/assets/app-exchange/mono.css?v=20261218-1">
 <style id="ac-traffic-line">
 /* Slim measured-traffic trust line under the AppConnect masthead (dxstudio.dev whole site, 30d, Cloudflare). */
@@ -272,16 +272,16 @@
     var v = Number(d.visitors).toLocaleString('en-US');
     var p = Number(d.page_views).toLocaleString('en-US');
     if (l === 'en') {
-      el.innerHTML = 'dxstudio.dev last 30d · <b>' + v + '</b> visitors (daily uniques summed · repeat visits counted) · <b>' + p + '</b> pageviews · Cloudflare auto-updated →';
+      el.innerHTML = 'dxstudio.dev last 30 days · <b>' + v + '</b> visitors · <b>' + p + '</b> pageviews →';
       el.title = 'dxstudio.dev whole-site traffic, last 30 days (Cloudflare) · View details';
     } else if (l === 'ja') {
-      el.innerHTML = 'dxstudio.dev 直近30日 · 訪問者 <b>' + v + '</b>人（日別ユニーク合計・再訪問含む） · ページビュー <b>' + p + '</b> · Cloudflare 自動更新 →';
+      el.innerHTML = 'dxstudio.dev 直近30日 · 訪問者 <b>' + v + '</b>人 · ページビュー <b>' + p + '</b> →';
       el.title = 'dxstudio.dev サイト全体の直近30日実測トラフィック · 詳細を見る';
     } else if (l === 'zh') {
-      el.innerHTML = 'dxstudio.dev 最近 30 天 · 访客 <b>' + v + '</b> 人（每日独立访客合计·含重复访问） · 页面浏览 <b>' + p + '</b> · Cloudflare 自动更新 →';
+      el.innerHTML = 'dxstudio.dev 最近 30 天 · 访客 <b>' + v + '</b> 人 · 页面浏览 <b>' + p + '</b> →';
       el.title = 'dxstudio.dev 全站最近 30 天实测流量 · 查看详情';
     } else {
-      el.innerHTML = 'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명(일별 유니크 합산·중복 포함) · 페이지뷰 <b>' + p + '</b> · Cloudflare 자동 갱신 →';
+      el.innerHTML = 'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명 · 페이지뷰 <b>' + p + '</b> →';
       el.title = 'dxstudio.dev 전체 사이트 최근 30일 실측 트래픽 · 상세 보기';
     }
   }

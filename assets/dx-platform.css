@@ -28,8 +28,8 @@
 .dx-project-menu[open] .dx-chevron{transform:rotate(225deg);margin-top:3px}
 .dx-project-menu summary:hover,.dx-project-menu[open] summary{background:var(--dx-bar-hover)}
 .dx-sitebar .dx-project-pop{
- display:flex!important;flex-direction:column!important;position:absolute!important;top:calc(100% + 9px);left:0;min-width:240px;
- padding:7px!important;gap:3px!important;border:1px solid var(--dx-bar-line)!important;border-radius:11px;
+ display:flex!important;flex-direction:column!important;position:absolute!important;top:calc(100% + 9px);left:0;min-width:260px;
+ padding:7px!important;gap:2px!important;border:1px solid var(--dx-bar-line)!important;border-radius:11px;
  background:var(--dx-bar-pop)!important;box-shadow:0 16px 35px #0002;z-index:100;max-height:calc(100dvh - 80px);overflow:auto
 }
 .dx-project-menu:not([open]) .dx-project-pop{display:none!important}
@@ -37,6 +37,14 @@
 .dx-sitebar .dx-project-link strong{font-size:14px;font-weight:680;color:var(--dx-bar-text);letter-spacing:-.01em}
 .dx-sitebar .dx-project-link small{font-size:12px;color:var(--dx-bar-muted)}
 .dx-sitebar .dx-project-link:hover,.dx-sitebar .dx-project-link[aria-current=page]{background:var(--dx-bar-hover)!important}
+.dx-sitebar .dx-project-group{display:flex;flex-direction:column;gap:2px}
+.dx-sitebar .dx-project-group+.dx-project-group{margin-top:5px;padding-top:6px;border-top:1px solid var(--dx-bar-line)}
+.dx-sitebar .dx-project-label{margin:2px 0 1px;padding:0 12px;font-size:10.5px;font-weight:750;letter-spacing:.06em;color:var(--dx-bar-muted);text-transform:uppercase}
+.dx-sitebar .dx-project-all{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin-top:5px!important;padding:9px 12px!important;border-top:1px solid var(--dx-bar-line);border-radius:7px;text-decoration:none!important;color:var(--dx-bar-text)!important;background:none!important}
+.dx-sitebar .dx-project-all:hover{background:var(--dx-bar-hover)!important}
+.dx-sitebar .dx-project-all strong{font-size:13px;font-weight:700;white-space:nowrap}
+.dx-sitebar .dx-project-all small{flex:1;font-size:11px;color:var(--dx-bar-muted);line-height:1.35}
+.dx-sitebar .dx-project-all-arrow{color:var(--dx-bar-muted);font-size:14px}
 .dx-sitebar .dx-project-link:after,.dx-sitebar .dx-home:after,.dx-sitebar .dx-action:after{display:none!important}
 .dx-sitebar .dx-local-controls{justify-content:flex-end;gap:9px;margin:0!important}
 .dx-sitebar .dx-action{font-family:inherit;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;

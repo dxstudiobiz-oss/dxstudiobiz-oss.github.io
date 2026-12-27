@@ -1,6 +1,6 @@
 # 이메일 뉴스레터 구독 바 (`dxstudio.dev` 각 페이지 하단)
 
-초슬림 한 줄 구독 폼. **`매주 터지는 AI 영상 프롬프트 5선 받아보기`** + 이메일 입력 + **`받아보기`** (KO / EN / JA / ZH).
+초슬림 한 줄 구독 폼. **`매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기`** + 이메일 입력 + **`받아보기`** (KO / EN / JA / ZH).
 
 - 페이지(2026-12-26 확장): `index.html`(홈·`data-source="home"`), `prompts/index.html` 상단(`prompts-top`)·하단(`prompts`), `styles/index.html`(`styles`), `games/arcade/index.html`(`arcade`), `agents/`·`motion/`·`tokens/`·`taste/`·`games/`·`notes/`.
 - 공용 자산: `assets/dx-newsletter.css` · `assets/dx-newsletter.js` (`?v=20261226a`).

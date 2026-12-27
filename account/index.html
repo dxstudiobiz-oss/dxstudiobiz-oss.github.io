@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f7"><title>계정 | DX STUDIO</title><meta name="description" content="DX STUDIO 통합 계정 — 이메일 하나로 로그인·회원가입하고 LaunchDesk 주문 내역과 LaunchDesk 20% 파트너 추천 코드·수익 대시보드를 이용합니다."><link rel="canonical" href="https://dxstudio.dev/account/"><meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/dx-platform.css?v=20261227a"><script defer src="/assets/dx-platform.js?v=20261223-i18n4"></script><style>
+<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f7"><title>계정 | DX STUDIO</title><meta name="description" content="DX STUDIO 통합 계정 — 이메일 하나로 로그인·회원가입하고 LaunchDesk 주문 내역과 LaunchDesk 20% 파트너 추천 코드·수익 대시보드를 이용합니다."><link rel="canonical" href="https://dxstudio.dev/account/"><meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/dx-platform.css?v=20261227b"><script defer src="/assets/dx-platform.js?v=20261227b"></script><style>
 .dx-tools{display:flex;gap:10px;align-items:center;font-size:14px}.dx-tools a,.dx-tools button,.dx-mobile a{color:inherit;text-decoration:none;font:inherit;background:none;border:none;cursor:pointer;padding:9px 5px}.dx-tools button{border:1px solid #92978f;border-radius:8px;padding:8px 12px}.dx-mobile{display:none}.dx-recent a{display:block;color:inherit;padding:12px 0;border-bottom:1px solid #8885;overflow-wrap:anywhere}.dx-recent h2{font-size:20px}
 html[data-dx-theme=dark] body.dx-directory{background:#121715;color:#ecefe8;--hub-ink:#f2f4ee;--hub-muted:#c5cec8;--hub-line:#39433e;color-scheme:dark}
 html[data-dx-theme=dark] .dx-directory :is(.dx-hub-title h1,.dx-card-title h2,.dx-card-type,.dx-subpage h1,.dx-info-card h2,.dx-info-card p,.dx-lead,.dx-account-note,.dx-footer a,.dx-footer .biz,.dx-footer button,.dx-footer){color:#e2e9e5}
@@ -154,7 +154,7 @@ html[data-dx-theme=dark] .ac-news-btn{color:#0b1220}
 
 <section class="ac-news" aria-labelledby="acNewsCopy">
   <form id="newsForm" class="ac-news-form" novalidate>
-    <p class="ac-news-copy" id="acNewsCopy" data-i18n="news.copy">매주 터지는 AI 영상 프롬프트 5선 받아보기</p>
+    <p class="ac-news-copy" id="acNewsCopy" data-i18n="news.copy">매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기</p>
     <div class="ac-news-row">
       <input id="newsEmail" class="ac-news-input" type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="이메일 주소" aria-label="이메일 주소">
       <button id="newsBtn" class="ac-news-btn" type="submit" data-i18n="news.btn">받아보기</button>
@@ -261,7 +261,7 @@ html[data-dx-theme=dark] .ac-news-btn{color:#0b1220}
         <p id="ordersEmpty" class="ac-muted" hidden data-i18n="m.ordersNone">아직 LaunchDesk 주문이 없습니다.</p>
         <p id="ordersErr" class="ac-msg err" hidden data-i18n="m.ordersErr">주문 내역을 불러오지 못했습니다. 잠시 후 다시 열어 보십시오.</p>
         <ul id="ordersList" class="ac-orders"></ul>
-        <div class="ac-row"><a class="dx-button" href="/launchdesk/mypage.html" data-i18n="m.ordersOpen">주문 상세 · 진행 상황 보기</a></div>
+        <a class="ac-link" href="/launchdesk/mypage.html" data-i18n="m.ordersOpen">주문 상세 · 진행 상황 보기 →</a>
       </article>
 
       <article class="ac-card ac-mini ac-wide" id="myGamesCard">
@@ -269,7 +269,7 @@ html[data-dx-theme=dark] .ac-news-btn{color:#0b1220}
         <p id="gamesErr" class="ac-msg err" hidden data-i18n="m.gamesErr">내 웹게임을 불러오지 못했습니다.</p>
         <ul id="gamesList" class="ac-orders"></ul>
         <p id="gamesEmpty" class="ac-muted" hidden data-i18n="m.gamesNone">아직 등록 신청한 웹게임이 없습니다.</p>
-        <div class="ac-row"><a class="dx-button" href="/games/submit/" data-i18n="m.gamesNew">웹게임 등록 신청</a></div>
+        <a class="ac-link" href="/games/submit/" data-i18n="m.gamesNew">웹게임 등록 신청 →</a>
       </article>
 
       <article class="ac-card ac-mini">
@@ -405,4 +405,4 @@ html[data-dx-theme=dark] .ac-news-btn{color:#0b1220}
     </section>
   </div>
 </section>
-</main><nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261227g"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>
+</main><nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261227h"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>

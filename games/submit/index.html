@@ -102,6 +102,10 @@
   /* ---------- 50:50 revenue share card ---------- */
   .share-card{margin-top:18px;max-width:56ch;border:1px solid rgba(240,198,116,.34);border-radius:16px;background:linear-gradient(150deg,rgba(240,198,116,.12),rgba(255,255,255,.025) 62%);padding:16px 18px;box-shadow:0 20px 46px -38px rgba(240,198,116,.55)}
   .share-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .share-card>summary{list-style:none;cursor:pointer}
+  .share-card>summary::-webkit-details-marker{display:none}
+  .share-more{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+  .share-card[open] .share-more{color:var(--muted)}
   .share-badge{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:9px;background:linear-gradient(150deg,#ffdd9c,#e6ae47);color:#0a0f1b;font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
   .share-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
   .share-text{margin-top:9px;font-size:13.5px;line-height:1.65;color:var(--text)}
@@ -205,8 +209,8 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="/assets/dx-platform.css?v=20261227a">
-<script defer src="/assets/dx-platform.js?v=20261223-i18n4"></script>
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261227b">
+<script defer src="/assets/dx-platform.js?v=20261227b"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
 <body>
 <div class="bg-fx" aria-hidden="true"></div>
@@ -218,15 +222,16 @@
     <div class="wrap">
       <p class="eyebrow" data-en="SUBMIT YOUR WEB GAME" data-ja="自分のWebゲームを登録" data-zh="提交我的网页游戏">내 웹게임 등록</p>
       <h1 data-en="Put your web game<br>on the Web Arcade." data-ja="あなたのWebゲームを<br>Web Arcadeに載せましょう。" data-zh="把你的网页游戏<br>放到 Web Arcade 上。">내 웹게임을<br>Web Arcade에 올려 주세요.</h1>
-      <p class="lede" data-en="Anyone with an HTML5 web game can submit it free. We check the play link and feature accepted games on the Web Arcade." data-ja="HTML5のWebゲームなら誰でも無料で登録できます。プレイリンクを確認し、Web Arcadeで紹介します。" data-zh="只要有 HTML5 网页游戏，人人都可以免费提交。我们确认游戏链接后，会在 Web Arcade 上推荐。">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다. 플레이 링크를 확인한 뒤 Web Arcade에 소개합니다.</p>
-      <div class="share-card" role="note" aria-label="50:50 수익 셰어 안내(사이트 내 실행 게임 한정)" data-en-aria="50:50 revenue share (on-site playable games only)" data-ja-aria="50:50 収益シェア（サイト内プレイ可能なゲーム限定）" data-zh-aria="50:50 收益分成（仅限站内可玩游戏）">
-        <div class="share-head">
+      <p class="lede" data-en="Anyone with an HTML5 web game can submit it free." data-ja="HTML5のWebゲームなら誰でも無料で登録できます。" data-zh="只要有 HTML5 网页游戏，人人都可以免费提交。">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다.</p>
+      <details class="share-card" role="note" aria-label="50:50 수익 셰어 안내(사이트 내 실행 게임 한정)" data-en-aria="50:50 revenue share (on-site playable games only)" data-ja-aria="50:50 収益シェア（サイト内プレイ可能なゲーム限定）" data-zh-aria="50:50 收益分成（仅限站内可玩游戏）">
+        <summary class="share-head">
           <span class="share-badge" aria-hidden="true">50:50</span>
-          <span class="share-title" data-en="On-site playable games only · Planned" data-ja="サイト内プレイ可能なゲーム限定・予定" data-zh="仅限站内运行的游戏 · 计划中">사이트 내 실행 게임 한정 · 예정</span>
-        </div>
+          <span class="share-title" data-en="Embedded games share net ad revenue 50:50 after ad approval (optional)." data-ja="埋め込みゲームは広告承認後、純収益を50:50で分け合います（任意）。" data-zh="嵌入游戏在广告获批后净收益 50:50 分成（可选）。">임베드 게임은 광고 승인 후 순수익을 50:50으로 나눕니다(선택).</span>
+          <span class="share-more" data-en="Details" data-ja="詳細" data-zh="详情">자세히</span>
+        </summary>
         <p class="share-text" data-en="External-link listings are free promotion only (not eligible for revenue share). Once ad monetization is approved, games hosted or embedded directly inside DX Studio will be eligible to opt in to a 50:50 net ad revenue share (Net-30, $30 minimum via Wise/Payoneer/PayPal)." data-ja="外部リンクでの登録は無料紹介のみ（収益シェア対象外）です。広告承認後、DX Studio のページ内で直接プレイできるゲーム（埋め込み・アップロード）に限り、純収益 50:50 分配プログラム（選択制 · Net-30 · 最低 $30 · Wise/Payoneer/PayPal）を開始予定です。" data-zh="外部链接上架仅提供免费推广（不参与收益分成）。广告获批后，仅限在 DX Studio 页面内直接运行的游戏（嵌入·上传）可自愿参加净收益 50:50 分成计划（Net-30 · 最低 $30 · Wise/Payoneer/PayPal）。">외부 링크 등록은 무료 소개만 제공됩니다(수익 셰어 제외). 광고 승인 후, DX Studio 페이지 안에서 직접 실행되는 게임(임베드·업로드)에 한해 순수익 50:50 분배 프로그램(선택 참여 · Net-30 · 최소 $30 · Wise/Payoneer/PayPal)을 운영 예정입니다.</p>
         <p class="share-tax" data-en="Identity and tax details are required at your first payout request (3.3% withholding for Korean individuals / tax invoice for Korean businesses / overseas invoice)." data-ja="初回の精算申請時に本人・税務情報の提出が必要です（韓国の個人 3.3%源泉徴収 / 韓国の事業者は税金計算書 / 海外はインボイス）。" data-zh="首次申请结算时须提交本人及税务信息（韩国个人 3.3% 代扣代缴 / 韩国经营者 税务发票 / 海外 发票）。">첫 정산 신청 시 본인·세무 정보 제출(국내 개인 3.3% 원천징수 / 국내 사업자 세금계산서 / 해외 인보이스).</p>
-      </div>
+      </details>
       <a class="trust-line" id="gamesTrafficLine" href="/quote/?topic=sponsor" hidden></a>
       <div class="crumbs"><a href="/" data-en="Home" data-ja="ホーム" data-zh="首页">홈</a><span aria-hidden="true">/</span><a href="/games/arcade/" data-en="Web Arcade" data-ja="Web Arcade" data-zh="Web Arcade">Web Arcade</a><span aria-hidden="true">/</span><span data-en="Submit" data-ja="Webゲーム登録" data-zh="网页游戏提交">웹게임 등록</span></div>
     </div>
@@ -391,10 +396,10 @@
     var v = Number(trafficData.visitors).toLocaleString('en-US');
     var p = Number(trafficData.page_views).toLocaleString('en-US');
     trafficEl.innerHTML = tr(
-      'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명(일별 유니크 합산·중복 포함) · 페이지뷰 <b>' + p + '</b> · Cloudflare 자동 갱신 →',
-      'dxstudio.dev last 30d · <b>' + v + '</b> visitors (daily uniques summed · repeat visits counted) · <b>' + p + '</b> pageviews · Cloudflare auto-updated →',
-      'dxstudio.dev 直近30日 · 訪問者 <b>' + v + '</b>人（日別ユニーク合計・再訪問含む） · ページビュー <b>' + p + '</b> · Cloudflare 自動更新 →',
-      'dxstudio.dev 最近 30 天 · 访客 <b>' + v + '</b> 人（每日独立访客合计·含重复访问） · 页面浏览 <b>' + p + '</b> · Cloudflare 自动更新 →'
+      'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명 · 페이지뷰 <b>' + p + '</b> →',
+      'dxstudio.dev last 30 days · <b>' + v + '</b> visitors · <b>' + p + '</b> pageviews →',
+      'dxstudio.dev 直近30日 · 訪問者 <b>' + v + '</b>人 · ページビュー <b>' + p + '</b> →',
+      'dxstudio.dev 最近 30 天 · 访客 <b>' + v + '</b> 人 · 页面浏览 <b>' + p + '</b> →'
     );
     trafficEl.title = tr(
       'dxstudio.dev 전체 사이트 최근 30일 실측 트래픽 · 상세 보기',

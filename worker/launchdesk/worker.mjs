@@ -368,7 +368,7 @@ async function aiDraft(src, lang, env) {
   ].filter(Boolean).join('\n');
 
   const system = ko
-    ? '당신은 스타트업·앱 디렉터리 등록 대행 서비스의 카피라이터입니다. 아래 공개 페이지 내용만 근거로 제품 소개를 작성해 JSON 객체 하나만 출력하세요. 키는 name, tagline, description, category, target 입니다. name은 제품명(2~60자), tagline은 100자 이하의 매력적인 한 줄 소개, description은 무엇을 하는지·누구에게 좋은지·차별점을 담은 2~4문장(500자 이하), category는 짧은 카테고리(예: "AI 툴 · 생산성"), target은 주요 타깃 사용자(예: "1인 앱 개발자, 인디 창업자")입니다. 페이지에 없는 기능은 지어내지 말고, 가격·연락처·이메일은 쓰지 마세요. 모든 값은 한국어로 쓰세요.'
+    ? '당신은 스타트업·앱 디렉터리 등록 서비스의 카피라이터입니다. 아래 공개 페이지 내용만 근거로 제품 소개를 작성해 JSON 객체 하나만 출력하세요. 키는 name, tagline, description, category, target 입니다. name은 제품명(2~60자), tagline은 100자 이하의 매력적인 한 줄 소개, description은 무엇을 하는지·누구에게 좋은지·차별점을 담은 2~4문장(500자 이하), category는 짧은 카테고리(예: "AI 툴 · 생산성"), target은 주요 타깃 사용자(예: "1인 앱 개발자, 인디 창업자")입니다. 페이지에 없는 기능은 지어내지 말고, 가격·연락처·이메일은 쓰지 마세요. 모든 값은 한국어로 쓰세요.'
     : 'You write launch-directory submission copy. Using only the public page content below, output a single JSON object with keys: name (product name, 2-60 chars), tagline (one-line pitch, max 100 chars), description (2-4 sentences, max 500 chars: what it does, who it is for, what makes it different), category (short category, e.g. "AI Tool · Productivity"), target (main target user, e.g. "indie app developers and founders"). Do not invent features that are not on the page and do not include prices, emails or contact details. Write every value in English.';
 
   const out = await env.AI.run(MODEL, {

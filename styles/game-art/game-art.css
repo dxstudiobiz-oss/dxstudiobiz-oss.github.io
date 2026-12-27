@@ -59,3 +59,21 @@
   .ga-dlg-pal .ga-sw code{font-size:9.5px}
 }
 @media(prefers-reduced-motion:reduce){.ga-thumb img,.ga-zoom,.ga-sw{transition:none!important}.ga-card:hover .ga-thumb img{transform:none}}
+
+/* Asset store — 4 live paid sets (itch.io · Gumroad) */
+.ga-store{margin:28px 0 0;padding:22px 22px 20px;border:1px solid var(--tk-line);border-radius:18px;background:var(--tk-card)}
+.ga-store-head{margin:0 0 14px}
+.ga-store-eyebrow{margin:0 0 6px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--tk-accent)}
+.ga-store h2{margin:0 0 5px;font-size:1.22rem;font-weight:770;letter-spacing:-.03em;line-height:1.3;color:var(--tk-ink);word-break:keep-all}
+.ga-store-sub{margin:0;color:var(--tk-muted);font-size:.88rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ga-store-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ga-store-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:15px 16px;border:1px solid var(--tk-line);border-radius:14px;background:var(--tk-soft)}
+.ga-store-k{margin:0;font-size:11.5px;font-weight:750;letter-spacing:.02em;color:var(--tk-accent)}
+.ga-store-card h3{margin:0;font-size:1rem;font-weight:750;line-height:1.35;color:var(--tk-ink);word-break:keep-all}
+.ga-store-card p{margin:0;font-size:.8rem;line-height:1.55;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+.ga-store-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ga-store-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid var(--tk-ink);border-radius:9px;background:var(--tk-ink);color:var(--tk-bg)!important;font-size:.8rem;font-weight:700;text-decoration:none!important;white-space:nowrap}
+.ga-store-btn.light{background:var(--tk-card);color:var(--tk-ink)!important;border-color:var(--tk-line)}
+.ga-store-btn:hover{opacity:.85}
+@media(max-width:900px){.ga-store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ga-store{padding:16px 14px;border-radius:14px}.ga-store-grid{grid-template-columns:1fr}.ga-store h2{font-size:1.08rem}}

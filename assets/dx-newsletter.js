@@ -1,4 +1,4 @@
-/* DX STUDIO — weekly newsletter capture bar ("매주 터지는 AI 영상 프롬프트 5선").
+/* DX STUDIO — weekly newsletter capture bar ("매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기").
    Calls the Supabase RPC subscribe_newsletter with the public anon key.
    No login, no tracking. The table itself is closed to anon (RPC only).
    Copy / button / placeholder / aria / status messages switch with html[lang] (ko/en/ja/zh). */
@@ -11,16 +11,16 @@
 
   var MSG = {
     subscribed: {
-      ko: "구독 완료! 매주 AI 영상 프롬프트 5선만 골라 보내드려요. (해지는 메일 하단 링크)",
-      en: "You're in! Every week we send just 5 AI video prompts. (Unsubscribe link in every email.)",
-      ja: "登録完了！毎週AI動画プロンプト5選だけをお届けします。（解除はメール内リンクから）",
-      zh: "订阅成功！每周只发送 5 条 AI 视频提示词。（可通过邮件底部链接退订）"
+      ko: "구독 완료! 매주 인기 AI 프롬프트와 신규 도구·소식을 보내드려요. (해지는 메일 하단 링크)",
+      en: "You're in! Every week we send popular AI prompts, new tools and updates. (Unsubscribe link in every email.)",
+      ja: "登録完了！毎週人気のAIプロンプトと新ツール・最新情報をお届けします。（解除はメール内リンクから）",
+      zh: "订阅成功！每周发送热门 AI 提示词、新工具与动态。（可通过邮件底部链接退订）"
     },
     already: {
-      ko: "이미 구독 중이에요. 다음 5선을 보내드릴게요.",
-      en: "You're already subscribed — the next 5 prompts are on the way.",
-      ja: "すでに登録済みです。次の5選をお送りします。",
-      zh: "您已经订阅了，下一期 5 条提示词马上发送。"
+      ko: "이미 구독 중이에요. 다음 소식을 보내드릴게요.",
+      en: "You're already subscribed — the next issue is on the way.",
+      ja: "すでに登録済みです。次の最新情報をお送りします。",
+      zh: "您已经订阅了，下一期内容马上发送。"
     },
     invalid: {
       ko: "이메일 주소를 확인해 주세요.",

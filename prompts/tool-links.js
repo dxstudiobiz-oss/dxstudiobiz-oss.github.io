@@ -13,8 +13,8 @@
  * https://dxstudio.dev/go/{slug}/ (noindex,nofollow; the partner URL lives in
  * that page, so a link change is a one-file edit there). app.js already sets
  * rel="sponsored nofollow noopener noreferrer" when affiliate is true and
- * adds the 1-line disclosure (일부 도구 링크는 제휴 링크입니다. / Some tool links
- * are affiliate links.) next to the button. A catalog model only shows the
+ * adds the 1-line disclosure (제휴 링크 포함 · 수수료 수취 / Includes affiliate links)
+ * next to the button. A catalog model only shows the
  * button once it is mapped to one of these keys in `models` below.
  */
 window.DX_TOOL_LINKS = {
