@@ -22,17 +22,20 @@
   <button id="mypage-retry" type="button" hidden>다시 확인하기</button>
   <section id="mypage-login" class="composer" aria-labelledby="mypage-login-title" hidden>
     <h2 id="mypage-login-title">로그인</h2>
-    <p class="muted">로그인하면 내 점수와 초대 링크를 볼 수 있어요.</p>
-    <a class="button primary" href="/account/?next=profile">DX STUDIO 로그인</a><p>기존 AppConnect 회원용</p><form id="mypage-login-form" class="box">
-      <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
-      <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
-      <button type="submit" class="primary">로그인</button>
-    </form>
-    <nav class="mypage-recovery" aria-label="계정 도움말">
-      <a href="/account/?mode=signup&amp;next=profile">회원가입</a>
-      <a href="/app-exchange/#forgot-nickname">닉네임 찾기</a>
-      <a href="/app-exchange/#forgot-password">비밀번호 찾기</a>
-    </nav>
+    <p class="muted">DX STUDIO 계정 하나로 로그인하면 내 점수와 초대 링크를 볼 수 있어요.</p>
+    <p><a class="button primary" href="/account/?next=profile">DX STUDIO 로그인</a> <a class="button" href="/account/?mode=signup&amp;next=profile">회원가입</a></p>
+    <details id="legacy-login" style="margin-top:1rem"><summary>기존 AppConnect 회원(닉네임) 로그인</summary>
+      <p class="muted">예전 AppConnect 닉네임 계정이 있는 회원만 사용하세요.</p>
+      <form id="mypage-login-form" class="box">
+        <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
+        <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
+        <button type="submit" class="primary">로그인</button>
+      </form>
+      <nav class="mypage-recovery" aria-label="계정 도움말">
+        <a href="/app-exchange/#forgot-nickname">닉네임 찾기</a>
+        <a href="/app-exchange/#forgot-password">비밀번호 찾기</a>
+      </nav>
+    </details>
   </section>
   <section id="account-page" class="composer" hidden aria-label="내 계정">
     <p id="account-name" class="muted"></p>

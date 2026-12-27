@@ -59,7 +59,7 @@
     }));
   })();
 </script>
-<script src="/assets/dx-auth.js?v=2"></script><script type="module" src="/assets/app-exchange/board.mjs?v=dx4"></script>
+<script src="/assets/dx-auth.js?v=2"></script><script type="module" src="/assets/app-exchange/board.mjs?v=dx5"></script>
 <script type="module" src="/assets/app-exchange/spotlight.mjs?v=rank-1"></script>
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">
 <script defer src="/assets/dx-platform.js?v=20261223-i18n4"></script>
@@ -94,7 +94,7 @@
     <p id="account-status" role="status"></p>
     <button id="logout" type="button" hidden>로그아웃</button>
     <div id="auth" hidden>
-      <p class="muted">로그인하고 앱을 올려 보세요.</p>
+      <p class="muted">DX STUDIO 계정으로 로그인하고 앱을 올려 보세요.</p>
       <p><a class="button primary" href="/account/?next=apps">DX STUDIO 로그인</a> <a class="button" href="/account/?mode=signup&amp;next=apps">회원가입</a></p><details id="sign-up" hidden style="display:none"><summary>회원가입</summary>
         <form id="join" class="box">
           <p id="join-referral" class="muted" hidden>초대 링크로 가입하고 있어요.</p>
@@ -107,6 +107,7 @@
         </form>
       </details>
       <details id="sign-in"><summary>기존 AppConnect 닉네임 로그인</summary>
+        <p class="muted">예전 AppConnect 닉네임 계정이 있는 회원만 사용하세요. 새 계정은 위의 DX STUDIO 로그인을 이용하세요.</p>
         <form id="login" class="box">
           <label>닉네임<input name="name" maxlength="24" required autocomplete="username"></label>
           <label>비밀번호<input name="password" type="password" maxlength="128" required autocomplete="current-password"></label>
@@ -287,6 +288,6 @@
   window.addEventListener('dxlangchange', paint);
 })();
 </script>
-<script defer src="/assets/app-exchange/i18n.js?v=20261224a"></script>
+<script defer src="/assets/app-exchange/i18n.js?v=20261227a"></script>
 </body>
 </html>

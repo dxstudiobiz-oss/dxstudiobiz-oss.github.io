@@ -928,7 +928,7 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;load();}});
 $('next').addEventListener('click',()=>{page++;load();});
 function openAuth(scroll=false) {
   if(account)return;
-  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#forgot-nickname'?'forgot-nickname':boardHash()==='#sign-in'||new URLSearchParams(location.search).get('compose')==='1'?'sign-in':null;
+  const id=boardHash()==='#sign-up'?'sign-up':boardHash()==='#forgot-password'?'forgot-password':boardHash()==='#forgot-nickname'?'forgot-nickname':boardHash()==='#sign-in'?'sign-in':null;
   if(!id)return;
   const target=$(id);
   if(target){

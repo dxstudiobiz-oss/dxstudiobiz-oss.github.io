@@ -58,71 +58,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:900px){.terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.terms-grid{grid-template-columns:1fr}}
 
-/* main panels */
+/* CTA panel */
 main{padding-bottom:60px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-top:22px;overflow:hidden;min-width:0;scroll-margin-top:84px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--line)}
 .panel-head h2{font-size:18px;font-weight:760;letter-spacing:-.03em}
 .panel-head .who{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .panel-head .who b{color:#173769;font-weight:700;overflow-wrap:anywhere}
-.panel-body{padding:20px}
-.panel-body h3{font-size:15.5px;font-weight:760;margin:0 0 4px}
-.panel-body .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
-
-/* auth */
-.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;background:#f6f8fc;margin-bottom:16px}
-.tabs button{border:0;background:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
-.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,18,32,.12)}
-form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:6px;margin-bottom:13px;min-width:0}
-.field label{font-size:13px;font-weight:700;color:#2b3a52}
-.field label span{font-weight:500;color:var(--muted)}
-.field input,.field select{border:1px solid #cbd5e4;border-radius:10px;padding:11px 13px;font-size:15px;background:#fff;min-width:0;width:100%}
-.field input:focus,.field select:focus{outline:2px solid #9db6ff;outline-offset:1px;border-color:var(--brand)}
-.field small{font-size:12px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;padding:12px 20px;font-weight:750;font-size:15px;text-decoration:none;cursor:pointer;transition:.15s}
+.panel-body{padding:22px 20px 24px}
+.panel-body .sub{font-size:15px;color:var(--muted);max-width:640px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;padding:13px 22px;font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:.15s}
 .btn:hover{background:var(--brand-600);border-color:var(--brand-600)}
-.btn[disabled]{opacity:.6;cursor:default}
 .btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.light:hover{background:#f3f6fc}
-.btn.sm{padding:9px 14px;font-size:13.5px;border-radius:9px}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.linkbtn{border:0;background:none;color:var(--brand);font-weight:700;font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .msg{font-size:13px;min-height:19px;margin-top:10px;line-height:1.5}
-.msg.ok{color:var(--green);font-weight:650}
-.msg.err{color:#c0392b;font-weight:650}
 .msg.note{color:var(--muted)}
-.tag{display:inline-block;font-size:11.5px;font-weight:750;border-radius:99px;padding:3px 9px;border:1px solid #d5e0fb;background:var(--brand-50);color:var(--brand);white-space:nowrap}
-.tag.green{border-color:#bfe8d5;background:var(--green-50);color:var(--green)}
-.tag.amber{border-color:#f3d9a4;background:var(--amber-50);color:var(--amber)}
-.tag.grey{border-color:#dde3ec;background:#f3f5f9;color:#52627a}
-
-/* dashboard */
-.code-card{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:linear-gradient(180deg,#f3f7ff,#eef3ff);border:1px solid #cfdcfb;border-radius:14px;padding:14px 16px}
-.code-chip{font-size:24px;font-weight:800;letter-spacing:.06em;color:#173769;font-variant-numeric:tabular-nums}
-.code-meta{flex:1 1 260px;min-width:0}
-.code-meta small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.link-row{display:flex;gap:8px;min-width:0}
-.link-row input{flex:1;min-width:0;border:1px solid #c9d6ee;border-radius:9px;padding:9px 11px;font-size:13px;background:#fff;color:#1e3a6e}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-.stat .k{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:.01em}
-.stat .v{font-size:28px;font-weight:780;letter-spacing:-.04em;line-height:1.15;margin-top:6px;color:#0b1220;font-variant-numeric:tabular-nums}
-.stat .s{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stats{grid-template-columns:1fr}}
-.tbl-wrap{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
-table.recent{width:100%;border-collapse:collapse}
-table.recent th{font-size:11.5px;font-weight:750;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.recent td{padding:10px;border-bottom:1px solid #eef1f6;font-size:13.5px;vertical-align:middle}
-table.recent tr:last-child td{border-bottom:0}
-table.recent td b{font-variant-numeric:tabular-nums}
-@media(max-width:560px){table.recent th,table.recent td{padding:8px 5px;font-size:12.5px}table.recent td b{display:block;margin-bottom:3px}table.recent td .tag{white-space:normal}}
-.empty{font-size:13px;color:var(--muted);padding:14px 2px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-@media(max-width:820px){.split{grid-template-columns:1fr}}
-.fine{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px}
-.divider{height:1px;background:var(--line);margin:20px 0}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+.flow li{list-style:none;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.55;color:var(--muted);min-width:0}
+.flow li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+.flow{padding:0;margin-bottom:0}
 
 /* footer */
 footer{background:#0b1220;color:#9fb0cc;font-size:13px;padding:30px 0 34px}
@@ -134,23 +91,21 @@ footer .biz a{color:#cfe0ff}
 @media(max-width:520px){
   .wrap{padding:0 16px}
   .hero{padding:38px 0 36px}
-  .panel-body{padding:16px}
+  .panel-body{padding:18px 16px 20px}
   .panel-head{padding:13px 14px}
-  form .row{grid-template-columns:1fr}
-  .code-chip{font-size:21px}
 }
 </style>
 </head>
 <body>
 
-<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts">AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map">3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels">운영 채널</small></a></nav></details><span class="dx-current" data-i18n="nav.current">파트너</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="/launchdesk/#pricing" data-i18n="nav.pricing">가격</a><a class="dx-action" href="/launchdesk/mypage.html" data-i18n="nav.mypage">마이페이지</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true" class="on">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="dx-action dx-strong dx-desktop" href="/launchdesk/#order" data-i18n="nav.cta">신청하기</a></div></div></header>
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts">AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map">3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels">운영 채널</small></a></nav></details><span class="dx-current" data-i18n="nav.current">파트너</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="/launchdesk/#pricing" data-i18n="nav.pricing">가격</a><a class="dx-action" href="/account/" data-i18n="nav.mypage">계정</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true" class="on">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="dx-action dx-strong dx-desktop" href="/account/?tab=partner" data-i18n="nav.cta">파트너 화면</a></div></div></header>
 
 <section class="hero">
   <div class="wrap">
     <a class="hero-back" href="/launchdesk/" data-i18n="hero.back">← LaunchDesk 소개로 돌아가기</a><br>
     <span class="eyebrow">LAUNCHDESK PARTNER PROGRAM</span>
     <h1 data-i18n-html="hero.title">LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오</h1>
-    <p class="lead" data-i18n="hero.lead">추천 링크 하나로 시작합니다. 이메일로 로그인해 추천 코드를 즉시 발급받고, 링크를 공유하면 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다.</p>
+    <p class="lead" data-i18n="hero.lead">추천 링크 하나로 시작합니다. DX STUDIO 계정으로 로그인해 추천 코드를 즉시 발급받고, 링크를 공유하면 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다.</p>
   </div>
 </section>
 
@@ -172,168 +127,26 @@ footer .biz a{color:#cfe0ff}
 
 <main>
   <div class="wrap">
-
-    <!-- ============ GUEST: sign in / sign up ============ -->
-    <section class="panel" id="viewGuest" hidden>
-      <div class="panel-head"><h2 data-i18n="auth.title">파트너로 시작하기</h2></div>
-      <div class="panel-body">
-        <p class="sub" data-i18n="auth.sub">LaunchDesk 계정과 같은 이메일 로그인입니다. 로그인하면 바로 추천 코드를 발급받을 수 있습니다.</p>
-        <div class="tabs" role="tablist">
-          <button type="button" id="tabIn" class="on" data-i18n="auth.tabIn">로그인</button>
-          <button type="button" id="tabUp" data-i18n="auth.tabUp">회원가입</button>
-        </div>
-        <form id="authForm" novalidate style="max-width:460px">
-          <div class="field"><label for="a_email" data-i18n="auth.email">이메일</label><input id="a_email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@company.com"></div>
-          <div class="field"><label for="a_pw" data-i18n="auth.pw">비밀번호</label><input id="a_pw" type="password" autocomplete="current-password" maxlength="128" required minlength="6" placeholder="••••••••"></div>
-          <div class="field" id="pw2Field" hidden><label for="a_pw2" data-i18n="auth.pw2">비밀번호 확인</label><input id="a_pw2" type="password" autocomplete="new-password" maxlength="128" placeholder="••••••••"><small data-i18n="auth.pw2Hint">같은 비밀번호를 한 번 더 입력하십시오.</small></div>
-          <div class="btn-row">
-            <button class="btn" id="authSubmit" type="submit" data-i18n="auth.signIn">로그인</button>
-            <button class="btn light" id="magicBtn" type="button" data-i18n="auth.magic">이메일 로그인 링크 받기</button>
-          </div>
-          <div class="btn-row" style="margin-top:10px">
-            <button class="linkbtn" id="forgotBtn" type="button" data-i18n="auth.forgot">비밀번호를 잊으셨나요?</button>
-          </div>
-          <p class="msg" id="authMsg" role="status" aria-live="polite"></p>
-          <div class="btn-row" id="resendRow" hidden style="margin-top:2px">
-            <button class="btn light sm" id="resendBtn" type="button" data-i18n="auth.resend">인증 메일 다시 보내기</button>
-          </div>
-        </form>
-        <p class="fine" data-i18n-html="auth.fine">이미 계정이 있으면 <a href="/account/" style="color:var(--brand);font-weight:700">계정 페이지</a>에서도 로그인할 수 있습니다. LaunchDesk 일반 주문은 계정 없이도 접수됩니다.</p>
-      </div>
-    </section>
-
-    <!-- ============ PASSWORD RECOVERY: set a new password ============ -->
-    <section class="panel" id="viewRecovery" hidden>
-      <div class="panel-head"><h2 data-i18n="rec.title">새 비밀번호 설정</h2></div>
-      <div class="panel-body">
-        <p class="sub" data-i18n="rec.sub">재설정 링크가 확인되었습니다. 새로 사용할 비밀번호를 입력하십시오.</p>
-        <form id="recForm" novalidate style="max-width:460px">
-          <div class="field"><label for="rec_pw" data-i18n="rec.pw">새 비밀번호</label><input id="rec_pw" type="password" autocomplete="new-password" maxlength="128" required minlength="6" placeholder="••••••••"><small data-i18n="rec.pwHint">6자 이상</small></div>
-          <div class="field"><label for="rec_pw2" data-i18n="auth.pw2">비밀번호 확인</label><input id="rec_pw2" type="password" autocomplete="new-password" maxlength="128" required placeholder="••••••••"></div>
-          <div class="btn-row">
-            <button class="btn" id="recSubmit" type="submit" data-i18n="rec.submit">비밀번호 변경</button>
-            <button class="btn light" id="recCancel" type="button" data-i18n="rec.cancel">취소</button>
-          </div>
-          <p class="msg" id="recMsg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ============ SIGNED IN, NOT REGISTERED: register ============ -->
-    <section class="panel" id="viewRegister" hidden>
+    <section class="panel" id="cta">
       <div class="panel-head">
-        <h2 data-i18n="reg.title">추천 코드 발급</h2>
-        <span class="who"><span data-i18n="auth.signedAs">로그인 계정</span> <b id="regWho">—</b> <button type="button" class="linkbtn" id="regSignOut" data-i18n="auth.signOut">로그아웃</button></span>
+        <h2 data-i18n="cta.title">파트너 시작하기</h2>
+        <span class="who" id="ctaWho" hidden><span data-i18n="cta.signedAs">로그인 계정</span> <b id="ctaEmail">—</b></span>
       </div>
       <div class="panel-body">
-        <p class="sub" data-i18n="reg.sub">희망 코드와 정산 정보를 입력하면 즉시 추천 코드가 발급됩니다. 가입비는 없습니다.</p>
-        <form id="regForm" novalidate style="max-width:560px">
-          <div class="field">
-            <label for="r_code" data-i18n-html="reg.codeLabel">희망 추천 코드 <span>(영문 대문자·숫자 3~20자)</span></label>
-            <input id="r_code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="AIRESPO" required>
-            <small id="codeCheck" role="status" aria-live="polite"></small>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="r_method" data-i18n="reg.method">정산 수단</label>
-              <select id="r_method">
-                <option value="wise">Wise</option>
-                <option value="payoneer">Payoneer</option>
-                <option value="paypal">PayPal</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r_email" data-i18n="reg.email">정산 이메일</label>
-              <input id="r_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="payout@example.com" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="r_note" data-i18n-html="reg.noteLabel">홍보 채널 한 줄 <span>(선택)</span></label>
-            <input id="r_note" type="text" maxlength="200" placeholder="예: X @myhandle · 뉴스레터 3,000명">
-          </div>
-          <div class="btn-row">
-            <button class="btn" id="regSubmit" type="submit" data-i18n="reg.submit">추천 코드 즉시 발급</button>
-          </div>
-          <p class="msg" id="regMsg" role="status" aria-live="polite"></p>
-        </form>
-        <p class="fine" data-i18n="reg.fine">발급 즉시 대시보드가 열리며, 정산 조건은 이메일로 확인해 드립니다. 정산 정보는 대시보드에서 언제든 수정할 수 있습니다.</p>
+        <p class="sub" data-i18n="cta.sub">로그인·회원가입·비밀번호 재설정은 DX STUDIO 통합 계정 페이지 한 곳에서 처리합니다. 계정으로 들어가면 파트너 화면에서 추천 코드 발급과 수익 대시보드가 바로 열립니다.</p>
+        <ul class="flow">
+          <li><b data-i18n="cta.f1b">1 · 계정</b><span data-i18n="cta.f1s">DX STUDIO 계정으로 로그인하거나 이메일로 새로 가입합니다.</span></li>
+          <li><b data-i18n="cta.f2b">2 · 추천 코드</b><span data-i18n="cta.f2s">파트너 화면에서 희망 코드와 정산 정보를 넣으면 즉시 발급됩니다.</span></li>
+          <li><b data-i18n="cta.f3b">3 · 링크 공유 · 정산</b><span data-i18n="cta.f3s">추천 링크로 유입된 유료 주문의 20%를 같은 화면에서 추적합니다.</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" id="ctaBtn" href="/account/?tab=partner" data-i18n="cta.btn">파트너 화면 열기 →</a>
+          <a class="btn light" href="/launchdesk/" data-i18n="cta.back">LaunchDesk 소개</a>
+        </div>
+        <p class="msg note" id="ctaMsg" role="status" aria-live="polite"></p>
+        <p class="fine" data-i18n="cta.fine">이미 파트너라면 같은 버튼으로 수익 대시보드(추천 코드 · 클릭 · 유료 주문 · 20% 확정 수익 · 정산 내역 · 정산 정보 수정)가 열립니다. LaunchDesk 일반 주문은 계정 없이도 접수됩니다.</p>
       </div>
     </section>
-
-    <!-- ============ DASHBOARD ============ -->
-    <section class="panel" id="viewDashboard" hidden>
-      <div class="panel-head">
-        <h2 data-i18n="dash.title">파트너 대시보드</h2>
-        <span class="who"><span data-i18n="auth.signedAs">로그인 계정</span> <b id="dashWho">—</b> <button type="button" class="linkbtn" id="dashSignOut" data-i18n="auth.signOut">로그아웃</button></span>
-      </div>
-      <div class="panel-body">
-        <div class="code-card">
-          <div>
-            <small data-i18n="dash.codeLabel">내 추천 코드</small>
-            <div class="code-chip" id="dashCode">—</div>
-          </div>
-          <div class="code-meta">
-            <small data-i18n="dash.linkLabel">전용 추천 링크 — 이 링크로 들어온 주문은 자동으로 내 코드에 기록됩니다</small>
-            <div class="link-row">
-              <input id="dashLink" type="text" readonly aria-label="referral link">
-              <button class="btn sm" type="button" id="copyBtn" data-i18n="dash.copy">복사</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><div class="k" data-i18n="dash.s1k">클릭 수</div><div class="v" id="stClicks">0</div><div class="s" data-i18n="dash.s1s">추천 링크 유입</div></div>
-          <div class="stat"><div class="k" data-i18n="dash.s2k">유료 주문</div><div class="v" id="stOrdersPaid">0</div><div class="s" id="stOrdersSub">—</div></div>
-          <div class="stat"><div class="k" data-i18n="dash.s3k">확정 20% 수익</div><div class="v" id="stEarned">$0</div><div class="s" id="stRate">—</div></div>
-          <div class="stat"><div class="k" data-i18n="dash.s4k">정산 대기 · 완료</div><div class="v" id="stPending">$0</div><div class="s" id="stPaid">—</div></div>
-        </div>
-
-        <div class="divider"></div>
-
-        <h3 data-i18n="dash.recentTitle">최근 추천 건</h3>
-        <p class="sub" data-i18n="dash.recentSub">날짜 · 패키지 · 상태 · 수수료만 표시합니다. 고객 이메일과 제품 정보는 파트너에게 공개되지 않습니다.</p>
-        <div class="tbl-wrap">
-          <table class="recent">
-            <thead><tr><th data-i18n="dash.colDate">날짜</th><th data-i18n="dash.colPkg">패키지</th><th data-i18n="dash.colStatus">상태</th><th data-i18n="dash.colComm">수수료</th></tr></thead>
-            <tbody id="recentBody"></tbody>
-          </table>
-        </div>
-        <p class="empty" id="recentEmpty" hidden data-i18n="dash.empty">아직 추천 주문이 없습니다. 링크를 공유하면 여기에 집계됩니다.</p>
-
-        <div class="divider"></div>
-
-        <h3 data-i18n="dash.payoutTitle">정산 정보 수정</h3>
-        <p class="sub" data-i18n="dash.payoutSub">정산 수단·이메일·홍보 채널은 언제든 바꿀 수 있습니다.</p>
-        <form id="payoutForm" novalidate style="max-width:560px">
-          <div class="row">
-            <div class="field">
-              <label for="p_method" data-i18n="reg.method">정산 수단</label>
-              <select id="p_method">
-                <option value="wise">Wise</option>
-                <option value="payoneer">Payoneer</option>
-                <option value="paypal">PayPal</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="p_email" data-i18n="reg.email">정산 이메일</label>
-              <input id="p_email" type="email" inputmode="email" maxlength="254" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="p_note" data-i18n-html="reg.noteLabel">홍보 채널 한 줄 <span>(선택)</span></label>
-            <input id="p_note" type="text" maxlength="200">
-          </div>
-          <div class="btn-row">
-            <button class="btn" id="payoutSubmit" type="submit" data-i18n="dash.save">정산 정보 저장</button>
-          </div>
-          <p class="msg" id="payoutMsg" role="status" aria-live="polite"></p>
-        </form>
-
-        <p class="fine" data-i18n="dash.fine">정산은 결제 확인 후 Net-30 기준, 누적 수수료 $30 이상일 때 Wise · Payoneer · PayPal(USD)로 지급합니다. 환불·차지백된 주문과 셀프 추천 주문은 수수료에서 제외됩니다.</p>
-      </div>
-    </section>
-
-    <p class="msg note" id="bootMsg" style="margin-top:14px"></p>
   </div>
 </main>
 
@@ -343,8 +156,7 @@ footer .biz a{color:#cfe0ff}
     <div class="cols">
       <a href="/" data-i18n="ft.home">DX Studio 홈</a>
       <a href="/launchdesk/" data-i18n="ft.landing">LaunchDesk 소개</a>
-      <a href="/launchdesk/#pricing" data-i18n="ft.pricing">가격</a>
-      <a href="/launchdesk/mypage.html" data-i18n="ft.mypage">주문 조회</a>
+      <a href="/account/" data-i18n="ft.account">계정 · 파트너 대시보드</a>
       <a href="/privacy.html" data-i18n="ft.privacy">개인정보처리방침</a>
       <a href="/terms.html" data-i18n="ft.terms">이용약관</a>
     </div>
@@ -352,32 +164,17 @@ footer .biz a{color:#cfe0ff}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="/assets/dx-auth.js?v=2"></script>
 <script>
 'use strict';
-/* ---------------------------------------------------------------- config */
-var SB_URL = 'https://czloroteotthrhzhgzuj.supabase.co';
-var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
-var LANDING = 'https://dxstudio.dev/launchdesk/';
-
-var sb = null;
-try {
-  if (window.supabase && window.supabase.createClient) {
-    sb = window.supabase.createClient(SB_URL, SB_ANON, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
-    });
-  }
-} catch (e) { console.warn('supabase-js unavailable', e); }
-
-/* ---------------------------------------------------------------- i18n */
 var I18N = {
   ko: {
     'title': 'LaunchDesk 파트너 · 수익 대시보드 — DX STUDIO',
     'desc': 'LaunchDesk 파트너 프로그램 — 추천 코드로 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다. 가입비 0원, 추천 코드 즉시 발급.',
-    'nav.current': '파트너', 'nav.pricing': '가격', 'nav.mypage': '마이페이지', 'nav.cta': '신청하기',
+    'nav.current': '파트너', 'nav.pricing': '가격', 'nav.mypage': '계정', 'nav.cta': '파트너 화면',
     'hero.back': '← LaunchDesk 소개로 돌아가기',
     'hero.title': 'LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오',
-    'hero.lead': '추천 링크 하나로 시작합니다. 이메일로 로그인해 추천 코드를 즉시 발급받고, 링크를 공유하면 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다.',
+    'hero.lead': '추천 링크 하나로 시작합니다. DX STUDIO 계정으로 로그인해 추천 코드를 즉시 발급받고, 링크를 공유하면 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다.',
     't1.b': '유료 결제 20% 수익', 't1.s': '추천 코드로 유입된 유료 결제 금액의 20%. 환불·차지백은 제외합니다.',
     't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': '정산 수단은 셋 중 선택하며 USD로 지급합니다.',
     't3.b': 'Net-30 · 최소 $30', 't3.s': '결제 확인 후 30일(Net-30) 기준으로 정산하며, 누적 수수료가 $30 이상일 때 지급합니다.',
@@ -387,90 +184,25 @@ var I18N = {
     't7.b': '디렉터리 리스트 비공개', 't7.s': '전체 디렉터리 목록은 비공개이며 파트너에게도 공유하지 않습니다.',
     't8.b': '셀프 추천 제외', 't8.s': '파트너 본인 이메일로 된 주문은 정산 대상에서 자동 제외됩니다.',
     't9.b': '첫 정산 시 세무·본인확인', 't9.s': '첫 정산 신청 시 본인·세무 정보를 제출합니다(국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스).',
-    'auth.title': '파트너로 시작하기',
-    'auth.sub': 'LaunchDesk 계정과 같은 이메일 로그인입니다. 로그인하면 바로 추천 코드를 발급받을 수 있습니다.',
-    'auth.tabIn': '로그인', 'auth.tabUp': '회원가입',
-    'auth.email': '이메일', 'auth.pw': '비밀번호',
-    'auth.signIn': '로그인', 'auth.signUp': '가입하고 인증 메일 받기',
-    'auth.magic': '이메일 로그인 링크 받기',
-    'auth.fine': '이미 계정이 있으면 <a href="/account/" style="color:var(--brand);font-weight:700">계정 페이지</a>에서도 로그인할 수 있습니다. LaunchDesk 일반 주문은 계정 없이도 접수됩니다.',
-    'auth.signedAs': '로그인 계정', 'auth.signOut': '로그아웃',
-    'reg.title': '추천 코드 발급',
-    'reg.sub': '희망 코드와 정산 정보를 입력하면 즉시 추천 코드가 발급됩니다. 가입비는 없습니다.',
-    'reg.codeLabel': '희망 추천 코드 <span>(영문 대문자·숫자 3~20자)</span>',
-    'reg.method': '정산 수단', 'reg.email': '정산 이메일',
-    'reg.noteLabel': '홍보 채널 한 줄 <span>(선택)</span>',
-    'reg.submit': '추천 코드 즉시 발급',
-    'reg.fine': '발급 즉시 대시보드가 열리며, 정산 조건은 이메일로 확인해 드립니다. 정산 정보는 대시보드에서 언제든 수정할 수 있습니다.',
-    'ph.code': '예: AIRESPO', 'ph.email': 'payout@example.com', 'ph.note': '예: X @myhandle · 뉴스레터 3,000명',
-    'code.checking': '코드 확인 중…', 'code.ok': '사용 가능한 코드입니다.', 'code.taken': '이미 사용 중인 코드입니다.',
-    'code.invalid': '영문 대문자·숫자 3~20자로 입력하십시오.', 'code.reserved': '사용할 수 없는 예약어입니다.',
-    'err.badEmail': '이메일 주소를 확인하십시오.', 'err.badPw': '비밀번호는 6자 이상이어야 합니다.',
-    'err.login': '이메일 또는 비밀번호가 맞지 않습니다. (방금 가입하셨다면 메일함의 인증 링크를 먼저 눌러 주세요.)',
-    'err.signupExists': '이미 가입된 이메일입니다. 로그인으로 전환하십시오.',
-    'err.confirm': '가입되었습니다. 받은편지함에서 인증 메일의 링크를 누른 뒤 로그인하십시오.',
-    'err.magic': '로그인 링크를 보냈습니다. 이 기기에서 메일의 링크를 여십시오.',
-    'err.magicFail': '지금은 링크를 보낼 수 없습니다. 비밀번호로 로그인하십시오.',
-    'err.authOff': '로그인 서비스에 연결할 수 없습니다. 잠시 후 다시 시도하십시오.',
-    'err.generic': '문제가 발생했습니다. 잠시 후 다시 시도하십시오.',
-    'err.invalid_code': '코드는 영문 대문자·숫자 3~20자로 입력하십시오.',
-    'err.reserved_code': '사용할 수 없는 예약어입니다. 다른 코드를 입력하십시오.',
-    'err.code_taken': '이미 사용 중인 코드입니다. 다른 코드를 입력하십시오.',
-    'err.invalid_payout_method': '정산 수단을 선택하십시오.',
-    'err.invalid_payout_email': '정산 이메일 형식을 확인하십시오.',
-    'err.channel_note_too_long': '홍보 채널 설명은 200자 이내로 입력하십시오.',
-    'err.already_registered': '이미 파트너로 등록된 계정입니다.',
-    'dash.title': '파트너 대시보드', 'dash.codeLabel': '내 추천 코드',
-    'dash.linkLabel': '전용 추천 링크 — 이 링크로 들어온 주문은 자동으로 내 코드에 기록됩니다',
-    'dash.copy': '복사', 'dash.copied': '복사됨',
-    'dash.s1k': '클릭 수', 'dash.s1s': '추천 링크 유입',
-    'dash.s2k': '유료 주문', 'dash.s3k': '확정 20% 수익', 'dash.s4k': '정산 대기 · 완료',
-    'dash.s2s': '접수 {n}건', 'dash.s3s': '수수료 {r}% · 결제 확인 기준',
-    'dash.s4s': '지급 완료 {paid}',
-    'dash.recentTitle': '최근 추천 건',
-    'dash.recentSub': '날짜 · 패키지 · 상태 · 수수료만 표시합니다. 고객 이메일과 제품 정보는 파트너에게 공개되지 않습니다.',
-    'dash.colDate': '날짜', 'dash.colPkg': '패키지', 'dash.colStatus': '상태', 'dash.colComm': '수수료',
-    'dash.empty': '아직 추천 주문이 없습니다. 링크를 공유하면 여기에 집계됩니다.',
-    'dash.payoutTitle': '정산 정보 수정',
-    'dash.payoutSub': '정산 수단·이메일·홍보 채널은 언제든 바꿀 수 있습니다.',
-    'dash.save': '정산 정보 저장', 'dash.saved': '저장되었습니다.',
-    'dash.fine': '정산은 결제 확인 후 Net-30 기준, 누적 수수료 $30 이상일 때 Wise · Payoneer · PayPal(USD)로 지급합니다. 환불·차지백된 주문과 셀프 추천 주문은 수수료에서 제외됩니다.',
-    'st.pending': '접수 대기', 'st.awaiting_payment': '결제 대기', 'st.in_progress': '진행 중',
-    'st.completed': '완료', 'st.on_hold': '보류', 'st.refunded': '환불',
-    'pk.starter': 'Starter · 30곳', 'pk.growth': 'Growth · 60곳', 'pk.full': 'Everything · 100곳',
-    'pk.scale': 'Scale · 150곳', 'pk.max': 'Max · 200곳', 'pk.monthly': 'Monthly Drip · 100곳',
-    'cm.pending': '결제 대기', 'cm.excluded': '제외 (셀프 추천)', 'cm.eligible': '정산 대상',
-    'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
-    'auth.pw2': '비밀번호 확인', 'auth.pw2Hint': '같은 비밀번호를 한 번 더 입력하십시오.',
-    'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resend': '인증 메일 다시 보내기',
-    'err.needPw': '비밀번호를 입력하십시오.', 'err.needEmail': '이메일을 먼저 입력한 뒤 다시 눌러 주십시오.',
-    'err.pwMismatch': '비밀번호가 일치하지 않습니다. 두 칸에 같은 비밀번호를 입력하십시오.',
-    'err.notConfirmed': '이메일 인증이 아직 완료되지 않았습니다. 받은편지함의 인증 링크를 먼저 눌러 주세요.',
-    'err.rateLimit': '요청이 너무 잦습니다. 잠시 후 다시 시도하십시오.',
-    'err.emailRate': '메일 발송 한도에 도달했습니다. 지금은 기본 메일 서버(시간당 2통)를 쓰고 있어, 한 시간이 지난 뒤에 다시 시도해야 합니다.',
-    'err.weakPw': '비밀번호가 너무 짧거나 단순합니다. 6자 이상의 다른 비밀번호를 쓰십시오.',
-    'err.samePw': '이전과 다른 새 비밀번호를 입력하십시오.',
-    'err.resetFail': '지금은 재설정 메일을 보낼 수 없습니다. 잠시 후 다시 시도하십시오.',
-    'err.resendFail': '인증 메일을 보내지 못했습니다. 잠시 후 다시 시도하십시오.',
-    'err.linkExpired': '링크가 만료되었거나 이미 사용되었습니다. 비밀번호 재설정 링크는 요청한 기기·브라우저에서 열어 주십시오. 다시 필요하면 ‘비밀번호를 잊으셨나요?’를 누르십시오.',
-    'msg.resetSent': '재설정 메일을 보냈습니다. 받은편지함의 링크를 누르면 새 비밀번호를 입력할 수 있습니다. (메일이 보이지 않으면 스팸함도 확인하십시오.)',
-    'msg.resent': '인증 메일을 다시 보냈습니다. 받은편지함에서 인증 링크를 눌러 주십시오.',
-    'rec.title': '새 비밀번호 설정', 'rec.sub': '재설정 링크가 확인되었습니다. 새로 사용할 비밀번호를 입력하십시오.',
-    'rec.pw': '새 비밀번호', 'rec.pwHint': '6자 이상', 'rec.submit': '비밀번호 변경', 'rec.cancel': '취소',
-    'rec.mismatch': '비밀번호가 일치하지 않습니다. 두 칸에 같은 비밀번호를 입력하십시오.', 'rec.short': '비밀번호는 6자 이상이어야 합니다.',
-    'rec.done': '비밀번호가 변경되었습니다. 잠시 후 이동합니다.',
-    'rec.fail': '비밀번호를 변경하지 못했습니다. 링크가 만료되었을 수 있습니다. ‘비밀번호를 잊으셨나요?’로 새 링크를 받으십시오.',
+    'cta.title': '파트너 시작하기', 'cta.signedAs': '로그인 계정',
+    'cta.sub': '로그인·회원가입·비밀번호 재설정은 DX STUDIO 통합 계정 페이지 한 곳에서 처리합니다. 계정으로 들어가면 파트너 화면에서 추천 코드 발급과 수익 대시보드가 바로 열립니다.',
+    'cta.f1b': '1 · 계정', 'cta.f1s': 'DX STUDIO 계정으로 로그인하거나 이메일로 새로 가입합니다.',
+    'cta.f2b': '2 · 추천 코드', 'cta.f2s': '파트너 화면에서 희망 코드와 정산 정보를 넣으면 즉시 발급됩니다.',
+    'cta.f3b': '3 · 링크 공유 · 정산', 'cta.f3s': '추천 링크로 유입된 유료 주문의 20%를 같은 화면에서 추적합니다.',
+    'cta.btn': '파트너 화면 열기 →', 'cta.btnSigned': '파트너 대시보드 열기 →', 'cta.back': 'LaunchDesk 소개',
+    'cta.fine': '이미 파트너라면 같은 버튼으로 수익 대시보드(추천 코드 · 클릭 · 유료 주문 · 20% 확정 수익 · 정산 내역 · 정산 정보 수정)가 열립니다. LaunchDesk 일반 주문은 계정 없이도 접수됩니다.',
+    'cta.signedNote': '이 브라우저에 로그인된 계정이 있습니다. 버튼을 누르면 파트너 화면으로 이동합니다.',
     'ft.tag': '— DX Studio가 만든 서비스', 'ft.home': 'DX Studio 홈', 'ft.landing': 'LaunchDesk 소개',
-    'ft.pricing': '가격', 'ft.mypage': '주문 조회', 'ft.privacy': '개인정보처리방침', 'ft.terms': '이용약관',
+    'ft.account': '계정 · 파트너 대시보드', 'ft.privacy': '개인정보처리방침', 'ft.terms': '이용약관',
     'ft.biz': '디엑스스튜디오 (DX STUDIO) · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>'
   },
   en: {
     'title': 'LaunchDesk Partners & Dashboard — DX STUDIO',
     'desc': 'LaunchDesk partner program — earn 20% of every paid order that comes through your referral code, paid via Wise, Payoneer or PayPal (USD). No sign-up fee, instant code.',
-    'nav.current': 'Partners', 'nav.pricing': 'Pricing', 'nav.mypage': 'My page', 'nav.cta': 'Get listed',
+    'nav.current': 'Partners', 'nav.pricing': 'Pricing', 'nav.mypage': 'Account', 'nav.cta': 'Partner page',
     'hero.back': '← Back to LaunchDesk',
     'hero.title': 'Share LaunchDesk.<br><em>Earn 20%</em> of every paid order.',
-    'hero.lead': 'Start with one referral link. Sign in with your email to get your code instantly, share the link, and earn 20% of every paid order that comes through it — paid out via Wise, Payoneer or PayPal (USD).',
+    'hero.lead': 'Start with one referral link. Sign in with your DX STUDIO account to get your code instantly, share the link, and earn 20% of every paid order that comes through it — paid out via Wise, Payoneer or PayPal (USD).',
     't1.b': '20% of paid orders', 't1.s': '20% of the paid order amount from orders placed with your code. Refunds and chargebacks are excluded.',
     't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': 'Pick one of three payout methods; paid in USD.',
     't3.b': 'Net-30 · $30 minimum', 't3.s': 'Payouts run Net-30 after payment confirmation, with a $30 minimum balance.',
@@ -480,596 +212,69 @@ var I18N = {
     't7.b': 'Private directory list', 't7.s': 'The full directory list stays private and is not shared with partners.',
     't8.b': 'Self-referrals excluded', 't8.s': 'Orders placed with your own partner email are automatically excluded from commission.',
     't9.b': 'Tax & ID check at first payout', 't9.s': 'Identity and tax details are submitted at the first payout request (3.3% withholding for Korean individuals · tax invoice for Korean businesses · overseas invoice).',
-    'auth.title': 'Start as a partner',
-    'auth.sub': 'Use the same email sign-in as your LaunchDesk account. Sign in and your referral code is issued right away.',
-    'auth.tabIn': 'Sign in', 'auth.tabUp': 'Create account',
-    'auth.email': 'Email', 'auth.pw': 'Password',
-    'auth.signIn': 'Sign in', 'auth.signUp': 'Create account & send verification email',
-    'auth.magic': 'Email me a sign-in link',
-    'auth.fine': 'You can also sign in from the <a href="/account/" style="color:var(--brand);font-weight:700">account page</a>. Regular LaunchDesk orders still need no account.',
-    'auth.signedAs': 'Signed in as', 'auth.signOut': 'Sign out',
-    'reg.title': 'Get your referral code',
-    'reg.sub': 'Enter a preferred code and payout details — your referral code is issued immediately. No sign-up fee.',
-    'reg.codeLabel': 'Preferred referral code <span>(A–Z, 0–9, 3–20 characters)</span>',
-    'reg.method': 'Payout method', 'reg.email': 'Payout email',
-    'reg.noteLabel': 'Promo channel in one line <span>(optional)</span>',
-    'reg.submit': 'Issue my code now',
-    'reg.fine': 'The dashboard opens as soon as your code is issued, and payout terms are confirmed by email. You can change payout details anytime from the dashboard.',
-    'ph.code': 'e.g. AIRESPO', 'ph.email': 'payout@example.com', 'ph.note': 'e.g. X @myhandle · newsletter 3,000 subs',
-    'code.checking': 'Checking…', 'code.ok': 'This code is available.', 'code.taken': 'This code is already taken.',
-    'code.invalid': 'Use 3–20 uppercase letters or digits.', 'code.reserved': 'This code is reserved.',
-    'err.badEmail': 'Check the email address.', 'err.badPw': 'Password must be at least 6 characters.',
-    'err.login': 'Email or password is not right. (If you just signed up, click the verification link in your inbox first.)',
-    'err.signupExists': 'That email already has an account — switch to sign in.',
-    'err.confirm': 'Account created. Click the link in your inbox to confirm, then sign in.',
-    'err.magic': 'Sign-in link sent. Open it on this device to sign in.',
-    'err.magicFail': 'Could not send the link right now. Try signing in with a password.',
-    'err.authOff': 'Sign-in service is not reachable right now. Try again in a moment.',
-    'err.generic': 'Something went wrong. Try again in a moment.',
-    'err.invalid_code': 'Use 3–20 uppercase letters or digits.',
-    'err.reserved_code': 'That code is reserved. Choose another.',
-    'err.code_taken': 'That code is already taken. Choose another.',
-    'err.invalid_payout_method': 'Pick a payout method.',
-    'err.invalid_payout_email': 'Check the payout email address.',
-    'err.channel_note_too_long': 'Keep the channel note within 200 characters.',
-    'err.already_registered': 'This account is already a partner.',
-    'dash.title': 'Partner dashboard', 'dash.codeLabel': 'Your referral code',
-    'dash.linkLabel': 'Your referral link — orders that arrive through it are automatically attributed to your code',
-    'dash.copy': 'Copy', 'dash.copied': 'Copied',
-    'dash.s1k': 'Clicks', 'dash.s1s': 'Referral link visits',
-    'dash.s2k': 'Paid orders', 'dash.s3k': 'Confirmed 20% earnings', 'dash.s4k': 'Pending · paid out',
-    'dash.s2s': '{n} orders received', 'dash.s3s': '{r}% rate · on payment confirmed',
-    'dash.s4s': 'Paid out {paid}',
-    'dash.recentTitle': 'Recent referrals',
-    'dash.recentSub': 'Only date, package, status and commission are shown. Customer emails and product details are never shared with partners.',
-    'dash.colDate': 'Date', 'dash.colPkg': 'Package', 'dash.colStatus': 'Status', 'dash.colComm': 'Commission',
-    'dash.empty': 'No referred orders yet. Share your link and they will show up here.',
-    'dash.payoutTitle': 'Payout settings',
-    'dash.payoutSub': 'Change your payout method, email or channel note anytime.',
-    'dash.save': 'Save payout settings', 'dash.saved': 'Saved.',
-    'dash.fine': 'Payouts run Net-30 after payment confirmation, with a $30 minimum, via Wise, Payoneer or PayPal (USD). Refunded, charged-back and self-referred orders are excluded from commission.',
-    'st.pending': 'Received', 'st.awaiting_payment': 'Awaiting payment', 'st.in_progress': 'In progress',
-    'st.completed': 'Completed', 'st.on_hold': 'On hold', 'st.refunded': 'Refunded',
-    'pk.starter': 'Starter · 30 dirs', 'pk.growth': 'Growth · 60 dirs', 'pk.full': 'Everything · 100 dirs',
-    'pk.scale': 'Scale · 150 dirs', 'pk.max': 'Max · 200 dirs', 'pk.monthly': 'Monthly Drip · 100 dirs',
-    'cm.pending': 'Awaiting payment', 'cm.excluded': 'Excluded (self-referral)', 'cm.eligible': 'Eligible',
-    'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
-    'auth.pw2': 'Confirm password', 'auth.pw2Hint': 'Type the same password once more.',
-    'auth.forgot': 'Forgot your password?', 'auth.resend': 'Resend verification email',
-    'err.needPw': 'Enter your password.', 'err.needEmail': 'Type your email first, then tap the button again.',
-    'err.pwMismatch': 'Passwords do not match. Type the same password in both fields.',
-    'err.notConfirmed': 'Your email is not verified yet. Click the verification link in your inbox first.',
-    'err.rateLimit': 'Too many requests. Try again in a moment.',
-    'err.emailRate': 'Email sending limit reached. The built-in mail server allows 2 emails per hour — try again in an hour.',
-    'err.weakPw': 'That password is too short or too simple. Use a different password of at least 6 characters.',
-    'err.samePw': 'Enter a new password that differs from your old one.',
-    'err.resetFail': 'Could not send the reset email right now. Try again in a moment.',
-    'err.resendFail': 'Could not send the verification email. Try again in a moment.',
-    'err.linkExpired': 'This link has expired, was already used, or was opened in a different browser. Reset links work only in the browser that requested them — tap “Forgot your password?” to request a new one.',
-    'msg.resetSent': 'Reset email sent. Click the link in your inbox to set a new password. (Check your spam folder if you do not see it.)',
-    'msg.resent': 'Verification email sent again. Click the link in your inbox.',
-    'rec.title': 'Set a new password', 'rec.sub': 'Your reset link is confirmed. Enter the new password you want to use.',
-    'rec.pw': 'New password', 'rec.pwHint': 'At least 6 characters', 'rec.submit': 'Change password', 'rec.cancel': 'Cancel',
-    'rec.mismatch': 'Passwords do not match. Type the same password in both fields.', 'rec.short': 'Password must be at least 6 characters.',
-    'rec.done': 'Password changed. Taking you in…',
-    'rec.fail': 'Could not change the password. The link may have expired — tap “Forgot your password?” to get a new one.',
+    'cta.title': 'Start as a partner', 'cta.signedAs': 'Signed in as',
+    'cta.sub': 'Sign-in, sign-up and password reset are handled in one place — the DX STUDIO account page. From your account, the partner screen opens your referral code form and earnings dashboard right away.',
+    'cta.f1b': '1 · Account', 'cta.f1s': 'Sign in with your DX STUDIO account, or create one with your email.',
+    'cta.f2b': '2 · Referral code', 'cta.f2s': 'Enter a preferred code and payout details on the partner screen — it is issued instantly.',
+    'cta.f3b': '3 · Share & get paid', 'cta.f3s': 'Track 20% of every paid order that arrives through your link on the same screen.',
+    'cta.btn': 'Open the partner screen →', 'cta.btnSigned': 'Open the partner dashboard →', 'cta.back': 'About LaunchDesk',
+    'cta.fine': 'If you are already a partner, the same button opens your earnings dashboard (referral code · clicks · paid orders · confirmed 20% earnings · payouts · payout settings). Regular LaunchDesk orders still need no account.',
+    'cta.signedNote': 'An account is signed in on this browser. The button takes you to the partner screen.',
     'ft.tag': '— a service by DX Studio', 'ft.home': 'DX Studio home', 'ft.landing': 'About LaunchDesk',
-    'ft.pricing': 'Pricing', 'ft.mypage': 'My page', 'ft.privacy': 'Privacy policy', 'ft.terms': 'Terms of service',
+    'ft.account': 'Account · partner dashboard', 'ft.privacy': 'Privacy policy', 'ft.terms': 'Terms of service',
     'ft.biz': 'DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>'
   }
 };
-
 var lang = 'ko';
-var LANG_MANUAL_KEY = 'launchdesk.partners.lang';   /* set only when the visitor taps KO / EN */
-var RESET_PENDING_KEY = 'launchdesk.pwReset.pending';
+var LANG_MANUAL_KEY = 'launchdesk.partners.lang';
 function t(k) { var d = I18N[lang] || I18N.en; return d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k); }
-function $(id) { return document.getElementById(id); }
-
 function applyLang() {
   document.documentElement.lang = lang;
   document.title = t('title');
-  var md = document.querySelector('meta[name="description"]');
-  if (md) md.setAttribute('content', t('desc'));
+  var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('desc'));
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
-  var phMap = { 'r_code': 'ph.code', 'r_email': 'ph.email', 'p_email': 'ph.email', 'r_note': 'ph.note', 'p_note': 'ph.note' };
-  Object.keys(phMap).forEach(function (id) { var el = $(id); if (el) el.placeholder = t(phMap[id]); });
   document.querySelectorAll('.dx-lang button[data-lang]').forEach(function (b) {
     var on = b.getAttribute('data-lang') === lang;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  try { localStorage.setItem('launchdesk.lang', lang); localStorage.setItem('dxstudio.lang', lang); } catch (e) {}
-  if (state.authMode) setAuthMode(state.authMode);
-  renderResend();
-  if (state.dash) renderDashboard();
-  if (state.codeState) renderCodeCheck(state.codeState, state.codeText);
-  if (state.authMsg) setMsg($('authMsg'), state.authMsg.type, state.authMsg.key);
-  if (state.regMsg) setMsg($('regMsg'), state.regMsg.type, state.regMsg.key);
-  if (state.payoutMsg) setMsg($('payoutMsg'), state.payoutMsg.type, state.payoutMsg.key);
-  if (state.recMsg) setMsg($('recMsg'), state.recMsg.type, state.recMsg.key);
+  if (state.signed) { document.getElementById('ctaBtn').textContent = t('cta.btnSigned'); }
 }
+var state = { signed: false };
+try {
+  var ql = new URLSearchParams(location.search).get('lang');
+  var manual = localStorage.getItem(LANG_MANUAL_KEY);
+  var shared = localStorage.getItem('launchdesk.lang') || localStorage.getItem('dxstudio.lang');
+  var navDefault = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+  if (ql === 'ko' || ql === 'en') lang = ql;
+  else if (manual === 'ko' || manual === 'en') lang = manual;
+  else if ((shared === 'ko' || shared === 'en') && shared !== navDefault) lang = shared;
+  else lang = navDefault;
+} catch (e) { lang = 'en'; }
 document.querySelectorAll('.dx-lang button[data-lang]').forEach(function (b) {
   b.addEventListener('click', function () {
     lang = b.getAttribute('data-lang') === 'en' ? 'en' : 'ko';
-    try { localStorage.setItem(LANG_MANUAL_KEY, lang); } catch (e) {}
+    try { localStorage.setItem(LANG_MANUAL_KEY, lang); localStorage.setItem('dxstudio.lang', lang); } catch (e) {}
     applyLang();
   });
 });
+applyLang();
 
-/* ---------------------------------------------------------------- helpers */
-var MSG_KEYS = {
-  invalid_code: 'err.invalid_code', reserved_code: 'err.reserved_code', code_taken: 'err.code_taken',
-  invalid_payout_method: 'err.invalid_payout_method', invalid_payout_email: 'err.invalid_payout_email',
-  channel_note_too_long: 'err.channel_note_too_long', already_registered: 'err.already_registered',
-  not_authenticated: 'err.generic', not_registered: 'err.generic'
-};
-function setMsg(el, type, key) {
-  if (!el) return;
-  if (!key) { el.textContent = ''; el.className = 'msg'; return; }
-  el.textContent = t(key);
-  el.className = 'msg' + (type ? ' ' + type : '');
-}
-function errText(err) {
-  var m = String((err && err.message) || err || '');
-  var k = MSG_KEYS[m];
-  return k ? t(k) : null;
-}
-function fmtCents(c) {
-  c = Number(c) || 0;
-  return (c % 100 === 0) ? ('$' + (c / 100)) : ('$' + (c / 100).toFixed(2));
-}
-function fmtDate(iso) {
-  try { var d = new Date(iso); return d.toLocaleDateString('sv-SE'); } catch (e) { return String(iso || '').slice(0, 10); }
-}
-function cleanCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20); }
-function hasPendingReset() { try { return !!localStorage.getItem(RESET_PENDING_KEY); } catch (e) { return false; } }
-function setPendingReset(on, email) {
-  try { if (on) localStorage.setItem(RESET_PENDING_KEY, email || '1'); else localStorage.removeItem(RESET_PENDING_KEY); } catch (e) {}
-}
-function authErrKey(err) {
-  var code = String((err && (err.code || err.error_code)) || '');
-  var m = String((err && (err.message || err.msg)) || (typeof err === 'string' ? err : ''));
-  if (/email_not_confirmed/i.test(code) || /Email not confirmed/i.test(m)) return 'err.notConfirmed';
-  if (/invalid_credentials/i.test(code) || /Invalid login credentials/i.test(m)) return 'err.login';
-  if (/user_already_exists|email_exists/i.test(code) || /already registered|already exists/i.test(m)) return 'err.signupExists';
-  if (/over_email_send_rate_limit/i.test(code) || /email rate limit/i.test(m)) return 'err.emailRate';
-  if (/over_request_rate_limit|rate_limit/i.test(code) || /rate limit|too many/i.test(m)) return 'err.rateLimit';
-  if (/weak_password/i.test(code) || /Password should be|weak.?password/i.test(m)) return 'err.weakPw';
-  if (/same_password/i.test(code) || /should be different from the old/i.test(m)) return 'err.samePw';
-  if (/email_address_invalid/i.test(code) || /Unable to validate email|invalid format/i.test(m)) return 'err.badEmail';
-  if (/signup_disabled|email_provider_disabled/i.test(code)) return 'err.authOff';
-  return 'err.generic';
-}
-function renderResend() {
-  var row = $('resendRow');
-  if (row) row.hidden = !state.showResend;
-}
-
-/* ---------------------------------------------------------------- state */
-var state = { session: null, dash: null, authMode: 'in', authMsg: null, regMsg: null, payoutMsg: null, recMsg: null, codeState: null, codeText: '', checking: false, recovery: false, showResend: false };
-
-function showView(v) {
-  $('viewGuest').hidden = v !== 'guest';
-  $('viewRegister').hidden = v !== 'register';
-  $('viewDashboard').hidden = v !== 'dashboard';
-  $('viewRecovery').hidden = v !== 'recovery';
-}
-function showRecovery() {
-  state.recovery = true;
-  showView('recovery');
-  try { $('rec_pw').focus({ preventScroll: true }); } catch (e) {}
-}
-
-/* ---------------------------------------------------------------- auth UI */
-function setAuthMode(mode) {
-  state.authMode = mode === 'up' ? 'up' : 'in';
-  var up = state.authMode === 'up';
-  $('tabUp').classList.toggle('on', up);
-  $('tabIn').classList.toggle('on', !up);
-  $('authSubmit').textContent = t(up ? 'auth.signUp' : 'auth.signIn');
-  $('a_pw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
-  $('a_pw').setAttribute('minlength', up ? '6' : '1');
-  $('pw2Field').hidden = !up;
-  if (!up) $('a_pw2').value = '';
-  $('forgotBtn').hidden = up;
-}
-$('tabIn').addEventListener('click', function () { setAuthMode('in'); });
-$('tabUp').addEventListener('click', function () { setAuthMode('up'); });
-
-function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
-
-$('authForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
-  var up = state.authMode === 'up';
-  var email = $('a_email').value.trim();
-  var pw = $('a_pw').value;
-  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
-  if (up) {
-    if (pw.length < 6) { state.authMsg = { type: 'err', key: 'err.badPw' }; setMsg($('authMsg'), 'err', 'err.badPw'); $('a_pw').focus(); return; }
-    if (pw !== $('a_pw2').value) { state.authMsg = { type: 'err', key: 'err.pwMismatch' }; setMsg($('authMsg'), 'err', 'err.pwMismatch'); $('a_pw2').focus(); return; }
-  } else if (!pw) { state.authMsg = { type: 'err', key: 'err.needPw' }; setMsg($('authMsg'), 'err', 'err.needPw'); $('a_pw').focus(); return; }
-  var btn = $('authSubmit'); btn.disabled = true;
-  state.authMsg = null; state.showResend = false; renderResend();
+/* If a DX STUDIO session exists in this browser, personalise the single CTA (no forms here). */
+function checkSession() {
   try {
-    if (up) {
-      var r = await sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: location.origin + location.pathname } });
-      if (r.error) throw r.error;
-      if (r.data && r.data.session) { await onSignedIn(r.data.session); }
-      else { state.authMsg = { type: 'ok', key: 'err.confirm' }; setMsg($('authMsg'), 'ok', 'err.confirm'); state.showResend = true; renderResend(); }
-    } else {
-      var r2 = await sb.auth.signInWithPassword({ email: email, password: pw });
-      if (r2.error) throw r2.error;
-      await onSignedIn(r2.data.session);
-    }
-  } catch (err) {
-    console.warn('auth', err);
-    var key = authErrKey(err);
-    state.authMsg = { type: 'err', key: key }; setMsg($('authMsg'), 'err', key);
-    if (key === 'err.notConfirmed') { state.showResend = true; renderResend(); }
-  } finally { btn.disabled = false; $('a_pw').value = ''; $('a_pw2').value = ''; }
-});
-
-$('forgotBtn').addEventListener('click', async function () {
-  if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
-  var email = $('a_email').value.trim();
-  if (!email) { state.authMsg = { type: 'err', key: 'err.needEmail' }; setMsg($('authMsg'), 'err', 'err.needEmail'); $('a_email').focus(); return; }
-  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
-  var btn = $('forgotBtn'); btn.disabled = true;
-  try {
-    var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    if (r.error) throw r.error;
-    setPendingReset(true, email);
-    state.authMsg = { type: 'ok', key: 'msg.resetSent' }; setMsg($('authMsg'), 'ok', 'msg.resetSent');
-  } catch (err) {
-    console.warn('reset', err);
-    var k = authErrKey(err); if (k === 'err.generic') k = 'err.resetFail';
-    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
-  } finally { btn.disabled = false; }
-});
-
-$('resendBtn').addEventListener('click', async function () {
-  if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
-  var email = $('a_email').value.trim();
-  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
-  var btn = $('resendBtn'); btn.disabled = true;
-  try {
-    var r = await sb.auth.resend({ type: 'signup', email: email, options: { emailRedirectTo: location.origin + location.pathname } });
-    if (r.error) throw r.error;
-    state.authMsg = { type: 'ok', key: 'msg.resent' }; setMsg($('authMsg'), 'ok', 'msg.resent');
-  } catch (err) {
-    console.warn('resend', err);
-    var k = authErrKey(err); if (k === 'err.generic') k = 'err.resendFail';
-    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
-  } finally { btn.disabled = false; }
-});
-
-$('magicBtn').addEventListener('click', async function () {
-  if (!sb) { setMsg($('authMsg'), 'err', 'err.authOff'); return; }
-  var email = $('a_email').value.trim();
-  if (!validEmail(email)) { setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
-  var btn = $('magicBtn'); btn.disabled = true;
-  try {
-    var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } });
-    if (r.error) throw r.error;
-    state.authMsg = { type: 'ok', key: 'err.magic' }; setMsg($('authMsg'), 'ok', 'err.magic');
-  } catch (err) {
-    console.warn('otp', err);
-    var k = authErrKey(err); if (k === 'err.generic') k = 'err.magicFail';
-    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
-  } finally { btn.disabled = false; }
-});
-
-/* ---------------------------------------------------------------- password recovery */
-$('recForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  if (!sb) { state.recMsg = { type: 'err', key: 'err.authOff' }; setMsg($('recMsg'), 'err', 'err.authOff'); return; }
-  var pw = $('rec_pw').value, pw2 = $('rec_pw2').value;
-  if (pw.length < 6) { state.recMsg = { type: 'err', key: 'rec.short' }; setMsg($('recMsg'), 'err', 'rec.short'); $('rec_pw').focus(); return; }
-  if (pw !== pw2) { state.recMsg = { type: 'err', key: 'rec.mismatch' }; setMsg($('recMsg'), 'err', 'rec.mismatch'); $('rec_pw2').focus(); return; }
-  var btn = $('recSubmit'); btn.disabled = true; state.recMsg = null; setMsg($('recMsg'), '', null);
-  try {
-    var r = await sb.auth.updateUser({ password: pw });
-    if (r.error) throw r.error;
-    setPendingReset(false);
-    $('rec_pw').value = ''; $('rec_pw2').value = '';
-    state.recovery = false;
-    state.recMsg = { type: 'ok', key: 'rec.done' }; setMsg($('recMsg'), 'ok', 'rec.done');
-    var gs = null; try { gs = await sb.auth.getSession(); } catch (e2) {}
-    var ns = (gs && gs.data && gs.data.session) || state.session;
-    setTimeout(function () { onSignedIn(ns); }, 900);
-  } catch (err) {
-    console.warn('recovery', err);
-    var k = authErrKey(err); if (k === 'err.generic') k = 'rec.fail';
-    state.recMsg = { type: 'err', key: k }; setMsg($('recMsg'), 'err', k);
-  } finally { btn.disabled = false; }
-});
-$('recCancel').addEventListener('click', async function () {
-  state.recovery = false; state.recMsg = null; setMsg($('recMsg'), '', null);
-  setPendingReset(false);
-  try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
-  state.session = null; state.dash = null;
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  showView('guest'); setAuthMode('in');
-});
-
-async function signOut() {
-  try { await fetch('/api/app-exchange/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) {}
-  try { if (sb && (await sb.auth.signOut({ scope: 'local' })).error) throw new Error('signout'); } catch (e) {}
-  state.session = null; state.dash = null; showView('guest');
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-}
-$('regSignOut').addEventListener('click', signOut);
-$('dashSignOut').addEventListener('click', signOut);
-
-/* ---------------------------------------------------------------- register form */
-var codeTimer = null;
-function renderCodeCheck(res, text) {
-  var el = $('codeCheck');
-  if (!el) return;
-  if (!text) { el.textContent = ''; el.className = ''; return; }
-  if (!res) { el.textContent = ''; el.className = ''; return; }
-  if (res === 'checking') { el.textContent = t('code.checking'); el.className = 'msg note'; return; }
-  if (res.reason === 'ok' || res.available) { el.textContent = t('code.ok'); el.className = 'msg ok'; return; }
-  var map = { code_taken: 'code.taken', invalid_code: 'code.invalid', reserved_code: 'code.reserved' };
-  el.textContent = t(map[res.reason] || 'code.invalid'); el.className = 'msg err';
-}
-async function checkCode() {
-  var code = cleanCode($('r_code').value);
-  if ($('r_code').value !== code) $('r_code').value = code;
-  state.codeText = code;
-  if (!code || !/^[A-Z0-9]{3,20}$/.test(code)) { state.codeState = null; renderCodeCheck(null, code); return; }
-  if (!sb || !state.session) return;
-  state.codeState = 'checking'; renderCodeCheck('checking', code);
-  try {
-    var r = await sb.rpc('check_partner_code', { p_code: code });
-    if (r.error) throw r.error;
-    state.codeState = r.data; renderCodeCheck(state.codeState, code);
-  } catch (e) { state.codeState = null; renderCodeCheck(null, code); }
-}
-$('r_code').addEventListener('input', function () {
-  var v = cleanCode($('r_code').value);
-  if (v !== $('r_code').value) $('r_code').value = v;
-  clearTimeout(codeTimer);
-  codeTimer = setTimeout(checkCode, 350);
-});
-$('r_code').addEventListener('blur', function () { clearTimeout(codeTimer); checkCode(); });
-
-$('regForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var code = cleanCode($('r_code').value);
-  $('r_code').value = code;
-  var method = $('r_method').value;
-  var email = $('r_email').value.trim();
-  var note = $('r_note').value.trim();
-  if (!/^[A-Z0-9]{3,20}$/.test(code)) { state.regMsg = { type: 'err', key: 'err.invalid_code' }; setMsg($('regMsg'), 'err', 'err.invalid_code'); $('r_code').focus(); return; }
-  if (!validEmail(email)) { state.regMsg = { type: 'err', key: 'err.invalid_payout_email' }; setMsg($('regMsg'), 'err', 'err.invalid_payout_email'); $('r_email').focus(); return; }
-  var btn = $('regSubmit'); btn.disabled = true; state.regMsg = null; setMsg($('regMsg'), '', null);
-  try {
-    var r = await sb.rpc('register_launchdesk_partner', {
-      p_code: code, p_payout_method: method, p_payout_email: email, p_channel_note: note || null
-    });
-    if (r.error) throw r.error;
-    await loadDashboard();
-  } catch (err) {
-    console.warn('register', err);
-    var msg = String((err && err.message) || '');
-    if (msg.indexOf('already_registered') >= 0) { await loadDashboard(); return; }
-    var txt = errText(err);
-    state.regMsg = { type: 'err', key: txt ? MSG_KEYS[msg] || 'err.generic' : 'err.generic' };
-    setMsg($('regMsg'), 'err', state.regMsg.key);
-  } finally { btn.disabled = false; }
-});
-
-/* ---------------------------------------------------------------- dashboard */
-function pkgLabel(p) { var k = 'pk.' + p; return I18N[lang][k] || I18N.en[k] || p || '—'; }
-function statusKey(s) { return (I18N[lang]['st.' + s] != null || I18N.en['st.' + s] != null) ? ('st.' + s) : 'st.pending'; }
-
-function renderDashboard() {
-  var d = state.dash; if (!d || !d.partner) return;
-  var p = d.partner, s = d.stats || {}, rows = d.recent || [];
-  $('dashCode').textContent = p.code;
-  $('dashLink').value = LANDING + '?ref=' + encodeURIComponent(p.code);
-  $('stClicks').textContent = String(s.clicks != null ? s.clicks : 0);
-  $('stOrdersPaid').textContent = String(s.orders_paid != null ? s.orders_paid : 0);
-  $('stOrdersSub').textContent = t('dash.s2s').replace('{n}', String(s.orders_total != null ? s.orders_total : 0));
-  $('stEarned').textContent = fmtCents(s.commission_earned_cents);
-  $('stRate').textContent = t('dash.s3s').replace('{r}', String(Math.round((Number(s.commission_rate || 0.2)) * 100)));
-  $('stPending').textContent = fmtCents(s.pending_cents);
-  $('stPaid').textContent = t('dash.s4s').replace('{paid}', fmtCents(s.paid_cents));
-
-  var tb = $('recentBody'); tb.innerHTML = '';
-  $('recentEmpty').hidden = rows.length > 0;
-  rows.forEach(function (row) {
-    var tr = document.createElement('tr');
-    var td1 = document.createElement('td'); td1.textContent = fmtDate(row.date);
-    var td2 = document.createElement('td'); td2.textContent = pkgLabel(row.package);
-    var td3 = document.createElement('td');
-    var st = document.createElement('span'); st.className = 'tag ' + (row.status === 'completed' ? 'green' : row.status === 'in_progress' ? '' : row.status === 'refunded' ? 'grey' : 'amber');
-    st.textContent = t(statusKey(row.status)); td3.appendChild(st);
-    var td4 = document.createElement('td');
-    if (!row.eligible) {
-      var ex = document.createElement('span'); ex.className = 'tag grey'; ex.textContent = t('cm.excluded'); td4.appendChild(ex);
-    } else if (!row.paid) {
-      var w = document.createElement('span'); w.className = 'tag amber'; w.textContent = t('cm.pending'); td4.appendChild(w);
-    } else {
-      var amt = document.createElement('b'); amt.textContent = fmtCents(row.commission_cents); amt.style.marginRight = '6px'; td4.appendChild(amt);
-      var pu = document.createElement('span'); pu.className = 'tag ' + (row.commission_paid ? 'green' : 'amber');
-      pu.textContent = t(row.commission_paid ? 'cm.paidout' : 'cm.unpaid'); td4.appendChild(pu);
-    }
-    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
-    tb.appendChild(tr);
-  });
-
-  var pf = $('payoutForm');
-  if (!pf.dataset.dirty) {
-    $('p_method').value = p.payout_method || 'wise';
-    $('p_email').value = p.payout_email || '';
-    $('p_note').value = p.channel_note || '';
-  }
-}
-['p_method', 'p_email', 'p_note'].forEach(function (id) {
-  $(id).addEventListener('input', function () { $('payoutForm').dataset.dirty = '1'; });
-});
-$('p_method').addEventListener('change', function () { $('payoutForm').dataset.dirty = '1'; });
-
-$('payoutForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var method = $('p_method').value, email = $('p_email').value.trim(), note = $('p_note').value.trim();
-  if (!validEmail(email)) { state.payoutMsg = { type: 'err', key: 'err.invalid_payout_email' }; setMsg($('payoutMsg'), 'err', 'err.invalid_payout_email'); $('p_email').focus(); return; }
-  var btn = $('payoutSubmit'); btn.disabled = true;
-  try {
-    var r = await sb.rpc('update_launchdesk_partner_payout', { p_payout_method: method, p_payout_email: email, p_channel_note: note || null });
-    if (r.error) throw r.error;
-    $('payoutForm').dataset.dirty = '';
-    state.payoutMsg = { type: 'ok', key: 'dash.saved' }; setMsg($('payoutMsg'), 'ok', 'dash.saved');
-    await loadDashboard();
-  } catch (err) {
-    console.warn('payout', err);
-    var msg = String((err && err.message) || '');
-    var k = MSG_KEYS[msg] || 'err.generic';
-    state.payoutMsg = { type: 'err', key: k }; setMsg($('payoutMsg'), 'err', k);
-  } finally { btn.disabled = false; }
-});
-
-$('copyBtn').addEventListener('click', async function () {
-  var val = $('dashLink').value;
-  var btn = $('copyBtn');
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(val);
-    else { $('dashLink').select(); document.execCommand('copy'); }
-    btn.textContent = t('dash.copied');
-    setTimeout(function () { btn.textContent = t('dash.copy'); }, 1500);
-  } catch (e) { $('dashLink').select(); }
-});
-
-/* ---------------------------------------------------------------- boot */
-async function loadDashboard() {
-  if (!state.session) { showView('guest'); return; }
-  var email = state.session.user && state.session.user.email || '';
-  $('regWho').textContent = email || '—';
-  $('dashWho').textContent = email || '—';
-  try {
-    var r = await sb.rpc('get_my_partner_dashboard');
-    if (r.error) throw r.error;
-    var data = r.data || {};
-    if (data.partner) {
-      state.dash = data;
-      renderDashboard();
-      showView('dashboard');
-    } else {
-      state.dash = null;
-      if (!$('r_email').value) $('r_email').value = email || '';
-      showView('register');
-    }
-  } catch (e) {
-    console.warn('dashboard', e);
-    setMsg($('bootMsg'), 'err', 'err.generic');
-    showView('guest');
-  }
-}
-
-async function onSignedIn(session) {
-  state.session = session || null;
-  state.authMsg = null; setMsg($('authMsg'), '', null);
-  if (state.session) { $('a_pw').value = ''; await loadDashboard(); }
-  else showView('guest');
-}
-
-async function boot() {
-  try {
-    var ql = new URLSearchParams(location.search).get('lang');
-    var manual = localStorage.getItem(LANG_MANUAL_KEY);
-    var shared = localStorage.getItem('launchdesk.lang') || localStorage.getItem('dxstudio.lang');
-    var navDefault = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
-    if (ql === 'ko' || ql === 'en') lang = ql;
-    else if (manual === 'ko' || manual === 'en') lang = manual;
-    else if ((shared === 'ko' || shared === 'en') && shared !== navDefault) lang = shared; /* auto-detect never differs from navDefault, so a differing saved value is a manual choice made elsewhere */
-    else lang = navDefault;
-  } catch (e) { lang = 'en'; }
-  applyLang();
-  setAuthMode('in');
-
-  /* reset / magic link landing: ?code= or #access_token= + type=recovery, or an expired-link error */
-  var urlErr = false, urlRecovery = false, hadCode = false, hashTok = null;
-  try {
-    var hs = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-    var qs = new URLSearchParams(location.search);
-    var ed = qs.get('error_description') || hs.get('error_description') || qs.get('error_code') || hs.get('error_code') || qs.get('error') || hs.get('error');
-    var ty = qs.get('type') || hs.get('type');
-    var hasTok = !!(qs.get('code') || hs.get('access_token'));
-    hadCode = hasTok;
-    urlErr = !!ed;
-    urlRecovery = (ty === 'recovery') || (hasTok && hasPendingReset());
-    if (hs.get('access_token') && hs.get('refresh_token')) hashTok = { access_token: hs.get('access_token'), refresh_token: hs.get('refresh_token') };
+    if (!window.DXAuth || !window.DXAuth.session) return;
+    window.DXAuth.session().then(function (s) {
+      if (!s || !s.user) return;
+      state.signed = true;
+      document.getElementById('ctaEmail').textContent = s.user.email || '—';
+      document.getElementById('ctaWho').hidden = false;
+      document.getElementById('ctaBtn').textContent = t('cta.btnSigned');
+      document.getElementById('ctaMsg').textContent = t('cta.signedNote');
+    }).catch(function () {});
   } catch (e) {}
-
-  if (urlErr) {
-    setPendingReset(false);
-    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    showView('guest');
-    return;
-  }
-  if (urlRecovery) state.recovery = true;
-
-  if (!sb) {
-    setMsg($('bootMsg'), 'err', 'err.authOff');
-    showView('guest');
-    return;
-  }
-  sb.auth.onAuthStateChange(function (evt, s) {
-    state.session = s || null;
-    if (evt === 'PASSWORD_RECOVERY') { state.recovery = true; setPendingReset(false); showRecovery(); return; }
-    if (state.recovery) return;
-    if (hashTok) return; /* handled explicitly below */
-    if (state.session) loadDashboard(); else { state.dash = null; showView('guest'); }
-  });
-  if (hashTok) {
-    /* hash-token link (#access_token=…&type=recovery) — supabase-js rejects implicit links in PKCE mode, so adopt the tokens directly */
-    try { var hs1 = await sb.auth.setSession(hashTok); state.session = (hs1 && hs1.data && hs1.data.session) || null; } catch (e) { state.session = null; }
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    if (state.recovery && state.session) { setPendingReset(false); showRecovery(); return; }
-    if (state.session) { await loadDashboard(); return; }
-    state.recovery = false; setPendingReset(false);
-    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
-    showView('guest');
-    return;
-  }
-  try {
-    var s = await sb.auth.getSession();
-    state.session = (s && s.data && s.data.session) || null;
-  } catch (e) { state.session = null; }
-
-  if (state.recovery) {
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    if (state.session) {
-      setPendingReset(false);
-      showRecovery();
-      return;
-    }
-    state.recovery = false; setPendingReset(false);
-    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
-    showView('guest');
-    return;
-  }
-  if (hadCode) {
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    if (!state.session) {
-      state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
-      showView('guest');
-      return;
-    }
-  }
-  await loadDashboard();
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && state.session && state.dash && !state.recovery) loadDashboard();
-  });
 }
-
-boot();
+window.addEventListener('load', checkSession);
 </script>
 </body>
 </html>

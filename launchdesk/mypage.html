@@ -194,27 +194,7 @@ footer .biz b{color:#5b6b84;font-weight:700}
 
         <div class="msg" id="authMsg"></div>
 
-        <div id="signedOut"><a class="btn" href="/account/?next=orders">DX STUDIO 로그인 / Sign in</a><a class="btn light" href="/account/?mode=signup&amp;next=orders">회원가입 / Create account</a><div hidden>
-          <div class="tabs" role="tablist">
-            <button type="button" id="tabIn" class="on" data-t="a.tabIn">Sign in</button>
-            <button type="button" id="tabUp" data-t="a.tabUp">Create account</button>
-          </div>
-          <form id="authForm" novalidate>
-            <div class="field">
-              <label for="a_email" data-t="a.email">Email</label>
-              <input id="a_email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com">
-            </div>
-            <div class="field">
-              <label for="a_pw" data-t="a.pw">Password</label>
-              <input id="a_pw" type="password" autocomplete="current-password" placeholder="••••••••">
-            </div>
-            <button class="btn" id="authSubmit" type="submit" data-t="a.signIn">Sign in</button>
-          </form>
-
-          <div class="sep"><span data-t="a.or">or</span></div>
-          <button class="btn light" id="magicBtn" type="button" data-t="a.magic">Email me a sign-in link</button>
-
-          </div><div class="sep"><span data-t="a.tokenSep">have an order link?</span></div>
+        <div id="signedOut"><a class="btn" href="/account/?next=orders">DX STUDIO 로그인 / Sign in</a><a class="btn light" href="/account/?mode=signup&amp;next=orders">회원가입 / Create account</a><div class="sep"><span data-t="a.tokenSep">have an order link?</span></div>
           <form id="tokenForm">
             <div class="field">
               <label for="t_token" data-t="a.token">Order token</label>
@@ -414,7 +394,6 @@ function applyLang(){
     if (I18N[lang] && I18N[lang][k]) el.innerHTML = I18N[lang][k];
   });
   $('#langBtn').textContent = lang === 'en' ? '한국어' : 'English';
-  $('#authSubmit').textContent = authMode === 'up' ? t('a.signUp') : t('a.signIn');
   renderOrders();
   setLiveText();
 }
@@ -500,7 +479,6 @@ function showMsg(kind, text){
 function hideMsg(){ $('#authMsg').className = 'msg'; }
 
 /* ---------------------------------------------------------------- state */
-let authMode = 'in';
 let session = null;
 let orders = [];
 let tokenOnly = null;    // token loaded from ?token= or local storage (no auth)
@@ -701,69 +679,11 @@ function startPolling(ms = 10000){
 }
 
 /* ---------------------------------------------------------------- auth */
-function setAuthMode(mode){
-  authMode = mode;
-  $('#tabIn').classList.toggle('on', mode === 'in');
-  $('#tabUp').classList.toggle('on', mode === 'up');
-  $('#authSubmit').textContent = mode === 'up' ? t('a.signUp') : t('a.signIn');
-  $('#a_pw').setAttribute('autocomplete', mode === 'up' ? 'new-password' : 'current-password');
-}
-
 function setSessionUI(){
   const signedIn = !!session;
   $('#signedOut').style.display = signedIn ? 'none' : '';
   $('#signedIn').style.display = signedIn ? '' : 'none';
   if (signedIn) $('#whoEmail').textContent = session.user.email || '—';
-}
-
-async function handleAuthSubmit(e){
-  e.preventDefault();
-  if (!sb){ showMsg('bad', t('err.authOff')); return; }
-  const email = $('#a_email').value.trim();
-  const pw = $('#a_pw').value;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('bad', t('err.badEmail')); return; }
-  if (pw.length < 6){ showMsg('bad', t('err.badPw')); return; }
-  const btn = $('#authSubmit'); const label = btn.textContent;
-  btn.disabled = true; btn.textContent = '…';
-  try{
-    if (authMode === 'up'){
-      const {data, error} = await sb.auth.signUp({email, password: pw, options: {emailRedirectTo: location.origin + location.pathname}});
-      if (error) throw error;
-      if (data && data.session){
-        session = data.session; setSessionUI(); hideMsg(); await loadMyOrders({});
-      }else{
-        showMsg('ok', t('err.confirm'));
-      }
-    }else{
-      const {data, error} = await sb.auth.signInWithPassword({email, password: pw});
-      if (error) throw error;
-      session = data.session; setSessionUI(); hideMsg(); await loadMyOrders({});
-    }
-  }catch(err){
-    console.warn('auth', err);
-    const m = String(err && err.message || '');
-    if (/already registered|already exists/i.test(m)) showMsg('bad', t('err.signupExists'));
-    else if (/Invalid login credentials/i.test(m)) showMsg('bad', t('err.login'));
-    else if (/Email not confirmed/i.test(m)) showMsg('bad', t('err.confirm'));
-    else showMsg('bad', t('err.generic'));
-  }finally{
-    btn.disabled = false; btn.textContent = label === '…' ? (authMode === 'up' ? t('a.signUp') : t('a.signIn')) : label;
-  }
-}
-
-async function sendMagicLink(){
-  if (!sb){ showMsg('bad', t('err.authOff')); return; }
-  const email = $('#a_email').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showMsg('bad', t('err.badEmail')); $('#a_email').focus(); return; }
-  const btn = $('#magicBtn'); btn.disabled = true;
-  try{
-    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname}});
-    if (error) throw error;
-    showMsg('ok', t('err.magic'));
-  }catch(err){
-    console.warn('otp', err);
-    showMsg('bad', t('err.magicFail'));
-  }finally{ btn.disabled = false; }
 }
 
 async function signOut(){
@@ -798,7 +718,6 @@ async function boot(){
   }
 
   applyLang();
-  setAuthMode('in');
 
   if (sb){
     try{
@@ -834,10 +753,6 @@ $('#langBtn').addEventListener('click', () => {
   try{ localStorage.setItem('launchdesk.lang', lang); }catch(e){}
   applyLang();
 });
-$('#tabIn').addEventListener('click', () => setAuthMode('in'));
-$('#tabUp').addEventListener('click', () => setAuthMode('up'));
-$('#authForm').addEventListener('submit', handleAuthSubmit);
-$('#magicBtn').addEventListener('click', sendMagicLink);
 $('#signOutBtn').addEventListener('click', signOut);
 $('#refreshBtn').addEventListener('click', () => refresh({silent: false}));
 $('#tokenForm').addEventListener('submit', async (e) => {
