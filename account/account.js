@@ -4,7 +4,7 @@
    password recovery / resend verification / 429 rate-limit notices / KO·EN auto + manual toggle.
    Signed in: tabs — 내 계정·주문 (member) and LaunchDesk 20% 파트너 (code issue form + dashboard).
    RPCs used: my_orders, get_my_partner_dashboard, check_partner_code,
-   register_launchdesk_partner, update_launchdesk_partner_payout. AppConnect link: DXAuth.bridge. */
+   register_launchdesk_partner, update_launchdesk_partner_payout, get_my_newsletter_status. AppConnect link: DXAuth.bridge. */
 (() => {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
@@ -165,7 +165,7 @@ var I18N = {
     'cm.pending': '결제 대기', 'cm.excluded': '제외 (셀프 추천)', 'cm.eligible': '정산 대상',
     'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
     'news.copy': '매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기', 'news.btn': '받아보기', 'news.ph': '이메일 주소',
-    'news.subscribed': '구독 완료', 'news.already': '이미 구독 중',
+    'news.subscribed': '구독 완료', 'news.already': '이미 구독 중', 'news.on': '✓ 주간 뉴스레터 구독 중',
     'news.invalid': '이메일 주소를 확인해 주세요.', 'news.error': '잠시 후 다시 시도해 주세요.'
   },
   en: {
@@ -312,7 +312,7 @@ var I18N = {
     'cm.pending': 'Awaiting payment', 'cm.excluded': 'Excluded (self-referral)', 'cm.eligible': 'Eligible',
     'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
     'news.copy': 'Weekly AI prompts, new tools & updates', 'news.btn': 'Subscribe', 'news.ph': 'Email address',
-    'news.subscribed': 'Subscribed', 'news.already': 'Already subscribed',
+    'news.subscribed': 'Subscribed', 'news.already': 'Already subscribed', 'news.on': '✓ Subscribed to DX STUDIO WEEKLY',
     'news.invalid': 'Please check your email address.', 'news.error': 'Something went wrong. Please try again.'
   }
 };
@@ -331,7 +331,7 @@ var state = {
   showResend: false, codeState: null, codeText: '', checking: false,
   recovery: false, enteredSig: '', redirecting: false,
   nextKey: '', nextDest: null,
-  newsState: '', newsBusy: false, newsPrefill: ''
+  newsState: '', newsBusy: false, newsPrefill: '', newsSubscribed: false
 };
 
 /* ---------------------------------------------------------------- helpers */
@@ -406,6 +406,35 @@ function renderNewsPrefill() {
     if (!inp.value || inp.value === state.newsPrefill) { inp.value = state.email; state.newsPrefill = state.email; }
   } else if (inp.value === state.newsPrefill) { inp.value = ''; state.newsPrefill = ''; }
 }
+/* subscribed state: hide the form and show the single-line '✓ 주간 뉴스레터 구독 중' bar */
+function renderNewsBar() {
+  var bar = $('newsBar'), form = $('newsForm'), sub = $('newsSub');
+  if (!bar || !form || !sub) return;
+  var on = !!state.newsSubscribed;
+  bar.classList.toggle('is-sub', on);
+  form.hidden = on;
+  sub.hidden = !on;
+}
+function setNewsSubscribed(on) {
+  var next = !!on;
+  var changed = !!state.newsSubscribed !== next;
+  state.newsSubscribed = next;
+  if (changed) { state.newsState = ''; renderNewsMsg(); }
+  renderNewsBar();
+}
+async function loadNewsStatus() {
+  if (!state.session || !state.sb) { setNewsSubscribed(false); return; }
+  var uid = state.session.user && state.session.user.id;
+  try {
+    var r = await state.sb.rpc('get_my_newsletter_status');
+    if (r && r.error) throw r.error;
+    if (!state.session || (state.session.user && state.session.user.id) !== uid) return;
+    setNewsSubscribed(!!(r && r.data === true));
+  } catch (e) {
+    console.warn('newsletter status', e);
+    if (state.session && state.session.user && state.session.user.id === uid) setNewsSubscribed(false);
+  }
+}
 function validNick(x) {
   var v = String(x || '').trim();
   if (!/^[\p{L}\p{N}_-][\p{L}\p{N} _-]{1,23}$/u.test(v)) throw Error(t('err.nick'));
@@ -453,6 +482,7 @@ function applyLang() {
   renderResend();
   renderMsgs();
   renderNewsMsg();
+  renderNewsBar();
   renderRecent();
   if (state.legacyName) $('legacyText').textContent = t('legacyText').replace('{name}', state.legacyName);
   if (state.session) { renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance(); renderGames(); renderPartner(); }
@@ -669,8 +699,9 @@ function resetToGuest() {
   state.dash = null; state.dashLoaded = false; state.dashErr = false;
   state.enteredSig = ''; state.tab = 'member'; state.legacyName = null; state.authMsg = null;
   state.actMsg = null; state.regMsg = null; state.payoutMsg = null; state.codeState = null; state.codeText = '';
+  state.newsSubscribed = false; state.newsState = '';
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  renderNewsPrefill();
+  renderNewsPrefill(); renderNewsMsg(); renderNewsBar();
   showGuest();
 }
 $('signOut').addEventListener('click', async function () {
@@ -1218,6 +1249,7 @@ async function onSignedIn(session) {
   state.view = 'account';
   showView('account');
   renderNewsPrefill();
+  loadNewsStatus();
   renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance();
   if (!wasAccount) setTab(defaultTab(), { silent: true });
   loadBridge();
@@ -1351,9 +1383,15 @@ $('newsForm').addEventListener('submit', function (e) {
     .then(function (res) {
       if (res.ok && res.data && res.data.ok) {
         var already = res.data.status === 'already';
-        setNewsMsg(already ? 'already' : 'subscribed');
         try { localStorage.setItem('dx-newsletter-sub', '1'); } catch (ex) {}
         try { if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup', { source: 'account', status: already ? 'already' : 'subscribed' }); } catch (ex) {}
+        var own = !state.session || !state.email || email.toLowerCase() === state.email.toLowerCase();
+        if (own) {
+          setNewsSubscribed(true);
+        } else {
+          setNewsMsg(already ? 'already' : 'subscribed');
+          loadNewsStatus();
+        }
       } else if (res.data && res.data.message === 'invalid_email') {
         setNewsMsg('invalid');
       } else {

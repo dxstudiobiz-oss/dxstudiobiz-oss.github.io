@@ -9,6 +9,7 @@
   - 구독 성공 시 GA4 `newsletter_signup` 이벤트(`source` = `data-source`)를 보내고 `localStorage.dx-newsletter-sub = 1` 저장(동의된 페이지에서만 gtag 호출).
 - 저장: Supabase 프로젝트 `czloroteotthrhzhgzuj`의 `public.newsletter_subscribers` + anon 실행 가능 RPC `subscribe_newsletter(p_email, p_locale, p_source)`.
   - 스키마·RPC: `projects/directory-service/supabase/newsletter_subscribers.sql` (SQL Editor에 통째로 실행, 멱등).
+  - **`/account/` 상단 바 구독 상태**: RPC `get_my_newsletter_status()`(`projects/directory-service/supabase/dx_account_newsletter_status_migration.sql` = `docs/supabase/dx_account_newsletter_status_migration.sql`, 파라미터 없음, 본인 JWT 이메일만 `boolean`으로 반환, anon은 `false`) — 로그인·세션 복원 시 `true`면 입력칸·`받아보기` 버튼 대신 `✓ 주간 뉴스레터 구독 중`(EN `✓ Subscribed to DX STUDIO WEEKLY`) 한 줄, 구독 성공/이미 구독 중이면 즉시 같은 상태로 전환, 로그아웃 시 일반 바 복원.
   - 테이블은 RLS ON + anon 권한 회수 → 브라우저는 RPC만 호출(직접 SELECT/INSERT 401). 이메일은 소문자 정규화, 같은 이메일 재제출은 `status: already`로 locale/source만 갱신.
   - 응답: `{"ok": true, "status": "subscribed" | "already"}`, 형식 오류는 `invalid_email` 예외.
   - `source` 값: `home` · `prompts` · `prompts-top` · `styles` · `arcade` · `agents` · `motion` · `tokens` · `taste` · `games` · `notes`.
