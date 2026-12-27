@@ -265,24 +265,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dxstudio.dev/games/pinball/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://dxstudio.dev/games/claw/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://dxstudio.dev/games/dice/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://dxstudio.dev/channels/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -305,19 +287,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://dxstudio.dev/games/mulgil/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://dxstudio.dev/games/miyeonsi/miyeonsi-yeonae-simyulreisyeon.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://dxstudio.dev/games/samgugji/samgugji-totalweo-jeontu.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
