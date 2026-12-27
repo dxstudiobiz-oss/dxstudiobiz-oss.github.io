@@ -154,13 +154,16 @@
       '<span class="ag-tile-sub">' + esc(s.repo || "") + (s.license ? " · " + esc(s.license) : "") + "</span></span></div>";
   }
 
+  function koLine(it, dlg) {
+    return (L() === "ko" && it.ko) ? '<p class="vk-ko' + (dlg ? " is-dlg" : "") + '" lang="ko">' + esc(it.ko) + "</p>" : "";
+  }
   function card(it) {
     var s = srcById(it.source) || { name: it.source, repo: "" };
     return '<article class="vk-card">' +
       tileHTML(it, s) +
       '<div class="vk-head"><h3 class="vk-title">' + esc(it.display) + '</h3><span class="tk-chip is-accent">' + esc(s.name) + "</span></div>" +
+      koLine(it, false) +
       flowBox(it, false) +
-      '<p class="vk-desc">' + esc(it.desc) + "</p>" +
       '<p class="vk-meta"><code>' + esc(s.repo) + "</code> · SKILL.md · " + Number(it.body.length).toLocaleString("en-US") + " chars</p>" +
       '<div class="vk-actions"><button type="button" class="tk-btn tk-btn-pri" data-open="' + esc(it.id) + '">' + esc(T("open")) +
       '</button><button type="button" class="tk-btn" data-copy="' + esc(it.id) + '">' + esc(T("copyShort")) + "</button></div></article>";
@@ -191,7 +194,7 @@
     var it = findItem(id);
     if (!it || !window.tk) return;
     var s = srcById(it.source) || { name: it.source, repo: it.source, url: "" };
-    var html = flowBox(it, true) + '<dl class="tk-kv">' +
+    var html = koLine(it, true) + flowBox(it, true) + '<dl class="tk-kv">' +
       "<dt>" + esc(T("fSource")) + "</dt><dd>" + esc(s.name) + " · <code>" + esc(s.repo) + '</code> · <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">GitHub</a></dd>' +
       "<dt>" + esc(T("fLicense")) + "</dt><dd>" + esc(s.license) + "</dd>" +
       "<dt>" + esc(T("fSkill")) + "</dt><dd><code>" + esc(it.name) + "</code></dd>" +
@@ -240,11 +243,11 @@
       renderSources(); renderChips(); render();
     });
 
-    fetch("data/skills.json").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (d) {
+    fetch("data/skills.json?v=20261227c").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (d) {
       var counts = {};
       d.items.forEach(function (it) {
         counts[it.source] = (counts[it.source] || 0) + 1;
-        it._s = [it.id, it.name, it.display, it.source, it.desc, it.body].join(" ").toLowerCase();
+        it._s = [it.id, it.name, it.display, it.source, it.desc, it.ko || "", it.body].join(" ").toLowerCase();
       });
       d.sources.forEach(function (s) { s.count = counts[s.id] || 0; });
       DATA = d;
