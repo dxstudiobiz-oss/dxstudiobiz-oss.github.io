@@ -15,6 +15,9 @@ var RESET_PENDING_KEY = 'acct.pwReset.pending';
 var PURPOSE_KEY = 'acct.purpose';
 var NEXT_MAP = { orders: '/launchdesk/mypage.html', apps: '/app-exchange/', profile: '/app-exchange/mypage/', prompts: '/prompts/' };
 var NEXT_PATHS = ['/prompts/', '/app-exchange/', '/app-exchange/mypage/', '/launchdesk/mypage.html', '/launchdesk/', '/launchdesk/partners/'];
+/* Top newsletter bar — same public Supabase RPC (subscribe_newsletter) as /assets/dx-newsletter.js. No login needed. */
+var NEWS_ENDPOINT = 'https://czloroteotthrhzhgzuj.supabase.co/rest/v1/rpc/subscribe_newsletter';
+var NEWS_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs';
 
 /* ---------------------------------------------------------------- i18n */
 var I18N = {
@@ -155,7 +158,10 @@ var I18N = {
     'dash.save': '정산 정보 저장', 'dash.saved': '저장되었습니다.',
     'dash.fine': 'Net-30 · 누적 확정 수익 $30 이상 지급 · 환불·차지백·셀프 추천 제외',
     'cm.pending': '결제 대기', 'cm.excluded': '제외 (셀프 추천)', 'cm.eligible': '정산 대상',
-    'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기'
+    'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
+    'news.copy': '매주 터지는 AI 영상 프롬프트 5선 받아보기', 'news.btn': '받아보기', 'news.ph': '이메일 주소',
+    'news.subscribed': '구독 완료', 'news.already': '이미 구독 중',
+    'news.invalid': '이메일 주소를 확인해 주세요.', 'news.error': '잠시 후 다시 시도해 주세요.'
   },
   en: {
     'title': 'Account | DX STUDIO',
@@ -294,7 +300,10 @@ var I18N = {
     'dash.save': 'Save payout settings', 'dash.saved': 'Saved.',
     'dash.fine': 'Net-30 · paid from $30 cumulative confirmed earnings · refunds, chargebacks and self-referrals excluded',
     'cm.pending': 'Awaiting payment', 'cm.excluded': 'Excluded (self-referral)', 'cm.eligible': 'Eligible',
-    'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout'
+    'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
+    'news.copy': 'Weekly top 5 AI video prompts', 'news.btn': 'Subscribe', 'news.ph': 'Email address',
+    'news.subscribed': 'Subscribed', 'news.already': 'Already subscribed',
+    'news.invalid': 'Please check your email address.', 'news.error': 'Something went wrong. Please try again.'
   }
 };
 
@@ -311,7 +320,8 @@ var state = {
   authMsg: null, recMsg: null, regMsg: null, payoutMsg: null, actMsg: null,
   showResend: false, codeState: null, codeText: '', checking: false,
   recovery: false, enteredSig: '', redirecting: false,
-  nextKey: '', nextDest: null
+  nextKey: '', nextDest: null,
+  newsState: '', newsBusy: false, newsPrefill: ''
 };
 
 /* ---------------------------------------------------------------- helpers */
@@ -369,6 +379,23 @@ function fmtLongDate(iso) {
 }
 function cleanCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20); }
 function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
+function validNewsEmail(v) { return /^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/i.test(v); }
+/* ---------------------------------------------------------------- top newsletter bar */
+function renderNewsMsg() {
+  var el = $('newsMsg'); if (!el) return;
+  if (!state.newsState) { el.hidden = true; el.textContent = ''; el.className = 'ac-news-msg'; return; }
+  var good = state.newsState === 'subscribed' || state.newsState === 'already';
+  el.textContent = t('news.' + state.newsState);
+  el.className = 'ac-news-msg' + (good ? ' ok' : ' err');
+  el.hidden = false;
+}
+function setNewsMsg(st) { state.newsState = st || ''; renderNewsMsg(); }
+function renderNewsPrefill() {
+  var inp = $('newsEmail'); if (!inp) return;
+  if (state.session && state.email) {
+    if (!inp.value || inp.value === state.newsPrefill) { inp.value = state.email; state.newsPrefill = state.email; }
+  } else if (inp.value === state.newsPrefill) { inp.value = ''; state.newsPrefill = ''; }
+}
 function validNick(x) {
   var v = String(x || '').trim();
   if (!/^[\p{L}\p{N}_-][\p{L}\p{N} _-]{1,23}$/u.test(v)) throw Error(t('err.nick'));
@@ -400,8 +427,9 @@ function applyLang() {
   var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('desc'));
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
-  var ph = { 'r_code': 'ph.code', 'r_email': 'ph.email', 'p_email': 'ph.email', 'r_note': 'ph.note', 'p_note': 'ph.note' };
+  var ph = { 'r_code': 'ph.code', 'r_email': 'ph.email', 'p_email': 'ph.email', 'r_note': 'ph.note', 'p_note': 'ph.note', 'newsEmail': 'news.ph' };
   Object.keys(ph).forEach(function (id) { var el = $(id); if (el) el.placeholder = t(ph[id]); });
+  var nInp = $('newsEmail'); if (nInp) nInp.setAttribute('aria-label', t('news.ph'));
   document.querySelectorAll('.dx-lang button[data-lang]').forEach(function (b) {
     var on = b.getAttribute('data-lang') === lang;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -414,6 +442,7 @@ function applyLang() {
   setPurpose(state.purpose);
   renderResend();
   renderMsgs();
+  renderNewsMsg();
   renderRecent();
   if (state.legacyName) $('legacyText').textContent = t('legacyText').replace('{name}', state.legacyName);
   if (state.session) { renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance(); renderGames(); renderPartner(); }
@@ -630,6 +659,7 @@ function resetToGuest() {
   state.enteredSig = ''; state.tab = 'member'; state.legacyName = null; state.authMsg = null;
   state.actMsg = null; state.regMsg = null; state.payoutMsg = null; state.codeState = null; state.codeText = '';
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  renderNewsPrefill();
   showGuest();
 }
 $('signOut').addEventListener('click', async function () {
@@ -1108,6 +1138,7 @@ async function onSignedIn(session) {
   state.confirmed = !!u.email_confirmed_at;
   state.view = 'account';
   showView('account');
+  renderNewsPrefill();
   renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance();
   if (!wasAccount) setTab(defaultTab(), { silent: true });
   loadBridge();
@@ -1223,6 +1254,36 @@ setInterval(function () {
   if (document.visibilityState === 'visible' && state.session && state.tab === 'partner' && state.dashLoaded && !state.recovery && !state.dashErr) loadDashboard();
 }, 20000);
 window.addEventListener('pageshow', function (e) { if (e.persisted && state.view === 'account' && state.session) { loadOrders(); loadDashboard(); } });
+
+/* ---------------------------------------------------------------- top newsletter bar submit */
+$('newsForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (state.newsBusy) return;
+  var form = $('newsForm'), inp = $('newsEmail'), btn = $('newsBtn');
+  var email = (inp.value || '').trim();
+  if (!validNewsEmail(email)) { setNewsMsg('invalid'); inp.focus(); return; }
+  state.newsBusy = true; btn.disabled = true; form.setAttribute('aria-busy', 'true');
+  fetch(NEWS_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: NEWS_ANON, Authorization: 'Bearer ' + NEWS_ANON },
+    body: JSON.stringify({ p_email: email, p_locale: lang, p_source: 'account' })
+  })
+    .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+    .then(function (res) {
+      if (res.ok && res.data && res.data.ok) {
+        var already = res.data.status === 'already';
+        setNewsMsg(already ? 'already' : 'subscribed');
+        try { localStorage.setItem('dx-newsletter-sub', '1'); } catch (ex) {}
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup', { source: 'account', status: already ? 'already' : 'subscribed' }); } catch (ex) {}
+      } else if (res.data && res.data.message === 'invalid_email') {
+        setNewsMsg('invalid');
+      } else {
+        setNewsMsg('error');
+      }
+    })
+    .catch(function () { setNewsMsg('error'); })
+    .then(function () { state.newsBusy = false; btn.disabled = false; form.removeAttribute('aria-busy'); });
+});
 
 boot();
 })();
