@@ -100,8 +100,14 @@ html[data-dx-theme=dark] .ac-inline-form input{border-color:#48564f}
 html[data-dx-theme=dark] .link-row input{border-color:#48564f}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stats{gap:8px}.stat{padding:12px 12px}.stat .v{font-size:22px}}
-.ac-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:12px 12px}.stat .v{font-size:24px}}
+.payout-lock{background:var(--ac-soft);border:1px solid var(--ac-line);border-radius:12px;padding:14px 16px;margin-top:8px}
+.payout-lock-msg{margin:0;font-size:13.5px;font-weight:750;line-height:1.55}
+.payout-bar{height:9px;border-radius:99px;background:var(--ac-line);overflow:hidden;margin:10px 0 7px}
+.payout-bar i{display:block;height:100%;width:0;background:var(--ac-brand);border-radius:99px;transition:width .35s ease}
+.payout-num{margin:0;font-size:12.5px;font-weight:650;color:var(--ac-muted);font-variant-numeric:tabular-nums}
+.ac-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:700px){.ac-glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ac-glance-item{background:var(--ac-card);border:1px solid var(--ac-line);border-radius:12px;padding:10px 12px;min-width:0;display:grid;gap:1px;align-content:start}
 .ac-glance-k{font-size:11px;font-weight:750;color:var(--ac-muted);line-height:1.4}
 .ac-glance-item b{font-size:15px;font-weight:780;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -110,7 +116,7 @@ html[data-dx-theme=dark] .link-row input{border-color:#48564f}
 @media(max-width:420px){.ac-glance{gap:6px}.ac-glance-item{padding:9px 9px}.ac-glance-item b{font-size:14px}}
 .stat{background:var(--ac-soft);border:1px solid var(--ac-line);border-radius:14px;padding:14px 16px;min-width:0}
 .stat .k{font-size:12px;font-weight:750;color:var(--ac-muted)}
-.stat .v{font-size:26px;font-weight:780;letter-spacing:-.04em;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat .v{font-size:28px;font-weight:780;letter-spacing:-.04em;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
 .stat .s{font-size:12px;color:var(--ac-muted);margin-top:5px;line-height:1.45}
 .tbl-wrap{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch;max-width:100%}
 table.recent{width:100%;border-collapse:collapse}
@@ -125,7 +131,7 @@ table.recent td b{font-variant-numeric:tabular-nums}
 @media(max-width:520px){.ac-card{padding:16px}.ac-who{padding:13px 15px}.ac-tabs button{padding:8px 12px;font-size:13px}}
 </style><script>try{document.documentElement.dataset.dxTheme=localStorage.getItem('dx-theme')||'light'}catch{}</script></head><body class="dx-directory"><header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current" data-dx-ko="계정" data-dx-en="Account">계정</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true" class="on">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></div></header><main class="dx-subpage ac-page">
 <div class="ac-head"><div><p class="ac-eyebrow">DX STUDIO ACCOUNT</p><h1 data-i18n="h1">계정</h1></div><div class="dx-tools"><button type="button" id="themeSwitch" data-i18n="theme">테마 전환</button></div></div>
-<p class="dx-lead" data-i18n="lead">이메일 하나로 AppConnect · LaunchDesk · MotionPrompt를 이용하십시오. 로그인하면 내 계정·주문과 LaunchDesk 20% 파트너 대시보드를 한 곳에서 오갈 수 있습니다.</p>
+<p class="dx-lead" data-i18n="lead">이메일 하나로 전체 서비스를 이용합니다.</p>
 <p id="notice" class="ac-notice" role="status" aria-live="polite" data-i18n="boot">로그인 상태를 확인하고 있어요.</p>
 
 <section id="legacyCard" class="ac-card ac-legacy" hidden><p id="legacyText"></p><div class="ac-row" style="margin-top:0"><a class="dx-outline-button" href="/app-exchange/mypage/" data-i18n="legacyOpen">AppConnect 내 활동</a><button type="button" id="legacyOut" class="dx-outline-button" data-i18n="signOut">로그아웃</button></div></section>
@@ -187,7 +193,7 @@ table.recent td b{font-variant-numeric:tabular-nums}
 
   <div class="ac-tabs ac-maintabs" role="tablist" aria-label="계정 영역">
     <button type="button" id="mtabMember" class="on" role="tab" aria-selected="true" data-i18n="mtabMember">내 계정 · 주문</button>
-    <button type="button" id="mtabPartner" role="tab" aria-selected="false" data-i18n="mtabPartner">LaunchDesk 20% 파트너</button>
+    <button type="button" id="mtabPartner" role="tab" aria-selected="false" data-i18n="mtabPartner">파트너</button>
   </div>
 
   <!-- ── 일반 회원: 내 계정 · 주문 ── -->
@@ -195,6 +201,7 @@ table.recent td b{font-variant-numeric:tabular-nums}
     <div class="ac-glance" id="memberGlance" aria-label="핵심 상태">
       <div class="ac-glance-item"><span class="ac-glance-k">AppConnect</span><b id="gAc">—</b><small id="gAcS"></small></div>
       <div class="ac-glance-item"><span class="ac-glance-k" data-i18n="g.orders">LaunchDesk 주문</span><b id="gOrders">—</b><small id="gOrdersS"></small></div>
+      <div class="ac-glance-item"><span class="ac-glance-k" data-i18n="g.games">내 웹게임</span><b id="gGames">—</b><small id="gGamesS"></small></div>
       <div class="ac-glance-item"><span class="ac-glance-k" data-i18n="g.saved">저장함</span><b id="gSaved">—</b><small id="gSavedS"></small></div>
     </div>
     <div class="ac-grid">
@@ -205,7 +212,6 @@ table.recent td b{font-variant-numeric:tabular-nums}
           <dt data-i18n="m.joined">가입일</dt><dd id="infoJoined">—</dd>
           <dt data-i18n="m.confirm">이메일 인증</dt><dd><span id="infoConfirm" class="ac-tag green">—</span></dd>
         </dl>
-        <p class="ac-muted" data-i18n="m.pwNote">비밀번호는 이메일 주소를 입력하고 ‘비밀번호를 잊으셨나요?’로 재설정합니다.</p>
       </article>
 
       <article class="ac-card ac-mini">
@@ -226,8 +232,15 @@ table.recent td b{font-variant-numeric:tabular-nums}
         <p id="ordersEmpty" class="ac-muted" hidden data-i18n="m.ordersNone">아직 LaunchDesk 주문이 없습니다.</p>
         <p id="ordersErr" class="ac-msg err" hidden data-i18n="m.ordersErr">주문 내역을 불러오지 못했습니다. 잠시 후 다시 열어 보십시오.</p>
         <ul id="ordersList" class="ac-orders"></ul>
-        <p class="ac-muted" data-i18n="m.ordersNote">주문 직후 받은 전용 링크로도 계정 없이 진행 상황을 확인할 수 있습니다.</p>
         <div class="ac-row"><a class="dx-button" href="/launchdesk/mypage.html" data-i18n="m.ordersOpen">주문 상세 · 진행 상황 보기</a></div>
+      </article>
+
+      <article class="ac-card ac-mini ac-wide" id="myGamesCard">
+        <div class="ac-minihead"><h2 data-i18n="m.games">내 웹게임</h2><span id="gamesCount" class="ac-tag grey">—</span></div>
+        <p id="gamesErr" class="ac-msg err" hidden data-i18n="m.gamesErr">내 웹게임을 불러오지 못했습니다.</p>
+        <ul id="gamesList" class="ac-orders"></ul>
+        <p id="gamesEmpty" class="ac-muted" hidden data-i18n="m.gamesNone">아직 등록 신청한 웹게임이 없습니다.</p>
+        <div class="ac-row"><a class="dx-button" href="/games/submit/" data-i18n="m.gamesNew">웹게임 등록 신청</a></div>
       </article>
 
       <article class="ac-card ac-mini">
@@ -238,7 +251,6 @@ table.recent td b{font-variant-numeric:tabular-nums}
 
       <article class="ac-card ac-mini">
         <h2 data-i18n="m.recent">최근 본 프롬프트</h2>
-        <p class="ac-muted" data-i18n="m.recentSub">이 브라우저에 저장된 최근 영상입니다.</p>
         <div id="recentClips" class="ac-recent"></div>
         <div class="ac-row"><button type="button" id="clearRecent" class="dx-outline-button" data-i18n="m.clear">기록 지우기</button><a class="dx-outline-button" href="/prompts/" data-i18n="m.browse">프롬프트 탐색</a></div>
       </article>
@@ -252,8 +264,8 @@ table.recent td b{font-variant-numeric:tabular-nums}
     <section id="viewPartnerRegister" hidden>
       <div class="ac-card">
         <h2 class="ac-h2" data-i18n="p.title">LaunchDesk 20% 파트너</h2>
-        <p class="ac-sub" id="partnerAbout" data-i18n="p.about">LaunchDesk는 AI·SaaS 제품을 전 세계 1,000+ 검증 디렉터리에 홍보해 주는 글로벌 마케팅 서비스입니다. ($39~$159, 고객 별도 가입·인증 없음)</p>
-        <p class="ac-sub" data-i18n="p.sub">LaunchDesk를 소개하고 유입된 유료 주문의 20%를 받으십시오. 아래 조건을 확인하고 신청하면 확인을 거쳐 승인됩니다. 가입비는 없습니다.</p>
+        <p class="ac-sub" id="partnerAbout" data-i18n="p.about">LaunchDesk는 AI·SaaS 제품을 전 세계 검증 디렉터리에 홍보해 주는 서비스입니다. ($39~$159, 고객 별도 가입·인증 없음)</p>
+        <p class="ac-sub" data-i18n="p.sub">LaunchDesk를 소개하고 유료 주문의 20%를 받으십시오. 신청 후 승인되면 활성화됩니다. 가입비는 없습니다.</p>
         <h3 class="ac-h3" data-i18n="p.termsTitle">파트너 조건 9가지</h3>
         <div class="ac-terms">
           <div class="ac-term"><b data-i18n="t1.b">유료 결제 20% 수익</b><span data-i18n="t1.s">추천 코드로 유입된 유료 결제 금액의 20% (환불·차지백 제외)</span></div>
@@ -271,26 +283,12 @@ table.recent td b{font-variant-numeric:tabular-nums}
 
       <div class="ac-card">
         <h2 class="ac-h2" data-i18n="reg.title">추천 코드 신청</h2>
-        <p class="ac-sub" data-i18n="reg.sub">희망 코드·정산 정보·홍보 채널을 입력해 신청하십시오. 확인을 거쳐 승인되면 추천 코드가 활성화됩니다. 가입비는 없습니다.</p>
+        <p class="ac-sub" data-i18n="reg.sub">희망 코드와 홍보 채널로 신청합니다. 승인되면 코드가 활성화되고, 정산 수단은 확정 수익 $30 이상부터 등록·신청할 수 있습니다.</p>
         <form id="regForm" class="ac-form" novalidate>
           <div class="ac-field">
             <label for="r_code" data-i18n-html="reg.codeLabel">희망 추천 코드 <span>(영문 대문자·숫자 3~20자)</span></label>
             <input id="r_code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="DXSTUDIO" required>
             <small id="codeCheck" role="status" aria-live="polite"></small>
-          </div>
-          <div class="ac-row2">
-            <div class="ac-field">
-              <label for="r_method" data-i18n="reg.method">정산 수단</label>
-              <select id="r_method">
-                <option value="wise">Wise</option>
-                <option value="payoneer">Payoneer</option>
-                <option value="paypal">PayPal</option>
-              </select>
-            </div>
-            <div class="ac-field">
-              <label for="r_email" data-i18n="reg.email">정산 이메일</label>
-              <input id="r_email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="payout@example.com" required>
-            </div>
           </div>
           <div class="ac-field">
             <label for="r_note" data-i18n-html="reg.noteLabel">홍보 채널 <span>(필수 · 채널 URL·계정)</span></label>
@@ -301,7 +299,6 @@ table.recent td b{font-variant-numeric:tabular-nums}
           </div>
           <p class="ac-msg" id="regMsg" role="status" aria-live="polite"></p>
         </form>
-        <p class="ac-fine" data-i18n="reg.fine">신청 후 확인을 거쳐 승인되면 추천 링크가 활성화됩니다. 승인 전에는 승인 대기로 표시되며, 정산 정보는 대시보드에서 언제든 수정할 수 있습니다.</p>
       </div>
     </section>
 
@@ -315,7 +312,7 @@ table.recent td b{font-variant-numeric:tabular-nums}
             <div class="code-chip" id="dashCode">—</div>
           </div>
           <div class="code-meta">
-            <small data-i18n="dash.linkLabel">전용 추천 링크 — 이 링크로 들어온 주문은 자동으로 내 코드에 기록됩니다</small>
+            <small data-i18n="dash.linkLabel">전용 추천 링크</small>
             <div class="link-row">
               <input id="dashLink" type="text" readonly aria-label="referral link">
               <button class="ac-btn sm" type="button" id="copyBtn" data-i18n="dash.copy">복사</button>
@@ -327,27 +324,30 @@ table.recent td b{font-variant-numeric:tabular-nums}
           <div class="stat"><div class="k" data-i18n="dash.s1k">클릭 수</div><div class="v" id="stClicks">0</div><div class="s" data-i18n="dash.s1s">추천 링크 유입</div></div>
           <div class="stat"><div class="k" data-i18n="dash.s2k">유료 주문</div><div class="v" id="stOrdersPaid">0</div><div class="s" id="stOrdersSub">—</div></div>
           <div class="stat"><div class="k" data-i18n="dash.s3k">확정 20% 수익</div><div class="v" id="stEarned">$0</div><div class="s" id="stRate">—</div></div>
-          <div class="stat"><div class="k" data-i18n="dash.s4k">정산 대기 · 완료</div><div class="v" id="stPending">$0</div><div class="s" id="stPaid">—</div></div>
+          <div class="stat"><div class="k" data-i18n="dash.s4k">지급 완료</div><div class="v" id="stPending">$0</div><div class="s" id="stPaid">—</div></div>
         </div>
 
         <div class="ac-divider"></div>
 
         <h3 class="ac-h3" style="margin-top:0" data-i18n="dash.recentTitle">최근 추천 건</h3>
-        <p class="ac-sub" data-i18n="dash.recentSub">날짜 · 패키지 · 상태 · 수수료만 표시합니다. 고객 이메일과 제품 정보는 파트너에게 공개되지 않습니다.</p>
         <div class="tbl-wrap">
           <table class="recent">
             <thead><tr><th data-i18n="dash.colDate">날짜</th><th data-i18n="dash.colPkg">패키지</th><th data-i18n="dash.colStatus">상태</th><th data-i18n="dash.colComm">수수료</th></tr></thead>
             <tbody id="recentBody"></tbody>
           </table>
         </div>
-        <p class="ac-muted" id="recentEmpty" hidden data-i18n="dash.empty">아직 추천 주문이 없습니다. 링크를 공유하면 여기에 집계됩니다.</p>
+        <p class="ac-muted" id="recentEmpty" hidden data-i18n="dash.empty">아직 추천 주문이 없습니다.</p>
 
         <div class="ac-divider"></div>
 
-        <h3 class="ac-h3" style="margin-top:0" data-i18n="dash.payoutTitle">정산 정보 수정</h3>
-        <p class="ac-sub" data-i18n="dash.payoutSub">정산 수단·이메일·홍보 채널은 언제든 바꿀 수 있습니다.</p>
+        <h3 class="ac-h3" style="margin-top:0" data-i18n="dash.payoutTitle">정산 수단</h3>
+        <div id="payoutLock" class="payout-lock" hidden>
+          <p class="payout-lock-msg" data-i18n="dash.lockMsg">확정 수익(누적) $30.00 이상부터 정산 수단 등록·신청 가능</p>
+          <div class="payout-bar" id="payoutBar" role="progressbar" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="0" aria-label="$30 정산 잠금 해제 진행률"><i id="payoutBarFill"></i></div>
+          <p class="payout-num" id="payoutNow">현재 $0.00 / $30.00</p>
+        </div>
         <form id="payoutForm" class="ac-form" novalidate>
-          <div class="ac-row2">
+          <div class="ac-row2" id="payoutFields" hidden>
             <div class="ac-field">
               <label for="p_method" data-i18n="reg.method">정산 수단</label>
               <select id="p_method">
@@ -361,6 +361,7 @@ table.recent td b{font-variant-numeric:tabular-nums}
               <input id="p_email" type="email" inputmode="email" maxlength="254" required>
             </div>
           </div>
+          <p class="ac-fine" id="payoutTax" style="margin:0 0 12px" hidden data-i18n="dash.taxNote">첫 정산 시 본인·세무 정보 제출 (국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스)</p>
           <div class="ac-field">
             <label for="p_note" data-i18n-html="reg.noteLabel">홍보 채널 <span>(필수 · 채널 URL·계정)</span></label>
             <input id="p_note" type="text" maxlength="200" required>
@@ -370,9 +371,9 @@ table.recent td b{font-variant-numeric:tabular-nums}
           </div>
           <p class="ac-msg" id="payoutMsg" role="status" aria-live="polite"></p>
         </form>
-        <p class="ac-fine" data-i18n="dash.fine">정산은 결제 확인 후 Net-30 기준, 누적 수수료 $30 이상일 때 Wise · Payoneer · PayPal(USD)로 지급합니다. 환불·차지백된 주문과 셀프 추천 주문은 수수료에서 제외됩니다.</p>
+        <p class="ac-fine" data-i18n="dash.fine">Net-30 · 누적 확정 수익 $30 이상 지급 · 환불·차지백·셀프 추천 제외</p>
       </div>
     </section>
   </div>
 </section>
-</main><nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261227e"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>
+</main><nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261227f"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>

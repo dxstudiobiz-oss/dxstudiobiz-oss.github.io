@@ -340,7 +340,7 @@ function partnerCard(it){
   var dl=el('dl','ad-dl');
   function row(k,node){dl.appendChild(el('dt',null,k));var dd=el('dd');if(typeof node==='string')dd.textContent=node;else dd.appendChild(node);dl.appendChild(dd);}
   row('신청 계정',it.user_email||'—');
-  row('정산 수단',(PAYOUT[it.payout_method]||it.payout_method||'—')+' · '+(it.payout_email||'—'));
+  row('정산 수단',(it.payout_method||it.payout_email)?((PAYOUT[it.payout_method]||it.payout_method||'—')+' · '+(it.payout_email||'—')):'미등록');
   row('홍보 채널',linkifyChannel(it.channel_note));
   row('집계','클릭 '+num(it.click_count)+' · 추천 주문 '+num(it.ref_orders)+' (유료 '+num(it.ref_orders_paid)+')');
   if(it.reviewed_at||it.review_note){
