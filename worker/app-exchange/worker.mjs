@@ -376,7 +376,7 @@ async fetch(req, env, ctx){
     if(route==='unified'){
       if(!secretReady(env))return error('인증 설정을 확인하세요.',503);
       if(typeof body.access!=='string'||body.access.length>8192||!/^[A-Za-z0-9_.-]+$/.test(body.access))return error('DX STUDIO에 다시 로그인하세요.',401);
-      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'manual',signal:AbortSignal.timeout(6000),
         headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:'Bearer '+body.access}});
       if(!response.ok)return error('DX STUDIO 로그인을 확인하세요.',401);
       const user=await response.json(),email=address(user.email);
@@ -443,7 +443,7 @@ async fetch(req, env, ctx){
         }
       }
       if(typeof body.access!=='string'||body.access.length>8192||!/^[A-Za-z0-9_.-]+$/.test(body.access))return error('LaunchDesk에 다시 로그인하세요.',401);
-      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+      const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'manual',signal:AbortSignal.timeout(6000),
         headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:'Bearer '+body.access}});
       if(!response.ok)return error('LaunchDesk 로그인을 확인하세요.',401);
       const user=await response.json(),email=address(user.email);

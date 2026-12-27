@@ -47,6 +47,7 @@ globalThis.fetch=()=>{throw Error("offline")};
  env.DX_SUPABASE_PUBLIC_KEY='public';
  let identity={id,email,email_confirmed_at:'2026-12-19'};
  globalThis.fetch=async (url,opt)=>{
+   assert.ok([undefined,'follow','manual'].includes(opt.redirect),'Workers fetch rejects redirect:'+opt.redirect);
    assert.equal(url,'https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user');
    return opt.headers.Authorization==='Bearer '+access?Response.json(identity):new Response('',{status:401});
  };

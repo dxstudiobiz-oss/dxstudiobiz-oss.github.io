@@ -1,6 +1,6 @@
 name = "dxstudio-app-exchange"
 main = "worker.mjs"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-12-09"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = false
 preview_urls = false
@@ -8,11 +8,15 @@ routes = [{ pattern = "dxstudio.dev/api/app-exchange/*", zone_name = "dxstudio.d
 
 [vars]
 SITE_ORIGIN = "https://dxstudio.dev"
+MAIL_FROM = "access@notify.dxstudio.dev"
+
+[ai]
+binding = "AI"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "dxstudio-app-exchange"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "54123a32-0f43-430d-929f-bc724b26d6a4"
 
 [triggers]
 crons = ["27 18 * * *", "*/5 * * * *"]

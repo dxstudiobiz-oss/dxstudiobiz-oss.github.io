@@ -72,7 +72,7 @@ export default {async fetch(req,env){
   if(req.headers.has('Authorization')){
     const bearer=req.headers.get('Authorization');
     if(!/^Bearer [\w.\-]{20,8192}$/.test(bearer))return json({error:'Invalid session'},401);
-    const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'error',signal:AbortSignal.timeout(6000),
+    const response=await fetch('https://czloroteotthrhzhgzuj.supabase.co/auth/v1/user',{redirect:'manual',signal:AbortSignal.timeout(6000),
       headers:{apikey:env.DX_SUPABASE_PUBLIC_KEY||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs',Authorization:bearer}});
     if(!response.ok)return json({error:'Sign in again'},401);
     const u=await response.json();
