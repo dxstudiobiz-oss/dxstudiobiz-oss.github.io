@@ -52,7 +52,7 @@ var I18N = {
     'err.generic': '문제가 발생했습니다. 잠시 후 다시 시도하십시오.',
     'err.notConfirmed': '이메일 인증이 아직 완료되지 않았습니다. 받은편지함의 인증 링크를 먼저 눌러 주세요.',
     'err.rateLimit': '요청이 너무 잦습니다. 잠시 후 다시 시도하십시오.',
-    'err.emailRate': '메일 발송 한도에 도달했습니다. 지금은 기본 메일 서버(시간당 2통)를 쓰고 있어, 한 시간이 지난 뒤에 다시 시도해야 합니다.',
+    'err.emailRate': '메일 발송 요청이 많습니다. 잠시 후 다시 시도해 주십시오.',
     'err.weakPw': '비밀번호가 너무 짧거나 단순합니다. 6자 이상의 다른 비밀번호를 쓰십시오.',
     'err.samePw': '이전과 다른 새 비밀번호를 입력하십시오.',
     'err.resetFail': '지금은 재설정 메일을 보낼 수 없습니다. 잠시 후 다시 시도하십시오.',
@@ -97,25 +97,26 @@ var I18N = {
     'pk.starter': 'Starter · 30곳', 'pk.growth': 'Growth · 60곳', 'pk.full': 'Everything · 100곳',
     'pk.scale': 'Scale · 150곳', 'pk.max': 'Max · 200곳', 'pk.monthly': 'Monthly Drip · 100곳',
     'p.title': 'LaunchDesk 20% 파트너',
-    'p.sub': 'LaunchDesk를 소개하고 유입된 유료 주문의 20%를 받으십시오. 아래 조건을 확인하고 희망 추천 코드를 입력하면 즉시 발급됩니다. 가입비는 없습니다.',
+    'p.about': 'LaunchDesk는 AI·SaaS 제품을 전 세계 1,000+ 검증 디렉터리에 홍보해 주는 글로벌 마케팅 서비스입니다. ($39~$159, 고객 가입·OTP 0번)',
+    'p.sub': 'LaunchDesk를 소개하고 유입된 유료 주문의 20%를 받으십시오. 아래 조건을 확인하고 신청하면 확인을 거쳐 승인됩니다. 가입비는 없습니다.',
     'p.termsTitle': '파트너 조건 9가지',
     'p.more': '전체 안내는 <a href="/launchdesk/partners/">LaunchDesk 파트너 프로그램 페이지</a>에서 볼 수 있습니다.',
     'p.loading': '파트너 정보를 불러오는 중…',
-    't1.b': '유료 결제 20% 수익', 't1.s': '추천 코드로 유입된 유료 결제 금액의 20%. 환불·차지백은 제외합니다.',
-    't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': '정산 수단은 셋 중 선택하며 USD로 지급합니다.',
-    't3.b': 'Net-30 · 최소 $30', 't3.s': '결제 확인 후 30일(Net-30) 기준으로 정산하며, 누적 수수료가 $30 이상일 때 지급합니다.',
-    't4.b': '선불·가입비 0원', 't4.s': '가입비도 선불 결제도 없이 시작합니다.',
-    't5.b': '고객 가입·OTP 0번', 't5.s': '고객은 계정을 만들 필요가 없습니다. 등록에 필요한 가입·OTP 인증은 LaunchDesk가 전부 대행합니다.',
-    't6.b': '24시간 내 제출', 't6.s': '결제 확인 후 24시간 이내에 제출합니다. 승인·게시 시점은 플랫폼 심사 기준에 따라 다릅니다.',
-    't7.b': '디렉터리 리스트 비공개', 't7.s': '전체 디렉터리 목록은 비공개이며 파트너에게도 공유하지 않습니다.',
-    't8.b': '셀프 추천 제외', 't8.s': '파트너 본인 이메일로 된 주문은 정산 대상에서 자동 제외됩니다.',
-    't9.b': '첫 정산 시 세무·본인확인', 't9.s': '첫 정산 신청 시 본인·세무 정보를 제출합니다(국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스).',
-    'reg.title': '추천 코드 발급', 'reg.sub': '희망 코드와 정산 정보를 입력하면 즉시 추천 코드가 발급됩니다. 가입비는 없습니다.',
+    't1.b': '유료 결제 20% 수익', 't1.s': '추천 코드로 유입된 유료 결제 금액의 20% (환불·차지백 제외)',
+    't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': '정산 수단 셋 중 선택 · USD로 지급',
+    't3.b': 'Net-30 · 최소 $30', 't3.s': '결제 확인 후 30일(Net-30) 기준 · 누적 수수료 $30 이상 지급',
+    't4.b': '선불·가입비 0원', 't4.s': '가입비·선불 결제 없이 시작',
+    't5.b': '고객 가입·OTP 0번', 't5.s': '고객 계정 생성·OTP 인증은 LaunchDesk가 전부 처리',
+    't6.b': '24시간 내 제출', 't6.s': '결제 확인 후 24시간 이내 제출 (승인·게시 시점은 플랫폼 심사에 따라 다름)',
+    't7.b': '디렉터리 리스트 비공개', 't7.s': '전체 디렉터리 목록은 비공개 (파트너에게도 미공유)',
+    't8.b': '셀프 추천 제외', 't8.s': '파트너 본인 이메일 주문은 정산 자동 제외',
+    't9.b': '첫 정산 시 세무·본인확인', 't9.s': '첫 정산 시 본인·세무 정보 제출 (국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스)',
+    'reg.title': '추천 코드 신청', 'reg.sub': '희망 코드·정산 정보·홍보 채널을 입력해 신청하십시오. 확인을 거쳐 승인되면 추천 코드가 활성화됩니다. 가입비는 없습니다.',
     'reg.codeLabel': '희망 추천 코드 <span>(영문 대문자·숫자 3~20자)</span>',
-    'reg.method': '정산 수단', 'reg.email': '정산 이메일', 'reg.noteLabel': '홍보 채널 한 줄 <span>(선택)</span>',
-    'reg.submit': '추천 코드 즉시 발급',
-    'reg.fine': '발급 즉시 대시보드가 열리며, 정산 조건은 이메일로 확인해 드립니다. 정산 정보는 대시보드에서 언제든 수정할 수 있습니다.',
-    'ph.code': '예: AIRESPO', 'ph.email': 'payout@example.com', 'ph.note': '예: X @myhandle · 뉴스레터 3,000명',
+    'reg.method': '정산 수단', 'reg.email': '정산 이메일', 'reg.noteLabel': '홍보 채널 <span>(필수 · 채널 URL·계정)</span>',
+    'reg.submit': '추천 코드 신청',
+    'reg.fine': '신청 후 확인을 거쳐 승인되면 추천 링크가 활성화됩니다. 승인 전에는 승인 대기로 표시되며, 정산 정보는 대시보드에서 언제든 수정할 수 있습니다.',
+    'ph.code': '예: DXSTUDIO', 'ph.email': 'payout@example.com', 'ph.note': '예: X @myhandle · 뉴스레터 주소',
     'code.checking': '코드 확인 중…', 'code.ok': '사용 가능한 코드입니다.', 'code.taken': '이미 사용 중인 코드입니다.',
     'code.invalid': '영문 대문자·숫자 3~20자로 입력하십시오.', 'code.reserved': '사용할 수 없는 예약어입니다.',
     'err.invalid_code': '코드는 영문 대문자·숫자 3~20자로 입력하십시오.',
@@ -124,8 +125,14 @@ var I18N = {
     'err.invalid_payout_method': '정산 수단을 선택하십시오.',
     'err.invalid_payout_email': '정산 이메일 형식을 확인하십시오.',
     'err.channel_note_too_long': '홍보 채널 설명은 200자 이내로 입력하십시오.',
+    'err.channel_note_required': '홍보 채널을 입력하십시오. 어디서 홍보하는지 채널 URL이나 계정을 적어 주십시오.',
     'err.already_registered': '이미 파트너로 등록된 계정입니다.',
+    'ps.pending': '승인 대기', 'ps.active': '승인 완료', 'ps.rejected': '반려', 'ps.suspended': '정지',
     'dash.title': '파트너 대시보드', 'dash.codeLabel': '내 추천 코드',
+    'dash.linkPending': '승인 후 활성화',
+    'dash.pendingNote': '승인 대기 중입니다. 신청 내용을 확인한 뒤 승인되면 추천 링크가 활성화됩니다.',
+    'dash.rejectedNote': '신청이 반려되었습니다. 아래 정산 정보·홍보 채널을 수정해 저장하거나 kslee@dxstudio.dev로 문의해 주십시오.',
+    'dash.suspendedNote': '현재 파트너 활동이 정지된 상태입니다. kslee@dxstudio.dev로 문의해 주십시오.',
     'dash.linkLabel': '전용 추천 링크 — 이 링크로 들어온 주문은 자동으로 내 코드에 기록됩니다',
     'dash.copy': '복사', 'dash.copied': '복사됨',
     'dash.s1k': '클릭 수', 'dash.s1s': '추천 링크 유입',
@@ -175,7 +182,7 @@ var I18N = {
     'err.generic': 'Something went wrong. Try again in a moment.',
     'err.notConfirmed': 'Your email is not verified yet. Click the verification link in your inbox first.',
     'err.rateLimit': 'Too many requests. Try again in a moment.',
-    'err.emailRate': 'Email sending limit reached. The built-in mail server allows 2 emails per hour — try again in an hour.',
+    'err.emailRate': 'Too many email requests. Please try again in a moment.',
     'err.weakPw': 'That password is too short or too simple. Use a different password of at least 6 characters.',
     'err.samePw': 'Enter a new password that differs from your old one.',
     'err.resetFail': 'Could not send the reset email right now. Try again in a moment.',
@@ -220,25 +227,26 @@ var I18N = {
     'pk.starter': 'Starter · 30 dirs', 'pk.growth': 'Growth · 60 dirs', 'pk.full': 'Everything · 100 dirs',
     'pk.scale': 'Scale · 150 dirs', 'pk.max': 'Max · 200 dirs', 'pk.monthly': 'Monthly Drip · 100 dirs',
     'p.title': 'LaunchDesk 20% partner',
-    'p.sub': 'Share LaunchDesk and earn 20% of every paid order you bring in. Check the terms below, pick your referral code and it is issued instantly. No sign-up fee.',
+    'p.about': 'LaunchDesk is a global marketing service that promotes AI & SaaS products across 1,000+ verified global directories ($39–$159, zero customer sign-ups or OTPs).',
+    'p.sub': 'Share LaunchDesk and earn 20% of every paid order you bring in. Check the terms below and apply — every application is reviewed before approval. No sign-up fee.',
     'p.termsTitle': 'Nine partner terms',
     'p.more': 'The full guide is on the <a href="/launchdesk/partners/">LaunchDesk partner program page</a>.',
     'p.loading': 'Loading partner details…',
-    't1.b': '20% of paid orders', 't1.s': '20% of the paid order amount from orders placed with your code. Refunds and chargebacks are excluded.',
-    't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': 'Pick one of three payout methods; paid in USD.',
-    't3.b': 'Net-30 · $30 minimum', 't3.s': 'Payouts run Net-30 after payment confirmation, with a $30 minimum balance.',
-    't4.b': 'No upfront cost', 't4.s': 'No sign-up fee and no upfront payment.',
-    't5.b': 'Zero sign-up or OTP for customers', 't5.s': 'Your customers never create an account. LaunchDesk handles all account creation and OTP verification for the listings.',
-    't6.b': 'Submitted within 24 hours', 't6.s': 'We submit within 24 hours of payment confirmation. Approval and live timing vary by each platform’s review.',
-    't7.b': 'Private directory list', 't7.s': 'The full directory list stays private and is not shared with partners.',
-    't8.b': 'Self-referrals excluded', 't8.s': 'Orders placed with your own partner email are automatically excluded from commission.',
-    't9.b': 'Tax & ID check at first payout', 't9.s': 'Identity and tax details are submitted at the first payout request (3.3% withholding for Korean individuals · tax invoice for Korean businesses · overseas invoice).',
-    'reg.title': 'Get your referral code', 'reg.sub': 'Enter a preferred code and payout details — your referral code is issued immediately. No sign-up fee.',
+    't1.b': '20% of paid orders', 't1.s': '20% of paid order amount from your code (refunds and chargebacks excluded)',
+    't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': 'Pick one of three payout methods · paid in USD',
+    't3.b': 'Net-30 · $30 minimum', 't3.s': 'Net-30 after payment confirmation · paid from $30 cumulative',
+    't4.b': 'No upfront cost', 't4.s': 'No sign-up fee, no upfront payment',
+    't5.b': 'Zero sign-up or OTP for customers', 't5.s': 'LaunchDesk handles all customer account creation and OTP verification',
+    't6.b': 'Submitted within 24 hours', 't6.s': 'Submitted within 24 hours of payment confirmation (live timing varies by platform review)',
+    't7.b': 'Private directory list', 't7.s': 'Full directory list stays private (not shared with partners)',
+    't8.b': 'Self-referrals excluded', 't8.s': 'Orders with your own partner email are excluded automatically',
+    't9.b': 'Tax & ID check at first payout', 't9.s': 'ID and tax details at first payout (3.3% withholding for Korean individuals · tax invoice for Korean businesses · overseas invoice)',
+    'reg.title': 'Apply for a referral code', 'reg.sub': 'Enter your preferred code, payout details and promo channel. Once your application is reviewed and approved, your referral code is activated. No sign-up fee.',
     'reg.codeLabel': 'Preferred referral code <span>(A–Z, 0–9, 3–20 characters)</span>',
-    'reg.method': 'Payout method', 'reg.email': 'Payout email', 'reg.noteLabel': 'Promo channel in one line <span>(optional)</span>',
-    'reg.submit': 'Issue my code now',
-    'reg.fine': 'The dashboard opens as soon as your code is issued, and payout terms are confirmed by email. You can change payout details anytime from the dashboard.',
-    'ph.code': 'e.g. AIRESPO', 'ph.email': 'payout@example.com', 'ph.note': 'e.g. X @myhandle · newsletter 3,000 subs',
+    'reg.method': 'Payout method', 'reg.email': 'Payout email', 'reg.noteLabel': 'Promo channel <span>(required · channel URL or account)</span>',
+    'reg.submit': 'Submit partner application',
+    'reg.fine': 'After review and approval your referral link becomes active. Until then the dashboard shows your application as under review, and you can update payout details anytime.',
+    'ph.code': 'e.g. DXSTUDIO', 'ph.email': 'payout@example.com', 'ph.note': 'e.g. X @myhandle · newsletter URL',
     'code.checking': 'Checking…', 'code.ok': 'This code is available.', 'code.taken': 'This code is already taken.',
     'code.invalid': 'Use 3–20 uppercase letters or digits.', 'code.reserved': 'This code is reserved.',
     'err.invalid_code': 'Use 3–20 uppercase letters or digits.',
@@ -247,8 +255,14 @@ var I18N = {
     'err.invalid_payout_method': 'Pick a payout method.',
     'err.invalid_payout_email': 'Check the payout email address.',
     'err.channel_note_too_long': 'Keep the channel note within 200 characters.',
+    'err.channel_note_required': 'Enter your promo channel — where you promote, with the channel URL or account.',
     'err.already_registered': 'This account is already a partner.',
+    'ps.pending': 'Under review', 'ps.active': 'Approved', 'ps.rejected': 'Declined', 'ps.suspended': 'Suspended',
     'dash.title': 'Partner dashboard', 'dash.codeLabel': 'Your referral code',
+    'dash.linkPending': 'Active after approval',
+    'dash.pendingNote': 'Your application is under review. The referral link activates once it is approved.',
+    'dash.rejectedNote': 'Your application was declined. Update your payout details and promo channel below to request another review, or contact kslee@dxstudio.dev.',
+    'dash.suspendedNote': 'Partner activity is currently suspended. Contact kslee@dxstudio.dev.',
     'dash.linkLabel': 'Your referral link — orders that arrive through it are automatically attributed to your code',
     'dash.copy': 'Copy', 'dash.copied': 'Copied',
     'dash.s1k': 'Clicks', 'dash.s1s': 'Referral link visits',
@@ -286,7 +300,7 @@ var state = {
 var MSG_KEYS = {
   invalid_code: 'err.invalid_code', reserved_code: 'err.reserved_code', code_taken: 'err.code_taken',
   invalid_payout_method: 'err.invalid_payout_method', invalid_payout_email: 'err.invalid_payout_email',
-  channel_note_too_long: 'err.channel_note_too_long', already_registered: 'err.already_registered',
+  channel_note_too_long: 'err.channel_note_too_long', channel_note_required: 'err.channel_note_required', already_registered: 'err.already_registered',
   not_authenticated: 'err.generic', not_registered: 'err.generic'
 };
 function renderMsgs() {
@@ -823,9 +837,10 @@ $('regForm').addEventListener('submit', async function (e) {
   var method = $('r_method').value, email = $('r_email').value.trim(), note = $('r_note').value.trim();
   if (!/^[A-Z0-9]{3,20}$/.test(code)) { state.regMsg = { type: 'err', key: 'err.invalid_code' }; renderMsgs(); $('r_code').focus(); return; }
   if (!validEmail(email)) { state.regMsg = { type: 'err', key: 'err.invalid_payout_email' }; renderMsgs(); $('r_email').focus(); return; }
+  if (!note) { state.regMsg = { type: 'err', key: 'err.channel_note_required' }; renderMsgs(); $('r_note').focus(); return; }
   var btn = $('regSubmit'); btn.disabled = true; state.regMsg = null; renderMsgs();
   try {
-    var r = await state.sb.rpc('register_launchdesk_partner', { p_code: code, p_payout_method: method, p_payout_email: email, p_channel_note: note || null });
+    var r = await state.sb.rpc('register_launchdesk_partner', { p_code: code, p_payout_method: method, p_payout_email: email, p_channel_note: note });
     if (r.error) throw r.error;
     $('regForm').reset();
     await loadDashboard();
@@ -870,8 +885,17 @@ function renderPartner() {
 function renderDashboard() {
   var d = state.dash; if (!d || !d.partner) return;
   var p = d.partner, s = d.stats || {}, rows = d.recent || [];
+  var pstatus = p.status || 'pending';
+  var active = pstatus === 'active';
   $('dashCode').textContent = p.code;
-  $('dashLink').value = LANDING + '?ref=' + encodeURIComponent(p.code);
+  var badge = $('dashStatus');
+  if (badge) { badge.hidden = false; badge.textContent = t('ps.' + pstatus) || pstatus; badge.className = 'ac-tag ' + (active ? 'green' : pstatus === 'pending' ? 'amber' : 'grey'); }
+  var noteEl = $('dashPendingNote');
+  if (noteEl) { noteEl.hidden = active; noteEl.textContent = active ? '' : t(pstatus === 'rejected' ? 'dash.rejectedNote' : pstatus === 'suspended' ? 'dash.suspendedNote' : 'dash.pendingNote'); }
+  var linkEl = $('dashLink'), copyEl = $('copyBtn');
+  linkEl.value = active ? (LANDING + '?ref=' + encodeURIComponent(p.code)) : '';
+  linkEl.disabled = !active; linkEl.placeholder = active ? '' : t('dash.linkPending');
+  if (copyEl) copyEl.disabled = !active;
   $('stClicks').textContent = String(s.clicks != null ? s.clicks : 0);
   $('stOrdersPaid').textContent = String(s.orders_paid != null ? s.orders_paid : 0);
   $('stOrdersSub').textContent = t('dash.s2s').replace('{n}', String(s.orders_total != null ? s.orders_total : 0));
@@ -919,9 +943,10 @@ $('payoutForm').addEventListener('submit', async function (e) {
   if (!state.sb || !state.session) return;
   var method = $('p_method').value, email = $('p_email').value.trim(), note = $('p_note').value.trim();
   if (!validEmail(email)) { state.payoutMsg = { type: 'err', key: 'err.invalid_payout_email' }; renderMsgs(); $('p_email').focus(); return; }
+  if (!note) { state.payoutMsg = { type: 'err', key: 'err.channel_note_required' }; renderMsgs(); $('p_note').focus(); return; }
   var btn = $('payoutSubmit'); btn.disabled = true;
   try {
-    var r = await state.sb.rpc('update_launchdesk_partner_payout', { p_payout_method: method, p_payout_email: email, p_channel_note: note || null });
+    var r = await state.sb.rpc('update_launchdesk_partner_payout', { p_payout_method: method, p_payout_email: email, p_channel_note: note });
     if (r.error) throw r.error;
     $('payoutForm').dataset.dirty = '';
     await loadDashboard();

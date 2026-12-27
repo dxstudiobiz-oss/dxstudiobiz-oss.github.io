@@ -218,3 +218,7 @@ html[data-dx-theme=dark] .dx-partner b{color:#eef6f1}
  .dx-sitebar .dx-action{padding:5px 4px!important}
  .dx-sitebar .dx-lang button{padding:5px 3px}
 }
+
+/* Korean line breaking (2026-12-27): keep words whole on Korean pages; long links, code and emails may still break anywhere. */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}

@@ -1246,3 +1246,7 @@ html[data-dx-theme="dark"] .mo-page .dx-sitebar,html[data-dx-theme="dark"] .dx-s
  .mo-sponsor-copy{grid-area:2/1/3/3}
  .mo-sponsor-stats{grid-column:1/3;justify-self:start}
 }
+
+/* Korean line breaking (2026-12-27): keep words whole on Korean pages; long links, code and emails may still break anywhere. */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}

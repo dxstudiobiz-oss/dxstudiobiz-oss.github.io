@@ -345,3 +345,7 @@ html[lang="ja"] .st-lede,html[lang="ja"] .st-tagline,html[lang="ja"] .st-credit,
 .st-tools span{font-size:.76rem;color:#62646f;line-height:1.45;word-break:keep-all}
 @media(max-width:980px){.st-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.st-tools{grid-template-columns:1fr;gap:8px}}
+
+/* Korean line breaking (2026-12-27): keep words whole on Korean pages; long links, code and emails may still break anywhere. */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}

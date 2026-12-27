@@ -190,3 +190,7 @@ html[data-dx-theme="dark"] .mo-page .dx-sitebar,html[data-dx-theme="dark"] .dx-s
 .mo-sub b{font-size:.68rem;font-weight:700;color:var(--mo-accent);font-variant-numeric:tabular-nums}
 .mo-sub span{font-size:.76rem;line-height:1.4;color:var(--mo-muted);word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:760px){.mo-sub{grid-template-columns:1fr;gap:8px}}
+
+/* Korean line breaking (2026-12-27): keep words whole on Korean pages; long links, code and emails may still break anywhere. */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}
