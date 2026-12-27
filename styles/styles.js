@@ -17,6 +17,14 @@
     "auto": { ko: "하드웨어·모빌리티", en: "Hardware · Mobility", ja: "ハードウェア・モビリティ", zh: "硬件 · 出行" },
     "health": { ko: "헬스·교육", en: "Health · Education", ja: "ヘルス・教育", zh: "健康 · 教育" }
   };
+  var CATS = {
+    "dashboard": { ko: "대시보드 · SaaS", en: "Dashboard · SaaS", ja: "ダッシュボード · SaaS", zh: "仪表盘 · SaaS" },
+    "bold": { ko: "볼드 · 임팩트", en: "Bold · Impact", ja: "ボールド · インパクト", zh: "大胆 · 冲击力" },
+    "commerce": { ko: "커머스", en: "Commerce", ja: "コマース", zh: "电商" },
+    "editorial": { ko: "에디토리얼", en: "Editorial", ja: "エディトリアル", zh: "编辑风" },
+    "fintech": { ko: "핀테크", en: "Fintech", ja: "フィンテック", zh: "金融科技" },
+    "hero": { ko: "히어로 · 랜딩", en: "Hero · Landing", ja: "ヒーロー · ランディング", zh: "首屏 · 落地页" }
+  };
   var FILTERS = [
     { id: "all", ko: "전체", en: "All", ja: "すべて", zh: "全部" },
     { id: "dark", ko: "다크", en: "Dark", ja: "ダーク", zh: "深色" },
@@ -49,8 +57,8 @@
       previewAria: function (name) { return name + " DESIGN.md 보기"; },
       dialogHint: "커서·클로드 코드 등 AI 도구에 그대로 붙여 넣으세요.",
       countColors: function (n) { return "컬러 " + n + "개"; },
-      shot: "실제 홈페이지 캡처", mock: "컬러 기반 스타일 프리뷰",
-      source: "출처",
+      shot: "미리보기", mock: "스타일 목업",
+      source: "출처", sourceOpen: "원본 사이트 ↗", sourceAria: function (name) { return name + " 원본 사이트 열기 (새 창)"; },
       stats: "스타일",
       fav: "찜", favSaved: "찜됨", favAddAria: "찜하기", favRemoveAria: "찜 해제",
       favsTab: "찜한 목록", recentTab: "최근 복사",
@@ -81,8 +89,8 @@
       previewAria: function (name) { return "View " + name + " DESIGN.md"; },
       dialogHint: "Paste it straight into Cursor, Claude Code, Codex or v0.",
       countColors: function (n) { return n + " colors"; },
-      shot: "Real homepage capture", mock: "Palette-driven style preview",
-      source: "Source",
+      shot: "Preview", mock: "Style mockup",
+      source: "Source", sourceOpen: "Original site ↗", sourceAria: function (name) { return "Open the original " + name + " site (new tab)"; },
       stats: "Styles",
       fav: "Save", favSaved: "Saved", favAddAria: "Save to favorites", favRemoveAria: "Remove from favorites",
       favsTab: "Favorites", recentTab: "Recent copies",
@@ -113,8 +121,8 @@
       previewAria: function (name) { return name + " のDESIGN.mdを見る"; },
       dialogHint: "Cursor・Claude CodeなどのAIツールにそのまま貼り付けてください。",
       countColors: function (n) { return "カラー " + n + "色"; },
-      shot: "実際のホームページキャプチャ", mock: "カラーベースのスタイルプレビュー",
-      source: "出典",
+      shot: "プレビュー", mock: "スタイルモックアップ",
+      source: "出典", sourceOpen: "元サイト ↗", sourceAria: function (name) { return name + " の元サイトを開く（新しいタブ）"; },
       stats: "スタイル",
       fav: "お気に入り", favSaved: "お気に入り済み", favAddAria: "お気に入りに追加", favRemoveAria: "お気に入りから外す",
       favsTab: "お気に入り", recentTab: "最近コピー",
@@ -145,8 +153,8 @@
       previewAria: function (name) { return "查看 " + name + " 的 DESIGN.md"; },
       dialogHint: "直接粘贴到 Cursor、Claude Code、Codex 或 v0 等 AI 工具中。",
       countColors: function (n) { return "配色 " + n + " 种"; },
-      shot: "真实首页截图", mock: "基于配色的风格预览",
-      source: "来源",
+      shot: "预览", mock: "样式样机",
+      source: "来源", sourceOpen: "原站 ↗", sourceAria: function (name) { return "打开 " + name + " 原站（新窗口）"; },
       stats: "风格",
       fav: "收藏", favSaved: "已收藏", favAddAria: "加入收藏", favRemoveAria: "取消收藏",
       favsTab: "我的收藏", recentTab: "最近复制",
@@ -272,6 +280,13 @@
     return h;
   }
 
+  function hashMod(str, mod) {
+    var h = 7;
+    str = String(str || "");
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 1000003;
+    return h % mod;
+  }
+
   function token(style, key) {
     var cols = style.colors || [];
     for (var i = 0; i < cols.length; i++) {
@@ -287,9 +302,16 @@
   }
 
   function previewFont(style) {
-    if (style.serif) return '"Source Serif 4", Georgia, "Times New Roman", serif';
-    if (/mono|code|menlo|consolas|courier/i.test(style.font || "")) return 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    return '"Inter", "Pretendard Variable", system-ui, -apple-system, sans-serif';
+    var own = String(style.font || "").replace(/["'\\]/g, "").trim();
+    var lead = own ? '"' + own + '", ' : "";
+    if (style.serif) return lead + '"Source Serif 4", Georgia, "Times New Roman", serif';
+    if (/mono|code|menlo|consolas|courier/i.test(own)) return 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    return lead + '"Inter", "Pretendard Variable", system-ui, -apple-system, sans-serif';
+  }
+
+  function catLabel(style) {
+    var c = CATS[style.cat || "hero"] || CATS.hero;
+    return c[lang] || c.en;
   }
 
   function sourceHost(style) {
@@ -321,7 +343,7 @@
     return "--st-accent:" + accent + ";--pv-bg:" + bg + ";--pv-surface:" + surface + ";--pv-text:" + text +
       ";--pv-muted:" + muted + ";--pv-accent:" + accent + ";--pv-accent2:" + accent2 + ";--pv-action:" + action +
       ";--pv-action-text:" + actionText + ";--pv-radius:" + (style.radius || "8px") + ";--pv-display:" + previewFont(style) +
-      ";--pv-wf:" + (style.weight || 500);
+      ";--pv-font:" + previewFont(style) + ";--pv-wf:" + (style.weight || 500);
   }
 
   /* ------------------------------------------------------------ palette-driven mock previews (6 templates) */
@@ -332,91 +354,36 @@
   }
 
   function mockHtml(style) {
+    /* Differentiated mini-hero preview drawn only from the style's own data:
+       name, tagline, palette (bg/surface/text/muted/accent/action), action, radius, font, weight, category. */
     var name = esc(style.name);
-    var cat = style.cat || "hero";
     var tag = esc(shortTag(style));
-    var h = hashNum(style.id);
-    var host = esc(sourceHost(style));
-    var tagLabel = esc((style.tags && style.tags[0] && TAGS[style.tags[0]]) ? TAGS[style.tags[0]][lang] : ui("스타일", "Style", "スタイル", "风格"));
-
-    if (cat === "dashboard") {
-      var bars = [52, 78, 44, 88, 64, 96, 58, 84, 72, 100].map(function (v, i) {
-        return '<i style="height:' + Math.max(22, Math.min(100, v + ((h >>> (i * 3)) % 15) - 7)) + '%"></i>';
-      }).join("");
-      return '<span class="mk mk-dash" aria-hidden="true">' +
-        '<span class="mk-side"><span class="mk-logo"><i></i>' + name + '</span>' +
-          '<span class="mk-navline on"></span><span class="mk-navline"></span><span class="mk-navline"></span><span class="mk-navline mk-navline-s"></span><span class="mk-navline"></span></span>' +
-        '<span class="mk-dash-main">' +
-          '<span class="mk-top"><span class="mk-title">Overview</span><span class="mk-pill">⌘ K</span></span>' +
-          '<span class="mk-tiles"><span class="mk-tile"><em>Deploys</em><strong>24.8k</strong></span>' +
-            '<span class="mk-tile"><em>Active</em><strong>1,204</strong></span>' +
-            '<span class="mk-tile mk-tile-accent"><em>Uptime</em><strong>99.9%</strong></span></span>' +
-          '<span class="mk-chart">' + bars + '</span>' +
-        '</span></span>';
-    }
-
-    if (cat === "editorial") {
-      return '<span class="mk mk-ed" aria-hidden="true">' +
-        '<span class="mk-ed-top"><span class="mk-logo">' + name + '</span><span class="mk-ed-date">' + tagLabel + ' · No. ' + (1 + (h % 99)) + '</span></span>' +
-        '<span class="mk-ed-rule"></span>' +
-        '<span class="mk-ed-grid">' +
-          '<span class="mk-ed-copy"><span class="mk-kicker">' + host + '</span>' +
-            '<span class="mk-h1">' + name + '</span>' +
-            '<span class="mk-ed-lead">' + tag + '</span>' +
-            '<span class="mk-byline"><i></i><b></b></span></span>' +
-          '<span class="mk-ed-art"><i></i><b></b><u></u></span>' +
-        '</span></span>';
-    }
-
-    if (cat === "fintech") {
-      var pts = "0," + (60 - (h % 12)) + " 24," + (42 + (h % 9)) + " 48," + (50 - (h % 10)) + " 72," + (22 + (h % 8)) + " 100," + (30 + (h % 11)) + " 128," + (12 + (h % 6));
-      var h2 = hashNum(style.id + "x");
-      var pts2 = "0," + (52 - (h2 % 12)) + " 24," + (30 + (h2 % 10)) + " 48," + (46 - (h2 % 8)) + " 72," + (26 + (h2 % 9)) + " 100," + (36 + (h2 % 7)) + " 128," + (20 + (h2 % 8));
-      return '<span class="mk mk-fin" aria-hidden="true">' +
-        '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-pill">' + tagLabel + '</span></span>' +
-        '<span class="mk-fin-body">' +
-          '<span class="mk-fin-head"><span class="mk-k">Total balance</span><span class="mk-amount">$248,930<span>.00</span></span>' +
-            '<span class="mk-chip">▲ 12.4%</span></span>' +
-          '<span class="mk-spark"><svg viewBox="0 0 128 70" preserveAspectRatio="none"><polyline class="mk-sp1" points="' + pts + '"/><polyline class="mk-sp2" points="' + pts2 + '"/></svg></span>' +
-          '<span class="mk-cards"><span class="mk-bank mk-bank-a"><b>' + name.toUpperCase().slice(0, 14) + '</b><em>•••• 4021</em></span>' +
-            '<span class="mk-bank mk-bank-b"><b>VISA</b><em>•••• 8890</em></span></span>' +
-        '</span></span>';
-    }
-
-    if (cat === "commerce") {
-      return '<span class="mk mk-shop" aria-hidden="true">' +
-        '<span class="mk-nav"><span class="mk-logo">' + name + '</span><span class="mk-searchbar"></span><span class="mk-cart"><i></i></span></span>' +
-        '<span class="mk-chips"><i class="on"></i><i></i><i></i><i></i></span>' +
-        '<span class="mk-products">' +
-          '<span class="mk-prod"><span class="mk-photo mk-ph-a"></span><span class="mk-line"></span><span class="mk-price">$' + (19 + (h % 70)) + '</span></span>' +
-          '<span class="mk-prod"><span class="mk-photo mk-ph-b"></span><span class="mk-line"></span><span class="mk-price">$' + (29 + ((h >>> 4) % 90)) + '</span></span>' +
-          '<span class="mk-prod"><span class="mk-photo mk-ph-c"></span><span class="mk-line"></span><span class="mk-price">$' + (15 + ((h >>> 8) % 60)) + '</span></span>' +
-        '</span></span>';
-    }
-
-    if (cat === "bold") {
-      return '<span class="mk mk-bold" aria-hidden="true">' +
-        '<span class="mk-blob mk-blob-a"></span><span class="mk-blob mk-blob-b"></span>' +
-        '<span class="mk-nav"><span class="mk-logo">' + name + '</span><span class="mk-menu"><i></i><i></i></span></span>' +
-        '<span class="mk-bold-title">' + name + '</span>' +
-        '<span class="mk-bold-sub">' + tag + '</span>' +
-        '<span class="mk-marquee"><b>DESIGN SYSTEM</b><b>·</b><b>COPY READY</b><b>·</b><b>' + name.toUpperCase() + '</b></span>' +
-        '<span class="mk-cta mk-cta-accent">Explore ↗</span>' +
-        '</span>';
-    }
-
-    /* hero — product / SaaS landing */
-    return '<span class="mk mk-hero" aria-hidden="true">' +
-      '<span class="mk-glow mk-glow-a"></span><span class="mk-glow mk-glow-b"></span>' +
-      '<span class="mk-nav"><span class="mk-logo"><i></i>' + name + '</span><span class="mk-links"><b></b><b></b><b></b></span><span class="mk-cta mk-cta-accent mk-cta-xs">' + ui("시작하기", "Sign up", "始める", "开始使用") + '</span></span>' +
-      '<span class="mk-hero-body">' +
-        '<span class="mk-badge">' + tagLabel + '</span>' +
-        '<span class="mk-h1">' + name + '<br><span>' + ui("디자인 스타일", "design system", "デザインスタイル", "设计系统") + '</span></span>' +
-        '<span class="mk-sub">' + tag + '</span>' +
-        '<span class="mk-ctas"><span class="mk-cta mk-cta-accent">' + ui("지금 시작", "Get started", "今すぐ始める", "立即开始") + '</span><span class="mk-cta mk-cta-ghost">' + ui("더 알아보기", "Learn more", "詳しく見る", "了解更多") + '</span></span>' +
+    var lay = hashMod(style.id + "|l", 4);
+    var deco = hashMod(style.id + "|d", 3);
+    var cat = esc(catLabel(style));
+    var font = String(style.font || "").trim();
+    var weight = style.weight ? String(style.weight) : "";
+    var fontMeta = esc([font, weight].filter(Boolean).join(" · "));
+    var radius = esc(style.radius || "8px");
+    var action = esc(String(style.action || tokHex(style, "accent", "#2563eb")).toLowerCase());
+    var cols = (style.colors || []).slice(0, 6);
+    var dots = cols.map(function (c) { return '<i style="background:' + esc(c[0]) + '"></i>'; }).join("");
+    var cta = esc(ui("시작하기", "Start", "始める", "开始"));
+    return '<span class="mk mkl-' + lay + ' mkd-' + deco + '" aria-hidden="true">' +
+      '<span class="mk-deco"><i></i><i></i><i></i></span>' +
+      '<span class="mk-top"><span class="mk-brand"><i class="mk-mark"></i>' + name + '</span><span class="mk-cat">' + cat + '</span></span>' +
+      '<span class="mk-copy">' +
+        '<span class="mk-tag">' + tag + '</span>' +
+        '<span class="mk-name">' + name + '</span>' +
+        '<span class="mk-ctas"><span class="mk-cta">' + cta + ' →</span><span class="mk-hex">' + action + '</span></span>' +
       '</span>' +
-      '<span class="mk-hero-card"><span class="mk-hc-bar"></span><span class="mk-hc-row"><i></i><i></i><i></i></span><span class="mk-hc-rows"><b></b><b></b><b></b></span></span>' +
-      '</span>';
+      '<span class="mk-sample">' +
+        '<span class="mk-s-bar"><i></i><i></i></span>' +
+        '<span class="mk-s-rows"><b></b><b></b><b></b></span>' +
+        '<span class="mk-s-dots">' + dots + '</span>' +
+        '<span class="mk-s-font">' + fontMeta + (fontMeta ? ' · ' : '') + radius + '</span>' +
+      '</span>' +
+    '</span>';
   }
 
   function previewBlock(style) {
@@ -443,20 +410,22 @@
     var eager = (style.hasPreview && index < 4) ? ' loading="eager" fetchpriority="high"' : '';
     var img = previewBlock(style);
     if (style.hasPreview && eager) img = img.replace(' loading="lazy"', eager);
+    var zoomLabel = style.hasPreview ? ui("미리보기", "Preview", "プレビュー", "预览") : ui("보기", "Open", "見る", "查看");
+    var kindChip = '<span class="st-kind' + (style.hasPreview ? " is-shot" : " is-mock") + '">' + esc(style.hasPreview ? t("shot") : t("mock")) + '</span>';
 
     return '<article class="st-card' + (style.hasPreview ? " has-shot" : " st-mockcard") + '" data-id="' + esc(style.id) + '" data-theme="' + esc(style.theme) + '" data-cat="' + esc(style.cat || "hero") + '" style="' + esc(pvStyle) + '">' +
       '<button type="button" class="st-pv" data-action="view" data-id="' + esc(style.id) + '" aria-label="' + esc(t("previewAria")(style.name)) + '">' +
         '<span class="st-pv-img' + (style.hasPreview ? "" : " is-mock") + '">' + img +
           '<span class="st-pv-scrim" aria-hidden="true"></span>' +
           '<span class="st-pv-host" aria-hidden="true">' + esc(sourceHost(style)) + '</span>' +
-          '<span class="st-pv-zoom" aria-hidden="true">' + esc(ui("미리보기", "Preview", "プレビュー", "预览")) + '</span>' +
+          '<span class="st-pv-zoom" aria-hidden="true">' + esc(zoomLabel) + '</span>' +
         "</span>" +
         '<span class="st-swatches" aria-hidden="true">' + swatches + "</span>" +
       "</button>" +
       '<div class="st-body">' +
-        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-card-tools"><span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(themeLabel) + '</span><button type="button" class="st-fav' + (isFav(style.id) ? " on" : "") + '" data-action="fav" data-id="' + esc(style.id) + '" aria-pressed="' + (isFav(style.id) ? "true" : "false") + '" aria-label="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '" title="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '">' + (isFav(style.id) ? "♥" : "♡") + '</button></span></div>' +
+        '<div class="st-card-head"><h2 class="st-name">' + esc(style.name) + '</h2><span class="st-card-tools">' + kindChip + '<span class="st-theme st-theme-' + esc(style.theme) + '">' + esc(themeLabel) + '</span><button type="button" class="st-fav' + (isFav(style.id) ? " on" : "") + '" data-action="fav" data-id="' + esc(style.id) + '" aria-pressed="' + (isFav(style.id) ? "true" : "false") + '" aria-label="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '" title="' + esc((isFav(style.id) ? t("favRemoveAria") : t("favAddAria")) + ": " + style.name) + '">' + (isFav(style.id) ? "♥" : "♡") + '</button></span></div>' +
         '<p class="st-tagline">' + esc(title) + "</p>" +
-        (tags ? '<div class="st-tags">' + tags + "</div>" : "") +
+        (tags || style.source ? '<div class="st-tags">' + tags + sourceLinkHtml(style, "st-tag st-site") + "</div>" : "") +
         '<dl class="st-keys">' +
           '<div><dt>' + esc(t("bg")) + '</dt><dd><i class="st-dot" style="background:' + esc(bgHex) + '"></i>' + esc(bgHex.toUpperCase()) + "</dd></div>" +
           '<div><dt>' + esc(t("text")) + '</dt><dd><i class="st-dot" style="background:' + esc(textHex) + '"></i>' + esc(textHex.toUpperCase()) + "</dd></div>" +
@@ -470,6 +439,12 @@
         "</div>" +
       "</div>" +
     "</article>";
+  }
+
+  function sourceLinkHtml(style, cls) {
+    if (!style || !style.source) return "";
+    var host = sourceHost(style);
+    return '<a class="' + cls + '" href="' + esc(style.source) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t("sourceAria")(style.name)) + '" title="' + esc(host) + '">' + esc(t("sourceOpen")) + "</a>";
   }
 
   /* ------------------------------------------------------------ filter, search, paged rendering */
@@ -732,7 +707,7 @@
     var previewChip = '<span class="st-tag st-tag-plain">' + esc(style.hasPreview ? t("shot") : t("mock")) + "</span>";
     dialogChips.innerHTML = themeChip(style) +
       (style.tags || []).map(function (tag) { return '<span class="st-tag">' + esc(TAGS[tag] ? TAGS[tag][lang] : tag) + "</span>"; }).join("") +
-      '<span class="st-tag st-tag-plain">' + esc(t("countColors")((style.colors || []).length)) + "</span>" + previewChip;
+      '<span class="st-tag st-tag-plain">' + esc(t("countColors")((style.colors || []).length)) + "</span>" + previewChip + sourceLinkHtml(style, "st-tag st-site");
 
     if (style.hasPreview) {
       if (dialogPreview) { dialogPreview.classList.remove("is-mock"); dialogPreview.setAttribute("style", styleVars(style)); }

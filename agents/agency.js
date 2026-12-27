@@ -110,11 +110,17 @@
     });
   }
 
+  function tileHTML(a) {
+    return '<div class="ag-tile" style="--ag-c:' + esc(divColor(a)) + '">' +
+      '<span class="ag-tile-emoji" aria-hidden="true">' + esc(a.emoji) + '</span>' +
+      '<span class="ag-tile-meta"><span class="ag-tile-chip">' + esc(divLabel(a.div)) + '</span>' +
+      '<span class="ag-tile-sub">' + esc(divEn(a.div)) + " · " + esc(a.path) + '</span></span></div>';
+  }
+
   function cardHTML(a) {
     return '<article class="ag-card ag-staff" data-id="' + esc(a.id) + '">' +
-      '<div class="ag-head"><h3 class="ag-name"><span class="ag-emoji" aria-hidden="true">' + esc(a.emoji) + "</span>" + esc(a.name) + "</h3>" +
-      '<span class="tk-chip ag-divtag" style="--ag-c:' + esc(divColor(a)) + '">' + esc(divLabel(a.div)) + "</span></div>" +
-      '<p class="ag-cat">' + esc(a.path) + "</p>" +
+      tileHTML(a) +
+      '<div class="ag-head"><h3 class="ag-name">' + esc(a.name) + '</h3></div>' +
       (a.vibe ? '<p class="ag-vibe">' + esc(a.vibe) + "</p>" : "") +
       '<p class="ag-desc">' + esc(a.desc) + "</p>" +
       (a.tools ? '<p class="ag-tools"><b>Tools</b><span>' + esc(a.tools) + "</span></p>" : "") +
@@ -185,7 +191,7 @@
     if (loaded || loading) return;
     loading = true; failed = false;
     setLoadingText();
-    fetch("agency-data.json?v=20261227a").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (data) {
+    fetch("agency-data.json?v=20261227b").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (data) {
       AGENTS = data.agents || []; DIVS = data.divisions || [];
       DIVMAP = {}; DIVS.forEach(function (d) { DIVMAP[d.id] = d; });
       loaded = true; loading = false;

@@ -20,7 +20,7 @@
 
   var STR = {
     ko: {
-      open: "원문 보기", copyShort: "원문 복사", copy: "원문 복사", copied: "원문을 복사했습니다 ✓", copyFail: "복사하지 못했습니다. 다시 시도해 주세요.",
+      open: "원문 보기", copyShort: "원문 복사", copy: "원문 복사", copied: "원문을 복사했습니다 ✓", copyFail: "복사하지 못했습니다. 다시 시도해 주세요.", demo: "원본 데모 보기",
       all: "전체", reset: "필터 초기화", asOf: "(2026-12-27 기준)", srcRepo: "원본 저장소 →", repoFile: "이 저장소 원문 파일 →", upstream: "업스트림 원본 →",
       load: "스타일 데이터 불러오는 중…", err: "스타일 데이터를 불러오지 못했습니다. 새로고침해 주세요.",
       fCat: "분류", fLicense: "라이선스", fSource: "소스", fFile: "원본 파일", fPalette: "팔레트", fUse: "잘 맞는 용도", fBench: "벤치마크 채널", fDur: "길이", fTech: "기술", fRatio: "비율", fBgm: "BGM", fDemo: "데모 제목", fTags: "태그", fSig: "시그니처", fMood: "무드·조명", fAction: "액션", fDesc: "설명", fEssence: "본질", fBase: "계열",
@@ -30,7 +30,7 @@
       note_hyperframes: "HyperFrames 프레임 프리셋 13종 — 1920×1080 프레임 레이어용 디자인 스펙(색·타이포·레이아웃). Apache-2.0."
     },
     en: {
-      open: "Read original", copyShort: "Copy original", copy: "Copy original", copied: "Original copied ✓", copyFail: "Could not copy. Please try again.",
+      open: "Read original", copyShort: "Copy original", copy: "Copy original", copied: "Original copied ✓", copyFail: "Could not copy. Please try again.", demo: "Watch original demo",
       all: "All", reset: "Reset filters", asOf: "(as of 2026-12-27)", srcRepo: "Source repo →", repoFile: "Original file in this repo →", upstream: "Upstream source →",
       load: "Loading style data…", err: "Could not load the style data. Please reload the page.",
       fCat: "Category", fLicense: "License", fSource: "Source", fFile: "Source file", fPalette: "Palette", fUse: "Best for", fBench: "Benchmark channel", fDur: "Duration", fTech: "Tech", fRatio: "Aspect", fBgm: "BGM", fDemo: "Demo title", fTags: "Tags", fSig: "Signature", fMood: "Mood · light", fAction: "Action", fDesc: "Description", fEssence: "Essence", fBase: "Base",
@@ -40,7 +40,7 @@
       note_hyperframes: "13 HyperFrames frame presets — frame-layer design specs for 1920×1080 (colours, typography, layout). Apache-2.0."
     },
     ja: {
-      open: "原文を見る", copyShort: "原文をコピー", copy: "原文をコピー", copied: "原文をコピーしました ✓", copyFail: "コピーできませんでした。もう一度お試しください。",
+      open: "原文を見る", copyShort: "原文をコピー", copy: "原文をコピー", copied: "原文をコピーしました ✓", copyFail: "コピーできませんでした。もう一度お試しください。", demo: "元のデモを見る",
       all: "すべて", reset: "フィルターを初期化", asOf: "（2026-12-27 時点）", srcRepo: "元リポジトリ →", repoFile: "本リポジトリの原文ファイル →", upstream: "上流の原文 →",
       load: "スタイルデータを読み込み中…", err: "スタイルデータを読み込めませんでした。再読み込みしてください。",
       fCat: "カテゴリ", fLicense: "ライセンス", fSource: "ソース", fFile: "元ファイル", fPalette: "パレット", fUse: "向く用途", fBench: "ベンチマークチャンネル", fDur: "尺", fTech: "技術", fRatio: "比率", fBgm: "BGM", fDemo: "デモ題名", fTags: "タグ", fSig: "シグネチャー", fMood: "ムード・光", fAction: "アクション", fDesc: "説明", fEssence: "本質", fBase: "系統",
@@ -50,7 +50,7 @@
       note_hyperframes: "HyperFrames フレームプリセット13種 — 1920×1080 フレームレイヤー用デザイン仕様（色・書体・レイアウト）。Apache-2.0。"
     },
     zh: {
-      open: "查看原文", copyShort: "复制原文", copy: "复制原文", copied: "已复制原文 ✓", copyFail: "复制失败，请重试。",
+      open: "查看原文", copyShort: "复制原文", copy: "复制原文", copied: "已复制原文 ✓", copyFail: "复制失败，请重试。", demo: "查看原版演示",
       all: "全部", reset: "重置筛选", asOf: "（截至 2026-12-27）", srcRepo: "源仓库 →", repoFile: "本仓库原文文件 →", upstream: "上游原文 →",
       load: "正在加载风格数据…", err: "无法加载风格数据，请刷新页面。",
       fCat: "分类", fLicense: "许可", fSource: "来源", fFile: "源文件", fPalette: "配色", fUse: "适合用途", fBench: "对标频道", fDur: "时长", fTech: "技术", fRatio: "比例", fBgm: "配乐", fDemo: "演示标题", fTags: "标签", fSig: "签名", fMood: "情绪 · 光线", fAction: "动作", fDesc: "描述", fEssence: "本质", fBase: "基底",
@@ -98,40 +98,92 @@
     return cat;
   }
 
+  /* ── color mood tile (16:9) ────────────────────────────────── */
+  var CAT_TONE = {
+    "Cartoon & Anime": "#f472b6", "Cinema & Eras": "#f59e0b", "East Asian Traditions": "#ef4444",
+    "Evidence Films": "#3b82f6", "Games": "#a855f7", "Graphic & Type": "#22d3ee",
+    "Hand-drawn & Painting": "#84cc16", "Information & Keynote": "#14b8a6",
+    "Materials & 3D": "#8b5cf6", "Print & Printmaking": "#d97706"
+  };
+  var FILM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>';
+
+  function moodPalette(it) {
+    if (it.palette && it.palette.length) return it.palette;
+    if (it.moodPalette && it.moodPalette.length) return it.moodPalette;
+    return null;
+  }
+  function moodNum(sid, it, idx) {
+    if (sid === "explainer") return String(it.order || (idx + 1)).padStart(2, "0");
+    if (sid === "cpp3d") return "#" + it.n;
+    return String(idx + 1).padStart(2, "0");
+  }
+  function moodCat(sid, it) {
+    if (sid === "explainer") return catTitle("explainer", it.cat);
+    if (sid === "cinccode" || sid === "cinecode" || sid === "cpp3d") return it.cat || "";
+    return "HyperFrames";
+  }
+  function moodTile(sid, it, idx) {
+    var pal = moodPalette(it);
+    var label = moodNum(sid, it, idx) + " · " + moodCat(sid, it);
+    if (pal && pal.length) {
+      var c = pal.map(function (h) { return esc(h); });
+      while (c.length < 5) c.push(c[c.length - 1] || "#333333");
+      var dots = pal.slice(0, 7).map(function (h) { return '<i style="background:' + esc(h) + '"></i>'; }).join("");
+      var style = "--m1:" + c[0] + ";--m2:" + c[1] + ";--m3:" + c[2] + ";--m4:" + c[3] + ";--m5:" + c[4];
+      return '<div class="vs-mood" aria-hidden="true" style="' + style + '">' +
+        '<span class="vs-mood-art"></span>' +
+        '<span class="vs-mood-chip">' + esc(label) + "</span>" +
+        '<span class="vs-mood-dots">' + dots + "</span></div>";
+    }
+    var tone = CAT_TONE[it.cat] || "#64748b";
+    return '<div class="vs-mood is-fallback" aria-hidden="true" style="--vs-cat:' + tone + '">' +
+      '<span class="vs-mood-art"></span>' +
+      '<span class="vs-mood-film">' + FILM_SVG + "</span>" +
+      '<span class="vs-mood-chip">' + esc(label) + "</span></div>";
+  }
+  function demoLink(it) {
+    if (!it.demoUrl) return "";
+    return '<a class="vs-demo" href="' + esc(it.demoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(T("demo")) + " ↗</a>";
+  }
+
   /* ── card builders ───────────────────────────────────────── */
   function actions(id) {
     return '<div class="vs-actions"><button type="button" class="tk-btn tk-btn-pri" data-open="' + esc(id) + '">' + esc(T("open")) +
       '</button><button type="button" class="tk-btn" data-copy="' + esc(id) + '">' + esc(T("copyShort")) + "</button></div>";
   }
-  function cardExplainer(it) {
+  function cardExplainer(it, idx) {
     var chips = '<span class="tk-chip is-accent">' + esc(catTitle("explainer", it.cat)) + "</span>";
     if (it.duration) chips += '<span class="tk-chip is-mono">' + it.duration + T("sec") + "</span>";
     if (it.bench) chips += '<span class="tk-chip">' + esc(it.bench) + "</span>";
-    return '<article class="vs-card"><div class="vs-head"><h3 class="vs-title">' + esc(it.name) + '</h3><span class="vs-num">' + String(it.order).padStart(2, "0") + "</span></div>" +
+    return '<article class="vs-card">' + moodTile("explainer", it, idx) +
+      '<div class="vs-head"><h3 class="vs-title">' + esc(it.name) + '</h3><span class="vs-num">' + String(it.order).padStart(2, "0") + "</span></div>" +
       (it.nameZh ? '<p class="vs-zh">' + esc(it.nameZh) + "</p>" : "") +
       '<p class="vs-desc">' + esc(it.tagline) + "</p>" + dots(it.palette) +
-      '<div class="vs-chips">' + chips + "</div>" + actions("explainer:" + it.id) + "</article>";
+      '<div class="vs-chips">' + chips + "</div>" + demoLink(it) + actions("explainer:" + it.id) + "</article>";
   }
-  function cardCinecode(it) {
+  function cardCinecode(it, idx) {
     var chips = '<span class="tk-chip is-accent">' + esc(it.cat) + "</span>";
     if (it.base) chips += '<span class="tk-chip is-mono">' + esc(it.base) + "</span>";
-    return '<article class="vs-card"><h3 class="vs-title">' + esc(it.name) + "</h3>" +
+    return '<article class="vs-card">' + moodTile("cinecode", it, idx) +
+      '<div class="vs-head"><h3 class="vs-title">' + esc(it.name) + "</h3>" + '<span class="vs-num">' + moodNum("cinecode", it, idx) + "</span></div>" +
       '<p class="vs-desc">' + esc(it.essence) + "</p>" +
-      '<div class="vs-chips">' + chips + "</div>" + actions("cinecode:" + it.id) + "</article>";
+      '<div class="vs-chips">' + chips + "</div>" + demoLink(it) + actions("cinecode:" + it.id) + "</article>";
   }
-  function cardCpp3d(it) {
+  function cardCpp3d(it, idx) {
     var chips = '<span class="tk-chip is-accent">' + esc(it.cat) + "</span>";
     if (it.mood) chips += '<span class="tk-chip">' + esc(it.mood) + "</span>";
     if (it.light) chips += '<span class="tk-chip">' + esc(it.light) + "</span>";
-    return '<article class="vs-card"><div class="vs-head"><h3 class="vs-title">' + esc(it.name) + " — " + esc(it.title) + '</h3><span class="vs-num">#' + it.n + "</span></div>" +
+    return '<article class="vs-card">' + moodTile("cpp3d", it, idx) +
+      '<div class="vs-head"><h3 class="vs-title">' + esc(it.name) + " — " + esc(it.title) + '</h3><span class="vs-num">#' + it.n + "</span></div>" +
       '<p class="vs-desc">' + esc(it.signature || it.desc) + "</p>" + dots(it.palette) +
-      '<div class="vs-chips">' + chips + "</div>" + actions("cpp3d:" + it.id) + "</article>";
+      '<div class="vs-chips">' + chips + "</div>" + demoLink(it) + actions("cpp3d:" + it.id) + "</article>";
   }
-  function cardHyperframes(it) {
-    return '<article class="vs-card"><h3 class="vs-title">' + esc(it.name) + "</h3>" +
+  function cardHyperframes(it, idx) {
+    return '<article class="vs-card">' + moodTile("hyperframes", it, idx) +
+      '<div class="vs-head"><h3 class="vs-title">' + esc(it.name) + "</h3>" + '<span class="vs-num">' + moodNum("hyperframes", it, idx) + "</span></div>" +
       '<p class="vs-desc">' + esc(it.desc) + "</p>" + dots(it.palette) +
       '<div class="vs-chips"><span class="tk-chip is-accent">FRAME.md</span><span class="tk-chip is-mono">' + esc(it.id) + "</span></div>" +
-      actions("hyperframes:" + it.id) + "</article>";
+      demoLink(it) + actions("hyperframes:" + it.id) + "</article>";
   }
   var CARDS = { explainer: cardExplainer, cinecode: cardCinecode, cpp3d: cardCpp3d, hyperframes: cardHyperframes };
 
@@ -166,7 +218,8 @@
     var f = findItem(key);
     if (!f || !window.tk) return;
     var sid = f.sid, it = f.it, d = DATA[sid], s = d.source;
-    var html = '<dl class="tk-kv vs-dlg-facts">' +
+    var idx = d.items.indexOf(it);
+    var html = '<div class="vs-dlg-mood">' + moodTile(sid, it, idx < 0 ? 0 : idx) + "</div>" + '<dl class="tk-kv vs-dlg-facts">' +
       factsRow(T("fSource"), "<code>" + esc(s.repo) + "</code>") +
       factsRow(T("fLicense"), esc(s.license)) +
       factsRow(T("fCat"), esc(dialogSub(sid, it))) +
@@ -194,7 +247,8 @@
     html += '<div class="vs-code-head"><span class="tk-code-label">' + esc(SRC[sid].bodyLabel) + '</span><button type="button" class="tk-btn" data-copy="' + esc(key) + '">' + esc(T("copy")) + "</button></div>";
     html += '<pre class="tk-code">' + esc(it.body) + "</pre>";
     var foot = '<a class="tk-btn tk-btn-ghost" href="' + REPO + esc(it.path) + '" target="_blank" rel="noopener">' + esc(T("repoFile")) +
-      '</a><a class="tk-btn tk-btn-ghost" href="' + (it.upstream || upstreamUrl(sid, it)) + '" target="_blank" rel="noopener nofollow">' + esc(T("upstream")) + "</a>";
+      '</a><a class="tk-btn tk-btn-ghost" href="' + (it.upstream || upstreamUrl(sid, it)) + '" target="_blank" rel="noopener nofollow">' + esc(T("upstream")) + "</a>" +
+      (it.demoUrl ? '<a class="tk-btn tk-btn-ghost" href="' + esc(it.demoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(T("demo")) + " ↗</a>" : "");
     window.tk.openDialog({ title: dialogTitle(sid, it), sub: dialogSub(sid, it), body: html, foot: foot });
   }
 
@@ -236,7 +290,7 @@
       if (v.cat !== "all" && it.cat !== v.cat) continue;
       var ok = true;
       for (var t = 0; t < toks.length; t++) if (it._s.indexOf(toks[t]) === -1) { ok = false; break; }
-      if (ok) out.push(CARDS[sid](it));
+      if (ok) out.push(CARDS[sid](it, i));
     }
     grid.innerHTML = out.join("");
     var panel = $(SRC[sid].panel);

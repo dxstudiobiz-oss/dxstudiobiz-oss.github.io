@@ -35,7 +35,7 @@
 
   var STR = {
     ko: {
-      all: "전체", reset: "필터 초기화", count: "{n} / {total}개 표시 중",
+      all: "전체", reset: "필터 초기화", count: "{n} / {total}개 표시 중", flowIn: "입력", flowOut: "결과", flowAria: "입력 → 결과 미리보기",
       load: "데이터 불러오는 중…", err: "데이터를 불러오지 못했습니다. 새로고침해 주세요.",
       emptyTitle: "검색 결과가 없습니다.", emptyBody: "다른 검색어나 종류·출처를 골라 보세요.",
       kind_all: "전체", kind_agent: "AI 스태프", kind_skill: "명령어", kind_guide: "지침서",
@@ -52,7 +52,7 @@
       note_opengame: "GDD 핵심 규칙·에셋 프로토콜·디버그 프로토콜 + 장르별(플랫포머·탑다운·타워 디펜스·격자 퍼즐·UI 중심) 설계 가이드 5편."
     },
     en: {
-      all: "All", reset: "Reset filters", count: "{n} of {total} shown",
+      all: "All", reset: "Reset filters", count: "{n} of {total} shown", flowIn: "Input", flowOut: "Result", flowAria: "Input → result preview",
       load: "Loading data…", err: "Could not load the data. Please reload the page.",
       emptyTitle: "Nothing matched.", emptyBody: "Try another keyword or another kind or source.",
       kind_all: "All", kind_agent: "AI staff", kind_skill: "Commands", kind_guide: "Guides",
@@ -69,7 +69,7 @@
       note_opengame: "GDD core rules, asset protocol and debug protocol plus 5 genre design guides (platformer, top-down, tower defense, grid logic, UI-heavy)."
     },
     ja: {
-      all: "すべて", reset: "フィルターを初期化", count: "{n} / {total} 件を表示",
+      all: "すべて", reset: "フィルターを初期化", count: "{n} / {total} 件を表示", flowIn: "入力", flowOut: "結果", flowAria: "入力 → 結果プレビュー",
       load: "データを読み込み中…", err: "データを読み込めませんでした。再読み込みしてください。",
       emptyTitle: "該当する結果がありません。", emptyBody: "別のキーワードや種類・ソースをお試しください。",
       kind_all: "すべて", kind_agent: "AI スタッフ", kind_skill: "コマンド", kind_guide: "ガイド",
@@ -86,7 +86,7 @@
       note_opengame: "GDD コアルール・アセットプロトコル・デバッグプロトコルと、ジャンル別（プラットフォーマー・トップダウン・タワーディフェンス・グリッドパズル・UI 中心）設計ガイド 5 篇。"
     },
     zh: {
-      all: "全部", reset: "重置筛选", count: "显示 {n} / {total} 条",
+      all: "全部", reset: "重置筛选", count: "显示 {n} / {total} 条", flowIn: "输入", flowOut: "结果", flowAria: "输入 → 结果预览",
       load: "正在加载数据…", err: "无法加载数据，请刷新页面。",
       emptyTitle: "没有匹配的结果。", emptyBody: "换个关键词，或换一种类型、来源试试。",
       kind_all: "全部", kind_agent: "AI 员工", kind_skill: "指令", kind_guide: "指南",
@@ -136,6 +136,32 @@
   function itemUse(it) { return L() === "ko" ? it.ko : (it.desc || it.ko); }
   function itemEx(it) { return L() === "ko" ? it.ex : (it.exEn || it.ex); }
 
+  var GROUP_TONE = {
+    a_leadership: { emoji: "👑", color: "#eab308" }, a_lead: { emoji: "🧭", color: "#f97316" },
+    a_specialist: { emoji: "🧑‍🔧", color: "#ec4899" }, a_engine: { emoji: "🎮", color: "#8b5cf6" },
+    s_onboard: { emoji: "🚀", color: "#0ea5e9" }, s_design: { emoji: "🎯", color: "#f43f5e" },
+    s_art: { emoji: "🎨", color: "#d946ef" }, s_ux: { emoji: "🖱️", color: "#06b6d4" },
+    s_arch: { emoji: "🏗️", color: "#6366f1" }, s_sprint: { emoji: "📋", color: "#14b8a6" },
+    s_review: { emoji: "🔍", color: "#3b82f6" }, s_qa: { emoji: "🧪", color: "#84cc16" },
+    s_prod: { emoji: "⚙️", color: "#64748b" }, s_release: { emoji: "📦", color: "#f59e0b" },
+    s_content: { emoji: "✍️", color: "#10b981" }, s_team: { emoji: "🤝", color: "#a855f7" },
+    g_skill: { emoji: "🧩", color: "#22c55e" }, og_guide: { emoji: "📖", color: "#ef4444" }
+  };
+  function groupTone(it) { return GROUP_TONE[it.group] || { emoji: "🎮", color: "#6366f1" }; }
+  function tileHTML(it, s) {
+    var tone = groupTone(it);
+    return '<div class="ag-tile" style="--ag-c:' + esc(tone.color) + '">' +
+      '<span class="ag-tile-emoji" aria-hidden="true">' + esc(tone.emoji) + "</span>" +
+      '<span class="ag-tile-meta"><span class="ag-tile-chip">' + esc(G(it.group)) + "</span>" +
+      '<span class="ag-tile-sub">' + esc(s.name) + " · " + esc(T("kind_" + it.kind)) + (it.refs > 0 ? " · " + esc(T("refsShort", { n: it.refs })) : "") + "</span></span></div>";
+  }
+  function flowBox(it, dlg) {
+    return '<div class="ag-flow' + (dlg ? " is-dlg" : "") + '" role="group" aria-label="' + esc(T("flowAria")) + '">' +
+      '<div class="ag-flow-row ag-flow-in"><span class="ag-flow-k">' + esc(T("flowIn")) + '</span><code>' + esc(itemEx(it)) + "</code>" +
+      '<button type="button" class="tk-btn" data-copyex="' + esc(it.id) + '">' + esc(T("copyEx")) + "</button></div>" +
+      '<div class="ag-flow-row ag-flow-out"><span class="ag-flow-k">' + esc(T("flowOut")) + '</span><p>' + esc(itemUse(it)) + "</p></div></div>";
+  }
+
   function renderSources() {
     var html = "";
     DATA.sources.forEach(function (s) {
@@ -176,13 +202,12 @@
 
   function card(it) {
     var s = srcById(it.source) || { name: it.source, license: "" };
-    var meta = G(it.group) + " · " + s.name + " · " + s.license;
+    var meta = s.name + " · " + s.license;
     if (it.refs > 0) meta += " · " + T("refsShort", { n: it.refs });
     return '<article class="gds-card">' +
+      tileHTML(it, s) +
       '<div class="gds-head"><h3 class="gds-title">' + esc(itemTitle(it)) + '</h3><span class="tk-chip is-accent gds-kind">' + esc(T("kind_" + it.kind)) + "</span></div>" +
-      '<p class="gds-use"><span class="gds-no" aria-hidden="true">①</span> ' + esc(itemUse(it)) + "</p>" +
-      '<div class="gds-ex"><span class="gds-no" aria-hidden="true">②</span><code class="gds-extext">' + esc(itemEx(it)) + "</code>" +
-      '<button type="button" class="tk-btn tk-btn-pri gds-exbtn" data-copyex="' + esc(it.id) + '">' + esc(T("copyEx")) + "</button></div>" +
+      flowBox(it, false) +
       '<p class="gds-meta">' + esc(meta) + "</p>" +
       '<div class="gds-actions"><button type="button" class="tk-btn" data-open="' + esc(it.id) + '">' + esc(T("open")) +
       '</button><button type="button" class="tk-btn" data-copy="' + esc(it.id) + '">' + esc(T("copyShort")) + "</button></div></article>";
@@ -214,8 +239,7 @@
     var it = findItem(id);
     if (!it || !window.tk) return;
     var s = srcById(it.source) || { name: it.source, repo: it.source, url: "", license: "" };
-    var useHtml = '<p class="gds-dlg-use"><b>' + esc(T("useLine")) + "</b> " + esc(itemUse(it)) + "</p>" +
-      '<div class="gds-dlg-ex"><code>' + esc(itemEx(it)) + '</code><button type="button" class="tk-btn" data-copyex="' + esc(it.id) + '">' + esc(T("copyEx")) + "</button></div>";
+    var useHtml = flowBox(it, true);
     if (it.kind === "guide") useHtml += '<p class="gds-dlg-note">' + esc(T("guideNote")) + "</p>";
     var html = useHtml + '<dl class="tk-kv">' +
       "<dt>" + esc(T("fSource")) + "</dt><dd>" + esc(s.name) + " · <code>" + esc(s.repo) + '</code> · <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">GitHub</a></dd>' +

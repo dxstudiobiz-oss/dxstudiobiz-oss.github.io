@@ -69,11 +69,18 @@
     });
   }
 
+  function tileHTML(a, c) {
+    return '<div class="ag-tile" style="--ag-c:' + esc(a.color || "#6366F1") + '">' +
+      '<span class="ag-tile-emoji" aria-hidden="true">' + esc(a.emoji || "🧩") + '</span>' +
+      '<span class="ag-tile-meta"><span class="ag-tile-chip">' + esc(c ? c.num + " · " + c.title : a.cat) + '</span>' +
+      '<span class="ag-tile-sub">' + esc(c ? c.plugin : a.cat) + '</span></span></div>';
+  }
+
   function cardHTML(a) {
     var mk = modelKey(a), c = CATMAP[a.cat];
     return '<article class="ag-card" data-id="' + esc(a.id) + '">' +
+      tileHTML(a, c) +
       '<div class="ag-head"><h3 class="ag-name">' + esc(a.id) + '</h3><span class="tk-chip ag-model m-' + mk + '">' + esc(a.model || T("none")) + "</span></div>" +
-      '<p class="ag-cat">' + esc((c ? c.num + " · " + c.title : a.cat) + " · " + (c ? c.plugin : "")) + "</p>" +
       '<p class="ag-desc">' + esc(a.desc) + "</p>" +
       '<p class="ag-tools"><b>Tools</b><span>' + esc(a.tools) + "</span></p>" +
       '<div class="ag-actions">' +
@@ -186,7 +193,7 @@
   });
 
   if (elLoading) { var lp = elLoading.querySelector("p"); if (lp) lp.textContent = T("load"); }
-  fetch("agents-data.json").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (data) {
+  fetch("agents-data.json?v=20261227b").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (data) {
     AGENTS = data.agents || []; CATS = data.categories || [];
     CATMAP = {}; CATS.forEach(function (c) { CATMAP[c.id] = c; });
     if (elLoading) elLoading.hidden = true;

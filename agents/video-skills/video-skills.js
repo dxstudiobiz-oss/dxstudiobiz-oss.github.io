@@ -12,6 +12,7 @@
   var STR = {
     ko: {
       open: "원문 보기", copyShort: "원문 복사", copy: "원문 복사", copied: "SKILL.md 원문을 복사했습니다 ✓",
+      flowIn: "입력", flowOut: "결과", flowAria: "입력 → 결과 미리보기",
       all: "전체", reset: "필터 초기화", srcLabel: "소스", asOf: "(2026-12-27 기준)", srcRepo: "원본 저장소 →",
       repoFile: "이 저장소 원문 파일 →", upstream: "업스트림 원본 →", load: "스킬 데이터 불러오는 중…", err: "스킬 데이터를 불러오지 못했습니다. 새로고침해 주세요.",
       count: "{n} / {total}개 스킬 표시 중",
@@ -25,6 +26,7 @@
     },
     en: {
       open: "Read original", copyShort: "Copy original", copy: "Copy original", copied: "SKILL.md original copied ✓",
+      flowIn: "Input", flowOut: "Result", flowAria: "Input → result preview",
       all: "All", reset: "Reset filters", srcLabel: "Source", asOf: "(as of 2026-12-27)", srcRepo: "Source repo →",
       repoFile: "Original file in this repo →", upstream: "Upstream source →", load: "Loading skill data…", err: "Could not load the skill data. Please reload the page.",
       count: "{n} of {total} skills",
@@ -38,6 +40,7 @@
     },
     ja: {
       open: "原文を見る", copyShort: "原文をコピー", copy: "原文をコピー", copied: "SKILL.md 原文をコピーしました ✓",
+      flowIn: "入力", flowOut: "結果", flowAria: "入力 → 結果プレビュー",
       all: "すべて", reset: "フィルターを初期化", srcLabel: "ソース", asOf: "（2026-12-27 時点）", srcRepo: "元リポジトリ →",
       repoFile: "本リポジトリの原文ファイル →", upstream: "上流の原文 →", load: "スキルデータを読み込み中…", err: "スキルデータを読み込めませんでした。再読み込みしてください。",
       count: "{n} / {total} 件のスキルを表示",
@@ -51,6 +54,7 @@
     },
     zh: {
       open: "查看原文", copyShort: "复制原文", copy: "复制原文", copied: "已复制 SKILL.md 原文 ✓",
+      flowIn: "输入", flowOut: "结果", flowAria: "输入 → 结果预览",
       all: "全部", reset: "重置筛选", srcLabel: "来源", asOf: "（截至 2026-12-27）", srcRepo: "源仓库 →",
       repoFile: "本仓库原文文件 →", upstream: "上游原文 →", load: "正在加载技能数据…", err: "无法加载技能数据，请刷新页面。",
       count: "显示 {n} / {total} 个技能",
@@ -112,10 +116,50 @@
     });
   }
 
+  var SRC_TONE = {
+    "claude-animation-skills": { emoji: "🎞️", color: "#8b5cf6" },
+    "shorts-studio-skills": { emoji: "📱", color: "#ec4899" },
+    "papercraft": { emoji: "✂️", color: "#f59e0b" },
+    "line-art-animation": { emoji: "✒️", color: "#14b8a6" },
+    "rea-video": { emoji: "🔍", color: "#3b82f6" },
+    "hyperframes": { emoji: "🎬", color: "#ef4444" }
+  };
+  function srcTone(it) { return SRC_TONE[it.source] || { emoji: "🎬", color: "#6366f1" }; }
+  function inputText(it) {
+    var d = String(it.desc || "");
+    var m = d.match(/Use when (?:the user |the person )?(?:runs\s+(\S+)\s+or\s+)?asks\s+(?:for|to)\s+(.+?)\.(?:\s|$)/i);
+    if (m) {
+      var tail = m[2].replace(/^["“]|["”]$/g, "").trim();
+      return m[1] ? m[1] + " · " + tail : tail;
+    }
+    return it.display;
+  }
+  function resultText(it) {
+    var d = String(it.desc || "");
+    var i = d.indexOf("Use when");
+    if (i > 0) d = d.slice(0, i);
+    return d.trim();
+  }
+  function flowBox(it, dlg) {
+    return '<div class="ag-flow' + (dlg ? " is-dlg" : "") + '" role="group" aria-label="' + esc(T("flowAria")) + '">' +
+      '<div class="ag-flow-row ag-flow-in"><span class="ag-flow-k">' + esc(T("flowIn")) + '</span><code>' + esc(inputText(it)) + "</code></div>" +
+      '<div class="ag-flow-row ag-flow-out"><span class="ag-flow-k">' + esc(T("flowOut")) + '</span><p>' + esc(resultText(it)) + "</p></div>" +
+      "</div>";
+  }
+  function tileHTML(it, s) {
+    var tone = srcTone(it);
+    return '<div class="ag-tile" style="--ag-c:' + esc(tone.color) + '">' +
+      '<span class="ag-tile-emoji" aria-hidden="true">' + esc(tone.emoji) + "</span>" +
+      '<span class="ag-tile-meta"><span class="ag-tile-chip">' + esc(s.name) + "</span>" +
+      '<span class="ag-tile-sub">' + esc(s.repo || "") + (s.license ? " · " + esc(s.license) : "") + "</span></span></div>";
+  }
+
   function card(it) {
     var s = srcById(it.source) || { name: it.source, repo: "" };
     return '<article class="vk-card">' +
+      tileHTML(it, s) +
       '<div class="vk-head"><h3 class="vk-title">' + esc(it.display) + '</h3><span class="tk-chip is-accent">' + esc(s.name) + "</span></div>" +
+      flowBox(it, false) +
       '<p class="vk-desc">' + esc(it.desc) + "</p>" +
       '<p class="vk-meta"><code>' + esc(s.repo) + "</code> · SKILL.md · " + Number(it.body.length).toLocaleString("en-US") + " chars</p>" +
       '<div class="vk-actions"><button type="button" class="tk-btn tk-btn-pri" data-open="' + esc(it.id) + '">' + esc(T("open")) +
@@ -147,7 +191,7 @@
     var it = findItem(id);
     if (!it || !window.tk) return;
     var s = srcById(it.source) || { name: it.source, repo: it.source, url: "" };
-    var html = '<dl class="tk-kv">' +
+    var html = flowBox(it, true) + '<dl class="tk-kv">' +
       "<dt>" + esc(T("fSource")) + "</dt><dd>" + esc(s.name) + " · <code>" + esc(s.repo) + '</code> · <a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">GitHub</a></dd>' +
       "<dt>" + esc(T("fLicense")) + "</dt><dd>" + esc(s.license) + "</dd>" +
       "<dt>" + esc(T("fSkill")) + "</dt><dd><code>" + esc(it.name) + "</code></dd>" +

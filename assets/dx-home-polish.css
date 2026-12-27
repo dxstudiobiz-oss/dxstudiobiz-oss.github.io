@@ -187,3 +187,102 @@ body.dx-homepage{
 html[data-dx-theme="dark"] .dx-homepage .dx-taste-art{background:linear-gradient(135deg,#1b1730 0%,#13161c 46%,#10201c 100%);color:#f0f1f5}
 html[data-dx-theme="dark"] .dx-homepage .dx-taste-row b{color:#f0f1f5}
 html[data-dx-theme="dark"] .dx-homepage .dx-taste-row em{color:#a3a7b3}
+
+/* 2026-12-27 · home mini previews for YouTube / Agents / Video Styles / Video Skills / Game Skills cards */
+.dx-homepage .dx-yt-art,.dx-homepage .dx-ag-prev,.dx-homepage .dx-vs-prev,.dx-homepage .dx-vsk-prev,.dx-homepage .dx-gsk-prev{width:100%;height:100%;overflow:hidden;container-type:inline-size}
+.dx-homepage .dx-yt-in,.dx-homepage .dx-ag-in,.dx-homepage .dx-vs-in,.dx-homepage .dx-vsk-in,.dx-homepage .dx-gsk-in{display:flex;flex-direction:column;width:100%;height:100%;box-sizing:border-box;padding:10px 11px;gap:7px;overflow:hidden}
+/* YouTube */
+.dx-homepage .dx-yt-art{background:radial-gradient(120% 130% at 88% 0%,#3a1d26 0%,#17191f 56%,#111318 100%);color:#f4f5f8}
+.dx-homepage .dx-yt-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.dx-homepage .dx-yt-brand{display:inline-flex;align-items:center;gap:6px;font-size:clamp(10px,3.1cqw,13px);font-weight:760;letter-spacing:-.02em;white-space:nowrap}
+.dx-homepage .dx-yt-play{display:inline-block;position:relative;flex:none;width:1.75em;height:1.2em;border-radius:.28em;background:#ed363d}
+.dx-homepage .dx-yt-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-42%,-50%);border-left:.45em solid #fff;border-top:.3em solid transparent;border-bottom:.3em solid transparent}
+.dx-homepage .dx-yt-pill{min-width:0;padding:2px 7px;border-radius:999px;background:#ffffff17;box-shadow:inset 0 0 0 1px #ffffff24;color:#dfe3ec;font-size:clamp(8px,2.5cqw,10.5px);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-yt-row{display:flex;gap:5px;flex:1;min-height:0}
+.dx-homepage .dx-yt-ch{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;border-radius:9px;border:1px solid color-mix(in srgb,var(--c) 52%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 54%,#1a1d24) 0%,#1a1d24 92%);overflow:hidden}
+.dx-homepage .dx-yt-ch i{font-style:normal;font-size:clamp(13px,4.6cqw,20px);line-height:1}
+.dx-homepage .dx-yt-ch b{max-width:100%;font-size:clamp(8px,2.4cqw,11px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-yt-ch em{font-style:normal;font-size:clamp(7.5px,2.2cqw,10px);font-weight:650;color:#e8ecf4;padding:1px 5px;border-radius:999px;background:#00000061;line-height:1.35}
+@container (max-width:340px){
+  .dx-homepage .dx-yt-in{padding:8px;gap:5px}
+  .dx-homepage .dx-yt-row{gap:4px}
+  .dx-homepage .dx-yt-ch{padding:5px 2px;border-radius:7px}
+  .dx-homepage .dx-yt-ch b{display:none}
+}
+/* Agents */
+.dx-homepage .dx-ag-prev{background:radial-gradient(120% 130% at 86% 0%,#3a2f7a 0%,#1a1830 52%,#11121b 100%);color:#f2f0ff}
+.dx-homepage .dx-ag-top{display:flex;align-items:center;gap:6px;min-width:0}
+.dx-homepage .dx-ag-title{font-size:clamp(10px,3.1cqw,13px);font-weight:760;letter-spacing:-.02em;white-space:nowrap}
+.dx-homepage .dx-ag-pill{padding:2px 7px;border-radius:999px;background:#8b7dff;color:#111322;font-size:clamp(8px,2.4cqw,10.5px);font-weight:800;line-height:1.3}
+.dx-homepage .dx-ag-sub{min-width:0;font-size:clamp(8px,2.4cqw,10.5px);font-weight:600;color:#c5c0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-ag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+.dx-homepage .dx-ag-tile{min-width:0;display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 52%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 44%,#161826) 0%,#161826 96%);overflow:hidden}
+.dx-homepage .dx-ag-tile i{flex:none;font-style:normal;font-size:clamp(11px,3.4cqw,15px);line-height:1}
+.dx-homepage .dx-ag-tile b{min-width:0;font:650 clamp(8px,2.25cqw,10.5px)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eef0f8}
+@container (max-width:240px){
+  .dx-homepage .dx-ag-in{padding:8px;gap:5px}
+  .dx-homepage .dx-ag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .dx-homepage .dx-ag-tile{padding:4px 5px;border-radius:7px}
+  .dx-homepage .dx-ag-tile:nth-child(n+5){display:none}
+}
+/* Video Styles */
+.dx-homepage .dx-vs-prev{background:radial-gradient(120% 130% at 86% 0%,#24324f 0%,#141821 58%,#0e1117 100%);color:#eef1f7}
+.dx-homepage .dx-vs-strip{display:flex;gap:5px;flex:1;min-height:0}
+.dx-homepage .dx-vs-shot{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:6px;border-radius:9px;overflow:hidden;background:radial-gradient(110% 120% at 84% 0%,var(--d) 0%,transparent 58%),linear-gradient(135deg,var(--a) 0%,var(--b) 52%,var(--c) 100%);box-shadow:inset 0 0 0 1px #ffffff1f}
+.dx-homepage .dx-vs-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#00000070 100%)}
+.dx-homepage .dx-vs-shot b{position:relative;z-index:1;align-self:flex-start;padding:2px 6px;border-radius:999px;background:#0b0d12b3;font:700 clamp(8px,2.4cqw,11px)/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fff}
+.dx-homepage .dx-vs-shot em{position:relative;z-index:1;font-style:normal;font-size:clamp(8px,2.4cqw,11px);font-weight:700;color:#fff;text-shadow:0 1px 5px #000000a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-vs-tags{display:flex;flex-wrap:wrap;gap:4px}
+.dx-homepage .dx-vs-tags span{padding:2px 6px;border-radius:6px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f;color:#cbd5e6;font-size:clamp(7.5px,2.25cqw,10px);font-weight:650;line-height:1.35;white-space:nowrap}
+@container (max-width:240px){
+  .dx-homepage .dx-vs-in{padding:8px;gap:5px}
+  .dx-homepage .dx-vs-strip{gap:4px}
+  .dx-homepage .dx-vs-shot{padding:4px;border-radius:7px}
+  .dx-homepage .dx-vs-shot em{display:none}
+  .dx-homepage .dx-vs-tags span:nth-child(n+3){display:none}
+}
+/* Video Skills */
+.dx-homepage .dx-vsk-prev{background:radial-gradient(120% 130% at 86% 0%,#1f4640 0%,#12201f 58%,#0e1515 100%);color:#eef5f3}
+.dx-homepage .dx-vsk-in{justify-content:space-between;gap:5px}
+.dx-homepage .dx-vsk-row,.dx-homepage .dx-gsk-row{display:flex;align-items:flex-start;gap:5px;min-width:0;padding:5px 7px;border-radius:8px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1c}
+.dx-homepage .dx-vsk-row.out{background:color-mix(in srgb,#2dd4bf 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#2dd4bf 38%,transparent)}
+.dx-homepage .dx-vsk-k,.dx-homepage .dx-gsk-k{flex:none;padding:1px 5px;border-radius:5px;font-size:clamp(7.5px,2.2cqw,10px);font-weight:760;line-height:1.5;white-space:nowrap}
+.dx-homepage .dx-vsk-k{background:#2dd4bf;color:#06201c}
+.dx-homepage .dx-vsk-row.out .dx-vsk-k{background:#ffffff26;color:#bdfff3}
+.dx-homepage .dx-vsk-row code,.dx-homepage .dx-vsk-row p{flex:1;min-width:0;margin:0;font-size:clamp(8px,2.5cqw,11px);line-height:1.4;color:#eef5f3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;word-break:break-word}
+.dx-homepage .dx-vsk-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+.dx-homepage .dx-vsk-foot{display:flex;flex-wrap:wrap;gap:4px}
+.dx-homepage .dx-vsk-foot span{padding:1px 6px;border-radius:999px;background:#ffffff12;color:#b6d6d0;font-size:clamp(7.5px,2.2cqw,10px);font-weight:650;line-height:1.4;white-space:nowrap}
+@container (max-width:240px){
+  .dx-homepage .dx-vsk-in{padding:8px;gap:4px}
+  .dx-homepage .dx-vsk-row{padding:4px 5px}
+  .dx-homepage .dx-vsk-row:nth-of-type(4){display:none}
+}
+/* Game Skills */
+.dx-homepage .dx-gsk-prev{background:radial-gradient(120% 130% at 86% 0%,#4a1e3e 0%,#1c1526 58%,#12101a 100%);color:#f7eff6}
+.dx-homepage .dx-gsk-in{justify-content:space-between;gap:5px}
+.dx-homepage .dx-gsk-top{display:flex;align-items:center;gap:4px;min-width:0}
+.dx-homepage .dx-gsk-emojis{display:inline-flex;gap:2px;flex:none}
+.dx-homepage .dx-gsk-emojis i{font-style:normal;font-size:clamp(10px,3cqw,13px);line-height:1}
+.dx-homepage .dx-gsk-pill{min-width:0;font-size:clamp(7.5px,2.25cqw,10px);font-weight:650;color:#e7cfe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-gsk-row.out{background:color-mix(in srgb,#f472b6 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#f472b6 38%,transparent)}
+.dx-homepage .dx-gsk-k{background:#f472b6;color:#2a0a1c}
+.dx-homepage .dx-gsk-row.out .dx-gsk-k{background:#ffffff26;color:#ffd9ec}
+.dx-homepage .dx-gsk-row code,.dx-homepage .dx-gsk-row p{flex:1;min-width:0;margin:0;font-size:clamp(8px,2.45cqw,11px);line-height:1.4;color:#f7eff6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere}
+.dx-homepage .dx-gsk-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+@container (max-width:240px){
+  .dx-homepage .dx-gsk-in{padding:8px;gap:4px}
+  .dx-homepage .dx-gsk-row{padding:4px 5px}
+  .dx-homepage .dx-gsk-row code,.dx-homepage .dx-gsk-row p{-webkit-line-clamp:1}
+}
+
+/* 2026-12-27 · top/bottom rows for Video Skills & Game Skills minis */
+.dx-homepage .dx-vsk-top,.dx-homepage .dx-gsk-top{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.dx-homepage .dx-vsk-title,.dx-homepage .dx-gsk-title{font-size:clamp(10px,3.1cqw,13px);font-weight:760;letter-spacing:-.02em;white-space:nowrap}
+.dx-homepage .dx-vsk-pill{min-width:0;padding:2px 7px;border-radius:999px;background:#ffffff17;box-shadow:inset 0 0 0 1px #ffffff24;color:#cfeae4;font-size:clamp(8px,2.4cqw,10px);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-gsk-emojis{display:inline-flex;gap:3px;flex:none;font-size:0}
+.dx-homepage .dx-gsk-foot{display:flex;flex-wrap:wrap;gap:4px}
+.dx-homepage .dx-gsk-foot span{padding:1px 6px;border-radius:999px;background:#ffffff12;color:#e7cfe0;font-size:clamp(7.5px,2.2cqw,10px);font-weight:650;line-height:1.4;white-space:nowrap}
+@container (max-width:240px){
+  .dx-homepage .dx-vsk-foot span:nth-child(n+3){display:none}
+}
