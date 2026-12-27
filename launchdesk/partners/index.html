@@ -58,6 +58,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero-back{display:inline-flex;align-items:center;gap:6px;color:#c9d6f2;text-decoration:none;font-size:13px;font-weight:650;margin-bottom:18px}
 .hero-back:hover{text-decoration:underline}
 
+/* hero ROI mini card + first-screen CTA */
+.roi{margin-top:16px;max-width:620px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 10px 11px}
+.roi-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#c9f26a;line-height:1.3;margin:1px 2px 8px}
+.roi-head:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#c9f26a;box-shadow:0 0 0 3px rgba(201,242,106,.18)}
+.roi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.roi-cell{background:rgba(8,14,26,.62);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 4px 9px;text-align:center;min-width:0}
+.roi-plan{display:block;font-size:10.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#9db6ff;line-height:1.3}
+.roi-line{display:block;margin-top:2px;font-size:12px;font-weight:650;color:#c8d3e8;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.4}
+.roi-line i{font-style:normal;color:#8194b4;font-weight:600;margin:0 1px}
+.roi-line b{font-size:14.5px;font-weight:800;color:#c9f26a;letter-spacing:-.02em}
+.hero-cta{margin-top:16px}
+.hero-cta .btn{box-shadow:0 14px 34px -14px rgba(47,91,219,.95)}
+@media(min-width:760px){
+  .roi{padding:14px 16px 16px;border-radius:16px}
+  .roi-head{font-size:13.5px;margin:1px 2px 11px}
+  .roi-grid{gap:10px}
+  .roi-cell{padding:12px 10px 13px}
+  .roi-plan{font-size:12px}
+  .roi-line{font-size:14.5px;margin-top:3px}
+  .roi-line b{font-size:20px}
+}
+
 /* conditions grid */
 .terms{padding:34px 0 10px}
 .terms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -116,6 +138,17 @@ footer .biz a{color:#cfe0ff}
     <span class="eyebrow">LAUNCHDESK PARTNER PROGRAM</span>
     <h1 data-i18n-html="hero.title">LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오</h1>
     <p class="lead" data-i18n="hero.lead">추천 링크로 유료 주문이 나오면 결제 금액의 20%를 USD로 정산합니다.</p>
+    <div class="roi" role="group" aria-labelledby="roiLabel">
+      <div class="roi-head" id="roiLabel"><span data-i18n="roi.label">1건 소개마다 20%</span></div>
+      <div class="roi-grid">
+        <div class="roi-cell"><span class="roi-plan">Starter</span><span class="roi-line">$39 <i>→</i> <b>$7.80</b></span></div>
+        <div class="roi-cell"><span class="roi-plan">Growth</span><span class="roi-line">$59 <i>→</i> <b>$11.80</b></span></div>
+        <div class="roi-cell"><span class="roi-plan">Max</span><span class="roi-line">$159 <i>→</i> <b>$31.80</b></span></div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" id="heroCta" data-cta-btn href="/account/?tab=partner&amp;mode=signup" data-i18n="hero.cta">파트너 시작하기 →</a>
+    </div>
   </div>
 </section>
 
@@ -150,7 +183,7 @@ footer .biz a{color:#cfe0ff}
           <li><b data-i18n="cta.f3b">3 · 링크 공유 · 정산</b><span data-i18n="cta.f3s">추천 링크로 유입된 유료 주문의 20%를 같은 화면에서 추적합니다.</span></li>
         </ul>
         <div class="btn-row">
-          <a class="btn" id="ctaBtn" href="/account/?tab=partner&amp;mode=signup" data-i18n="cta.btn">파트너 화면 열기 →</a>
+          <a class="btn" id="ctaBtn" data-cta-btn href="/account/?tab=partner&amp;mode=signup" data-i18n="cta.btn">파트너 화면 열기 →</a>
           <a class="btn light" href="/launchdesk/" data-i18n="cta.back">LaunchDesk 소개</a>
         </div>
         <p class="msg note" id="ctaMsg" role="status" aria-live="polite"></p>
@@ -185,6 +218,7 @@ var I18N = {
     'hero.back': '← LaunchDesk 소개로 돌아가기',
     'hero.title': 'LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오',
     'hero.lead': '추천 링크로 유료 주문이 나오면 결제 금액의 20%를 USD로 정산합니다.',
+    'hero.cta': '파트너 시작하기 →', 'roi.label': '1건 소개마다 20%',
     't1.b': '유료 결제 20% 수익', 't1.s': '추천 코드로 유입된 유료 결제 금액의 20% (환불·차지백 제외)',
     't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': '확정 수익 $30 이상부터 등록 · USD로 지급',
     't3.b': 'Net-30 · 최소 $30', 't3.s': '결제 확인 후 30일(Net-30) 기준 · 누적 수수료 $30 이상 지급',
@@ -213,6 +247,7 @@ var I18N = {
     'hero.back': '← Back to LaunchDesk',
     'hero.title': 'Share LaunchDesk.<br><em>Earn 20%</em> of every paid order.',
     'hero.lead': 'Earn 20% of every paid order that comes through your referral link, paid out in USD.',
+    'hero.cta': 'Start as a partner →', 'roi.label': '20% per referral',
     't1.b': '20% of paid orders', 't1.s': '20% of paid order amount from your code (refunds and chargebacks excluded)',
     't2.b': 'Wise · Payoneer · PayPal (USD)', 't2.s': 'Add after $30 confirmed earnings · paid in USD',
     't3.b': 'Net-30 · $30 minimum', 't3.s': 'Net-30 after payment confirmation · paid from $30 cumulative',
@@ -248,7 +283,7 @@ function applyLang() {
     var on = b.getAttribute('data-lang') === lang;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  if (state.signed) { document.getElementById('ctaBtn').textContent = t('cta.btnSigned'); }
+  if (state.signed) { document.querySelectorAll('[data-cta-btn]').forEach(function (b) { b.textContent = t('cta.btnSigned'); }); }
 }
 var state = { signed: false };
 try {
@@ -279,7 +314,7 @@ function checkSession() {
       state.signed = true;
       document.getElementById('ctaEmail').textContent = s.user.email || '—';
       document.getElementById('ctaWho').hidden = false;
-      document.getElementById('ctaBtn').textContent = t('cta.btnSigned');
+      document.querySelectorAll('[data-cta-btn]').forEach(function (b) { b.textContent = t('cta.btnSigned'); });
       document.getElementById('ctaMsg').textContent = t('cta.signedNote');
     }).catch(function () {});
   } catch (e) {}
