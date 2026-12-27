@@ -446,7 +446,8 @@ var I18N = {
     'err.needPw': '비밀번호를 입력하십시오.', 'err.needEmail': '이메일을 먼저 입력한 뒤 다시 눌러 주십시오.',
     'err.pwMismatch': '비밀번호가 일치하지 않습니다. 두 칸에 같은 비밀번호를 입력하십시오.',
     'err.notConfirmed': '이메일 인증이 아직 완료되지 않았습니다. 받은편지함의 인증 링크를 먼저 눌러 주세요.',
-    'err.rateLimit': '요청이 너무 잦습니다. 1분 정도 뒤에 다시 시도하십시오.',
+    'err.rateLimit': '요청이 너무 잦습니다. 잠시 후 다시 시도하십시오.',
+    'err.emailRate': '메일 발송 한도에 도달했습니다. 지금은 기본 메일 서버(시간당 2통)를 쓰고 있어, 한 시간이 지난 뒤에 다시 시도해야 합니다.',
     'err.weakPw': '비밀번호가 너무 짧거나 단순합니다. 6자 이상의 다른 비밀번호를 쓰십시오.',
     'err.samePw': '이전과 다른 새 비밀번호를 입력하십시오.',
     'err.resetFail': '지금은 재설정 메일을 보낼 수 없습니다. 잠시 후 다시 시도하십시오.',
@@ -538,7 +539,8 @@ var I18N = {
     'err.needPw': 'Enter your password.', 'err.needEmail': 'Type your email first, then tap the button again.',
     'err.pwMismatch': 'Passwords do not match. Type the same password in both fields.',
     'err.notConfirmed': 'Your email is not verified yet. Click the verification link in your inbox first.',
-    'err.rateLimit': 'Too many requests. Try again in about a minute.',
+    'err.rateLimit': 'Too many requests. Try again in a moment.',
+    'err.emailRate': 'Email sending limit reached. The built-in mail server allows 2 emails per hour — try again in an hour.',
     'err.weakPw': 'That password is too short or too simple. Use a different password of at least 6 characters.',
     'err.samePw': 'Enter a new password that differs from your old one.',
     'err.resetFail': 'Could not send the reset email right now. Try again in a moment.',
@@ -631,7 +633,8 @@ function authErrKey(err) {
   if (/email_not_confirmed/i.test(code) || /Email not confirmed/i.test(m)) return 'err.notConfirmed';
   if (/invalid_credentials/i.test(code) || /Invalid login credentials/i.test(m)) return 'err.login';
   if (/user_already_exists|email_exists/i.test(code) || /already registered|already exists/i.test(m)) return 'err.signupExists';
-  if (/over_email_send_rate_limit|over_request_rate_limit|rate_limit/i.test(code) || /rate limit|too many/i.test(m)) return 'err.rateLimit';
+  if (/over_email_send_rate_limit/i.test(code) || /email rate limit/i.test(m)) return 'err.emailRate';
+  if (/over_request_rate_limit|rate_limit/i.test(code) || /rate limit|too many/i.test(m)) return 'err.rateLimit';
   if (/weak_password/i.test(code) || /Password should be|weak.?password/i.test(m)) return 'err.weakPw';
   if (/same_password/i.test(code) || /should be different from the old/i.test(m)) return 'err.samePw';
   if (/email_address_invalid/i.test(code) || /Unable to validate email|invalid format/i.test(m)) return 'err.badEmail';
