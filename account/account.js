@@ -374,6 +374,10 @@ function applyLang() {
     var on = b.getAttribute('data-lang') === lang;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  document.querySelectorAll('.dx-mobile a[data-en],.dx-footer a[data-en]').forEach(function (a) {
+    if (a.dataset.ko == null) a.dataset.ko = a.textContent;
+    a.textContent = lang === 'en' ? a.dataset.en : a.dataset.ko;
+  });
   if (state.authMode) setAuthMode(state.authMode, true);
   setPurpose(state.purpose);
   renderResend();
