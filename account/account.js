@@ -88,6 +88,8 @@ var I18N = {
     'm.ordersErr': '주문 내역을 불러오지 못했습니다. 잠시 후 다시 열어 보십시오.',
     'm.ordersNote': '주문 직후 받은 전용 링크로도 계정 없이 진행 상황을 확인할 수 있습니다.',
     'm.ordersOpen': '주문 상세 · 진행 상황 보기', 'm.ordersCount': '주문 {n}건', 'm.progress': '{d}/{t}곳',
+    'g.orders': 'LaunchDesk 주문', 'g.saved': '저장함', 'g.acReady': '연결됨', 'g.acNeed': '프로필 필요', 'g.acOff': '확인 불가',
+    'g.ordersSub': '진행 중 {n}건', 'g.savedVal': '{n}개', 'g.savedSub': '저장한 영상 {n}개',
     'm.mpLoading': '저장함을 불러오는 중…', 'm.mpSaved': '저장한 영상 {n}개', 'm.mpSavedNone': '저장한 영상이 없습니다.',
     'm.mpErr': '저장함을 불러오지 못했습니다.', 'm.mpOpen': '저장함 열기 →',
     'm.recent': '최근 본 프롬프트', 'm.recentSub': '이 브라우저에 저장된 최근 영상입니다.',
@@ -218,6 +220,8 @@ var I18N = {
     'm.ordersErr': 'Could not load your orders. Try again in a moment.',
     'm.ordersNote': 'The private link we sent after ordering also shows progress without an account.',
     'm.ordersOpen': 'Order details & progress', 'm.ordersCount': '{n} orders', 'm.progress': '{d}/{t} done',
+    'g.orders': 'LaunchDesk orders', 'g.saved': 'Saved', 'g.acReady': 'Linked', 'g.acNeed': 'Profile needed', 'g.acOff': 'Unavailable',
+    'g.ordersSub': '{n} in progress', 'g.savedVal': '{n} saved', 'g.savedSub': '{n} saved videos',
     'm.mpLoading': 'Loading your saved prompts…', 'm.mpSaved': '{n} saved videos', 'm.mpSavedNone': 'No saved videos yet.',
     'm.mpErr': 'Could not load your saved prompts.', 'm.mpOpen': 'Open saved prompts →',
     'm.recent': 'Recently viewed prompts', 'm.recentSub': 'Recent videos saved in this browser.',
@@ -398,7 +402,7 @@ function applyLang() {
   renderMsgs();
   renderRecent();
   if (state.legacyName) $('legacyText').textContent = t('legacyText').replace('{name}', state.legacyName);
-  if (state.session) { renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderPartner(); }
+  if (state.session) { renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance(); renderPartner(); }
 }
 document.querySelectorAll('.dx-lang button[data-lang]').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -660,6 +664,7 @@ async function loadBridge() {
   }
   renderWho();
   renderBridge();
+  renderGlance();
   if (state.bridge && state.bridge.step === 'ready' && state.nextDest && (state.nextDest === '/app-exchange/' || state.nextDest === '/app-exchange/mypage/')) {
     state.redirecting = true; location.replace(state.nextDest);
   }
@@ -671,14 +676,15 @@ function renderBridge() {
   var el = $('acStatus'), pts = $('acPoints'), form = $('activateForm');
   $('adminLink').hidden = !state.admin;
   if (!state.session) return;
-  if (state.bridgeErr) { el.textContent = t('m.acErr') + ' ' + state.bridgeErr; pts.hidden = true; form.hidden = true; return; }
+  if (state.bridgeErr) { el.textContent = t('m.acErr') + ' ' + state.bridgeErr; pts.hidden = true; form.hidden = true; renderGlance(); return; }
   var b = state.bridge;
-  if (!b) { el.textContent = t('m.acChecking'); pts.hidden = true; form.hidden = true; return; }
+  if (!b) { el.textContent = t('m.acChecking'); pts.hidden = true; form.hidden = true; renderGlance(); return; }
   if (b.step === 'ready') {
     el.textContent = t('m.acReady').replace('{name}', b.name || '');
     form.hidden = true;
     pts.hidden = !state.points;
     if (state.points) pts.textContent = t('m.acPoints').replace('{a}', String(state.points.current != null ? state.points.current : 0)).replace('{b}', String(state.points.cumulative != null ? state.points.cumulative : 0));
+    renderGlance();
     return;
   }
   pts.hidden = true; form.hidden = false;
@@ -690,6 +696,7 @@ function renderBridge() {
   proof.maxLength = existing ? 128 : 24;
   $('applyBtn').textContent = existing ? t('m.acVerifyBtn') : t('m.acNickBtn');
   el.textContent = existing ? t('m.acVerifySub') : (b.taken ? t('m.acTaken') : t('m.acNickSub'));
+  renderGlance();
 }
 async function connect(opts) {
   var d = await window.DXAuth.bridge(opts);
@@ -765,6 +772,7 @@ function renderOrders() {
     li.append(main, tag);
     list.append(li);
   });
+  renderGlance();
 }
 async function loadMotion() {
   if (!state.session || !window.DXAuth) return;
@@ -780,9 +788,36 @@ async function loadMotion() {
 function renderMotion() {
   if (!state.session) return;
   var el = $('mpSaved');
-  if (state.mpSaved === undefined) { el.textContent = t('m.mpLoading'); return; }
-  if (state.mpSaved === null) { el.textContent = t('m.mpErr'); return; }
+  if (state.mpSaved === undefined) { el.textContent = t('m.mpLoading'); renderGlance(); return; }
+  if (state.mpSaved === null) { el.textContent = t('m.mpErr'); renderGlance(); return; }
   el.textContent = state.mpSaved ? t('m.mpSaved').replace('{n}', String(state.mpSaved)) : t('m.mpSavedNone');
+  renderGlance();
+}
+/* at-a-glance summary strip (AppConnect · LaunchDesk orders · saved prompts) */
+function renderGlance() {
+  if (!state.session) return;
+  var ac = $('gAc'), acS = $('gAcS');
+  if (!ac) return;
+  if (state.bridgeErr) { ac.textContent = t('g.acOff'); ac.className = 'err'; acS.textContent = ''; }
+  else if (!state.bridge) { ac.textContent = '—'; ac.className = ''; acS.textContent = t('m.acChecking'); }
+  else if (state.bridge.step === 'ready') {
+    ac.textContent = state.bridge.name || t('g.acReady'); ac.className = 'ok';
+    acS.textContent = state.points
+      ? t('m.acPoints').replace('{a}', String(state.points.current != null ? state.points.current : 0)).replace('{b}', String(state.points.cumulative != null ? state.points.cumulative : 0))
+      : t('g.acReady');
+  } else { ac.textContent = t('g.acNeed'); ac.className = 'amber'; acS.textContent = state.bridge.taken ? t('m.acTaken') : t('m.acNickSub'); }
+  var o = $('gOrders'), oS = $('gOrdersS');
+  if (state.ordersErr) { o.textContent = '—'; o.className = 'err'; oS.textContent = ''; }
+  else if (state.orders == null) { o.textContent = '—'; o.className = ''; oS.textContent = ''; }
+  else {
+    var active = state.orders.filter(function (x) { return x.status === 'in_progress' || x.status === 'pending' || x.status === 'awaiting_payment'; }).length;
+    o.textContent = t('m.ordersCount').replace('{n}', String(state.orders.length)); o.className = '';
+    oS.textContent = t('g.ordersSub').replace('{n}', String(active));
+  }
+  var s = $('gSaved'), sS = $('gSavedS');
+  if (state.mpSaved === undefined) { s.textContent = '—'; s.className = ''; sS.textContent = ''; }
+  else if (state.mpSaved === null) { s.textContent = '—'; s.className = 'err'; sS.textContent = ''; }
+  else { s.textContent = t('g.savedVal').replace('{n}', String(state.mpSaved)); s.className = ''; sS.textContent = state.mpSaved ? t('g.savedSub').replace('{n}', String(state.mpSaved)) : t('m.mpSavedNone'); }
 }
 function renderRecent() {
   var box = $('recentClips'); if (!box) return;
@@ -988,7 +1023,7 @@ async function onSignedIn(session) {
   state.confirmed = !!u.email_confirmed_at;
   state.view = 'account';
   showView('account');
-  renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion();
+  renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance();
   if (!wasAccount) setTab(defaultTab(), { silent: true });
   loadBridge();
   loadOrders();

@@ -1,21 +1,550 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>운영 대시보드 | DX STUDIO</title>
-<style>body{margin:0;background:#f4f6fa;color:#152342;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:5vh auto;padding:22px}a{color:#244be1}header,li{display:flex;justify-content:space-between;align-items:center;gap:14px}button{border:none;background:#183798;color:white;padding:12px 17px;border-radius:12px;font:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}article,ol{background:white;border-radius:18px;padding:20px;margin:0}strong{display:block;font-size:32px}li{padding:12px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}small{flex:none;color:#53607a}h1{letter-spacing:-1px;font-size:clamp(24px,4vw,38px)}[hidden]{display:none}</style><style>/* Korean line breaking (2026-12-27) */html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}</style>
-</head>
-<body><main><a href="/account/">← DX STUDIO 계정</a><header><h1>AppConnect 운영 현황</h1><button id="reload">새로고침</button></header><p id="status" role="status"></p><div id="panel" hidden><section></section><h2>최근 공개 게시글</h2><ol></ol><p><a href="/app-exchange/">게시판 열기</a></p></div></main>
-<script src="/assets/dx-auth.js?v=2"></script><script>
-const q=s=>document.querySelector(s);
-async function refresh(){
- q('#panel').hidden=true;q('section').replaceChildren();q('ol').replaceChildren();q('#status').textContent='권한 확인 중…';q('#reload').disabled=true;
- try{
- await window.DXAuth.bridge();const r=await fetch('/api/app-exchange/dashboard',{cache:'no-store',signal:AbortSignal.timeout(9000)});
- if(!r.ok)throw Error(r.status===403?'마이페이지에서 운영자 계정으로 로그인해 주세요.':'운영 서버가 아직 연결되지 않았습니다.');
- const d=await r.json();
- for(const [key,label] of Object.entries({members:'회원',linked:'연결 계정',posts:'공개 게시글',comments:'공개 댓글',tests:'모집 중인 테스트',likes:'앱 좋아요'})){
- const a=document.createElement('article'),b=document.createElement('strong');b.textContent=d.stats[key].toLocaleString('ko-KR');a.append(label,b);q('section').append(a)}
- for(const row of d.latest){const li=document.createElement('li'),s=document.createElement('small');s.textContent='댓글 '+row.replies;li.append(row.title,s);q('ol').append(li)}
- if(!d.latest.length)q('ol').textContent='공개 게시글이 없습니다.';
- q('#status').textContent='조회 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';q('#panel').hidden=false;
- }catch(e){q('#status').textContent=e.message}finally{q('#reload').disabled=false}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f6fa"><meta name="robots" content="noindex,nofollow"><title>운영 대시보드 | DX STUDIO</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#152342;--muted:#5d6478;--line:#dfe3ee;--card:#fff;--soft:#f6f8fc;--brand:#2f5bdb;--brand-50:#eef3ff;--ok:#0e9f6e;--ok-50:#e6f8f0;--amber:#9a5200;--amber-50:#fff4dd;--err:#b3261e;--err-50:#fdecea;--grey:#5d6170;--grey-50:#eef0f5;--shadow:0 1px 2px #0b12200a,0 16px 40px -32px #0b122040}
+html[data-dx-theme=dark]{--bg:#121715;--ink:#eef2ee;--muted:#b7c2bc;--line:#36423c;--card:#1d2421;--soft:#232b27;--brand:#8fb0ff;--brand-50:#1c2a3d;--ok:#5fd3a6;--ok-50:#173025;--amber:#f3c57a;--amber-50:#33280f;--err:#ff9b8f;--err-50:#3a1d1a;--grey:#b7c2bc;--grey-50:#27302c;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--brand)}
+.ad-wrap{max-width:1080px;margin:0 auto;padding:18px 16px 64px}
+.ad-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ad-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:650;font-size:13.5px;padding:8px 2px}
+.ad-back:hover{color:var(--brand)}
+.ad-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 18px;flex-wrap:wrap;margin-top:6px}
+.ad-eyebrow{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--brand)}
+h1{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;line-height:1.2}
+.ad-meta{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.ad-status{margin:12px 0 0;font-size:13.5px;font-weight:650;color:var(--muted);min-height:1px;overflow-wrap:anywhere}
+.ad-status.err{color:var(--err)}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.3;text-decoration:none}
+.ad-btn:hover{border-color:var(--brand);color:var(--brand)}
+.ad-btn[disabled]{opacity:.55;cursor:default}
+.ad-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+html[data-dx-theme=dark] .ad-btn.primary{color:#0b1220}
+.ad-btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+html[data-dx-theme=dark] .ad-btn.ok{color:#0b1220}
+.ad-btn.danger{background:var(--card);border-color:#e6b4ae;color:var(--err)}
+html[data-dx-theme=dark] .ad-btn.danger{border-color:#6a3a35}
+.ad-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px;min-width:0;box-shadow:var(--shadow)}
+.ad-gate h2{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.ad-gate p{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+.ad-gate .ad-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;border:1px solid var(--line);background:var(--soft);padding:4px;border-radius:13px}
+.ad-tabs button{flex:1 1 auto;border:0;background:none;border-radius:9px;padding:10px 13px;font:inherit;font-size:13.5px;font-weight:750;color:var(--muted);cursor:pointer;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ad-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0b12201f}
+.ad-count{display:inline-block;min-width:18px;padding:1px 6px;border-radius:99px;background:var(--amber-50);color:var(--amber);font-size:11.5px;font-weight:800;line-height:1.45}
+.ad-count:empty{display:none}
+.ad-sec{margin-top:22px}
+.ad-sec:first-child{margin-top:1.6px}
+.ad-h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;font-size:16px;font-weight:780;letter-spacing:-.02em}
+.ad-h2 small{font-size:12px;font-weight:600;color:var(--muted)}
+.ad-sub{margin:4px 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;margin-top:8px}
+.ad-stat{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:13px 14px;min-width:0}
+.ad-stat .k{font-size:12px;font-weight:750;color:var(--muted);line-height:1.4}
+.ad-stat .v{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums}
+.ad-stat .s{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5;overflow-wrap:anywhere}
+.ad-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{display:inline-block;font-size:11.5px;font-weight:750;border-radius:99px;padding:2px 8px;border:1px solid var(--line);background:var(--card);color:var(--muted);line-height:1.5;white-space:nowrap}
+.chip.blue{border-color:#c9d8fb;background:var(--brand-50);color:var(--brand)}
+html[data-dx-theme=dark] .chip.blue{border-color:#33486e}
+.chip.amber{border-color:#efd3a0;background:var(--amber-50);color:var(--amber)}
+html[data-dx-theme=dark] .chip.amber{border-color:#5a4720}
+.chip.green{border-color:#b8e2cf;background:var(--ok-50);color:var(--ok)}
+html[data-dx-theme=dark] .chip.green{border-color:#2a5744}
+.chip.grey{background:var(--grey-50)}
+.badge{display:inline-block;font-size:11.5px;font-weight:780;border-radius:99px;padding:2px 9px;border:1px solid var(--line);background:var(--grey-50);color:var(--muted);white-space:nowrap;line-height:1.55}
+.badge.amber{border-color:#efd3a0;background:var(--amber-50);color:var(--amber)}
+html[data-dx-theme=dark] .badge.amber{border-color:#5a4720}
+.badge.green{border-color:#b8e2cf;background:var(--ok-50);color:var(--ok)}
+html[data-dx-theme=dark] .badge.green{border-color:#2a5744}
+.badge.blue{border-color:#c9d8fb;background:var(--brand-50);color:var(--brand)}
+html[data-dx-theme=dark] .badge.blue{border-color:#33486e}
+.badge.grey{background:var(--grey-50)}
+.ad-empty{margin:8px 0 0;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px;text-align:center}
+/* partner review */
+.ad-partner{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:10px;background:var(--card);min-width:0}
+.ad-partner.pending{border-color:#e8c380;background:var(--amber-50)}
+html[data-dx-theme=dark] .ad-partner.pending{border-color:#5a4720}
+.ad-p-head{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.ad-p-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px;font-weight:820;letter-spacing:.04em;overflow-wrap:anywhere}
+.ad-p-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ad-dl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:5px 12px;margin:10px 0 0;font-size:13px;line-height:1.55}
+.ad-dl dt{color:var(--muted);font-weight:650}
+.ad-dl dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.ad-review{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ad-review-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ad-review input{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;background:var(--card);color:var(--ink)}
+.ad-review input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.ad-review-btns{display:flex;gap:6px;flex-wrap:wrap}
+.ad-review-btns .ad-btn{padding:9px 13px;font-size:13px}
+.ad-pmsg{margin:7px 0 0;font-size:12.5px;min-height:1px;line-height:1.5;font-weight:650}
+.ad-pmsg.ok{color:var(--ok)}.ad-pmsg.err{color:var(--err)}
+/* lists */
+.ad-list{list-style:none;margin:8px 0 0;padding:0}
+.ad-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:8px;background:var(--soft);min-width:0}
+.ad-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ad-item-top b{font-size:14px;font-weight:750;line-height:1.45;overflow-wrap:anywhere;min-width:0}
+.ad-item-sub{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ad-item-sub b{color:var(--ink);font-weight:750}
+.ad-item-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.ad-item-link{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:650;color:var(--brand);text-decoration:none;overflow-wrap:anywhere}
+.ad-item-link:hover{text-decoration:underline}
+.ad-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:820px){.ad-two{grid-template-columns:1fr}}
+.ad-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:#152342;color:#fff;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:650;box-shadow:0 8px 30px #0004;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.ad-toast.show{opacity:1}
+html[data-dx-theme=dark] .ad-toast{background:#e7efe9;color:#101a14}
+@media(max-width:560px){
+.ad-wrap{padding:12px 12px 56px}
+.ad-card{padding:15px 14px;border-radius:14px}
+.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ad-stat{padding:11px 12px}
+.ad-stat .v{font-size:23px}
+.ad-tabs button{padding:9px 8px;font-size:12.5px;flex:1 1 40%}
+.ad-dl{grid-template-columns:68px minmax(0,1fr)}
+.ad-review-btns{width:100%}
+.ad-review-btns .ad-btn{flex:1 1 auto}
 }
-q('#reload').onclick=refresh;window.onpageshow=refresh;window.onpagehide=()=>{q('#panel').hidden=true;q('section').replaceChildren();q('ol').replaceChildren()};
-</script></body></html>
+</style>
+<style>/* Korean line breaking (2026-12-27) */html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}</style>
+<script>try{document.documentElement.dataset.dxTheme=localStorage.getItem('dx-theme')||'light'}catch{}</script></head>
+<body>
+<main class="ad-wrap">
+  <div class="ad-top">
+    <a class="ad-back" href="/account/">← DX STUDIO 계정</a>
+    <button type="button" id="refresh" class="ad-btn">새로고침</button>
+  </div>
+  <header class="ad-head">
+    <div><p class="ad-eyebrow">DX STUDIO ADMIN</p><h1>운영 대시보드</h1></div>
+    <p class="ad-meta" id="meta"></p>
+  </header>
+  <p id="status" class="ad-status" role="status" aria-live="polite">권한 확인 중…</p>
+
+  <section id="gate" class="ad-card ad-gate" hidden>
+    <h2 id="gateTitle"></h2>
+    <p id="gateDesc"></p>
+    <div class="ad-row"><a class="ad-btn primary" href="/account/" id="gateLink">계정 페이지로</a><button type="button" class="ad-btn" id="gateRetry">다시 확인</button></div>
+  </section>
+
+  <div id="app" hidden>
+    <div class="ad-tabs" role="tablist" aria-label="운영 대시보드 영역">
+      <button type="button" role="tab" id="tabBtn-summary" class="on" aria-selected="true" data-tab="summary">핵심 요약</button>
+      <button type="button" role="tab" id="tabBtn-partners" aria-selected="false" data-tab="partners">파트너 심사 <span class="ad-count" id="cntPartners"></span></button>
+      <button type="button" role="tab" id="tabBtn-orders" aria-selected="false" data-tab="orders">최근 주문 · 웹게임</button>
+      <button type="button" role="tab" id="tabBtn-app" aria-selected="false" data-tab="app">AppConnect</button>
+    </div>
+
+    <section id="tab-summary" role="tabpanel" aria-labelledby="tabBtn-summary">
+      <div class="ad-sec">
+        <h2 class="ad-h2">통합 계정 · 뉴스레터</h2>
+        <div class="ad-grid" id="sumAccount"></div>
+      </div>
+      <div class="ad-sec">
+        <h2 class="ad-h2">LaunchDesk</h2>
+        <div class="ad-grid" id="sumLaunchdesk"></div>
+      </div>
+      <div class="ad-sec">
+        <h2 class="ad-h2">웹게임 신청</h2>
+        <div class="ad-grid" id="sumGames"></div>
+      </div>
+      <div class="ad-sec">
+        <h2 class="ad-h2">AppConnect <small>내부 커뮤니티 6지표</small></h2>
+        <div class="ad-grid" id="sumApp"></div>
+      </div>
+    </section>
+
+    <section id="tab-partners" role="tabpanel" aria-labelledby="tabBtn-partners" hidden>
+      <div class="ad-sec">
+        <div class="ad-card" style="margin-top:14px">
+          <h2 class="ad-h2">LaunchDesk 파트너 심사 <small id="partnerCounts"></small></h2>
+          <p class="ad-sub">승인 대기 신청이 맨 위에 표시됩니다. 홍보 채널과 정산 수단을 확인한 뒤 <b>승인</b> 또는 <b>반려</b>를 누르면 바로 반영됩니다. 메모는 함께 저장됩니다.</p>
+          <div id="partnerList"></div>
+          <p class="ad-empty" id="partnerEmpty" hidden>아직 파트너 신청이 없습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-orders" role="tabpanel" aria-labelledby="tabBtn-orders" hidden>
+      <div class="ad-sec ad-two">
+        <div class="ad-card" style="margin-top:14px">
+          <h2 class="ad-h2">최근 주문 <small id="orderCount"></small></h2>
+          <p class="ad-sub">상태 · 추천 코드 · 금액을 한눈에 봅니다. 금액은 결제 금액(amount_cents), 없으면 패키지 정가 기준입니다.</p>
+          <ul class="ad-list" id="orderList"></ul>
+          <p class="ad-empty" id="orderEmpty" hidden>주문이 없습니다.</p>
+        </div>
+        <div class="ad-card" style="margin-top:14px">
+          <h2 class="ad-h2">최근 웹게임 신청 <small id="gameCount"></small></h2>
+          <p class="ad-sub">/games/submit/ 로 접수된 최근 신청입니다.</p>
+          <ul class="ad-list" id="gameList"></ul>
+          <p class="ad-empty" id="gameEmpty" hidden>웹게임 신청이 없습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-app" role="tabpanel" aria-labelledby="tabBtn-app" hidden>
+      <div class="ad-sec">
+        <div class="ad-card" style="margin-top:14px">
+          <h2 class="ad-h2">AppConnect 현황 <small>회원 · 게시글 · 테스트</small></h2>
+          <div class="ad-grid" id="appStats" style="margin-top:10px"></div>
+          <p class="ad-sub" style="margin-top:14px"><a href="/app-exchange/" target="_blank" rel="noopener">AppConnect 게시판 열기 ↗</a></p>
+        </div>
+        <div class="ad-card">
+          <h2 class="ad-h2">최근 공개 게시글 <small id="appLatestCount"></small></h2>
+          <ul class="ad-list" id="appLatest"></ul>
+          <p class="ad-empty" id="appLatestEmpty" hidden>공개 게시글이 없습니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="toast" class="ad-toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/dx-auth.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+
+var state={sb:null,session:null,email:'',overview:null,app:null,loading:false,tab:'summary'};
+
+var ORDER_ST={pending:['접수 대기','amber'],awaiting_payment:['결제 대기','amber'],in_progress:['진행 중','blue'],completed:['완료','green'],on_hold:['보류','grey'],refunded:['환불','grey']};
+var GAME_ST={new:['신규','amber'],reviewing:['검토 중','blue'],published:['게시','green'],rejected:['반려','grey'],spam:['스팸','grey']};
+var PARTNER_ST={pending:['승인 대기','amber'],active:['승인 완료','green'],rejected:['반려','grey'],suspended:['정지','grey']};
+var PKG={starter:'Starter · 30곳',growth:'Growth · 60곳',full:'Everything · 100곳',scale:'Scale · 150곳',max:'Max · 200곳',monthly:'Monthly Drip · 100곳'};
+var PAYOUT={wise:'Wise',payoneer:'Payoneer',paypal:'PayPal'};
+var ACTION_LABEL={active:'승인',rejected:'반려',suspended:'정지'};
+
+function num(n){return Number(n||0).toLocaleString('ko-KR');}
+function usd(c){c=Number(c||0);return '$'+(c%100===0?String(c/100):(c/100).toFixed(2));}
+function pad(n){return String(n).padStart(2,'0');}
+function kst(iso){
+  var d=new Date(iso); if(isNaN(d.getTime()))return String(iso||'').slice(0,16);
+  var f=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  var p={}; f.formatToParts(d).forEach(function(x){p[x.type]=x.value;});
+  return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute;
+}
+function kstShort(iso){
+  var d=new Date(iso); if(isNaN(d.getTime()))return String(iso||'').slice(0,10);
+  var f=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  var p={}; f.formatToParts(d).forEach(function(x){p[x.type]=x.value;});
+  return p.month+'-'+p.day+' '+p.hour+':'+p.minute;
+}
+function badge(text,tone){return el('span','badge '+(tone||'grey'),text);}
+function chip(text,tone){return el('span','chip '+(tone||''),text);}
+
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2200);}
+function setStatus(msg,isErr){var s=$('status');s.textContent=msg||'';s.className='ad-status'+(isErr?' err':'');}
+
+/* ---------- gate (double lock) ---------- */
+function showGate(title,desc,linkHref,linkText){
+  $('gateTitle').textContent=title;
+  $('gateDesc').textContent=desc;
+  var a=$('gateLink'); a.href=linkHref||'/account/'; a.textContent=linkText||'계정 페이지로';
+  $('gate').hidden=false; $('app').hidden=true; setStatus('');
+}
+
+/* ---------- tabs ---------- */
+function setTab(tab){
+  state.tab=tab;
+  ['summary','partners','orders','app'].forEach(function(k){
+    var on=k===tab;
+    $('tabBtn-'+k).classList.toggle('on',on);
+    $('tabBtn-'+k).setAttribute('aria-selected',on?'true':'false');
+    $('tab-'+k).hidden=!on;
+  });
+}
+document.querySelectorAll('.ad-tabs button[data-tab]').forEach(function(b){
+  b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'));});
+});
+
+/* ---------- summary ---------- */
+function statCard(label,value,sub,chips){
+  var a=el('article','ad-stat');
+  a.appendChild(el('div','k',label));
+  a.appendChild(el('div','v',value));
+  if(sub)a.appendChild(el('div','s',sub));
+  if(chips&&chips.length){var c=el('div','ad-chips');chips.forEach(function(x){c.appendChild(x);});a.appendChild(c);}
+  return a;
+}
+function renderSummary(){
+  var o=state.overview||{}, u=o.users||{}, n=o.newsletter||{}, od=o.orders||{}, p=o.partners||{}, g=o.games||{}, a=state.app||{}, s=a.stats||{};
+  var box=$('sumAccount'); box.replaceChildren();
+  box.appendChild(statCard('통합 가입자',num(u.total),'인증 '+num(u.confirmed)+' · 미인증 '+num(u.unconfirmed),[chip('최근 7일 +'+num(u.new_7d),'blue'),chip('24시간 +'+num(u.new_24h))]));
+  box.appendChild(statCard('뉴스레터 구독자',num(n.total),'최근 7일 +'+num(n.new_7d)));
+
+  var lb=$('sumLaunchdesk'); lb.replaceChildren();
+  var ochips=[];
+  if(od.other)ochips.push(chip('기타 '+num(od.other),'grey'));
+  lb.appendChild(statCard('LaunchDesk 주문',num(od.total),'대기 '+num(od.pending)+' · 진행 '+num(od.in_progress)+' · 완료 '+num(od.completed),ochips));
+  var pchips=[chip('승인 대기 '+num(p.pending),p.pending?'amber':'grey'),chip('활성 '+num(p.active),p.active?'green':'grey')];
+  if(p.rejected)pchips.push(chip('반려 '+num(p.rejected),'grey'));
+  if(p.suspended)pchips.push(chip('정지 '+num(p.suspended),'grey'));
+  lb.appendChild(statCard('LaunchDesk 파트너',num(p.total),'전체 '+num(p.total)+'명 중 활성 '+num(p.active)+'명',pchips));
+
+  var gb=$('sumGames'); gb.replaceChildren();
+  var gchips=[chip('신규 '+num(g.new),g.new?'amber':'grey'),chip('게시 '+num(g.published),'green')];
+  if(g.reviewing)gchips.push(chip('검토 '+num(g.reviewing),'blue'));
+  if(g.rejected)gchips.push(chip('반려 '+num(g.rejected),'grey'));
+  if(g.spam)gchips.push(chip('스팸 '+num(g.spam),'grey'));
+  gb.appendChild(statCard('웹게임 신청',num(g.total),'신규 '+num(g.new)+' · 게시 '+num(g.published)+' · 전체 '+num(g.total),gchips));
+
+  var ab=$('sumApp'); ab.replaceChildren();
+  [['회원',s.members],['연결 계정',s.linked],['공개 게시글',s.posts],['공개 댓글',s.comments],['모집 중인 테스트',s.tests],['앱 좋아요',s.likes]].forEach(function(pair){
+    ab.appendChild(statCard(pair[0],num(pair[1]),null,null));
+  });
+}
+
+/* ---------- partner review ---------- */
+function linkifyChannel(note){
+  var frag=document.createDocumentFragment();
+  var text=String(note||'');
+  if(!text){frag.appendChild(document.createTextNode('—'));return frag;}
+  var re=/https?:\/\/[^\s<>"']+/gi, last=0, m;
+  while((m=re.exec(text))){
+    if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+    var a=document.createElement('a'); a.href=m[0]; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=m[0];
+    frag.appendChild(a);
+    last=m.index+m[0].length;
+  }
+  if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+  return frag;
+}
+function sortedPartners(items){
+  var rank={pending:0,active:1,suspended:2,rejected:3};
+  return (items||[]).slice().sort(function(a,b){
+    var d=(rank[a.status]!=null?rank[a.status]:9)-(rank[b.status]!=null?rank[b.status]:9);
+    if(d)return d;
+    return String(b.created_at||'').localeCompare(String(a.created_at||''));
+  });
+}
+function renderPartners(){
+  var p=(state.overview&&state.overview.partners)||{};
+  var items=sortedPartners(p.items);
+  $('partnerCounts').textContent='승인 대기 '+num(p.pending)+' · 활성 '+num(p.active)+' · 반려 '+num(p.rejected)+' · 정지 '+num(p.suspended)+' · 전체 '+num(p.total);
+  $('cntPartners').textContent=p.pending?String(p.pending):'';
+  var list=$('partnerList'); list.replaceChildren();
+  $('partnerEmpty').hidden=items.length>0;
+  items.forEach(function(it){list.appendChild(partnerCard(it));});
+}
+function partnerCard(it){
+  var card=el('article','ad-partner'+(it.status==='pending'?' pending':''));
+  card.dataset.code=it.code;
+  var head=el('div','ad-p-head');
+  var codeBox=el('div','ad-p-code');
+  codeBox.appendChild(el('span',null,it.code));
+  var st=PARTNER_ST[it.status]||[it.status,'grey'];
+  codeBox.appendChild(badge(st[0],st[1]));
+  var dateBox=el('div','ad-p-date','신청 '+kst(it.created_at));
+  head.appendChild(codeBox); head.appendChild(dateBox);
+  card.appendChild(head);
+
+  var dl=el('dl','ad-dl');
+  function row(k,node){dl.appendChild(el('dt',null,k));var dd=el('dd');if(typeof node==='string')dd.textContent=node;else dd.appendChild(node);dl.appendChild(dd);}
+  row('신청 계정',it.user_email||'—');
+  row('정산 수단',(PAYOUT[it.payout_method]||it.payout_method||'—')+' · '+(it.payout_email||'—'));
+  row('홍보 채널',linkifyChannel(it.channel_note));
+  row('집계','클릭 '+num(it.click_count)+' · 추천 주문 '+num(it.ref_orders)+' (유료 '+num(it.ref_orders_paid)+')');
+  if(it.reviewed_at||it.review_note){
+    var rtxt='심사 '+kst(it.reviewed_at||it.created_at)+(it.review_note?' · 메모: '+it.review_note:'');
+    row('심사 기록',rtxt);
+  }
+  card.appendChild(dl);
+
+  var review=el('div','ad-review');
+  var rr=el('div','ad-review-row');
+  var inp=document.createElement('input');
+  inp.type='text'; inp.maxLength=200; inp.id='note-'+it.code; inp.placeholder='심사 메모 (선택 · 200자)';
+  inp.setAttribute('aria-label',it.code+' 심사 메모');
+  inp.value=it.review_note||'';
+  var btns=el('div','ad-review-btns');
+  var acts=it.status==='pending'?['active','rejected']:it.status==='active'?['suspended','rejected']:['active'];
+  acts.forEach(function(act){
+    var b=el('button','ad-btn '+(act==='active'?'ok':act==='rejected'?'danger':''),ACTION_LABEL[act]);
+    b.type='button'; b.dataset.act=act;
+    b.addEventListener('click',function(){reviewPartner(it.code,act,inp.value,card);});
+    btns.appendChild(b);
+  });
+  rr.appendChild(inp); rr.appendChild(btns);
+  review.appendChild(rr);
+  var msg=el('p','ad-pmsg'); msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
+  review.appendChild(msg);
+  card.appendChild(review);
+  return card;
+}
+var busyCode='';
+async function reviewPartner(code,status,note,card){
+  if(busyCode)return;
+  if(!state.sb||!state.session){showGate('운영자 로그인이 필요합니다','다시 로그인한 뒤 시도해 주십시오.');return;}
+  busyCode=code;
+  var btns=card.querySelectorAll('.ad-review-btns button'); btns.forEach(function(b){b.disabled=true;});
+  var msg=card.querySelector('.ad-pmsg'); msg.textContent='저장 중…'; msg.className='ad-pmsg';
+  try{
+    var r=await state.sb.rpc('admin_set_partner_status',{p_code:code,p_status:status,p_note:note||''});
+    if(r.error)throw r.error;
+    var d=r.data||{};
+    var items=(state.overview.partners&&state.overview.partners.items)||[];
+    items.forEach(function(it){
+      if(it.code===code){it.status=d.status||status;it.reviewed_at=d.reviewed_at||it.reviewed_at;it.review_note=d.review_note!=null?d.review_note:null;}
+    });
+    recountPartners();
+    renderPartners(); renderSummary();
+    toast(code+' · '+ACTION_LABEL[status]+' 완료');
+  }catch(e){
+    var m=String((e&&e.message)||e||'');
+    msg.textContent=/insufficient_privilege/i.test(m)?'운영자 권한이 없습니다.':(/partner_not_found/i.test(m)?'파트너를 찾을 수 없습니다.':'저장하지 못했습니다. '+(m||'다시 시도하십시오.'));
+    msg.className='ad-pmsg err';
+    btns.forEach(function(b){b.disabled=false;});
+  }finally{busyCode='';}
+}
+function recountPartners(){
+  var p=state.overview.partners||{}; var items=p.items||[];
+  p.total=items.length; p.pending=0; p.active=0; p.rejected=0; p.suspended=0;
+  items.forEach(function(it){ if(p[it.status]!=null)p[it.status]++; });
+  state.overview.partners=p;
+}
+
+/* ---------- orders & games ---------- */
+function renderOrders(){
+  var od=(state.overview&&state.overview.orders)||{};
+  var rows=od.recent||[];
+  $('orderCount').textContent='총 '+num(od.total)+'건 · 최근 '+rows.length+'건';
+  var list=$('orderList'); list.replaceChildren();
+  $('orderEmpty').hidden=rows.length>0;
+  rows.forEach(function(o){
+    var li=el('li','ad-item');
+    var top=el('div','ad-item-top');
+    top.appendChild(el('b',null,o.product_name||'(제품명 없음)'));
+    var st=ORDER_ST[o.status]||[o.status||'—','grey'];
+    top.appendChild(badge(st[0],st[1]));
+    li.appendChild(top);
+    var sub=el('div','ad-item-sub');
+    sub.appendChild(document.createTextNode((o.customer_email||'—')+' · '+(PKG[o.package_tier]||o.package_tier||'—')+' · '));
+    sub.appendChild(el('b',null,usd(o.effective_cents)));
+    if(o.amount_cents!=null)sub.appendChild(document.createTextNode(' (결제 금액)'));
+    sub.appendChild(document.createTextNode(' · '+kstShort(o.created_at)));
+    if(o.progress_total)sub.appendChild(document.createTextNode(' · '+num(o.progress_done)+'/'+num(o.progress_total)+'곳'));
+    li.appendChild(sub);
+    if(o.ref_code){
+      var tags=el('div','ad-item-tags');
+      tags.appendChild(chip('추천 코드 '+o.ref_code,'blue'));
+      if(o.ref_eligible===false)tags.appendChild(chip('셀프 추천 제외','grey'));
+      li.appendChild(tags);
+    }
+    list.appendChild(li);
+  });
+
+  var g=(state.overview&&state.overview.games)||{};
+  var grows=g.recent||[];
+  $('gameCount').textContent='총 '+num(g.total)+'건 · 신규 '+num(g.new)+' · 게시 '+num(g.published);
+  var gl=$('gameList'); gl.replaceChildren();
+  $('gameEmpty').hidden=grows.length>0;
+  grows.forEach(function(x){
+    var li=el('li','ad-item');
+    var top=el('div','ad-item-top');
+    top.appendChild(el('b',null,x.game_title||'(제목 없음)'));
+    var st=GAME_ST[x.status]||[x.status||'—','grey'];
+    top.appendChild(badge(st[0],st[1]));
+    li.appendChild(top);
+    li.appendChild(el('div','ad-item-sub',(x.developer_name||'—')+' · '+(x.email||'—')+' · '+(x.genre||'—')+' · '+kstShort(x.created_at)));
+    if(x.play_url&&/^https?:\/\//i.test(x.play_url)){
+      var a=el('a','ad-item-link','플레이 URL ↗'); a.href=x.play_url; a.target='_blank'; a.rel='noopener noreferrer';
+      li.appendChild(a);
+    }
+    var tags=el('div','ad-item-tags'); tags.appendChild(chip(x.ref_no||'—','grey')); li.appendChild(tags);
+    gl.appendChild(li);
+  });
+}
+
+/* ---------- AppConnect ---------- */
+function renderApp(){
+  var a=state.app||{}, s=a.stats||{}, latest=a.latest||[];
+  var box=$('appStats'); box.replaceChildren();
+  [['회원',s.members],['연결 계정',s.linked],['공개 게시글',s.posts],['공개 댓글',s.comments],['모집 중인 테스트',s.tests],['앱 좋아요',s.likes]].forEach(function(pair){
+    box.appendChild(statCard(pair[0],num(pair[1]),null,null));
+  });
+  $('appLatestCount').textContent='최근 '+latest.length+'건';
+  var ul=$('appLatest'); ul.replaceChildren();
+  $('appLatestEmpty').hidden=latest.length>0;
+  latest.forEach(function(row){
+    var li=el('li','ad-item');
+    var top=el('div','ad-item-top');
+    top.appendChild(el('b',null,row.title||'(제목 없음)'));
+    top.appendChild(badge('댓글 '+num(row.replies),'grey'));
+    li.appendChild(top);
+    if(row.created){
+      var sec=Number(row.created); var iso=isNaN(sec)?row.created:new Date(sec<1e12?sec*1000:sec).toISOString();
+      li.appendChild(el('div','ad-item-sub',kstShort(iso)+' KST'));
+    }
+    ul.appendChild(li);
+  });
+}
+
+function renderAll(){renderSummary();renderPartners();renderOrders();renderApp();}
+
+/* ---------- load ---------- */
+async function load(){
+  if(state.loading)return;
+  state.loading=true; $('refresh').disabled=true;
+  try{
+    if(!window.DXAuth){showGate('로그인 모듈을 불러오지 못했습니다','잠시 후 새로고침해 주십시오.','/account/','계정 페이지로');return;}
+    state.sb=await window.DXAuth.sdk();
+    var gs=await state.sb.auth.getSession();
+    state.session=(gs&&gs.data&&gs.data.session)||null;
+    if(!state.session){
+      $('meta').textContent=''; $('cntPartners').textContent='';
+      showGate('운영자 로그인이 필요합니다','DX STUDIO 운영자 계정으로 /account/ 에서 로그인한 뒤 이 페이지를 다시 열어 주십시오.','/account/','계정에서 로그인');
+      return;
+    }
+    state.email=(state.session.user&&state.session.user.email)||'';
+    $('meta').textContent=state.email; setStatus('AppConnect 운영자 권한 확인 중…');
+    var bridge=null; try{bridge=await window.DXAuth.bridge();}catch(e){bridge=null;}
+    if(!bridge||!bridge.admin){
+      showGate('AppConnect 운영자 계정이 필요합니다','현재 로그인한 계정('+state.email+')에는 AppConnect 운영자 권한이 없습니다. 1차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+      return;
+    }
+    var dr=await fetch('/api/app-exchange/dashboard',{cache:'no-store',signal:AbortSignal.timeout(14000)});
+    if(dr.status===403){
+      showGate('AppConnect 운영자 계정이 필요합니다','운영 서버(/api/app-exchange/dashboard)가 403으로 거부했습니다. 1차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+      return;
+    }
+    if(!dr.ok)throw Error('AppConnect 운영 데이터를 불러오지 못했습니다. (HTTP '+dr.status+')');
+    state.app=await dr.json();
+
+    setStatus('Supabase 운영자 권한 확인 중…');
+    var r=await state.sb.rpc('admin_get_overview');
+    if(r.error){
+      var m=String(r.error.message||'');
+      if(/insufficient_privilege/i.test(m)||r.error.code==='42501'){
+        showGate('Supabase 운영자 권한이 없습니다','이 계정('+state.email+')은 dx_admins 운영자 명단에 없습니다. 2차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+        return;
+      }
+      throw r.error;
+    }
+    state.overview=r.data||{};
+    $('gate').hidden=true; $('app').hidden=false;
+    renderAll(); setTab(state.tab);
+    setStatus('');
+    $('meta').textContent='마지막 조회 '+kst(new Date().toISOString())+' KST · '+state.email;
+  }catch(e){
+    console.warn('admin load',e);
+    var msg=String((e&&e.message)||e||'');
+    if(state.overview&&state.app){
+      $('gate').hidden=true; $('app').hidden=false;
+      setStatus('새로고침에 실패했습니다. '+(msg||'잠시 후 다시 시도하십시오.'),true);
+    }else{
+      setStatus('불러오지 못했습니다. '+(msg||'잠시 후 다시 시도하십시오.'),true);
+    }
+  }finally{
+    state.loading=false; $('refresh').disabled=false;
+  }
+}
+$('refresh').addEventListener('click',function(){load();});
+$('gateRetry').addEventListener('click',function(){load();});
+window.addEventListener('pageshow',function(e){if(e.persisted)load();});
+load();
+})();
+</script>
+</body></html>
