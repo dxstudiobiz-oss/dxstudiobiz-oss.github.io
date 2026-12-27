@@ -10,7 +10,9 @@
 // is what lets an effect drawn on the standing body (frost, poison, a scan line) follow the body wherever it goes.
 
 import { hex } from "./color.js";
-import { DUMMY_PAL } from "./actor.js";
+import { DUMMY_PAL, characterOf } from "./characters.js";
+import { costume } from "./costume.js";
+import { MELEE_SHAPES, THROWN_SHAPES } from "./weapons.js";
 
 const PAL = Object.fromEntries(Object.entries(DUMMY_PAL).map(([k, v]) => [k, hex(v) >>> 0]));
 const INK = PAL.k, SEAM = PAL.J, MARK = PAL.m;
@@ -137,10 +139,11 @@ function solve(pose) {
 }
 
 // ---- drawing: every part goes through one depth buffer
-const BW = 300, BH = 240, OX = 150, OY = 180; // the scratch grid, big enough for a raised scythe; feet at (OX, OY)
+const BW = 600, BH = 480, OX = 300, OY = 360; // the scratch grid, big enough for a raised scythe; feet at (OX, OY)
 const Zb = new Float32Array(BW * BH), Tone = new Float32Array(BW * BH), Part = new Int8Array(BW * BH), Mat = new Int8Array(BW * BH), Fr = new Int8Array(BW * BH), LX = new Float32Array(BW * BH), LY = new Float32Array(BW * BH), Col = new Uint32Array(BW * BH);
 const touched = [];
 const LIGHT = unit([-0.55, 0.72, 0.5]);
+let rasterDensity = 1;
 let clipBody = false, clipWeapon = false, curFrameIndex = 0, curDim = 0, onlyPart = 0;
 const FRAME_IDS = ["pelvis", "waist", "chest", "head", "neck", "upperN", "foreN", "upperF", "foreF", "thighN", "shinN", "thighF", "shinF", "footN", "footF"];
 function plot(i, z, tone, part, mat, wx, wy, color) {
@@ -157,12 +160,13 @@ function plot(i, z, tone, part, mat, wx, wy, color) {
   Col[i] = color;
 }
 function sphere(c, r, part, mat) {
-  const x0 = Math.floor(c[0] - r), x1 = Math.ceil(c[0] + r), y0 = Math.floor(c[1] - r), y1 = Math.ceil(c[1] + r);
-  for (let wy = y0; wy <= y1; wy++)
-    for (let wx = x0; wx <= x1; wx++) {
+  const Q = rasterDensity, x0 = Math.floor((c[0] - r) * Q), x1 = Math.ceil((c[0] + r) * Q), y0 = Math.floor((c[1] - r) * Q), y1 = Math.ceil((c[1] + r) * Q);
+  for (let iy = y0; iy <= y1; iy++)
+    for (let ix = x0; ix <= x1; ix++) {
+      const wx = ix / Q, wy = iy / Q;
       const dx = wx - c[0], dy = wy - c[1], d2 = dx * dx + dy * dy;
       if (d2 > r * r || (clipBody && wy < 1.5)) continue;
-      const dz = Math.sqrt(r * r - d2), n = [dx / r, dy / r, dz / r], i = (OY - wy) * BW + (OX + wx);
+      const dz = Math.sqrt(r * r - d2), n = [dx / r, dy / r, dz / r], i = (OY - Math.round(wy * rasterDensity)) * BW + OX + Math.round(wx * rasterDensity);
       plot(i, c[2] + dz, dot(n, LIGHT), part, mat, wx, wy, 0);
     }
 }
@@ -175,21 +179,22 @@ function sweep(a, b, ra, rb, part, mat, bulge = 0) {
 }
 // an ellipsoid with radii r along the axes of frame R, seen along z
 function ellipsoid(c, R, r, part, mat) {
-  const big = Math.max(r[0], r[1], r[2]), x0 = Math.floor(c[0] - big), x1 = Math.ceil(c[0] + big), y0 = Math.floor(c[1] - big), y1 = Math.ceil(c[1] + big);
+  const Q = rasterDensity, big = Math.max(r[0], r[1], r[2]), x0 = Math.floor((c[0] - big) * Q), x1 = Math.ceil((c[0] + big) * Q), y0 = Math.floor((c[1] - big) * Q), y1 = Math.ceil((c[1] + big) * Q);
   const Rt = [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]], D = [1 / (r[0] * r[0]), 1 / (r[1] * r[1]), 1 / (r[2] * r[2])];
   // A = R diag(D) R^T
   const A = new Array(9);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) A[i * 3 + j] = R[i * 3] * D[0] * R[j * 3] + R[i * 3 + 1] * D[1] * R[j * 3 + 1] + R[i * 3 + 2] * D[2] * R[j * 3 + 2];
   void Rt;
-  for (let wy = y0; wy <= y1; wy++)
-    for (let wx = x0; wx <= x1; wx++) {
+  for (let iy = y0; iy <= y1; iy++)
+    for (let ix = x0; ix <= x1; ix++) {
+      const wx = ix / Q, wy = iy / Q;
       if (clipBody && wy < 1.5) continue;
       const dx = wx - c[0], dy = wy - c[1];
       const qa = A[8], qb = 2 * (A[2] * dx + A[5] * dy), qc = A[0] * dx * dx + 2 * A[1] * dx * dy + A[4] * dy * dy - 1, disc = qb * qb - 4 * qa * qc;
       if (disc < 0) continue;
       const dz = (-qb + Math.sqrt(disc)) / (2 * qa);
       const n = unit([A[0] * dx + A[1] * dy + A[2] * dz, A[3] * dx + A[4] * dy + A[5] * dz, A[6] * dx + A[7] * dy + A[8] * dz]);
-      plot((OY - wy) * BW + (OX + wx), c[2] + dz, dot(n, LIGHT), part, mat, wx, wy, 0);
+      plot((OY - Math.round(wy * rasterDensity)) * BW + OX + Math.round(wx * rasterDensity), c[2] + dz, dot(n, LIGHT), part, mat, wx, wy, 0);
     }
 }
 // parts: each has its own number, so edges between them can be seen
@@ -237,14 +242,82 @@ function drawBody(S) {
   void turn;
 }
 
+// Costume polygons share the body's z buffer. No screen-space stickers: cloth, hair and
+// ornaments turn with their bone and correctly pass behind arms, faces and weapons.
+function mesh(F, points, part, mat) {
+  const pts = points.map((v) => add(F.t, mv(F.R, v)));
+  for (let k = 1; k < pts.length - 1; k++) {
+    const [a, b, c] = [pts[0], pts[k], pts[k + 1]];
+    const area = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+    if (Math.abs(area) < 0.01) continue;
+    let normal = unit(cross(sub(b, a), sub(c, a)));
+    if (normal[2] < 0) normal = mul(normal, -1);
+    const tone = dot(normal, LIGHT);
+    for (let iy = Math.ceil(Math.min(a[1], b[1], c[1]) * rasterDensity); iy <= Math.max(a[1], b[1], c[1]) * rasterDensity; iy++)
+      for (let ix = Math.ceil(Math.min(a[0], b[0], c[0]) * rasterDensity); ix <= Math.max(a[0], b[0], c[0]) * rasterDensity; ix++) {
+        const x = ix / rasterDensity, y = iy / rasterDensity;
+        if (clipBody && y < 1.5) continue;
+        const u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / area;
+        const v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / area;
+        if (u < -0.001 || v < -0.001 || u + v > 1.001) continue;
+        const sx = OX + ix, sy = OY - iy;
+        if (sx < 0 || sy < 0 || sx >= BW || sy >= BH) continue;
+        plot(sy * BW + sx, a[2] * u + b[2] * v + c[2] * (1 - u - v), tone, part, mat, x, y, 0);
+      }
+  }
+}
+
+function drawCharacter(S, look) {
+  const { B, armN, armF, legN, legF, sN, sF, hipN, hipF } = S;
+  const heavy = look.style === "warden", robed = look.style === "oracle";
+  const local = (f, v) => add(B[f].t, mv(B[f].R, v));
+  const ball = (f, v, radii, mat) => {
+    useFrame(f);
+    ellipsoid(local(f, v), B[f].R, radii, PART[f] ?? PART.chest, mat);
+  };
+  const bone = (f, a, b, ra, rb, mat) => {
+    useFrame(f);
+    sweep(local(f, a), local(f, b), ra, rb, PART[f] ?? PART.chest, mat);
+  };
+  ball("pelvis", [0, -0.2, 0], [2.8, 2.4, 3.8], 4);
+  useFrame("waist"); sweep(B.pelvis.t, B.chest.t, 2.6, 2.9, PART.waist, 4);
+  ball("chest", [0.2, 0.8, 0], heavy ? [3.8, 4.3, 5.7] : robed ? [2.9, 3.8, 4.7] : [3.1, 3.9, 4.9], 4);
+  bone("neck", [0, 0, 0], [0, 1.6, 0], 1.15, 1.05, 3);
+  ball("head", [0, 0, 0], [2.7, 3, 2.6], 3);
+  ball("head", [0.65, -0.5, 0], [2.2, 2.4, 2.2], 3);
+  const arm = (A, sh, up, el, fo, ha, U, F) => {
+    const cloth = heavy || robed;
+    useFrame(U);
+    sphere(sh, heavy ? 2.6 : 2, up, cloth ? 4 : 3);
+    sweep(sh, A.joint, heavy ? 2.2 : 1.65, 1.25, up, cloth ? 4 : 3);
+    sphere(A.joint, 1.2, el, cloth ? 4 : 3);
+    useFrame(F);
+    sweep(A.joint, A.end, 1.45, 1.05, fo, heavy ? 4 : 3);
+    sphere(A.end, 1.5, ha, 3);
+  };
+  arm(armN, sN, PART.upperN, PART.elbowN, PART.foreN, PART.handN, "upperN", "foreN");
+  arm(armF, sF, PART.upperF, PART.elbowF, PART.foreF, PART.handF, "upperF", "foreF");
+  const leg = (L, hip, th, kn, sh, ft, T, F, foot) => {
+    useFrame(T);
+    sweep(hip, L.joint, heavy ? 3 : 2.5, 1.7, th, look.style === "ranger" ? 3 : 4);
+    sphere(L.joint, 1.5, kn, heavy ? 6 : 3);
+    useFrame(F);
+    sweep(L.joint, L.end, heavy ? 2 : 1.7, 1.15, sh, heavy ? 4 : 7);
+    bone(foot, [-1.2, -0.6, 0], [4, -1.1, 0], 1.4, 1, 7);
+  };
+  leg(legN, hipN, PART.thighN, PART.kneeN, PART.shinN, PART.footN, "thighN", "shinN", "footN");
+  leg(legF, hipF, PART.thighF, PART.kneeF, PART.shinF, PART.footF, "thighF", "shinF", "footF");
+  costume(S, look, { ball, bone, panel(f, points, mat) { useFrame(f); mesh(B[f], points, PART[f] ?? PART.chest, mat); } });
+}
+
 // ---- what they hold: drawn along the handle from the fist, through the same depth buffer
 function along(H, axis, side, part) {
   const n = cross(axis, side);
   const T = (i, k, c, lift = 0) => {
     const x = H[0] + axis[0] * i + side[0] * k + n[0] * lift, y = H[1] + axis[1] * i + side[1] * k + n[1] * lift, z = H[2] + axis[2] * i + side[2] * k + n[2] * lift;
-    const wx = Math.round(x), wy = Math.round(y);
+    const wx = Math.round(x * rasterDensity) / rasterDensity, wy = Math.round(y * rasterDensity) / rasterDensity;
     if (clipWeapon && wy < 0) return;
-    const idx = (OY - wy) * BW + (OX + wx);
+    const idx = (OY - Math.round(wy * rasterDensity)) * BW + OX + Math.round(wx * rasterDensity);
     if (idx < 0 || idx >= BW * BH) return;
     curFrameIndex = -1;
     plot(idx, z + 0.05, 2, part, 2, wx, wy, c);
@@ -252,107 +325,10 @@ function along(H, axis, side, part) {
   T.at = (i, k) => [H[0] + axis[0] * i + side[0] * k, H[1] + axis[1] * i + side[1] * k, H[2] + axis[2] * i + side[2] * k];
   return T;
 }
-const STEEL = Object.fromEntries(Object.entries({ hi: "#ffffff", a: "#e8edf6", b: "#a4afc6", d: "#68748f", gold: "#ffd84a", goldD: "#b8862a", grip: "#7a3a2a", gripD: "#4a2018", wood: "#8a5a32", woodD: "#5a3820", dark: "#3a3448", darkD: "#262033", olive: "#58663f", oliveA: "#7d8c58", oliveD: "#3a4529" }).map(([k, v]) => [k, hex(v) >>> 0]));
-function blade(T, from, length, w) {
-  for (let i = from; i <= from + length + 0.01; i += 0.4) {
-    const r = i - from, wd = r > length - 5 ? Math.max(0, ((length - r) / 5) * w) : w;
-    for (let k = -wd; k <= wd + 0.01; k += 0.4) T(i, k, k < -w * 0.4 ? STEEL.hi : k > w * 0.4 ? STEEL.d : STEEL.a);
-  }
-}
-const haft = (T, from, to, a, d, r = 0.8) => {
-  for (let i = from; i <= to; i += 0.4) for (let k = -r; k <= r + 0.01; k += 0.4) T(i, k, k > 0.1 ? d : a);
-};
-export const WEAPONS = {
-  // the fist is at i = 0; `two` is where the other hand goes; `across`: the handle lies across the weapon's length
-  sword: { two: -4.4, draw(T, q) {
-    const end = q.two ? -6.5 : -2.6;
-    haft(T, end, 2.2, STEEL.grip, STEEL.gripD);
-    for (let k = -1.4; k <= 1.4; k += 0.4) T(end - 0.4, k, STEEL.gold);
-    for (let k = -4.6; k <= 4.6; k += 0.4) (T(2.6, k, Math.abs(k) > 3.8 ? STEEL.goldD : STEEL.gold), T(3, k, STEEL.goldD));
-    blade(T, 3.2, 25, 2.2);
-  } },
-  greatsword: { two: -4.8, draw(T) {
-    haft(T, -7.2, 2.2, STEEL.grip, STEEL.gripD);
-    for (let k = -1.8; k <= 1.8; k += 0.4) T(-7.6, k, STEEL.gold);
-    for (let k = -6.6; k <= 6.6; k += 0.4) (T(2.6, k, Math.abs(k) > 5.6 ? STEEL.goldD : STEEL.gold), T(3, k, STEEL.goldD));
-    blade(T, 3.2, 31, 3);
-    for (let i = 4; i <= 28; i += 0.4) T(i, 0, STEEL.b);
-  } },
-  dagger: { draw(T) {
-    haft(T, -2.4, 1.8, STEEL.grip, STEEL.gripD);
-    for (let k = -2.6; k <= 2.6; k += 0.4) T(2.2, k, STEEL.goldD);
-    blade(T, 2.6, 10, 1.3);
-  } },
-  spear: { two: -12, draw(T) {
-    haft(T, -18, 36, STEEL.wood, STEEL.woodD, 0.5);
-    blade(T, 36, 11, 2);
-    for (let k = -2.4; k <= 2.4; k += 0.4) T(36, k, STEEL.goldD);
-  } },
-  hammer: { two: -7, draw(T) {
-    for (const lift of [-0.8, 0, 0.8]) for (let i = -10; i <= 18; i += 0.4) for (let k = -0.8; k <= 0.81; k += 0.4) T(i, k, k > 0.1 ? STEEL.woodD : STEEL.wood, lift);
-    // the head is a block: its two faces, and the steel between them
-    for (let i = 18; i <= 28; i += 0.4) for (let k = -9; k <= 9; k += 0.4) {
-      const face = Math.abs(k) > 7.4 ? (k < 0 ? STEEL.a : STEEL.d) : i < 20 ? STEEL.hi : i > 26.4 ? STEEL.d : Math.abs(k) < 2 ? STEEL.gold : STEEL.b;
-      T(i, k, face, 4.5);
-      T(i, k, face, -4.5);
-      if (i < 18.4 || i > 27.6 || Math.abs(k) > 8.6) for (let l = -4; l <= 4; l += 0.4) T(i, k, k < 0 ? STEEL.a : i > 27.6 ? STEEL.d : STEEL.b, l);
-    }
-  } },
-  scythe: { two: -11, draw(T) {
-    haft(T, -16, 31, STEEL.dark, STEEL.darkD, 0.5);
-    for (let j = 0; j <= 28; j += 0.4) {
-      const u = j / 28, w = 3.2 * (1 - u) + 0.3, b = 31.5 - u * u * 12;
-      for (let k = -w; k <= w; k += 0.4) T(b + k, j + 0.8, k > w * 0.3 ? STEEL.hi : k < -w * 0.4 ? STEEL.d : STEEL.b);
-    }
-  } },
-  claw: { draw(T) {
-    for (const q0 of [-2.4, 0, 2.4])
-      for (let i = 2; i <= 9.5; i += 0.4) {
-        const u = (i - 2) / 7.5, k = q0 + u * u * 1.8;
-        T(i, k, u > 0.55 ? STEEL.hi : STEEL.a);
-        if (u < 0.6) T(i, k + 0.8, STEEL.d);
-      }
-  } },
-  bow: { across: true, draw(T, q, off) {
-    for (let u = -1; u <= 1.001; u += 0.025) {
-      const k = u * 17, i = 6 * (1 - u * u) - 1;
-      T(i, k, Math.abs(u) > 0.85 ? STEEL.goldD : STEEL.wood);
-      T(i + 0.8, k, STEEL.woodD);
-    }
-    const tipA = T.at(-1, -17), tipB = T.at(-1, 17), mid = q.pull ? off : T.at(-1, 0);
-    const line = (A, B, c) => {
-      const n = Math.max(2, Math.ceil(len(sub(B, A)) / 0.4)), Z = STEEL.a;
-      for (let k = 0; k <= n; k++) {
-        const P = add(A, mul(sub(B, A), k / n)), wx = Math.round(P[0]), wy = Math.round(P[1]), idx = (OY - wy) * BW + (OX + wx);
-        curFrameIndex = -1;
-        plot(idx, P[2] + 0.05, 2, PART.weapon, 2, wx, wy, c ?? Z);
-      }
-    };
-    line(tipA, mid);
-    line(tipB, mid);
-    if (q.nocked) {
-      const nock = mid, tip = T.at(13, 0);
-      line(nock, tip, STEEL.wood);
-      for (let i = 9; i <= 13; i += 0.4) for (let k = -(13 - i) * 0.45; k <= (13 - i) * 0.45; k += 0.4) T(i, k, STEEL.hi);
-    }
-  } },
-  pistol: { across: true, draw(T) {
-    for (let i = -1; i <= 9.5; i += 0.4) for (let k = -4.2; k <= -2.4; k += 0.4) T(i, k, k < -3.6 ? STEEL.a : k > -2.9 ? STEEL.d : STEEL.b);
-    for (let i = -1.2; i <= 1.2; i += 0.4) for (let k = -2.4; k <= 2.4; k += 0.4) T(i, k, STEEL.gripD);
-    T(9, -4.6, STEEL.hi);
-  } },
-  launcher: { two: -9, draw(T) {
-    for (let i = -14; i <= 22; i += 0.4) for (let k = -6; k <= -1; k += 0.4) T(i, k, k < -4.8 ? STEEL.oliveA : k > -2.2 ? STEEL.oliveD : Math.abs(i - 3) < 1.4 ? STEEL.gold : STEEL.olive);
-    for (let k = -6.8; k <= -0.2; k += 0.4) (T(22.4, k, STEEL.b), T(-14.4, k, STEEL.d));
-  } },
-  handle: { draw(T) {
-    haft(T, -2.6, 6, STEEL.grip, STEEL.gripD);
-    for (let k = -1.6; k <= 1.6; k += 0.4) (T(-3, k, STEEL.gold), T(6.4, k, STEEL.gold));
-  } },
-};
+export const WEAPONS = { ...MELEE_SHAPES, ...THROWN_SHAPES };
 
 // ---- flat tones, seams, and one clean ink line
-function finish(S, restFrames) {
+function finish(S, restFrames, look, sourceBox) {
   const dim = (part) => part >= PART.upperF && part <= PART.handF ? 1 : part >= PART.thighF && part <= PART.footF ? 1 : 0;
   const toneOf = (v, part) => {
     let t = v > 0.8 ? 0 : v > 0.42 ? 1 : v > 0.08 ? 2 : 3;
@@ -377,7 +353,7 @@ function finish(S, restFrames) {
   }
   for (const i of touched) {
     if (Mat[i] === 2) continue;
-    Col[i] = (Mat[i] === 1 ? CORE : SHELL)[tones.get(i)];
+    Col[i] = (look.materials?.[Mat[i]] ?? (Mat[i] === 1 ? CORE : SHELL))[tones.get(i)];
   }
   // where two parts meet: a soft seam if they touch, ink if one stands in front of the other
   const marks = new Map();
@@ -389,30 +365,31 @@ function finish(S, restFrames) {
       if (Mat[far] === 2 && dz < 1) continue;
       const ink = steel || dz > 2.2;
       if (ink) marks.set(far, INK);
-      else if (!marks.has(far)) marks.set(far, SEAM);
+      else if (!marks.has(far)) marks.set(far, look.style ? (look.materials[Mat[far]]?.[3] ?? SEAM) : SEAM);
     }
   }
   for (const [i, c] of marks) Col[i] = c;
   // the mark on his chest, when it's facing us
   const { B } = S, chestAt = add(B.chest.t, mv(B.chest.R, [3, 1.6, -1.8]));
-  if (mv(B.chest.R, [1, 0, 0])[2] > 0.15) {
-    const i = (OY - Math.round(chestAt[1])) * BW + (OX + Math.round(chestAt[0]));
+  if (!look.style && mv(B.chest.R, [1, 0, 0])[2] > 0.15) {
+    const i = (OY - Math.round(chestAt[1] * rasterDensity)) * BW + OX + Math.round(chestAt[0] * rasterDensity);
     if (Part[i] === PART.chest) Col[i] = MARK;
   }
   // the outline, and everything into a small list of pixels
   const list = touched.slice(), ring = new Map();
   for (const i of list) for (const d of [-1, 1, -BW, BW]) { const j = i + d; if (Part[j] === 0 && !ring.has(j)) ring.set(j, i); }
-  const n = list.length + ring.size, out = { n, xs: new Int16Array(n), ys: new Int16Array(n), color: new Uint32Array(n), src: new Int16Array(n), ink: new Uint8Array(n), x0: 0, y0: 0, x1: 0, y1: 0 };
+  const n = list.length + ring.size, out = { n, density: rasterDensity, xs: rasterDensity === 1 ? new Int16Array(n) : new Float32Array(n), ys: rasterDensity === 1 ? new Int16Array(n) : new Float32Array(n), color: new Uint32Array(n), src: new Int16Array(n), ink: new Uint8Array(n), x0: 0, y0: 0, x1: 0, y1: 0 };
   const srcFor = (i) => {
     const f = Fr[i];
     if (f < 0 || !restFrames) return -1;
-    const name = FRAME_IDS[f], A = B[name], R0 = restFrames[name], wx = (i % BW) - OX, wy = OY - ((i / BW) | 0), P = [wx, wy, Zb[i]];
-    const lp = tv(A.R, sub(P, A.t)), rp = add(R0.t, mv(R0.R, lp)), c = Math.round(rp[0]) + 12, r = 38 - Math.round(rp[1]);
-    return c < 0 || r < 0 || c >= W0 || r >= H0 ? -1 : r * W0 + c;
+    const name = FRAME_IDS[f], A = B[name], R0 = restFrames[name], wx = ((i % BW) - OX) / rasterDensity, wy = (OY - ((i / BW) | 0)) / rasterDensity, P = [wx, wy, Zb[i]];
+    const lp = tv(A.R, sub(P, A.t)), rp = add(R0.t, mv(R0.R, lp));
+    const c = Math.round(rp[0]) - sourceBox.x, r = -Math.round(rp[1]) - sourceBox.y;
+    return c < 0 || r < 0 || c >= sourceBox.w || r >= sourceBox.h ? -1 : r * sourceBox.w + c;
   };
   let k = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   const push = (i, c, s, isInk) => {
-    const x = (i % BW) - OX, y = ((i / BW) | 0) - OY;
+    const x = ((i % BW) - OX) / rasterDensity, y = (((i / BW) | 0) - OY) / rasterDensity;
     out.xs[k] = x; out.ys[k] = y; out.color[k] = c; out.src[k] = s; out.ink[k] = isInk ? 1 : 0;
     if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
     k++;
@@ -436,13 +413,14 @@ const turnAll = (S, a) => {
   S.axis = P(S.axis); S.side = P(S.side);
 };
 let REST_FRAMES = null;
-function render(pose) {
+function render(pose, look = characterOf("dummy"), sourceBox = { x: -12, y: -38, w: W0, h: H0 }) {
   const S = solve(pose), q = S.q, whole = (q.yaw ?? 0) + (q.face === -1 ? Math.PI : 0);
   if (whole) turnAll(S, whole);
   const air = (q.y ?? 0) < -0.5;
   clipBody = !air;
   clipWeapon = !air;
-  drawBody(S);
+  if (look.style) drawCharacter(S, look);
+  else drawBody(S);
   clipBody = false;
   if (S.W) S.W.draw(along(S.armN.end, S.axis, S.side, PART.weapon), q, S.armF.end);
   if (S.OW) {
@@ -452,11 +430,20 @@ function render(pose) {
     S.OW.draw(along(S.armF.end, ax, sd, PART.offWeapon), q, S.armF.end);
   }
   clipWeapon = false;
-  return finish(S, REST_FRAMES);
+  return finish(S, REST_FRAMES, look, sourceBox);
 }
 REST_FRAMES = solve({}).B;
 
 const CACHE = new Map();
+const LOOKS = new Map(), SOURCE_BOXES = new Map();
+function resolveLook(character) {
+  const c = characterOf(character);
+  if (!LOOKS.has(c.id)) {
+    const names = { 3: "skin", 4: "cloth", 5: "hair", 6: "gold", 7: "leather", 8: "glow", 9: "bone", 10: "lining" };
+    LOOKS.set(c.id, { ...c, materials: c.style ? Object.fromEntries(Object.entries(names).map(([m, key]) => [m, c[key].map((v) => hex(v) >>> 0)])) : null });
+  }
+  return LOOKS.get(c.id);
+}
 const keyOf = (p) => {
   let s = (p.y ?? 0) < -0.5 ? "air," : "";
   for (const k of Object.keys(p).sort()) {
@@ -472,13 +459,22 @@ export function shortfall(pose) {
   return Math.max(near, far);
 }
 /** The pixels of a pose: { n, xs, ys, color, src, ink, x0, y0, x1, y1 }, in local space with the feet at (0, 0). */
-export function posed(pose) {
-  const key = keyOf(pose);
+export function posed(pose, character = "dummy", { density = 1 } = {}) {
+  if (density !== 1 && density !== 2) throw new RangeError("Pose density must be 1 or 2");
+  rasterDensity = 1;
+  const look = resolveLook(character);
+  if (look.style && !SOURCE_BOXES.has(look.id)) {
+    const rest = render({}, look);
+    SOURCE_BOXES.set(look.id, { x: rest.x0, y: rest.y0, w: rest.x1 - rest.x0 + 1, h: rest.y1 - rest.y0 + 1 });
+  }
+  rasterDensity = density;
+  const key = look.id + ":" + density + ":" + keyOf(pose);
   let r = CACHE.get(key);
   if (!r) {
     if (CACHE.size > 6000) CACHE.clear();
-    CACHE.set(key, (r = render(pose)));
+    CACHE.set(key, (r = render(pose, look, SOURCE_BOXES.get(look.id))));
   }
+  rasterDensity = 1;
   return r;
 }
 

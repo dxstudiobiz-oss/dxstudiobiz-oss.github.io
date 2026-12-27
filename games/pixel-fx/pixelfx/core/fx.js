@@ -7,10 +7,13 @@ import { fit, toHex } from "./color.js";
 
 /**
  * A frame: w x h pixels whose top-left sits at (ox, oy) in world space. `color` holds opaque pixels,
- * `light` additive glow; composite() puts them together. Same shape as Sprite Fusion's VFX frames.
+ * `light` additive glow; composite() puts them together. density multiplies the output dimensions
+ * while ox/oy, effect anchors and geometry remain in world units. Existing calls default to 1.
  */
-export function createFrame(w, h, ox = 0, oy = 0) {
-  return { w, h, ox, oy, color: new Uint32Array(w * h), light: new Uint32Array(w * h) };
+export function createFrame(w, h, ox = 0, oy = 0, density = 1) {
+  if (!Number.isInteger(density) || density < 1 || density > 4) throw new RangeError("Frame density must be an integer from 1 to 4");
+  const width = w * density, height = h * density;
+  return { w: width, h: height, ox, oy, density, color: new Uint32Array(width * height), light: new Uint32Array(width * height) };
 }
 export function clearFrame(f) {
   f.color.fill(0);
@@ -39,7 +42,7 @@ export function resolveOptions(meta, o = {}) {
   const opts = { ...(meta.options ?? {}), ...o };
   for (const [k, def] of Object.entries(meta.options ?? {}))
     if (isRamp(def) && isRamp(o[k]) && o[k].length !== def.length) opts[k] = fit(o[k], def.length).map(toHex);
-  if (meta.actor && !opts.actor) opts.actor = stockActor(meta.actor === 2 ? 2 : 1);
+  if (meta.actor && !opts.actor) opts.actor = stockActor(meta.actor === 2 ? 2 : 1, opts.character);
   return opts;
 }
 
@@ -71,6 +74,7 @@ export function createFx(mod, o = {}) {
       const p = painterFor(frame);
       p.place(opts.x ?? 0, opts.y ?? 0, !!opts.flip, opts.angle ?? 0);
       p.fade = stopAt === Infinity ? 1 : clamp(1 - (t - stopAt) / FADE);
+      p.scale = opts.renderScale ?? 1;
       p.lightK = opts.light ?? 1;
       const tt = meta.loop ? t % D : Math.min(t, D);
       if (layer !== "front" && impl.drawBack) {
@@ -99,19 +103,42 @@ export function createFx(mod, o = {}) {
  */
 export function composite(f, out, bg = null, lightK = 1) {
   const n = f.w * f.h, C = f.color, L = f.light, flat = typeof bg === "number";
+  const bgFlat = flat ? bg : null;
   for (let i = 0; i < n; i++) {
     const c = C[i], l = L[i] & 0xffffff;
+    const j = i * 4;
+    // Most pixels are empty; copying the backdrop (or zero) avoids the full blend loop.
+    if (!c && !l) {
+      if (bg === null) out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
+      else if (bgFlat !== null) {
+        out[j] = bgFlat & 255;
+        out[j + 1] = (bgFlat >>> 8) & 255;
+        out[j + 2] = (bgFlat >>> 16) & 255;
+        out[j + 3] = 255;
+      } else {
+        const k = bg[i];
+        out[j] = k & 255;
+        out[j + 1] = (k >>> 8) & 255;
+        out[j + 2] = (k >>> 16) & 255;
+        out[j + 3] = 255;
+      }
+      continue;
+    }
     let r, g, b, a;
     const ca = c >>> 24;
     if (ca === 255) {
       r = c & 255; g = (c >>> 8) & 255; b = (c >>> 16) & 255; a = 255;
+      if (!l) {
+        out[j] = r; out[j + 1] = g; out[j + 2] = b; out[j + 3] = 255;
+        continue;
+      }
     } else if (bg === null) {
       // translucent color over nothing keeps its alpha
       r = c & 255; g = (c >>> 8) & 255; b = (c >>> 16) & 255; a = ca;
     } else {
-      const k = flat ? bg : bg[i], f = ca / 255;
-      r = (c & 255) * f + (k & 255) * (1 - f); g = ((c >>> 8) & 255) * f + ((k >>> 8) & 255) * (1 - f);
-      b = ((c >>> 16) & 255) * f + ((k >>> 16) & 255) * (1 - f); a = 255;
+      const k = flat ? bg : bg[i], mix = ca / 255;
+      r = (c & 255) * mix + (k & 255) * (1 - mix); g = ((c >>> 8) & 255) * mix + ((k >>> 8) & 255) * (1 - mix);
+      b = ((c >>> 16) & 255) * mix + ((k >>> 16) & 255) * (1 - mix); a = 255;
     }
     if (l) {
       const lr = (l & 255) * lightK, lg = ((l >>> 8) & 255) * lightK, lb = ((l >>> 16) & 255) * lightK;
@@ -124,7 +151,6 @@ export function composite(f, out, bg = null, lightK = 1) {
         r = Math.min(255, r + lr); g = Math.min(255, g + lg); b = Math.min(255, b + lb);
       }
     }
-    const j = i * 4;
     out[j] = r; out[j + 1] = g; out[j + 2] = b; out[j + 3] = a;
   }
   return out;

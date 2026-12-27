@@ -19,37 +19,44 @@ function T(k, vars) {
 }
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* ── a live effect on a canvas, at an integer scale that fits the stage ── */
+/* ── a live effect on a canvas, drawn at 2× density (acts that remap the body stay at 1×) ── */
+const MAX_SIM_STEPS = 3;
 class Player {
-  constructor(canvas, fx, aspect, pad) {
-    Object.assign(this, { canvas, fx, ctx: canvas.getContext("2d"), opts: {}, flip: false, actor: true, speed: 1, playing: true });
+  constructor(canvas, fx, aspect, pad, maxDensity) {
+    Object.assign(this, { canvas, fx, ctx: canvas.getContext("2d"), opts: {}, flip: false, actor: true, speed: 1, playing: true, maxDensity: maxDensity || 1 });
     this.bg = fx.meta.bg;
     this.layout(aspect, pad);
   }
   layout(aspect, pad) {
     Object.assign(this, { aspect, pad });
-    const acted = this.acted, b = acted ? { ...actBounds(this.fx.mod) } : null;
+    const acted = this.acted, b = acted ? { ...actBounds(this.fx.mod, this.opts) } : null;
     if (b) b.y1 = Math.min(b.y1, 22);
     const [w, h] = acted ? [b.x1 - b.x0, b.y1 - b.y0] : this.fx.meta.size, [ox, oy] = acted ? [-b.x0, -b.y0] : this.fx.meta.origin;
     this.W = Math.ceil(Math.max(w * (acted ? Math.min(pad, 1.1) : pad), h * (acted ? Math.min(pad, 1.1) : pad) * aspect));
     this.H = Math.ceil(this.W / aspect);
+    this.artW = w;
     this.x = Math.floor((this.W - w) / 2) + ox;
     this.y = acted ? Math.max(oy + 2, this.H - b.y1 - 2) : Math.floor((this.H - h) / 2) + oy;
-    this.canvas.width = this.W;
-    this.canvas.height = this.H;
-    this.frame = createFrame(this.W, this.H);
-    this.img = this.ctx.createImageData(this.W, this.H);
+    // grid tiles stay at 1×; the detail view samples small art at 2×, while full-screen, big and body-remapping acts stay 1×
+    this.density = this.maxDensity === 1 || this.fx.screen || this.W > 560 || this.H > 460 || (acted && this.fx.mod.act.onBody) ? 1 : 2;
+    this.canvas.width = this.W * this.density;
+    this.canvas.height = this.H * this.density;
+    const shown = this.canvas.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+    this.canvas.style.imageRendering = shown && shown < this.W ? "auto" : "";
+    this.frame = createFrame(this.W, this.H, 0, 0, this.density);
+    this.img = this.ctx.createImageData(this.canvas.width, this.canvas.height);
     this.setBg(this.bg);
     this.restart();
   }
   setBg(kind) {
     this.bg = kind;
-    this.bgBuf = kind === "none" ? null : backdrop(kind, this.W, this.H, this.y);
+    this.bgBuf = kind === "none" ? null : backdrop(kind, this.canvas.width, this.canvas.height, this.y * this.density);
     this.dirty = true;
   }
   get acted() { return !!this.fx.mod.act && this.actor; }
+  get anchorX() { return this.flip ? this.x + this.artW - 1 : this.x; }
   restart() {
-    this.inst = (this.acted ? createAct : createFx)(this.fx.mod, { x: this.x, y: this.y, flip: this.flip, ...this.opts });
+    this.inst = (this.acted ? createAct : createFx)(this.fx.mod, { x: this.anchorX, y: this.y, flip: this.flip, ...this.opts });
     this.acc = 0;
     this.wait = 0;
     this.dirty = true;
@@ -57,15 +64,16 @@ class Player {
   tick(dt) {
     const m = this.fx.meta, step = 1 / m.fps;
     if (this.playing) this.acc = Math.min(this.acc + dt * this.speed, 0.25);
-    let moved = false;
-    while (this.acc >= step) {
-      this.acc -= step;
+    let moved = false, steps = 0;
+    while (this.acc >= step && steps < MAX_SIM_STEPS) {
+      this.acc -= step; steps++;
       if (!m.loop && (this.acted ? this.inst.done() : this.inst.t >= m.duration)) {
         this.wait += step;
         if (this.wait > 0.45) this.restart();
       } else this.inst.update(step);
       moved = true;
     }
+    if (this.acc > step * 2) this.acc = step * 2;
     if (moved || this.dirty) this.render();
   }
   seek(t) {
@@ -74,19 +82,19 @@ class Player {
     this.render();
   }
   render() {
-    const f = clearFrame(this.frame);
+    const f = clearFrame(this.frame), d = this.density;
     if (this.acted) {
       this.inst.draw(f);
       composite(f, this.img.data, this.bgBuf);
       const [sx, sy] = this.inst.shake;
-      if (sx || sy) this.ctx.clearRect(0, 0, this.W, this.H);
-      this.ctx.putImageData(this.img, sx, sy);
+      if (sx || sy) this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this.ctx.putImageData(this.img, sx * d, sy * d);
       this.dirty = false;
       return;
     }
     this.inst.draw(f, "back");
     const m = this.fx.meta, tt = m.loop ? this.inst.t % m.duration : Math.min(this.inst.t, m.duration);
-    if (m.actor && this.actor) drawActor(painterFor(f).place(this.x, this.y, this.flip), this.inst.options.actor ?? stockActor(), actorAlphaOf(this.fx.mod, tt, this.inst.options));
+    if (m.actor && this.actor) drawActor(painterFor(f).place(this.anchorX, this.y, this.flip), this.inst.options.actor ?? stockActor(), actorAlphaOf(this.fx.mod, tt, this.inst.options));
     this.inst.draw(f, "front");
     composite(f, this.img.data, this.bgBuf);
     this.ctx.putImageData(this.img, 0, 0);
@@ -122,8 +130,8 @@ async function ensurePlayer(t) {
     if (!full) { full = fullMod(await import("./pixelfx/fx/" + t.fx.id + ".js")); mods.set(t.fx.id, full); }
     t.loading = false;
     if (!t.visible || t.fig.hidden || t.player) return;
-    const fx = { id: t.fx.id, meta: full.meta, mod: full };
-    t.player = new Player(t.cv, fx, t.fx.screen ? 16 / 9 : 6 / 5, t.fx.screen ? 1 : 1.25);
+    const fx = { id: t.fx.id, meta: full.meta, mod: full, screen: t.fx.screen };
+    t.player = new Player(t.cv, fx, t.fx.screen ? 16 / 9 : 6 / 5, t.fx.screen ? 1 : 1.25, 1);
     if (t.spin) t.spin.hidden = true;
     if (reduced) t.player.seek(full.meta.duration * 0.4);
   } catch (e) { t.loading = false; }
@@ -223,7 +231,7 @@ function openDetail(fxId) {
   if (!f || !window.tk) return;
   const full = mods.get(f.id);
   if (!full) return;
-  const fx = { id: f.id, meta: full.meta, mod: full };
+  const fx = { id: f.id, meta: full.meta, mod: full, screen: f.screen };
   const m = fx.meta;
   const aspect = f.screen ? 16 / 9 : 6 / 5, pad = f.screen ? 1 : 1.25;
   const frames = Math.round(m.duration * m.fps) + (m.loop ? 0 : 1);
@@ -248,7 +256,7 @@ function openDetail(fxId) {
     "</div></div>";
   window.tk.openDialog({ title: m.name || f.name, sub: f.id, body, foot: "" });
   const cv = $("#fxBig");
-  detail = new Player(cv, fx, aspect, pad);
+  detail = new Player(cv, fx, aspect, pad, 2);
   if (reduced) detail.seek(m.duration * 0.4);
   const codeEl = $("#fxCode");
   const refresh = () => { codeEl.textContent = codeText(fx, detail); };
@@ -322,7 +330,7 @@ function frameLoop(now) {
 }
 
 /* ── load ── */
-fetch("effects.json").then((r) => { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then((data) => {
+fetch("effects.json?v=20261227b").then((r) => { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then((data) => {
   FX = data.effects || []; CATS = data.categories || [];
   elLoading.hidden = true;
   build();
