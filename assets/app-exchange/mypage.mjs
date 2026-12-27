@@ -1,4 +1,4 @@
-import {avatarEditor} from './member-avatar.mjs?v=avatar-1';
+import {avatarEditor} from './member-avatar.mjs?v=avatar-crop-1';
 
 const $=id=>document.getElementById(id);
 const status=$('mypage-status'), login=$('mypage-login-form');
