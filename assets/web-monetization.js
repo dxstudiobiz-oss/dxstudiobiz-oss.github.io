@@ -53,7 +53,9 @@
     "/prompts/patterns/": ["/prompts/patterns/", "Patterns — DX STUDIO"],
     "/prompts/patterns/index.html": ["/prompts/patterns/", "Patterns — DX STUDIO"],
     "/tokens/": ["/tokens/", "Tokens — DX STUDIO"],
-    "/tokens/index.html": ["/tokens/", "Tokens — DX STUDIO"]
+    "/tokens/index.html": ["/tokens/", "Tokens — DX STUDIO"],
+    "/tools/": ["/tools/", "AI Tool Examples — DX STUDIO"],
+    "/tools/index.html": ["/tools/", "AI Tool Examples — DX STUDIO"]
   };
   var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
   var note = path.match(/^\/notes\/([a-z0-9-]+)\/(?:index\.html)?$/);

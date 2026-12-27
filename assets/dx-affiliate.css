@@ -56,3 +56,9 @@ body.guide-body .dx-aff{--dxa-bg:#141824;--dxa-ink:#f0f1f5;--dxa-muted:#a3a7b3;-
 body.dx-homepage .dx-aff{--dxa-bg:#ffffff;--dxa-ink:#171b20;--dxa-muted:#565c64;--dxa-line:#dedfda;--dxa-chip:#f5f5f2;--dxa-chip-ink:#1f2a24;--dxa-chip-line:#d9dbd4;--dxa-accent:#253c32;--dxa-note:#6b7079;margin:22px 0 4px;border-radius:14px}
 html[data-dx-theme="dark"] body.dx-homepage .dx-aff{--dxa-bg:#1d2421;--dxa-ink:#f2f4ee;--dxa-muted:#c5cec8;--dxa-line:#37423d;--dxa-chip:#242d29;--dxa-chip-ink:#f1f4ef;--dxa-chip-line:#46534d;--dxa-accent:#c9e4d3;--dxa-note:#a9b3ad}
 @media(max-width:760px){body.dx-homepage .dx-aff{margin-top:16px}}
+
+/* "예시 보기 →" link to the /tools/ showcase, placed in the strip header. */
+.dx-aff-all{flex:none;display:inline-flex;align-items:center;margin-left:auto;min-height:30px;padding:2px 2px 2px 8px;font-size:.8rem;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--dxa-accent);text-decoration:none;white-space:nowrap;border-radius:6px}
+.dx-aff-all:hover{text-decoration:underline;text-underline-offset:3px}
+.dx-aff-all:focus-visible{outline:2px solid var(--dxa-accent);outline-offset:2px}
+@media(max-width:760px){.dx-aff-all{min-height:28px;padding:0 0 0 6px;font-size:.76rem}}
