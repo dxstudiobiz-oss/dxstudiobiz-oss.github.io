@@ -183,13 +183,37 @@ footer .biz a{color:#cfe0ff}
         <form id="authForm" novalidate style="max-width:460px">
           <div class="field"><label for="a_email" data-i18n="auth.email">이메일</label><input id="a_email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@company.com"></div>
           <div class="field"><label for="a_pw" data-i18n="auth.pw">비밀번호</label><input id="a_pw" type="password" autocomplete="current-password" maxlength="128" required minlength="6" placeholder="••••••••"></div>
+          <div class="field" id="pw2Field" hidden><label for="a_pw2" data-i18n="auth.pw2">비밀번호 확인</label><input id="a_pw2" type="password" autocomplete="new-password" maxlength="128" placeholder="••••••••"><small data-i18n="auth.pw2Hint">같은 비밀번호를 한 번 더 입력하십시오.</small></div>
           <div class="btn-row">
             <button class="btn" id="authSubmit" type="submit" data-i18n="auth.signIn">로그인</button>
             <button class="btn light" id="magicBtn" type="button" data-i18n="auth.magic">이메일 로그인 링크 받기</button>
           </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="linkbtn" id="forgotBtn" type="button" data-i18n="auth.forgot">비밀번호를 잊으셨나요?</button>
+          </div>
           <p class="msg" id="authMsg" role="status" aria-live="polite"></p>
+          <div class="btn-row" id="resendRow" hidden style="margin-top:2px">
+            <button class="btn light sm" id="resendBtn" type="button" data-i18n="auth.resend">인증 메일 다시 보내기</button>
+          </div>
         </form>
         <p class="fine" data-i18n-html="auth.fine">이미 계정이 있으면 <a href="/account/" style="color:var(--brand);font-weight:700">계정 페이지</a>에서도 로그인할 수 있습니다. LaunchDesk 일반 주문은 계정 없이도 접수됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ PASSWORD RECOVERY: set a new password ============ -->
+    <section class="panel" id="viewRecovery" hidden>
+      <div class="panel-head"><h2 data-i18n="rec.title">새 비밀번호 설정</h2></div>
+      <div class="panel-body">
+        <p class="sub" data-i18n="rec.sub">재설정 링크가 확인되었습니다. 새로 사용할 비밀번호를 입력하십시오.</p>
+        <form id="recForm" novalidate style="max-width:460px">
+          <div class="field"><label for="rec_pw" data-i18n="rec.pw">새 비밀번호</label><input id="rec_pw" type="password" autocomplete="new-password" maxlength="128" required minlength="6" placeholder="••••••••"><small data-i18n="rec.pwHint">6자 이상</small></div>
+          <div class="field"><label for="rec_pw2" data-i18n="auth.pw2">비밀번호 확인</label><input id="rec_pw2" type="password" autocomplete="new-password" maxlength="128" required placeholder="••••••••"></div>
+          <div class="btn-row">
+            <button class="btn" id="recSubmit" type="submit" data-i18n="rec.submit">비밀번호 변경</button>
+            <button class="btn light" id="recCancel" type="button" data-i18n="rec.cancel">취소</button>
+          </div>
+          <p class="msg" id="recMsg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -379,7 +403,7 @@ var I18N = {
     'code.checking': '코드 확인 중…', 'code.ok': '사용 가능한 코드입니다.', 'code.taken': '이미 사용 중인 코드입니다.',
     'code.invalid': '영문 대문자·숫자 3~20자로 입력하십시오.', 'code.reserved': '사용할 수 없는 예약어입니다.',
     'err.badEmail': '이메일 주소를 확인하십시오.', 'err.badPw': '비밀번호는 6자 이상이어야 합니다.',
-    'err.login': '이메일 또는 비밀번호가 맞지 않습니다.',
+    'err.login': '이메일 또는 비밀번호가 맞지 않습니다. (방금 가입하셨다면 메일함의 인증 링크를 먼저 눌러 주세요.)',
     'err.signupExists': '이미 가입된 이메일입니다. 로그인으로 전환하십시오.',
     'err.confirm': '가입되었습니다. 받은편지함에서 인증 메일의 링크를 누른 뒤 로그인하십시오.',
     'err.magic': '로그인 링크를 보냈습니다. 이 기기에서 메일의 링크를 여십시오.',
@@ -414,6 +438,24 @@ var I18N = {
     'pk.scale': 'Scale · 150곳', 'pk.max': 'Max · 200곳', 'pk.monthly': 'Monthly Drip · 100곳',
     'cm.pending': '결제 대기', 'cm.excluded': '제외 (셀프 추천)', 'cm.eligible': '정산 대상',
     'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
+    'auth.pw2': '비밀번호 확인', 'auth.pw2Hint': '같은 비밀번호를 한 번 더 입력하십시오.',
+    'auth.forgot': '비밀번호를 잊으셨나요?', 'auth.resend': '인증 메일 다시 보내기',
+    'err.needPw': '비밀번호를 입력하십시오.', 'err.needEmail': '이메일을 먼저 입력한 뒤 다시 눌러 주십시오.',
+    'err.pwMismatch': '비밀번호가 일치하지 않습니다. 두 칸에 같은 비밀번호를 입력하십시오.',
+    'err.notConfirmed': '이메일 인증이 아직 완료되지 않았습니다. 받은편지함의 인증 링크를 먼저 눌러 주세요.',
+    'err.rateLimit': '요청이 너무 잦습니다. 1분 정도 뒤에 다시 시도하십시오.',
+    'err.weakPw': '비밀번호가 너무 짧거나 단순합니다. 6자 이상의 다른 비밀번호를 쓰십시오.',
+    'err.samePw': '이전과 다른 새 비밀번호를 입력하십시오.',
+    'err.resetFail': '지금은 재설정 메일을 보낼 수 없습니다. 잠시 후 다시 시도하십시오.',
+    'err.resendFail': '인증 메일을 보내지 못했습니다. 잠시 후 다시 시도하십시오.',
+    'err.linkExpired': '링크가 만료되었거나 이미 사용되었습니다. 비밀번호 재설정 링크는 요청한 기기·브라우저에서 열어 주십시오. 다시 필요하면 ‘비밀번호를 잊으셨나요?’를 누르십시오.',
+    'msg.resetSent': '재설정 메일을 보냈습니다. 받은편지함의 링크를 누르면 새 비밀번호를 입력할 수 있습니다. (메일이 보이지 않으면 스팸함도 확인하십시오.)',
+    'msg.resent': '인증 메일을 다시 보냈습니다. 받은편지함에서 인증 링크를 눌러 주십시오.',
+    'rec.title': '새 비밀번호 설정', 'rec.sub': '재설정 링크가 확인되었습니다. 새로 사용할 비밀번호를 입력하십시오.',
+    'rec.pw': '새 비밀번호', 'rec.pwHint': '6자 이상', 'rec.submit': '비밀번호 변경', 'rec.cancel': '취소',
+    'rec.mismatch': '비밀번호가 일치하지 않습니다. 두 칸에 같은 비밀번호를 입력하십시오.', 'rec.short': '비밀번호는 6자 이상이어야 합니다.',
+    'rec.done': '비밀번호가 변경되었습니다. 잠시 후 이동합니다.',
+    'rec.fail': '비밀번호를 변경하지 못했습니다. 링크가 만료되었을 수 있습니다. ‘비밀번호를 잊으셨나요?’로 새 링크를 받으십시오.',
     'ft.tag': '— DX Studio가 만든 서비스', 'ft.home': 'DX Studio 홈', 'ft.landing': 'LaunchDesk 소개',
     'ft.pricing': '가격', 'ft.mypage': '주문 조회', 'ft.privacy': '개인정보처리방침', 'ft.terms': '이용약관',
     'ft.biz': '디엑스스튜디오 (DX STUDIO) · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>'
@@ -452,7 +494,7 @@ var I18N = {
     'code.checking': 'Checking…', 'code.ok': 'This code is available.', 'code.taken': 'This code is already taken.',
     'code.invalid': 'Use 3–20 uppercase letters or digits.', 'code.reserved': 'This code is reserved.',
     'err.badEmail': 'Check the email address.', 'err.badPw': 'Password must be at least 6 characters.',
-    'err.login': 'Email or password is not right.',
+    'err.login': 'Email or password is not right. (If you just signed up, click the verification link in your inbox first.)',
     'err.signupExists': 'That email already has an account — switch to sign in.',
     'err.confirm': 'Account created. Click the link in your inbox to confirm, then sign in.',
     'err.magic': 'Sign-in link sent. Open it on this device to sign in.',
@@ -487,6 +529,24 @@ var I18N = {
     'pk.scale': 'Scale · 150 dirs', 'pk.max': 'Max · 200 dirs', 'pk.monthly': 'Monthly Drip · 100 dirs',
     'cm.pending': 'Awaiting payment', 'cm.excluded': 'Excluded (self-referral)', 'cm.eligible': 'Eligible',
     'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
+    'auth.pw2': 'Confirm password', 'auth.pw2Hint': 'Type the same password once more.',
+    'auth.forgot': 'Forgot your password?', 'auth.resend': 'Resend verification email',
+    'err.needPw': 'Enter your password.', 'err.needEmail': 'Type your email first, then tap the button again.',
+    'err.pwMismatch': 'Passwords do not match. Type the same password in both fields.',
+    'err.notConfirmed': 'Your email is not verified yet. Click the verification link in your inbox first.',
+    'err.rateLimit': 'Too many requests. Try again in about a minute.',
+    'err.weakPw': 'That password is too short or too simple. Use a different password of at least 6 characters.',
+    'err.samePw': 'Enter a new password that differs from your old one.',
+    'err.resetFail': 'Could not send the reset email right now. Try again in a moment.',
+    'err.resendFail': 'Could not send the verification email. Try again in a moment.',
+    'err.linkExpired': 'This link has expired, was already used, or was opened in a different browser. Reset links work only in the browser that requested them — tap “Forgot your password?” to request a new one.',
+    'msg.resetSent': 'Reset email sent. Click the link in your inbox to set a new password. (Check your spam folder if you do not see it.)',
+    'msg.resent': 'Verification email sent again. Click the link in your inbox.',
+    'rec.title': 'Set a new password', 'rec.sub': 'Your reset link is confirmed. Enter the new password you want to use.',
+    'rec.pw': 'New password', 'rec.pwHint': 'At least 6 characters', 'rec.submit': 'Change password', 'rec.cancel': 'Cancel',
+    'rec.mismatch': 'Passwords do not match. Type the same password in both fields.', 'rec.short': 'Password must be at least 6 characters.',
+    'rec.done': 'Password changed. Taking you in…',
+    'rec.fail': 'Could not change the password. The link may have expired — tap “Forgot your password?” to get a new one.',
     'ft.tag': '— a service by DX Studio', 'ft.home': 'DX Studio home', 'ft.landing': 'About LaunchDesk',
     'ft.pricing': 'Pricing', 'ft.mypage': 'My page', 'ft.privacy': 'Privacy policy', 'ft.terms': 'Terms of service',
     'ft.biz': 'DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a>'
@@ -494,6 +554,8 @@ var I18N = {
 };
 
 var lang = 'ko';
+var LANG_MANUAL_KEY = 'launchdesk.partners.lang';   /* set only when the visitor taps KO / EN */
+var RESET_PENDING_KEY = 'launchdesk.pwReset.pending';
 function t(k) { var d = I18N[lang] || I18N.en; return d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k); }
 function $(id) { return document.getElementById(id); }
 
@@ -512,14 +574,21 @@ function applyLang() {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   try { localStorage.setItem('launchdesk.lang', lang); localStorage.setItem('dxstudio.lang', lang); } catch (e) {}
+  if (state.authMode) setAuthMode(state.authMode);
+  renderResend();
   if (state.dash) renderDashboard();
   if (state.codeState) renderCodeCheck(state.codeState, state.codeText);
   if (state.authMsg) setMsg($('authMsg'), state.authMsg.type, state.authMsg.key);
   if (state.regMsg) setMsg($('regMsg'), state.regMsg.type, state.regMsg.key);
   if (state.payoutMsg) setMsg($('payoutMsg'), state.payoutMsg.type, state.payoutMsg.key);
+  if (state.recMsg) setMsg($('recMsg'), state.recMsg.type, state.recMsg.key);
 }
 document.querySelectorAll('.dx-lang button[data-lang]').forEach(function (b) {
-  b.addEventListener('click', function () { lang = b.getAttribute('data-lang') === 'en' ? 'en' : 'ko'; applyLang(); });
+  b.addEventListener('click', function () {
+    lang = b.getAttribute('data-lang') === 'en' ? 'en' : 'ko';
+    try { localStorage.setItem(LANG_MANUAL_KEY, lang); } catch (e) {}
+    applyLang();
+  });
 });
 
 /* ---------------------------------------------------------------- helpers */
@@ -548,14 +617,41 @@ function fmtDate(iso) {
   try { var d = new Date(iso); return d.toLocaleDateString('sv-SE'); } catch (e) { return String(iso || '').slice(0, 10); }
 }
 function cleanCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20); }
+function hasPendingReset() { try { return !!localStorage.getItem(RESET_PENDING_KEY); } catch (e) { return false; } }
+function setPendingReset(on, email) {
+  try { if (on) localStorage.setItem(RESET_PENDING_KEY, email || '1'); else localStorage.removeItem(RESET_PENDING_KEY); } catch (e) {}
+}
+function authErrKey(err) {
+  var code = String((err && (err.code || err.error_code)) || '');
+  var m = String((err && (err.message || err.msg)) || (typeof err === 'string' ? err : ''));
+  if (/email_not_confirmed/i.test(code) || /Email not confirmed/i.test(m)) return 'err.notConfirmed';
+  if (/invalid_credentials/i.test(code) || /Invalid login credentials/i.test(m)) return 'err.login';
+  if (/user_already_exists|email_exists/i.test(code) || /already registered|already exists/i.test(m)) return 'err.signupExists';
+  if (/over_email_send_rate_limit|over_request_rate_limit|rate_limit/i.test(code) || /rate limit|too many/i.test(m)) return 'err.rateLimit';
+  if (/weak_password/i.test(code) || /Password should be|weak.?password/i.test(m)) return 'err.weakPw';
+  if (/same_password/i.test(code) || /should be different from the old/i.test(m)) return 'err.samePw';
+  if (/email_address_invalid/i.test(code) || /Unable to validate email|invalid format/i.test(m)) return 'err.badEmail';
+  if (/signup_disabled|email_provider_disabled/i.test(code)) return 'err.authOff';
+  return 'err.generic';
+}
+function renderResend() {
+  var row = $('resendRow');
+  if (row) row.hidden = !state.showResend;
+}
 
 /* ---------------------------------------------------------------- state */
-var state = { session: null, dash: null, authMode: 'in', authMsg: null, regMsg: null, payoutMsg: null, codeState: null, codeText: '', checking: false };
+var state = { session: null, dash: null, authMode: 'in', authMsg: null, regMsg: null, payoutMsg: null, recMsg: null, codeState: null, codeText: '', checking: false, recovery: false, showResend: false };
 
 function showView(v) {
   $('viewGuest').hidden = v !== 'guest';
   $('viewRegister').hidden = v !== 'register';
   $('viewDashboard').hidden = v !== 'dashboard';
+  $('viewRecovery').hidden = v !== 'recovery';
+}
+function showRecovery() {
+  state.recovery = true;
+  showView('recovery');
+  try { $('rec_pw').focus({ preventScroll: true }); } catch (e) {}
 }
 
 /* ---------------------------------------------------------------- auth UI */
@@ -567,6 +663,9 @@ function setAuthMode(mode) {
   $('authSubmit').textContent = t(up ? 'auth.signUp' : 'auth.signIn');
   $('a_pw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
   $('a_pw').setAttribute('minlength', up ? '6' : '1');
+  $('pw2Field').hidden = !up;
+  if (!up) $('a_pw2').value = '';
+  $('forgotBtn').hidden = up;
 }
 $('tabIn').addEventListener('click', function () { setAuthMode('in'); });
 $('tabUp').addEventListener('click', function () { setAuthMode('up'); });
@@ -576,18 +675,22 @@ function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
 $('authForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
+  var up = state.authMode === 'up';
   var email = $('a_email').value.trim();
   var pw = $('a_pw').value;
-  if (!validEmail(email)) { setMsg($('authMsg'), 'err', 'err.badEmail'); state.authMsg = { type: 'err', key: 'err.badEmail' }; $('a_email').focus(); return; }
-  if (pw.length < 6) { setMsg($('authMsg'), 'err', 'err.badPw'); state.authMsg = { type: 'err', key: 'err.badPw' }; $('a_pw').focus(); return; }
+  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
+  if (up) {
+    if (pw.length < 6) { state.authMsg = { type: 'err', key: 'err.badPw' }; setMsg($('authMsg'), 'err', 'err.badPw'); $('a_pw').focus(); return; }
+    if (pw !== $('a_pw2').value) { state.authMsg = { type: 'err', key: 'err.pwMismatch' }; setMsg($('authMsg'), 'err', 'err.pwMismatch'); $('a_pw2').focus(); return; }
+  } else if (!pw) { state.authMsg = { type: 'err', key: 'err.needPw' }; setMsg($('authMsg'), 'err', 'err.needPw'); $('a_pw').focus(); return; }
   var btn = $('authSubmit'); btn.disabled = true;
-  state.authMsg = null;
+  state.authMsg = null; state.showResend = false; renderResend();
   try {
-    if (state.authMode === 'up') {
+    if (up) {
       var r = await sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: location.origin + location.pathname } });
       if (r.error) throw r.error;
       if (r.data && r.data.session) { await onSignedIn(r.data.session); }
-      else { state.authMsg = { type: 'ok', key: 'err.confirm' }; setMsg($('authMsg'), 'ok', 'err.confirm'); }
+      else { state.authMsg = { type: 'ok', key: 'err.confirm' }; setMsg($('authMsg'), 'ok', 'err.confirm'); state.showResend = true; renderResend(); }
     } else {
       var r2 = await sb.auth.signInWithPassword({ email: email, password: pw });
       if (r2.error) throw r2.error;
@@ -595,12 +698,44 @@ $('authForm').addEventListener('submit', async function (e) {
     }
   } catch (err) {
     console.warn('auth', err);
-    var m = String((err && err.message) || '');
-    var key = /already registered|already exists/i.test(m) ? 'err.signupExists'
-            : /Invalid login credentials/i.test(m) ? 'err.login'
-            : /Email not confirmed/i.test(m) ? 'err.confirm' : 'err.generic';
+    var key = authErrKey(err);
     state.authMsg = { type: 'err', key: key }; setMsg($('authMsg'), 'err', key);
-  } finally { btn.disabled = false; $('a_pw').value = ''; }
+    if (key === 'err.notConfirmed') { state.showResend = true; renderResend(); }
+  } finally { btn.disabled = false; $('a_pw').value = ''; $('a_pw2').value = ''; }
+});
+
+$('forgotBtn').addEventListener('click', async function () {
+  if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
+  var email = $('a_email').value.trim();
+  if (!email) { state.authMsg = { type: 'err', key: 'err.needEmail' }; setMsg($('authMsg'), 'err', 'err.needEmail'); $('a_email').focus(); return; }
+  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
+  var btn = $('forgotBtn'); btn.disabled = true;
+  try {
+    var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    if (r.error) throw r.error;
+    setPendingReset(true, email);
+    state.authMsg = { type: 'ok', key: 'msg.resetSent' }; setMsg($('authMsg'), 'ok', 'msg.resetSent');
+  } catch (err) {
+    console.warn('reset', err);
+    var k = authErrKey(err); if (k === 'err.generic') k = 'err.resetFail';
+    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
+  } finally { btn.disabled = false; }
+});
+
+$('resendBtn').addEventListener('click', async function () {
+  if (!sb) { state.authMsg = { type: 'err', key: 'err.authOff' }; setMsg($('authMsg'), 'err', 'err.authOff'); return; }
+  var email = $('a_email').value.trim();
+  if (!validEmail(email)) { state.authMsg = { type: 'err', key: 'err.badEmail' }; setMsg($('authMsg'), 'err', 'err.badEmail'); $('a_email').focus(); return; }
+  var btn = $('resendBtn'); btn.disabled = true;
+  try {
+    var r = await sb.auth.resend({ type: 'signup', email: email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (r.error) throw r.error;
+    state.authMsg = { type: 'ok', key: 'msg.resent' }; setMsg($('authMsg'), 'ok', 'msg.resent');
+  } catch (err) {
+    console.warn('resend', err);
+    var k = authErrKey(err); if (k === 'err.generic') k = 'err.resendFail';
+    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
+  } finally { btn.disabled = false; }
 });
 
 $('magicBtn').addEventListener('click', async function () {
@@ -614,8 +749,42 @@ $('magicBtn').addEventListener('click', async function () {
     state.authMsg = { type: 'ok', key: 'err.magic' }; setMsg($('authMsg'), 'ok', 'err.magic');
   } catch (err) {
     console.warn('otp', err);
-    state.authMsg = { type: 'err', key: 'err.magicFail' }; setMsg($('authMsg'), 'err', 'err.magicFail');
+    var k = authErrKey(err); if (k === 'err.generic') k = 'err.magicFail';
+    state.authMsg = { type: 'err', key: k }; setMsg($('authMsg'), 'err', k);
   } finally { btn.disabled = false; }
+});
+
+/* ---------------------------------------------------------------- password recovery */
+$('recForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  if (!sb) { state.recMsg = { type: 'err', key: 'err.authOff' }; setMsg($('recMsg'), 'err', 'err.authOff'); return; }
+  var pw = $('rec_pw').value, pw2 = $('rec_pw2').value;
+  if (pw.length < 6) { state.recMsg = { type: 'err', key: 'rec.short' }; setMsg($('recMsg'), 'err', 'rec.short'); $('rec_pw').focus(); return; }
+  if (pw !== pw2) { state.recMsg = { type: 'err', key: 'rec.mismatch' }; setMsg($('recMsg'), 'err', 'rec.mismatch'); $('rec_pw2').focus(); return; }
+  var btn = $('recSubmit'); btn.disabled = true; state.recMsg = null; setMsg($('recMsg'), '', null);
+  try {
+    var r = await sb.auth.updateUser({ password: pw });
+    if (r.error) throw r.error;
+    setPendingReset(false);
+    $('rec_pw').value = ''; $('rec_pw2').value = '';
+    state.recovery = false;
+    state.recMsg = { type: 'ok', key: 'rec.done' }; setMsg($('recMsg'), 'ok', 'rec.done');
+    var gs = null; try { gs = await sb.auth.getSession(); } catch (e2) {}
+    var ns = (gs && gs.data && gs.data.session) || state.session;
+    setTimeout(function () { onSignedIn(ns); }, 900);
+  } catch (err) {
+    console.warn('recovery', err);
+    var k = authErrKey(err); if (k === 'err.generic') k = 'rec.fail';
+    state.recMsg = { type: 'err', key: k }; setMsg($('recMsg'), 'err', k);
+  } finally { btn.disabled = false; }
+});
+$('recCancel').addEventListener('click', async function () {
+  state.recovery = false; state.recMsg = null; setMsg($('recMsg'), '', null);
+  setPendingReset(false);
+  try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  state.session = null; state.dash = null;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  showView('guest'); setAuthMode('in');
 });
 
 async function signOut() {
@@ -803,32 +972,80 @@ async function onSignedIn(session) {
 
 async function boot() {
   try {
-    var saved = localStorage.getItem('dxstudio.lang') || localStorage.getItem('launchdesk.lang');
     var ql = new URLSearchParams(location.search).get('lang');
+    var manual = localStorage.getItem(LANG_MANUAL_KEY);
+    var shared = localStorage.getItem('launchdesk.lang') || localStorage.getItem('dxstudio.lang');
+    var navDefault = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
     if (ql === 'ko' || ql === 'en') lang = ql;
-    else if (saved === 'ko' || saved === 'en') lang = saved;
-    else lang = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+    else if (manual === 'ko' || manual === 'en') lang = manual;
+    else if ((shared === 'ko' || shared === 'en') && shared !== navDefault) lang = shared; /* auto-detect never differs from navDefault, so a differing saved value is a manual choice made elsewhere */
+    else lang = navDefault;
   } catch (e) { lang = 'en'; }
   applyLang();
   setAuthMode('in');
+
+  /* reset / magic link landing: ?code= or #access_token= + type=recovery, or an expired-link error */
+  var urlErr = false, urlRecovery = false, hadCode = false;
+  try {
+    var hs = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    var qs = new URLSearchParams(location.search);
+    var ed = qs.get('error_description') || hs.get('error_description') || qs.get('error_code') || hs.get('error_code') || qs.get('error') || hs.get('error');
+    var ty = qs.get('type') || hs.get('type');
+    var hasTok = !!(qs.get('code') || hs.get('access_token'));
+    hadCode = hasTok;
+    urlErr = !!ed;
+    urlRecovery = (ty === 'recovery') || (hasTok && hasPendingReset());
+  } catch (e) {}
+
+  if (urlErr) {
+    setPendingReset(false);
+    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    showView('guest');
+    return;
+  }
+  if (urlRecovery) state.recovery = true;
 
   if (!sb) {
     setMsg($('bootMsg'), 'err', 'err.authOff');
     showView('guest');
     return;
   }
+  sb.auth.onAuthStateChange(function (evt, s) {
+    state.session = s || null;
+    if (evt === 'PASSWORD_RECOVERY') { state.recovery = true; setPendingReset(false); showRecovery(); return; }
+    if (state.recovery) return;
+    if (state.session) loadDashboard(); else { state.dash = null; showView('guest'); }
+  });
   try {
     var s = await sb.auth.getSession();
     state.session = (s && s.data && s.data.session) || null;
   } catch (e) { state.session = null; }
-  sb.auth.onAuthStateChange(function (evt, s) {
-    state.session = s || null;
-    if (state.session) loadDashboard(); else { state.dash = null; showView('guest'); }
-  });
+
+  if (state.recovery) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    if (state.session) {
+      setPendingReset(false);
+      showRecovery();
+      return;
+    }
+    state.recovery = false; setPendingReset(false);
+    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
+    showView('guest');
+    return;
+  }
+  if (hadCode) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    if (!state.session) {
+      state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
+      showView('guest');
+      return;
+    }
+  }
   await loadDashboard();
 
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && state.session && state.dash) loadDashboard();
+    if (document.visibilityState === 'visible' && state.session && state.dash && !state.recovery) loadDashboard();
   });
 }
 
