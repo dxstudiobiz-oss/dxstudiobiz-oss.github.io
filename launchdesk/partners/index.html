@@ -985,7 +985,7 @@ async function boot() {
   setAuthMode('in');
 
   /* reset / magic link landing: ?code= or #access_token= + type=recovery, or an expired-link error */
-  var urlErr = false, urlRecovery = false, hadCode = false;
+  var urlErr = false, urlRecovery = false, hadCode = false, hashTok = null;
   try {
     var hs = new URLSearchParams((location.hash || '').replace(/^#/, ''));
     var qs = new URLSearchParams(location.search);
@@ -995,6 +995,7 @@ async function boot() {
     hadCode = hasTok;
     urlErr = !!ed;
     urlRecovery = (ty === 'recovery') || (hasTok && hasPendingReset());
+    if (hs.get('access_token') && hs.get('refresh_token')) hashTok = { access_token: hs.get('access_token'), refresh_token: hs.get('refresh_token') };
   } catch (e) {}
 
   if (urlErr) {
@@ -1015,8 +1016,20 @@ async function boot() {
     state.session = s || null;
     if (evt === 'PASSWORD_RECOVERY') { state.recovery = true; setPendingReset(false); showRecovery(); return; }
     if (state.recovery) return;
+    if (hashTok) return; /* handled explicitly below */
     if (state.session) loadDashboard(); else { state.dash = null; showView('guest'); }
   });
+  if (hashTok) {
+    /* hash-token link (#access_token=…&type=recovery) — supabase-js rejects implicit links in PKCE mode, so adopt the tokens directly */
+    try { var hs1 = await sb.auth.setSession(hashTok); state.session = (hs1 && hs1.data && hs1.data.session) || null; } catch (e) { state.session = null; }
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    if (state.recovery && state.session) { setPendingReset(false); showRecovery(); return; }
+    if (state.session) { await loadDashboard(); return; }
+    state.recovery = false; setPendingReset(false);
+    state.authMsg = { type: 'err', key: 'err.linkExpired' }; setMsg($('authMsg'), 'err', 'err.linkExpired');
+    showView('guest');
+    return;
+  }
   try {
     var s = await sb.auth.getSession();
     state.session = (s && s.data && s.data.session) || null;
