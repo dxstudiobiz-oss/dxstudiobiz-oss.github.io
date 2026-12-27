@@ -43,6 +43,7 @@ body.tk-page{margin:0;background:var(--tk-bg);color:var(--tk-ink);font:450 15px/
 .tk-quickstart code{flex:1 1 280px;min-width:0;padding:7px 11px;border:1px solid var(--tk-line);border-radius:10px;background:var(--tk-card);color:var(--tk-ink);font:600 .8rem/1.5 Pretendard Variable,Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .tk-quote-link{display:inline-flex;align-items:center;min-height:40px;margin-top:16px;padding:9px 16px;border:1px solid var(--tk-line);border-radius:999px;background:var(--tk-card);color:var(--tk-ink);font-size:.85rem;font-weight:680;letter-spacing:-.01em;line-height:1.25;text-decoration:none;box-shadow:0 1px 2px #17181b0a;transition:border-color .15s,background .15s}
 .tk-quote-link:hover{border-color:var(--tk-accent)}
+.tk-hero-links{display:flex;flex-wrap:wrap;gap:8px}
 .tk-stats{display:flex;gap:22px;flex:none;padding-bottom:4px}
 .tk-stats div{display:flex;flex-direction:column;gap:1px}
 .tk-stats strong{font-size:1.5rem;font-weight:780;letter-spacing:-.05em;color:var(--tk-ink);font-variant-numeric:tabular-nums;line-height:1.1}

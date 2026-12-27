@@ -13,6 +13,7 @@
       {href:"/agents/",name:"Agents",desc:{ko:"AI 에이전트 454",en:"454 AI agents",ja:"AIエージェント454種",zh:"454 款 AI 智能体"}},
       {href:"/agents/video-skills/",name:"Video Skills",desc:{ko:"영상 제작 AI 스킬 37",en:"37 video-making AI skills",ja:"動画制作AIスキル37種",zh:"37 款视频制作 AI 技能"}},
       {href:"/agents/game-dev-skills/",name:"Game Skills",desc:{ko:"게임 개발 AI 스태프·명령어 137",en:"137 game-dev AI staff & commands",ja:"ゲーム開発AIスタッフ・コマンド137種",zh:"137 款游戏开发 AI 员工与指令"}},
+      {href:"/agents/gemini-demolab/",name:"Gemini DemoLab",desc:{ko:"구글 제미나이 공식 스킬 4",en:"4 Google Gemini skills",ja:"Google Gemini 公式スキル4種",zh:"4 款 Google Gemini 官方技能"}},
       {href:"/taste/",name:"Taste",desc:{ko:"디자인 방향 76 · 팔레트 64",en:"76 design directions · 64 palettes",ja:"デザイン方向76・パレット64",zh:"76 种设计方向 · 64 套配色"}}
     ]},
     {label:{ko:"판매·홍보",en:"Sell & Promote",ja:"販売・プロモーション",zh:"销售与推广"},items:[
