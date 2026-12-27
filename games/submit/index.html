@@ -99,6 +99,14 @@
   .trust-line:hover{border-color:rgba(240,198,116,.45);background:rgba(255,255,255,.06);color:var(--text)}
   .trust-line[hidden]{display:none}
 
+  /* ---------- 50:50 revenue share card ---------- */
+  .share-card{margin-top:18px;max-width:56ch;border:1px solid rgba(240,198,116,.34);border-radius:16px;background:linear-gradient(150deg,rgba(240,198,116,.12),rgba(255,255,255,.025) 62%);padding:16px 18px;box-shadow:0 20px 46px -38px rgba(240,198,116,.55)}
+  .share-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .share-badge{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:9px;background:linear-gradient(150deg,#ffdd9c,#e6ae47);color:#0a0f1b;font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .share-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
+  .share-text{margin-top:9px;font-size:13.5px;line-height:1.65;color:var(--text)}
+  .share-tax{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
   /* ---------- layout ---------- */
   .section{padding:40px 0 80px}
   .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:40px;align-items:start}
@@ -185,6 +193,9 @@
     .hero h1{font-size:clamp(24px,6.6vw,30px)}
     .lede{font-size:14.5px}
     .trust-line{font-size:11.5px;padding:4px 10px;margin-top:13px}
+    .share-card{margin-top:14px;padding:14px 15px;border-radius:14px}
+    .share-text{font-size:13px;line-height:1.6}
+    .share-tax{font-size:12px;line-height:1.55}
     .section{padding:28px 0 60px}
     .form-card,.result{padding:22px 16px 20px;border-radius:16px}
     .row2{grid-template-columns:1fr;gap:0}
@@ -208,6 +219,14 @@
       <p class="eyebrow" data-en="SUBMIT YOUR WEB GAME" data-ja="自分のWebゲームを登録" data-zh="提交我的网页游戏">내 웹게임 등록</p>
       <h1 data-en="Put your web game<br>on the Web Arcade." data-ja="あなたのWebゲームを<br>Web Arcadeに載せましょう。" data-zh="把你的网页游戏<br>放到 Web Arcade 上。">내 웹게임을<br>Web Arcade에 올려 주세요.</h1>
       <p class="lede" data-en="Anyone with an HTML5 web game can submit it free. We check the play link and feature accepted games on the Web Arcade." data-ja="HTML5のWebゲームなら誰でも無料で登録できます。プレイリンクを確認し、Web Arcadeで紹介します。" data-zh="只要有 HTML5 网页游戏，人人都可以免费提交。我们确认游戏链接后，会在 Web Arcade 上推荐。">HTML5 웹게임이면 누구나 무료로 등록할 수 있습니다. 플레이 링크를 확인한 뒤 Web Arcade에 소개합니다.</p>
+      <div class="share-card" role="note" aria-label="50:50 수익 셰어 안내" data-en-aria="50:50 revenue share" data-ja-aria="50:50 収益シェア" data-zh-aria="50:50 收益分成">
+        <div class="share-head">
+          <span class="share-badge" aria-hidden="true">50:50</span>
+          <span class="share-title" data-en="Ad revenue share · Opt-in" data-ja="広告収益シェア・選択制" data-zh="广告收益分成 · 自愿参加">광고 수익 셰어 · 선택 참여</span>
+        </div>
+        <p class="share-text" data-en="Listing is free. Once ad monetization is approved, creators can opt in to a 50:50 net ad revenue share based on play share (Net-30, $30 minimum via Wise/Payoneer/PayPal)." data-ja="掲載は無料です。広告承認後、プレイ比率に基づく広告純収益の50:50分配プログラム（選択制・Net-30・最低$30・Wise/Payoneer/PayPal）を開始予定です。" data-zh="上架免费。广告获批后，将推出按游玩占比分配的广告净收益 50:50 分成计划（自愿参加 · Net-30 · 最低 $30 · Wise/Payoneer/PayPal）。">등록은 무료이며, 광고 승인 후 플레이 비중 기준 광고 순수익 50:50 분배 프로그램(선택 참여 · Net-30 · 최소 $30 · Wise/Payoneer/PayPal)을 운영 예정입니다.</p>
+        <p class="share-tax" data-en="Identity and tax details are required at your first payout request (3.3% withholding for Korean individuals / tax invoice for Korean businesses / overseas invoice)." data-ja="初回の精算申請時に本人・税務情報の提出が必要です（韓国の個人 3.3%源泉徴収 / 韓国の事業者は税金計算書 / 海外はインボイス）。" data-zh="首次申请结算时须提交本人及税务信息（韩国个人 3.3% 代扣代缴 / 韩国经营者 税务发票 / 海外 发票）。">첫 정산 신청 시 본인·세무 정보 제출(국내 개인 3.3% 원천징수 / 국내 사업자 세금계산서 / 해외 인보이스).</p>
+      </div>
       <a class="trust-line" id="gamesTrafficLine" href="/quote/?topic=sponsor" hidden></a>
       <div class="crumbs"><a href="/" data-en="Home" data-ja="ホーム" data-zh="首页">홈</a><span aria-hidden="true">/</span><a href="/games/arcade/" data-en="Web Arcade" data-ja="Web Arcade" data-zh="Web Arcade">Web Arcade</a><span aria-hidden="true">/</span><span data-en="Submit" data-ja="Webゲーム登録" data-zh="网页游戏提交">웹게임 등록</span></div>
     </div>

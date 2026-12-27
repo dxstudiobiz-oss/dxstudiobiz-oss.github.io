@@ -51,6 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* conditions grid */
 .terms{padding:34px 0 10px}
 .terms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.terms-grid>.term:last-child:nth-child(4n+1){grid-column:1 / -1}
 .term{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0}
 .term b{display:block;font-size:14.5px;font-weight:760;letter-spacing:-.02em;color:#0b1220;line-height:1.35}
 .term span{display:block;margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--muted)}
@@ -164,6 +165,7 @@ footer .biz a{color:#cfe0ff}
       <div class="term"><b data-i18n="t6.b">24시간 내 제출</b><span data-i18n="t6.s">결제 확인 후 24시간 이내에 제출합니다. 승인·게시 시점은 플랫폼 심사 기준에 따라 다릅니다.</span></div>
       <div class="term"><b data-i18n="t7.b">디렉터리 리스트 비공개</b><span data-i18n="t7.s">전체 디렉터리 목록은 비공개이며 파트너에게도 공유하지 않습니다.</span></div>
       <div class="term"><b data-i18n="t8.b">셀프 추천 제외</b><span data-i18n="t8.s">파트너 본인 이메일로 된 주문은 정산 대상에서 자동 제외됩니다.</span></div>
+      <div class="term"><b data-i18n="t9.b">첫 정산 시 세무·본인확인</b><span data-i18n="t9.s">첫 정산 신청 시 본인·세무 정보를 제출합니다(국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스).</span></div>
     </div>
   </div>
 </section>
@@ -384,6 +386,7 @@ var I18N = {
     't6.b': '24시간 내 제출', 't6.s': '결제 확인 후 24시간 이내에 제출합니다. 승인·게시 시점은 플랫폼 심사 기준에 따라 다릅니다.',
     't7.b': '디렉터리 리스트 비공개', 't7.s': '전체 디렉터리 목록은 비공개이며 파트너에게도 공유하지 않습니다.',
     't8.b': '셀프 추천 제외', 't8.s': '파트너 본인 이메일로 된 주문은 정산 대상에서 자동 제외됩니다.',
+    't9.b': '첫 정산 시 세무·본인확인', 't9.s': '첫 정산 신청 시 본인·세무 정보를 제출합니다(국내 개인 3.3% 원천징수 · 국내 사업자 세금계산서 · 해외 인보이스).',
     'auth.title': '파트너로 시작하기',
     'auth.sub': 'LaunchDesk 계정과 같은 이메일 로그인입니다. 로그인하면 바로 추천 코드를 발급받을 수 있습니다.',
     'auth.tabIn': '로그인', 'auth.tabUp': '회원가입',
@@ -475,6 +478,7 @@ var I18N = {
     't6.b': 'Submitted within 24 hours', 't6.s': 'We submit within 24 hours of payment confirmation. Approval and live timing vary by each platform’s review.',
     't7.b': 'Private directory list', 't7.s': 'The full directory list stays private and is not shared with partners.',
     't8.b': 'Self-referrals excluded', 't8.s': 'Orders placed with your own partner email are automatically excluded from commission.',
+    't9.b': 'Tax & ID check at first payout', 't9.s': 'Identity and tax details are submitted at the first payout request (3.3% withholding for Korean individuals · tax invoice for Korean businesses · overseas invoice).',
     'auth.title': 'Start as a partner',
     'auth.sub': 'Use the same email sign-in as your LaunchDesk account. Sign in and your referral code is issued right away.',
     'auth.tabIn': 'Sign in', 'auth.tabUp': 'Create account',
