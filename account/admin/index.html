@@ -38,7 +38,6 @@ html[data-dx-theme=dark] .ad-btn.danger{border-color:#6a3a35}
 .ad-sec:first-child{margin-top:1.6px}
 .ad-h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;font-size:16px;font-weight:780;letter-spacing:-.02em}
 .ad-h2 small{font-size:12px;font-weight:600;color:var(--muted)}
-.ad-sub{margin:4px 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
 .ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;margin-top:8px}
 .ad-stat{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:13px 14px;min-width:0}
 .ad-stat .k{font-size:12px;font-weight:750;color:var(--muted);line-height:1.4}
@@ -149,7 +148,7 @@ html[data-dx-theme=dark] .ad-toast{background:#e7efe9;color:#101a14}
         <div class="ad-grid" id="sumGames"></div>
       </div>
       <div class="ad-sec">
-        <h2 class="ad-h2">AppConnect <small>내부 커뮤니티 6지표</small></h2>
+        <h2 class="ad-h2">AppConnect</h2>
         <div class="ad-grid" id="sumApp"></div>
       </div>
     </section>
@@ -158,7 +157,6 @@ html[data-dx-theme=dark] .ad-toast{background:#e7efe9;color:#101a14}
       <div class="ad-sec">
         <div class="ad-card" style="margin-top:14px">
           <h2 class="ad-h2">LaunchDesk 파트너 심사 <small id="partnerCounts"></small></h2>
-          <p class="ad-sub">승인 대기 신청이 맨 위에 표시됩니다. 홍보 채널과 정산 수단을 확인한 뒤 <b>승인</b> 또는 <b>반려</b>를 누르면 바로 반영됩니다. 메모는 함께 저장됩니다.</p>
           <div id="partnerList"></div>
           <p class="ad-empty" id="partnerEmpty" hidden>아직 파트너 신청이 없습니다.</p>
         </div>
@@ -169,13 +167,11 @@ html[data-dx-theme=dark] .ad-toast{background:#e7efe9;color:#101a14}
       <div class="ad-sec ad-two">
         <div class="ad-card" style="margin-top:14px">
           <h2 class="ad-h2">최근 주문 <small id="orderCount"></small></h2>
-          <p class="ad-sub">상태 · 추천 코드 · 금액을 한눈에 봅니다. 금액은 결제 금액(amount_cents), 없으면 패키지 정가 기준입니다.</p>
           <ul class="ad-list" id="orderList"></ul>
           <p class="ad-empty" id="orderEmpty" hidden>주문이 없습니다.</p>
         </div>
         <div class="ad-card" style="margin-top:14px">
           <h2 class="ad-h2">최근 웹게임 신청 <small id="gameCount"></small></h2>
-          <p class="ad-sub">/games/submit/ 로 접수된 최근 신청입니다.</p>
           <ul class="ad-list" id="gameList"></ul>
           <p class="ad-empty" id="gameEmpty" hidden>웹게임 신청이 없습니다.</p>
         </div>
@@ -185,9 +181,9 @@ html[data-dx-theme=dark] .ad-toast{background:#e7efe9;color:#101a14}
     <section id="tab-app" role="tabpanel" aria-labelledby="tabBtn-app" hidden>
       <div class="ad-sec">
         <div class="ad-card" style="margin-top:14px">
-          <h2 class="ad-h2">AppConnect 현황 <small>회원 · 게시글 · 테스트</small></h2>
+          <h2 class="ad-h2">AppConnect 현황</h2>
           <div class="ad-grid" id="appStats" style="margin-top:10px"></div>
-          <p class="ad-sub" style="margin-top:14px"><a href="/app-exchange/" target="_blank" rel="noopener">AppConnect 게시판 열기 ↗</a></p>
+          <p style="margin:14px 0 0"><a href="/app-exchange/" target="_blank" rel="noopener">AppConnect 게시판 열기 ↗</a></p>
         </div>
         <div class="ad-card">
           <h2 class="ad-h2">최근 공개 게시글 <small id="appLatestCount"></small></h2>
@@ -282,14 +278,14 @@ function renderSummary(){
   var pchips=[chip('승인 대기 '+num(p.pending),p.pending?'amber':'grey'),chip('활성 '+num(p.active),p.active?'green':'grey')];
   if(p.rejected)pchips.push(chip('반려 '+num(p.rejected),'grey'));
   if(p.suspended)pchips.push(chip('정지 '+num(p.suspended),'grey'));
-  lb.appendChild(statCard('LaunchDesk 파트너',num(p.total),'전체 '+num(p.total)+'명 중 활성 '+num(p.active)+'명',pchips));
+  lb.appendChild(statCard('LaunchDesk 파트너',num(p.total),null,pchips));
 
   var gb=$('sumGames'); gb.replaceChildren();
   var gchips=[chip('신규 '+num(g.new),g.new?'amber':'grey'),chip('게시 '+num(g.published),'green')];
   if(g.reviewing)gchips.push(chip('검토 '+num(g.reviewing),'blue'));
   if(g.rejected)gchips.push(chip('반려 '+num(g.rejected),'grey'));
   if(g.spam)gchips.push(chip('스팸 '+num(g.spam),'grey'));
-  gb.appendChild(statCard('웹게임 신청',num(g.total),'신규 '+num(g.new)+' · 게시 '+num(g.published)+' · 전체 '+num(g.total),gchips));
+  gb.appendChild(statCard('웹게임 신청',num(g.total),null,gchips));
 
   var ab=$('sumApp'); ab.replaceChildren();
   [['회원',s.members],['연결 계정',s.linked],['공개 게시글',s.posts],['공개 댓글',s.comments],['모집 중인 테스트',s.tests],['앱 좋아요',s.likes]].forEach(function(pair){
@@ -356,7 +352,7 @@ function partnerCard(it){
   var review=el('div','ad-review');
   var rr=el('div','ad-review-row');
   var inp=document.createElement('input');
-  inp.type='text'; inp.maxLength=200; inp.id='note-'+it.code; inp.placeholder='심사 메모 (선택 · 200자)';
+  inp.type='text'; inp.maxLength=200; inp.id='note-'+it.code; inp.placeholder='메모 (선택)';
   inp.setAttribute('aria-label',it.code+' 심사 메모');
   inp.value=it.review_note||'';
   var btns=el('div','ad-review-btns');
@@ -423,7 +419,6 @@ function renderOrders(){
     var sub=el('div','ad-item-sub');
     sub.appendChild(document.createTextNode((o.customer_email||'—')+' · '+(PKG[o.package_tier]||o.package_tier||'—')+' · '));
     sub.appendChild(el('b',null,usd(o.effective_cents)));
-    if(o.amount_cents!=null)sub.appendChild(document.createTextNode(' (결제 금액)'));
     sub.appendChild(document.createTextNode(' · '+kstShort(o.created_at)));
     if(o.progress_total)sub.appendChild(document.createTextNode(' · '+num(o.progress_done)+'/'+num(o.progress_total)+'곳'));
     li.appendChild(sub);
@@ -495,30 +490,30 @@ async function load(){
     state.session=(gs&&gs.data&&gs.data.session)||null;
     if(!state.session){
       $('meta').textContent=''; $('cntPartners').textContent='';
-      showGate('운영자 로그인이 필요합니다','DX STUDIO 운영자 계정으로 /account/ 에서 로그인한 뒤 이 페이지를 다시 열어 주십시오.','/account/','계정에서 로그인');
+      showGate('운영자 로그인이 필요합니다','운영자 계정으로 로그인해 주십시오.','/account/','계정에서 로그인');
       return;
     }
     state.email=(state.session.user&&state.session.user.email)||'';
-    $('meta').textContent=state.email; setStatus('AppConnect 운영자 권한 확인 중…');
+    $('meta').textContent=state.email; setStatus('권한 확인 중…');
     var bridge=null; try{bridge=await window.DXAuth.bridge();}catch(e){bridge=null;}
     if(!bridge||!bridge.admin){
-      showGate('AppConnect 운영자 계정이 필요합니다','현재 로그인한 계정('+state.email+')에는 AppConnect 운영자 권한이 없습니다. 1차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+      showGate('운영자 계정이 필요합니다','현재 계정: '+state.email,'/account/','계정 페이지로');
       return;
     }
     var dr=await fetch('/api/app-exchange/dashboard',{cache:'no-store',signal:AbortSignal.timeout(14000)});
     if(dr.status===403){
-      showGate('AppConnect 운영자 계정이 필요합니다','운영 서버(/api/app-exchange/dashboard)가 403으로 거부했습니다. 1차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+      showGate('운영자 계정이 필요합니다','현재 계정: '+state.email,'/account/','계정 페이지로');
       return;
     }
-    if(!dr.ok)throw Error('AppConnect 운영 데이터를 불러오지 못했습니다. (HTTP '+dr.status+')');
+    if(!dr.ok)throw Error('불러오지 못했습니다. (HTTP '+dr.status+')');
     state.app=await dr.json();
 
-    setStatus('Supabase 운영자 권한 확인 중…');
+    setStatus('권한 확인 중…');
     var r=await state.sb.rpc('admin_get_overview');
     if(r.error){
       var m=String(r.error.message||'');
       if(/insufficient_privilege/i.test(m)||r.error.code==='42501'){
-        showGate('Supabase 운영자 권한이 없습니다','이 계정('+state.email+')은 dx_admins 운영자 명단에 없습니다. 2차 잠금에서 막혔습니다.','/account/','계정 페이지로');
+        showGate('운영자 권한이 없습니다','현재 계정: '+state.email,'/account/','계정 페이지로');
         return;
       }
       throw r.error;
