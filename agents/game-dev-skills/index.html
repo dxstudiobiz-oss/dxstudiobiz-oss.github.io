@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1186027996487922">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>게임 개발 AI 스태프·명령어 137종 — Claude Code에 붙여 게임 만들기 | DX STUDIO</title>
+<meta name="description" content="Claude Code에 붙여 게임 기획·아트·프로그래밍·QA·출시를 맡기는 게임 개발 AI 스태프 49종 + /명령어 80종 + 장르 설계 지침서 8편. MIT·Apache-2.0 원문 그대로, 카드마다 쉬운 용도 한 줄과 바로 붙여넣는 예시 명령 포함.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="DX STUDIO">
+<meta name="keywords" content="게임 개발 AI 에이전트, 게임 개발 스킬, Claude Code 게임, Claude-Code-Game-Studios, godogen, OpenGame, SKILL.md, 게임 기획서, GDD, Godot AI, Unity AI, Unreal AI, AI 게임 개발, 게임 개발 프롬프트">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dxstudio.dev/agents/game-dev-skills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DX STUDIO">
+<meta property="og:title" content="게임 개발 AI 스태프·명령어 137종 — Claude Code에 붙여 게임 만들기 | DX STUDIO">
+<meta property="og:description" content="게임 기획·아트·개발·QA·출시를 맡기는 AI 스태프 49명과 /명령어 80개, 장르 설계 지침서 8편. MIT·Apache-2.0 원문 그대로 — 카드마다 쉬운 용도 한 줄 + 복붙용 예시 명령.">
+<meta property="og:url" content="https://dxstudio.dev/agents/game-dev-skills/">
+<meta property="og:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<meta property="og:image:alt" content="DX STUDIO — game development AI agents and skills">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kivo_ix">
+<meta name="twitter:title" content="게임 개발 AI 스태프·명령어 137종 — Claude Code에 붙여 게임 만들기 | DX STUDIO">
+<meta name="twitter:description" content="게임 기획·아트·개발·QA·출시를 맡기는 AI 스태프 49명과 /명령어 80개, 장르 설계 지침서 8편. 카드마다 쉬운 용도 한 줄 + 복붙용 예시 명령.">
+<meta name="twitter:image" content="https://dxstudio.dev/assets/og-dxstudio.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/index.css">
+<link rel="stylesheet" href="/assets/dx-platform.css?v=20261227a">
+<link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
+<link rel="stylesheet" href="/assets/dx-toolkit.css?v=20261225a">
+<link rel="stylesheet" href="/agents/game-dev-skills/game-dev-skills.css?v=20261227a">
+<script>try{var t=localStorage.getItem('dx-theme');if(t==='dark'||t==='light')document.documentElement.dataset.dxTheme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"게임 개발 AI 스태프·명령어 137종 — Claude Code에 붙여 게임 만들기","url":"https://dxstudio.dev/agents/game-dev-skills/","description":"Claude Code에 붙여 게임 기획·아트·개발·QA·출시를 맡기는 게임 개발 AI 스태프 49종 · /명령어 80종 · 장르 설계 지침서 8편 (MIT · Apache-2.0 원문).","inLanguage":["ko","en","ja","zh"],"isPartOf":{"@type":"WebSite","name":"DX STUDIO","url":"https://dxstudio.dev/"},"publisher":{"@type":"Organization","name":"DX STUDIO","url":"https://dxstudio.dev/"},"mainEntity":{"@type":"ItemList","numberOfItems":137}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DX STUDIO","item":"https://dxstudio.dev/"},{"@type":"ListItem","position":2,"name":"Agents","item":"https://dxstudio.dev/agents/"},{"@type":"ListItem","position":3,"name":"Game Dev Skills","item":"https://dxstudio.dev/agents/game-dev-skills/"}]}</script>
+<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>
+<script defer src="/assets/dx-toolkit.js?v=20261225a"></script>
+<script defer src="/agents/game-dev-skills/game-dev-skills.js?v=20261227a"></script>
+<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
+<script defer src="/assets/web-monetization.js?v=20261225c"></script>
+</head>
+<body class="tk-page gds-page">
+<header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈" data-aria-ko="DX STUDIO 홈" data-aria-en="DX STUDIO home" data-aria-ja="DX STUDIO ホーム" data-aria-zh="DX STUDIO 首页"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동" data-aria-ko="프로젝트 이동" data-aria-en="Project menu" data-aria-ja="プロジェクトメニュー" data-aria-zh="项目导航"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts" data-dx-ja="AIプロンプト" data-dx-zh="AI 提示词">AI 프롬프트</small></a><a class="dx-project-link" href="/styles/" aria-current="page"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/motion/"><strong>UI Motion</strong><small data-dx-ko="UI 모션 프리셋 100종 · CSS" data-dx-en="100 UI motion presets · CSS" data-dx-ja="UIモーションプリセット100種 · CSS" data-dx-zh="100 款 UI 动效预设 · CSS">UI 모션 프리셋 100종 · CSS</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service" data-dx-ja="サービス宣伝" data-dx-zh="服务推广">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community" data-dx-ja="開発者コミュニティ" data-dx-zh="开发者社区">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps" data-dx-ja="ゲーム・アプリ" data-dx-zh="游戏 · 应用">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map" data-dx-ja="3D世界地図" data-dx-zh="3D 世界地图">3D 세계 지도</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels" data-dx-ja="運営チャンネル" data-dx-zh="运营频道">운영 채널</small></a></nav></details><span class="dx-current">Game Dev Skills</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><button id="tkTheme" class="dx-action mo-theme-btn" type="button" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" data-aria-ja="テーマ切替" data-aria-zh="切换主题">◐</button><a class="dx-action dx-account" href="/account/" data-ko="계정" data-en="Account" data-ja="アカウント" data-zh="账户">계정</a></div></div></header>
+<nav class="mp-promo" aria-label="DX STUDIO">
+  <div class="mp-promo-in">
+    <span class="mp-promo-label" aria-hidden="true">DX STUDIO</span>
+    <div class="mp-promo-links">
+      <a class="mp-promo-link" href="/prompts/"><span class="mp-promo-k">MotionPrompt</span><span class="mp-promo-d" data-ko="AI 영상 프롬프트 22,816개" data-en="22,816 AI video prompts" data-ja="AI動画プロンプト22,816件" data-zh="22,816 条 AI 视频提示词">AI 영상 프롬프트 22,816개</span></a>
+      <a class="mp-promo-link" href="/styles/"><span class="mp-promo-k">Styles</span><span class="mp-promo-d" data-ko="웹 디자인 스타일 752종 · DESIGN.md" data-en="752 web design styles · DESIGN.md" data-ja="Webデザインスタイル752種・DESIGN.md" data-zh="752 种网页设计风格 · DESIGN.md">웹 디자인 스타일 752종 · DESIGN.md</span></a>
+      <a class="mp-promo-link" href="/launchdesk/"><span class="mp-promo-k">LaunchDesk</span><span class="mp-promo-d" data-ko="글로벌 1,000+ 채널 마케팅" data-en="Global 1,000+ channel marketing" data-ja="グローバル1,000+チャンネル集客" data-zh="全球 1,000+ 渠道营销">글로벌 1,000+ 채널 마케팅</span></a>
+    </div>
+  </div>
+</nav>
+<main class="tk-main" id="main">
+<section class="tk-hero">
+<div class="tk-hero-copy">
+<p class="tk-eyebrow">GAME DEV AGENTS · SKILLS · GUIDES — MIT · APACHE-2.0</p>
+<h1 data-ko="게임 개발 AI 스태프·명령어 137종" data-en="137 game-dev AI staff, commands &amp; guides" data-ja="ゲーム開発AIスタッフ・コマンド137種" data-zh="137 款游戏开发 AI 员工、指令与指南">게임 개발 AI 스태프·명령어 137종</h1>
+<p class="tk-lede" data-i18n-html="1" data-ko="Claude Code에 붙이면 게임 기획·아트·개발·QA·출시를 맡아 주는 <strong>AI 스태프 49명</strong>과 <strong>/명령어 80개</strong>, 장르별 <strong>제작 지침서 8편</strong>이 생깁니다. MIT·Apache-2.0 라이선스를 확인한 원문 그대로이고, 카드마다 <strong>쉬운 용도 한 줄</strong>과 <strong>바로 붙여넣을 예시 명령</strong>이 있습니다." data-en="Paste these into Claude Code and you get <strong>49 AI staff</strong> for game design, art, programming, QA and release, <strong>80 slash commands</strong> and <strong>8 genre design guides</strong>. Verbatim from MIT / Apache-2.0 repositories, with a plain one-line use and a copy-ready example command on every card." data-ja="Claude Code に貼り付けると、ゲームの企画・アート・開発・QA・リリースを担う <strong>AI スタッフ 49 名</strong>と <strong>スラッシュコマンド 80 個</strong>、ジャンル別<strong>設計ガイド 8 編</strong>が手に入ります。MIT・Apache-2.0 の原文そのまま、カードごとにやさしい用途 1 行と貼るだけの例コマンドつき。" data-zh="粘贴到 Claude Code 里，就多了 <strong>49 位负责游戏策划、美术、开发、QA 与发行的 AI 员工</strong>、<strong>80 个斜杠指令</strong>和 <strong>8 篇类型设计指南</strong>。均为已核实 MIT / Apache-2.0 的原文，每张卡片都有通俗的一句用途和可直接粘贴的示例指令。">Claude Code에 붙이면 게임 기획·아트·개발·QA·출시를 맡아 주는 <strong>AI 스태프 49명</strong>과 <strong>/명령어 80개</strong>, 장르별 <strong>제작 지침서 8편</strong>이 생깁니다. MIT·Apache-2.0 라이선스를 확인한 원문 그대로이고, 카드마다 <strong>쉬운 용도 한 줄</strong>과 <strong>바로 붙여넣을 예시 명령</strong>이 있습니다.</p>
+<a class="tk-quote-link" href="/agents/" data-ko="← AI 에이전트 454종 보기" data-en="← 454 AI agents" data-ja="← AIエージェント454種を見る" data-zh="← 查看 454 款 AI 智能体">← AI 에이전트 454종 보기</a>
+</div>
+<div class="tk-stats" aria-hidden="true">
+<div><strong>137</strong><span data-ko="항목" data-en="items" data-ja="項目" data-zh="条目">항목</span></div>
+<div><strong>49</strong><span data-ko="AI 스태프" data-en="AI staff" data-ja="AIスタッフ" data-zh="AI 员工">AI 스태프</span></div>
+<div><strong>80</strong><span data-ko="/명령어" data-en="/commands" data-ja="コマンド" data-zh="指令">/명령어</span></div>
+<div><strong>8</strong><span data-ko="지침서" data-en="guides" data-ja="ガイド" data-zh="指南">지침서</span></div>
+</div>
+</section>
+<nav class="tk-cross" aria-label="DX STUDIO toolkit"><a href="/styles/ui-styles/">UI Styles <b>89</b></a><a href="/motion/principles/">Motion Principles <b>23</b></a><a href="/taste/">Taste <b>76·64</b></a><a href="/motion/">UI Motion <b>100</b></a><a href="/styles/game-art/">Game Art <b>20</b></a><a href="/icons/">Icons <b>2,212</b></a><a href="/games/pixel-fx/">Pixel FX <b>244</b></a><a href="/agents/">Agents <b>454</b></a><a href="/prompts/patterns/">Patterns <b>251</b></a><a href="/tokens/">Tokens <b>960</b></a><a href="/styles/">Styles <b>752</b></a><a href="/styles/video-styles/">Video Styles <b>834</b></a><a href="/agents/video-skills/">Video Skills <b>37</b></a><span aria-current="page">Game Skills <b>137</b></span></nav>
+<section class="gds-howto" aria-labelledby="gdsHowtoTitle">
+<h2 id="gdsHowtoTitle" data-ko="3초 사용법 — 어디에 붙이고, 뭐가 나오나요?" data-en="3-second how-to — where to paste it, what comes out" data-ja="3秒ガイド — どこに貼り、何が出る？" data-zh="3 秒用法 — 贴到哪里，出来什么？">3초 사용법 — 어디에 붙이고, 뭐가 나오나요?</h2>
+<ol class="gds-steps">
+<li class="gds-step">
+<h3><span class="gds-num" aria-hidden="true">1</span><span data-ko="어디에 붙이나요?" data-en="Where do I paste it?" data-ja="どこに貼る？" data-zh="贴在哪里？">어디에 붙이나요?</span></h3>
+<p data-i18n-html="1" data-ko="Claude Code를 켠 게임 폴더의 <code>.claude/agents/</code>(AI 스태프) 또는 <code>.claude/skills/명령어이름/SKILL.md</code>(명령어)에 카드의 <b>원문 복사</b>를 그대로 저장하세요. Claude Code가 없어도 ChatGPT·Codex·Cursor에 원문을 붙여 말하면 됩니다." data-en="In the game folder where Claude Code runs, save the card's <b>Copy original</b> as <code>.claude/agents/&lt;name&gt;.md</code> (AI staff) or <code>.claude/skills/&lt;name&gt;/SKILL.md</code> (command). No Claude Code? Paste the original into ChatGPT, Codex or Cursor and ask." data-ja="Claude Code を開いたゲームフォルダの <code>.claude/agents/</code>（AI スタッフ）または <code>.claude/skills/名前/SKILL.md</code>（コマンド）に、カードの<b>原文コピー</b>をそのまま保存します。Claude Code がなくても ChatGPT・Codex・Cursor に原文を貼って頼めます。" data-zh="在打开 Claude Code 的游戏文件夹里，把卡片的<b>复制原文</b>存成 <code>.claude/agents/&lt;名称&gt;.md</code>（AI 员工）或 <code>.claude/skills/&lt;名称&gt;/SKILL.md</code>（指令）。没用 Claude Code 的话，把原文贴进 ChatGPT、Codex 或 Cursor 让它照做也行。">Claude Code를 켠 게임 폴더의 <code>.claude/agents/</code>(AI 스태프) 또는 <code>.claude/skills/명령어이름/SKILL.md</code>(명령어)에 카드의 <b>원문 복사</b>를 그대로 저장하세요. Claude Code가 없어도 ChatGPT·Codex·Cursor에 원문을 붙여 말하면 됩니다.</p>
+</li>
+<li class="gds-step">
+<h3><span class="gds-num" aria-hidden="true">2</span><span data-ko="어떻게 부르나요?" data-en="How do I call it?" data-ja="どう呼ぶ？" data-zh="怎么调用？">어떻게 부르나요?</span></h3>
+<p data-i18n-html="1" data-ko="명령어는 대화창에 그대로 <code>/quick-design 체력 회복 포션 추가</code>처럼 입력하고, AI 스태프는 <code>game-designer 에이전트로 기획서 써줘</code>처럼 말로 부릅니다." data-en="Type a command as-is: <code>/quick-design add a healing potion</code>. Call an AI staff member by name in plain words: <code>Use the game-designer agent to write a GDD</code>." data-ja="コマンドはそのまま <code>/quick-design 体力回復ポーションを追加</code> と入力。AI スタッフは <code>game-designer エージェントで企画書を書いて</code> のように言葉で呼びます。" data-zh="指令在对话框直接输入，如 <code>/quick-design 加一瓶回血药水</code>；AI 员工用一句话点名，如 <code>用 game-designer 代理写一份策划书</code>。">명령어는 대화창에 그대로 <code>/quick-design 체력 회복 포션 추가</code>처럼 입력하고, AI 스태프는 <code>game-designer 에이전트로 기획서 써줘</code>처럼 말로 부릅니다.</p>
+</li>
+<li class="gds-step">
+<h3><span class="gds-num" aria-hidden="true">3</span><span data-ko="뭐가 나오나요?" data-en="What do I get?" data-ja="何が出る？" data-zh="出来什么？">뭐가 나오나요?</span></h3>
+<p data-i18n-html="1" data-ko="<b>기획서(GDD)·밸런스 표·아트 바이블·QA 계획·패치노트</b> 같은 마크다운 문서가 프로젝트 폴더에 생깁니다. 머리말로 쓰기 좋습니다." data-en="<b>GDDs, balance tables, an art bible, QA plans and patch notes</b> — Markdown documents land right in your project folder." data-ja="<b>企画書（GDD）・バランス表・アートバイブル・QA 計画・パッチノート</b>などの Markdown 文書がプロジェクトに作られます。" data-zh="<b>策划书（GDD）、数值平衡表、美术圣经、QA 计划、更新日志</b>——这些 Markdown 文档会直接生成在项目文件夹里。"><b>기획서(GDD)·밸런스 표·아트 바이블·QA 계획·패치노트</b> 같은 마크다운 문서가 프로젝트 폴더에 생깁니다. 머리말로 쓰기 좋습니다.</p>
+</li>
+</ol>
+<div class="gds-clone">
+<p class="gds-clone-title"><b data-ko="전체 한 번에 설치" data-en="Install everything at once" data-ja="まとめてインストール" data-zh="一次安装全部">전체 한 번에 설치</b> — <span data-ko="Claude Code에서 아래 두 줄을 그대로 붙여넣으면 게임 스튜디오 템플릿 전체가 받아집니다." data-en="Paste these two lines into Claude Code to get the whole game-studio template." data-ja="Claude Code に次の 2 行を貼るだけで、ゲームスタジオのテンプレート全体が入ります。" data-zh="把下面两行贴进 Claude Code，就拿到整个游戏工作室模板。">Claude Code에서 아래 두 줄을 그대로 붙여넣으면 게임 스튜디오 템플릿 전체가 받아집니다.</span></p>
+<div class="gds-cmd"><code>git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude</code><button type="button" class="tk-btn" data-copytext="git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude" data-copytext-ko="git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude" data-copytext-en="git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude" data-copytext-ja="git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude" data-copytext-zh="git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game &amp;&amp; cd my-game &amp;&amp; claude" data-ko="복사" data-en="Copy" data-ja="コピー" data-zh="复制">복사</button></div>
+<div class="gds-cmd"><code data-ko="/prototype 2D 퍼즐 게임" data-en="/prototype a 2D puzzle game" data-ja="/prototype 2D パズルゲーム" data-zh="/prototype 2D 解谜游戏">/prototype 2D 퍼즐 게임</code><button type="button" class="tk-btn" data-copytext="/prototype 2D 퍼즐 게임" data-copytext-ko="/prototype 2D 퍼즐 게임" data-copytext-en="/prototype a 2D puzzle game" data-copytext-ja="/prototype 2D パズルゲーム" data-copytext-zh="/prototype 2D 解谜游戏" data-ko="복사" data-en="Copy" data-ja="コピー" data-zh="复制">복사</button></div>
+</div>
+</section>
+<details class="gds-srclist">
+<summary>소스 3곳 · 라이선스 · 스냅샷 (2026-12-27)</summary>
+<ul id="gdsSourcesList"><li>…</li></ul>
+</details>
+<section class="tk-toolbar" aria-label="검색과 필터" data-aria-ko="검색과 필터" data-aria-en="Search and filters" data-aria-ja="検索とフィルター" data-aria-zh="搜索与筛选">
+  <div class="tk-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="gdsSearch" type="search" autocomplete="off" spellcheck="false" placeholder="무엇을 찾나요? (예: 기획서, QA, 유니티, 포션)" data-ph-ko="무엇을 찾나요? (예: 기획서, QA, 유니티, 포션)" data-ph-en="What are you looking for? (e.g. GDD, QA, Unity, potion)" data-ph-ja="何をお探し？（例: 企画書、QA、Unity、ポーション）" data-ph-zh="想找什么？（如：策划书、QA、Unity、药水）" aria-label="검색" data-aria-ko="검색" data-aria-en="Search" data-aria-ja="検索" data-aria-zh="搜索">
+    <kbd>/</kbd>
+  </div>
+  <div class="gds-frow"><span class="gds-flabel" data-ko="종류" data-en="Kind" data-ja="種類" data-zh="类型">종류</span><div class="tk-filters" id="gdsKinds" role="group" aria-label="종류" data-aria-ko="종류" data-aria-en="Kind" data-aria-ja="種類" data-aria-zh="类型"></div></div>
+  <div class="gds-frow"><span class="gds-flabel" data-ko="출처" data-en="Source" data-ja="ソース" data-zh="来源">출처</span><div class="tk-filters" id="gdsSources" role="group" aria-label="출처" data-aria-ko="출처" data-aria-en="Source" data-aria-ja="ソース" data-aria-zh="来源"></div></div>
+</section>
+<div class="tk-resultbar"><span id="gdsCount" aria-live="polite"></span><button type="button" id="gdsReset" class="tk-reset" hidden data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<div class="gds-grid" id="gdsGrid"></div>
+<div class="tk-empty" id="gdsLoading"><div class="tk-empty-icon" aria-hidden="true">⌘</div><h3 data-ko="데이터 불러오는 중…" data-en="Loading data…" data-ja="データを読み込み中…" data-zh="正在加载数据…">데이터 불러오는 중…</h3><p>137 · MIT · Apache-2.0</p></div>
+<div class="tk-empty" id="gdsEmpty" hidden><div class="tk-empty-icon" aria-hidden="true">⌕</div><h3 data-ko="검색 결과가 없습니다." data-en="Nothing matched." data-ja="該当する結果がありません。" data-zh="没有匹配的结果。">검색 결과가 없습니다.</h3><p data-ko="다른 검색어나 종류·출처를 골라 보세요." data-en="Try another keyword, or another kind or source." data-ja="別のキーワードや種類・ソースをお試しください。" data-zh="换个关键词，或换一种类型、来源试试。">다른 검색어나 종류·출처를 골라 보세요.</p><button type="button" class="tk-btn gds-empty-reset" data-ko="필터 초기화" data-en="Reset filters" data-ja="フィルターを初期化" data-zh="重置筛选">필터 초기화</button></div>
+<section class="tk-attr" id="license" aria-label="출처 및 라이선스" data-aria-ko="출처 및 라이선스" data-aria-en="Source &amp; license" data-aria-ja="出典・ライセンス" data-aria-zh="来源与许可">
+<h2 data-ko="출처 · 라이선스 (MIT · Apache-2.0)" data-en="Source &amp; license (MIT · Apache-2.0)" data-ja="出典・ライセンス（MIT・Apache-2.0）" data-zh="来源与许可（MIT · Apache-2.0）">출처 · 라이선스 (MIT · Apache-2.0)</h2>
+<p data-i18n-html="1" data-ko="이 페이지는 라이선스를 확인한 오픈소스 저장소 3곳의 마크다운 원문을 텍스트만 그대로 수록합니다. 훅·스크립트·템플릿·엔진·에셋·미디어는 복사하지 않았습니다. 원문 파일과 라이선스 전문은 GitHub 저장소의 <code>game-dev-skills/</code> 폴더에 있습니다. 검색·필터·복사 UI와 한국어 안내(쉬운 용도·예시 명령)는 DX STUDIO가 새로 작성했습니다." data-en="This page reproduces, as text only, the Markdown originals of three license-verified open-source repositories. No hooks, scripts, templates, engines, assets or media were copied. The original files and full license texts live in the <code>game-dev-skills/</code> folder of the GitHub repository. The search, filter and copy UI and the Korean guide (plain use + example command) were written by DX STUDIO." data-ja="このページは、ライセンスを確認した 3 つのオープンソースリポジトリの Markdown 原文（テキストのみ）を収録しています。フック・スクリプト・テンプレート・エンジン・アセット・メディアは複製していません。原文ファイルとライセンス全文は GitHub リポジトリの <code>game-dev-skills/</code> フォルダにあります。検索・フィルター・コピー UI と韓国語の案内（やさしい用途・例コマンド）は DX STUDIO が新たに作成しました。" data-zh="本页仅以文本形式收录了三个经许可核验的开源仓库的 Markdown 原文。未复制任何钩子、脚本、模板、引擎、资产或媒体。原文文件与许可全文位于 GitHub 仓库的 <code>game-dev-skills/</code> 目录。搜索、筛选与复制界面及韩文说明（通俗用途与示例指令）由 DX STUDIO 编写。">이 페이지는 라이선스를 확인한 오픈소스 저장소 3곳의 마크다운 원문을 텍스트만 그대로 수록합니다. 훅·스크립트·템플릿·엔진·에셋·미디어는 복사하지 않았습니다. 원문 파일과 라이선스 전문은 GitHub 저장소의 <code>game-dev-skills/</code> 폴더에 있습니다. 검색·필터·복사 UI와 한국어 안내(쉬운 용도·예시 명령)는 DX STUDIO가 새로 작성했습니다.</p>
+<div class="tk-attr-src">
+<p><strong>Donchitos/Claude-Code-Game-Studios</strong> — <span>MIT License · © 2026 Donchitos</span> · ★ 44,621 · 에이전트 49 + 스킬 78 · 스냅샷 <code>abc0de7</code> (2026-12-27)</p>
+<div class="tk-attr-links"><a href="https://github.com/Donchitos/Claude-Code-Game-Studios" target="_blank" rel="noopener nofollow">GitHub 원본 →</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/LICENSE-claude-code-game-studios.txt" target="_blank" rel="noopener">LICENSE 원문</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/claude-code-game-studios/" target="_blank" rel="noopener">game-dev-skills/claude-code-game-studios/</a></div>
+</div>
+<div class="tk-attr-src">
+<p><strong>htdt/godogen</strong> — <span>MIT License · © 2026 Alex Ermolov</span> · ★ 7,929 · 스킬 2 + 참고 9 · 스냅샷 <code>07eaa1d</code> (2026-12-27)</p>
+<div class="tk-attr-links"><a href="https://github.com/htdt/godogen" target="_blank" rel="noopener nofollow">GitHub 원본 →</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/LICENSE-godogen.txt" target="_blank" rel="noopener">LICENSE 원문</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/godogen/" target="_blank" rel="noopener">game-dev-skills/godogen/</a></div>
+</div>
+<div class="tk-attr-src">
+<p><strong>leigest519/OpenGame</strong> — <span>Apache License 2.0 · © 2025 Google LLC, © 2025 Qwen, © 2026 OpenGame contributors</span> · ★ 3,739 · 지침서 8 · 스냅샷 <code>c9bea37</code> (2026-12-27)</p>
+<div class="tk-attr-links"><a href="https://github.com/leigest519/OpenGame" target="_blank" rel="noopener nofollow">GitHub 원본 →</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/LICENSE-opengame.txt" target="_blank" rel="noopener">LICENSE 원문</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/NOTICE-opengame.txt" target="_blank" rel="noopener">NOTICE</a><a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/opengame/" target="_blank" rel="noopener">game-dev-skills/opengame/</a></div>
+</div>
+<p data-i18n-html="1" data-ko="원문 저장소의 저작권 고지와 라이선스는 각 파일에 그대로 남아 있습니다. 상세 고지는 <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/THIRD_PARTY_NOTICES.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>THIRD_PARTY_NOTICES.md</a> §13–15를, 전체 설치는 <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>game-dev-skills/README.md</a>를 참고하세요." data-en="Upstream copyright notices and licenses stay with every file. See <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/THIRD_PARTY_NOTICES.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>THIRD_PARTY_NOTICES.md</a> §13–15 for the full notices, and <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>game-dev-skills/README.md</a> for installing the full set." data-ja="原文リポジトリの著作権表示とライセンスは各ファイルにそのまま残っています。詳細は <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/THIRD_PARTY_NOTICES.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>THIRD_PARTY_NOTICES.md</a> §13–15、まとめインストールは <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>game-dev-skills/README.md</a> を参照してください。" data-zh="上游的版权声明与许可随每个文件保留。完整说明见 <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/THIRD_PARTY_NOTICES.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>THIRD_PARTY_NOTICES.md</a> §13–15，整套安装见 <a href=&quot;https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>game-dev-skills/README.md</a>。">원문 저장소의 저작권 고지와 라이선스는 각 파일에 그대로 남아 있습니다. 상세 고지는 <a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a> §13–15를, 전체 설치는 <a href="https://github.com/dxstudiobiz-oss/awesome-ai-video-prompts/blob/main/game-dev-skills/README.md" target="_blank" rel="noopener">game-dev-skills/README.md</a>를 참고하세요.</p>
+<details class="gds-review">
+<summary>12개 레포 전수 판정 — 3곳 흡수 · 6곳 링크만 · 3곳 라이선스 제외 (2026-12-27 GitHub API 실측 · 아카이브 0곳)</summary>
+<div class="gds-review-list">
+<div class="gds-review-row is-take"><strong><a href="https://github.com/Donchitos/Claude-Code-Game-Studios" target="_blank" rel="noopener nofollow">Donchitos/Claude-Code-Game-Studios</a></strong><span>★ 44,621 · MIT · 5.5MB · 푸시 2026-11-09 → <b>흡수</b>: 에이전트 49 + 스킬 78 (마크다운 258개)</span></div>
+<div class="gds-review-row is-take"><strong><a href="https://github.com/htdt/godogen" target="_blank" rel="noopener nofollow">htdt/godogen</a></strong><span>★ 7,929 · MIT · 637KB · 푸시 2026-11-21 → <b>흡수</b>: 스킬 2 + 참고 9 (스크립트 제외)</span></div>
+<div class="gds-review-row is-take"><strong><a href="https://github.com/leigest519/OpenGame" target="_blank" rel="noopener nofollow">leigest519/OpenGame</a></strong><span>★ 3,739 · Apache-2.0 · 22MB · 푸시 2026-09-03 → <b>지침서 8편 흡수</b> (프레임워크 코드 제외)</span></div>
+<div class="gds-review-row"><strong><a href="https://github.com/hi-godot/godot-ai" target="_blank" rel="noopener nofollow">hi-godot/godot-ai</a></strong><span>★ 4,372 · MIT · 52MB · 푸시 2026-12-26 → 링크만: Godot MCP 서버·에디터 플러그인 코드</span></div>
+<div class="gds-review-row"><strong><a href="https://github.com/diivi/aseprite-mcp" target="_blank" rel="noopener nofollow">diivi/aseprite-mcp</a></strong><span>★ 1,286 · MIT · 711KB · 푸시 2026-12-21 → 링크만: Aseprite MCP 서버 Python 코드</span></div>
+<div class="gds-review-row"><strong><a href="https://github.com/undreamai/LLMUnity" target="_blank" rel="noopener nofollow">undreamai/LLMUnity</a></strong><span>★ 1,754 · Apache-2.0 · 22MB · 푸시 2026-04-29 → 링크만: Unity C# LLM 패키지</span></div>
+<div class="gds-review-row"><strong><a href="https://github.com/Unity-Technologies/ml-agents" target="_blank" rel="noopener nofollow">Unity-Technologies/ml-agents</a></strong><span>★ 19,977 · Apache-2.0 (LICENSE.md) · 2.9GB · 푸시 2026-12-14 → 링크만: ML-Agents 툴킷·모델 (통복사 금지)</span></div>
+<div class="gds-review-row"><strong><a href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener nofollow">resemble-ai/chatterbox</a></strong><span>★ 29,294 · MIT · 1.5MB · 푸시 2026-12-26 → 링크만: TTS 모델·가중치</span></div>
+<div class="gds-review-row is-skip"><strong><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener nofollow">Comfy-Org/ComfyUI</a></strong><span>★ 153,240 · GPL-3.0 · 110MB · 푸시 2026-12-27 → 제외: GPL-3.0</span></div>
+<div class="gds-review-row is-skip"><strong><a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener nofollow">ahujasid/mcp-for-blender</a></strong><span>★ 41,644 · GPL-3.0 · 6.3MB · 푸시 2026-12-21 → 제외: GPL-3.0</span></div>
+<div class="gds-review-row is-skip"><strong><a href="https://github.com/Tencent-Hunyuan/HY-World-2.0" target="_blank" rel="noopener nofollow">Tencent-Hunyuan/HY-World-2.0</a></strong><span>★ 3,025 · Tencent HY-WORLD 2.0 자체 라이선스(한국 등 제외 지역 명시) · 332MB · 푸시 2026-08-12 → 제외</span></div>
+<div class="gds-review-row is-skip"><strong><a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley" target="_blank" rel="noopener nofollow">Tencent-Hunyuan/HunyuanVideo-Foley</a></strong><span>★ 1,116 · Tencent Hunyuan 자체 라이선스(한국 등 제외 지역 명시) · 1.9MB · 푸시 2025-09-28 → 제외</span></div>
+</div>
+</details>
+</section>
+</main>
+</main>
+<footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내" data-aria-ko="사이트 안내" data-aria-en="Site navigation" data-aria-ja="サイト案内" data-aria-zh="网站导航"><a href="/about/" data-ko="회사 소개" data-en="About" data-ja="会社概要" data-zh="关于我们">회사 소개</a><a href="/notes/" data-ko="개발 블로그" data-en="Dev blog" data-ja="開発ブログ" data-zh="开发博客">개발 블로그</a><a href="/quote/" data-ko="견적 문의" data-en="Get a quote" data-ja="見積もりの相談" data-zh="咨询报价">견적 문의</a><a href="/launchdesk/" data-ko="LaunchDesk" data-en="LaunchDesk" data-ja="LaunchDesk" data-zh="LaunchDesk">LaunchDesk</a><a href="/terms.html" data-ko="이용약관" data-en="Terms" data-ja="利用規約" data-zh="服务条款">이용약관</a><a href="/editorial-policy/" data-ko="편집 원칙" data-en="Editorial policy" data-ja="編集ポリシー" data-zh="编辑政策">편집 원칙</a><a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy" data-ja="プライバシーポリシー" data-zh="隐私政策">개인정보처리방침</a><button id="web-privacy-settings" type="button" hidden data-ko="개인정보 설정" data-en="Privacy choices" data-ja="プライバシー設定" data-zh="隐私设置">개인정보 설정</button></nav><p class="biz" data-i18n-html="1" data-ko="<b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-ja="DX Studio（DX STUDIO）· 代表 イ・グァンスン · 事業者登録番号 404-45-01177 · 仁川広域市 南洞区 青能大路 581, 502-314号（論峴洞、光成プラザ）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>" data-zh="DX Studio（DX STUDIO）· 代表 Lee Kwan-Seung · 营业执照号 404-45-01177 · 仁川广域市 南洞区 青能大路 581, 502-314室（论岘洞，光成广场）· <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer>
+<section id="web-privacy" aria-labelledby="web-privacy-title" hidden>
+  <h2 id="web-privacy-title" data-ko="웹 방문 통계" data-en="Website analytics" data-ja="ウェブ訪問統計" data-zh="网站访问统计">웹 방문 통계</h2>
+  <p data-ko="사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요." data-en="Allow Google Analytics to help us improve this website? You can use every feature without it." data-ja="サイト改善のためGoogle Analyticsを許可しますか？拒否してもすべての機能を使えます。" data-zh="是否允许 Google Analytics 帮助我们改进网站？拒绝也可使用全部功能。">사이트 개선을 위한 Google Analytics를 허용할까요? 거부해도 모든 기능을 이용할 수 있어요.</p>
+  <p><a href="/privacy.html#website" data-ko="홈페이지 개인정보 안내" data-en="Website privacy policy" data-ja="サイトのプライバシー案内" data-zh="网站隐私说明">홈페이지 개인정보 안내</a></p>
+  <div class="web-privacy-actions"><button id="web-analytics-deny" type="button" data-ko="거부" data-en="Decline" data-ja="拒否" data-zh="拒绝">거부</button><button id="web-analytics-allow" type="button" data-ko="허용" data-en="Allow" data-ja="許可" data-zh="允许">허용</button></div>
+</section>
+<dialog id="tkDialog" class="tk-dialog" aria-labelledby="tkDialogTitle">
+<div class="tk-dialog-inner">
+<header class="tk-dialog-head"><div><h2 id="tkDialogTitle"></h2><p id="tkDialogSub"></p></div><button type="button" class="tk-x" data-close aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></header>
+<div class="tk-dialog-body" id="tkDialogBody"></div>
+<footer class="tk-dialog-foot" id="tkDialogFoot"></footer>
+</div>
+</dialog>
+<div id="tkToast" class="tk-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
