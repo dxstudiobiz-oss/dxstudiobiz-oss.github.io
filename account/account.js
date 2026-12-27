@@ -34,6 +34,7 @@ var I18N = {
     'tabIn': '로그인', 'tabUp': '회원가입',
     'subIn': '같은 이메일 계정 하나로 로그인합니다.',
     'subUp': '이메일 인증 후 로그인하면 바로 이용할 수 있습니다.',
+    'switchNote': '이미 계정이 있으면 위 ‘로그인’ 탭으로 전환하십시오.',
     'email': '이메일', 'pw': '비밀번호', 'pwHint': '6자 이상',
     'pw2': '비밀번호 확인', 'pw2Hint': '같은 비밀번호를 한 번 더 입력하십시오.',
     'purpose': '이용 목적 <em>(선택)</em>',
@@ -157,6 +158,10 @@ var I18N = {
     'dash.saveChannel': '홍보 채널 저장',
     'dash.save': '정산 정보 저장', 'dash.saved': '저장되었습니다.',
     'dash.fine': 'Net-30 · 누적 확정 수익 $30 이상 지급 · 환불·차지백·셀프 추천 제외',
+    'promo.title': '홍보 문구 복사 키트', 'promo.sub': '5종 · 내 추천 링크 자동 삽입',
+    'promo.copy': '복사', 'promo.copied': '복사됨',
+    'promo.k1': 'X · 짧은 버전 (KO)', 'promo.k2': 'X · 설명 버전 (KO)', 'promo.k3': '커뮤니티·카페·단톡방용 (KO)',
+    'promo.k4': '1:1 DM 추천용 (KO)', 'promo.k5': 'X / Reddit 영문 (EN)',
     'cm.pending': '결제 대기', 'cm.excluded': '제외 (셀프 추천)', 'cm.eligible': '정산 대상',
     'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
     'news.copy': '매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기', 'news.btn': '받아보기', 'news.ph': '이메일 주소',
@@ -176,6 +181,7 @@ var I18N = {
     'tabIn': 'Sign in', 'tabUp': 'Create account',
     'subIn': 'Sign in with your email account.',
     'subUp': 'Confirm your email and sign in to get started.',
+    'switchNote': 'Already have an account? Switch to the Sign in tab above.',
     'email': 'Email', 'pw': 'Password', 'pwHint': 'At least 6 characters',
     'pw2': 'Confirm password', 'pw2Hint': 'Type the same password once more.',
     'purpose': 'How you will use it <em>(optional)</em>',
@@ -299,6 +305,10 @@ var I18N = {
     'dash.saveChannel': 'Save promo channel',
     'dash.save': 'Save payout settings', 'dash.saved': 'Saved.',
     'dash.fine': 'Net-30 · paid from $30 cumulative confirmed earnings · refunds, chargebacks and self-referrals excluded',
+    'promo.title': 'Ready-to-copy promo kit', 'promo.sub': '5 templates · your referral link inserted',
+    'promo.copy': 'Copy', 'promo.copied': 'Copied',
+    'promo.k1': 'X · Short (KO)', 'promo.k2': 'X · Detailed (KO)', 'promo.k3': 'Community · Cafe · Group chat (KO)',
+    'promo.k4': '1:1 DM recommendation (KO)', 'promo.k5': 'X / Reddit (EN)',
     'cm.pending': 'Awaiting payment', 'cm.excluded': 'Excluded (self-referral)', 'cm.eligible': 'Eligible',
     'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
     'news.copy': 'Weekly AI prompts, new tools & updates', 'news.btn': 'Subscribe', 'news.ph': 'Email address',
@@ -490,6 +500,7 @@ function setAuthMode(mode, keepMsg) {
   $('pwHint').hidden = !up;
   $('pw2Field').hidden = !up; if (!up) $('a_pw2').value = '';
   $('purposeField').hidden = !up;
+  if ($('authSwitch')) $('authSwitch').hidden = !up;
   $('forgotRow').hidden = up;
   if (!keepMsg && state.authMsg && state.authMsg.type === 'err') { state.authMsg = null; renderMsgs(); }
   renderResend();
@@ -1008,6 +1019,68 @@ function renderPartner() {
   if (isPartner) renderDashboard();
   else { renderCodeCheck(state.codeState, state.codeText); }
 }
+/* ---------------------------------------------------------------- partner: promo copy kit (5 templates) */
+var PROMO_KIT = [
+  { id: 'k1', titleKey: 'promo.k1', lang: 'ko',
+    text: '출시했는데 아무도 모르는 사이드프로젝트, 이제 그만 숨기십시오.\n글로벌 1,000+ 검증 채널에 24시간 이내 제출하고 게시 링크 리포트까지 받는 LaunchDesk\n{link}' },
+  { id: 'k2', titleKey: 'promo.k2', lang: 'ko',
+    text: 'LaunchDesk는 AI·SaaS·사이드프로젝트를 글로벌 1,000+ 검증 채널에 홍보하는 마케팅 서비스입니다.\n· 1,000+ 제출 채널 풀에서 최대 200곳 제출\n· 결제 확인 후 24시간 이내 제출 시작\n· 채널별 맞춤 문구 작성부터 제출까지 전 과정 DX Studio가 진행\n· 실제 게시 링크와 심사 현황 리포트 제공\n· 고객 가입·인증 없음, $39부터\n{link}' },
+  { id: 'k3', titleKey: 'promo.k3', lang: 'ko',
+    text: '1인 개발자·사이드프로젝트 하시는 분들께 팁 하나 드립니다.\n출시 후 글 한 번 올리고 끝내지 말고, 글로벌 디렉터리 1,000+ 채널에 이름을 남겨 두십시오. 런칭 후 차이는 마케팅입니다.\nLaunchDesk가 채널별 맞춤 문구 작성부터 제출, 실제 게시 링크와 심사 현황 리포트까지 한 번에 처리합니다. $39부터고, 고객 가입·인증은 필요 없습니다.\n{link}' },
+  { id: 'k4', titleKey: 'promo.k4', lang: 'ko',
+    text: '혹시 새로 만든 앱이나 사이드프로젝트 있으시면 LaunchDesk 한번 보십시오.\n글로벌 1,000+ 채널에 홍보·제출해 주고 실제 게시 링크와 심사 현황 리포트도 받을 수 있습니다. $39부터고, 결제 전에 제출 범위부터 안내해 줍니다. 부담 없이 링크만 한번 보십시오.\n{link}' },
+  { id: 'k5', titleKey: 'promo.k5', lang: 'en',
+    text: 'LaunchDesk is a global launch marketing service for indie developers and AI/SaaS founders.\nWe submit your product to verified directories from a 1,000+ channel pool (up to 200 per package), starting at $39.\n· Submission starts within 24 hours of payment confirmation\n· No customer sign-up or verification needed\n· A report with live links and review status\n{link}' }
+];
+function refLinkFor(code) { return LANDING + '?ref=' + encodeURIComponent(code); }
+function copyPromoText(text, done) {
+  function fallback() {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    done(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+  } else fallback();
+}
+function renderPromoKit() {
+  var box = $('promoList'); if (!box) return;
+  var p = state.dash && state.dash.partner;
+  if (!p || p.status !== 'active' || !p.code) { box.dataset.key = ''; box.replaceChildren(); return; }
+  var link = refLinkFor(p.code), key = lang + '|' + link;
+  if (box.dataset.key === key && box.children.length === PROMO_KIT.length) return;
+  box.dataset.key = key;
+  box.replaceChildren();
+  PROMO_KIT.forEach(function (item) {
+    var card = document.createElement('article');
+    card.className = 'promo-card'; card.setAttribute('lang', item.lang);
+    var head = document.createElement('div'); head.className = 'promo-head';
+    var title = document.createElement('b'); title.className = 'promo-title'; title.textContent = t(item.titleKey);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ac-btn sm promo-copy';
+    btn.textContent = t('promo.copy');
+    btn.setAttribute('aria-label', t(item.titleKey) + ' ' + t('promo.copy'));
+    var text = item.text.replace('{link}', link);
+    var body = document.createElement('p'); body.className = 'promo-text'; body.textContent = text;
+    btn.addEventListener('click', function () {
+      copyPromoText(text, function (ok) {
+        if (!ok) return;
+        btn.textContent = t('promo.copied');
+        clearTimeout(btn._copyT);
+        btn._copyT = setTimeout(function () { if (btn.isConnected) btn.textContent = t('promo.copy'); }, 1500);
+      });
+    });
+    head.append(title, btn);
+    card.append(head, body);
+    box.append(card);
+  });
+}
 function renderDashboard() {
   var d = state.dash; if (!d || !d.partner) return;
   var p = d.partner, s = d.stats || {}, rows = d.recent || [];
@@ -1022,6 +1095,12 @@ function renderDashboard() {
   linkEl.value = active ? (LANDING + '?ref=' + encodeURIComponent(p.code)) : '';
   linkEl.disabled = !active; linkEl.placeholder = active ? '' : t('dash.linkPending');
   if (copyEl) copyEl.disabled = !active;
+  var promoBox = $('promoKit');
+  if (promoBox) {
+    if (active && p.code) { promoBox.hidden = false; }
+    else { promoBox.hidden = true; }
+    renderPromoKit();
+  }
   $('stClicks').textContent = String(s.clicks != null ? s.clicks : 0);
   $('stOrdersPaid').textContent = String(s.orders_paid != null ? s.orders_paid : 0);
   $('stOrdersSub').textContent = t('dash.s2s').replace('{n}', String(s.orders_total != null ? s.orders_total : 0));
@@ -1170,7 +1249,7 @@ async function boot() {
     state.nextKey = (nextRaw && Object.prototype.hasOwnProperty.call(NEXT_MAP, nextRaw)) ? nextRaw : '';
     state.nextDest = resolveNext(nextRaw);
   } catch (e) {}
-  setPurpose(params.get('tab') === 'partner' ? 'partner' : 'member');
+  setPurpose(params.get('mode') === 'signup' && params.get('tab') === 'partner' ? 'partner' : 'member');
   setAuthMode(params.get('mode') === 'signup' ? 'up' : 'in', true);
   applyLang();
 
