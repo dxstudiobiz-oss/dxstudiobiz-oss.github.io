@@ -29,131 +29,155 @@
 <link rel="stylesheet" href="/assets/dx-platform.css?v=20261227b">
 <script defer src="/assets/dx-platform.js?v=20261227b"></script>
 <style>
+/* ── LaunchDesk Partners · FinTrack "Unslopped" minimal theme ─────────── */
 :root{
-  --ink:#0b1220;--ink-2:#1e293b;--muted:#5b6b84;--line:#e3e8f1;--panel:#fff;--bg:#f7f9fc;
-  --brand:#2f5bdb;--brand-600:#2447b8;--brand-50:#eef3ff;
-  --green:#0e9f6e;--green-50:#e6f8f0;--amber:#b45309;--amber-50:#fff7e6;
-  --max:1080px;--r:16px;
-  --shadow:0 1px 2px rgba(11,18,32,.06),0 18px 44px -28px rgba(11,18,32,.4);
+  --ink:#111113;--ink-2:#27272a;--muted:#71717a;--faint:#a1a1aa;--line:#ececec;--line-2:#e4e4e7;
+  --panel:#ffffff;--bg:#ffffff;--side:#f7f7f5;--soft:#fafafa;--hover:#efefec;
+  --ink-btn:#111113;--ink-btn-text:#ffffff;
+  --green:#15803d;--green-bg:#ecfdf3;--amber:#b45309;--amber-bg:#fffbeb;
+  --max:1080px;
 }
+html[data-dx-theme=dark]{
+  --ink:#f4f4f5;--ink-2:#e4e4e7;--muted:#a1a1aa;--faint:#71717a;--line:#27272a;--line-2:#3f3f46;
+  --panel:#1c1c1f;--bg:#18181b;--side:#111113;--soft:#202024;--hover:#27272a;
+  --ink-btn:#f4f4f5;--ink-btn-text:#111113;
+  --green:#4ade80;--green-bg:#14291c;--amber:#fbbf24;--amber-bg:#2a2110;
+  color-scheme:dark;
+}
+html[data-dx-theme=dark] .dx-sitebar{--dx-bar-bg:#111113;--dx-bar-line:#27272a;--dx-bar-text:#f4f4f5;--dx-bar-muted:#a1a1aa;--dx-bar-pop:#18181b;--dx-bar-hover:#27272a;--dx-bar-accent:#f4f4f5;--dx-bar-accent-text:#111113}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 15.5px/1.62 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 img{max-width:100%}
 a{color:inherit}
 h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.16}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9db6ff}
-.lead{color:var(--muted);font-size:16.5px;max-width:640px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+html:lang(ko) :is(a[href^="http"],a[href^="mailto:"],code,kbd,samp,pre,textarea,input){overflow-wrap:anywhere}
+
+/* top crumb */
+.pt-top{border-bottom:1px solid var(--line)}
+.pt-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.hero-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:550;line-height:1.4}
+.hero-back:hover{color:var(--ink)}
+.pt-theme{border:1px solid var(--line-2);background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.3}
+.pt-theme:hover{color:var(--ink);border-color:var(--ink)}
 
 /* hero */
-.hero{background:radial-gradient(ellipse at 85% 10%,#1b3463 0%,transparent 56%),#101827;color:#fff;padding:58px 0 54px}
-.hero h1{font-size:clamp(30px,5vw,46px);font-weight:760;margin:10px 0 14px;letter-spacing:-.045em}
-.hero h1 em{font-style:normal;color:#c9f26a}
-.hero .lead{color:#b9c6e0;font-size:17px}
-.hero .eyebrow{display:inline-block}
-.hero-back{display:inline-flex;align-items:center;gap:6px;color:#c9d6f2;text-decoration:none;font-size:13px;font-weight:650;margin-bottom:18px}
-.hero-back:hover{text-decoration:underline}
+.hero{padding:52px 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:36px;align-items:end}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+.eyebrow{margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);line-height:1.4}
+.hero h1{font-size:clamp(30px,3.9vw,43px);font-weight:740;letter-spacing:-.045em;line-height:1.14;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{color:var(--muted);font-size:16.5px;max-width:560px;line-height:1.65;margin-top:16px}
+.hero-cta{margin-top:26px}
 
-/* hero ROI mini card + first-screen CTA */
-.roi{margin-top:16px;max-width:620px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 10px 11px}
-.roi-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#c9f26a;line-height:1.3;margin:1px 2px 8px}
-.roi-head:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#c9f26a;box-shadow:0 0 0 3px rgba(201,242,106,.18)}
-.roi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.roi-cell{background:rgba(8,14,26,.62);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 4px 9px;text-align:center;min-width:0}
-.roi-plan{display:block;font-size:10.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#9db6ff;line-height:1.3}
-.roi-line{display:block;margin-top:2px;font-size:12px;font-weight:650;color:#c8d3e8;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.4}
-.roi-line i{font-style:normal;color:#8194b4;font-weight:600;margin:0 1px}
-.roi-line b{font-size:14.5px;font-weight:800;color:#c9f26a;letter-spacing:-.02em}
-.hero-cta{margin-top:16px}
-.hero-cta .btn{box-shadow:0 14px 34px -14px rgba(47,91,219,.95)}
-@media(min-width:760px){
-  .roi{padding:14px 16px 16px;border-radius:16px}
-  .roi-head{font-size:13.5px;margin:1px 2px 11px}
-  .roi-grid{gap:10px}
-  .roi-cell{padding:12px 10px 13px}
-  .roi-plan{font-size:12px}
-  .roi-line{font-size:14.5px;margin-top:3px}
-  .roi-line b{font-size:20px}
-}
+/* ROI card — FinTrack KPI style */
+.roi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;min-width:0}
+.roi-head{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3;margin:0 0 14px}
+.roi-head:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.roi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.roi-cell{padding:2px 12px;min-width:0;border-left:1px solid var(--line)}
+.roi-cell:first-child{padding-left:0;border-left:0}
+.roi-cell:last-child{padding-right:0}
+.roi-plan{display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);line-height:1.3}
+.roi-line{display:block;margin-top:6px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.35}
+.roi-line i{font-style:normal;color:var(--faint);margin:0 2px}
+.roi-line b{display:inline-block;font-size:24px;font-weight:730;letter-spacing:-.04em;color:var(--ink);line-height:1.15;margin-top:2px}
+.roi-line b.is-gain{color:var(--green)}
+@media(max-width:420px){.roi{padding:16px 16px 18px}.roi-cell{padding:2px 8px}.roi-line b{font-size:20px}}
 
-/* conditions grid */
-.terms{padding:34px 0 10px}
-.terms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.terms-grid>.term:last-child:nth-child(4n+1){grid-column:1 / -1}
-.term{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0}
-.term b{display:block;font-size:14.5px;font-weight:760;letter-spacing:-.02em;color:#0b1220;line-height:1.35}
-.term span{display:block;margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink-btn);color:var(--ink-btn-text);border:1px solid var(--ink-btn);border-radius:9px;padding:12px 20px;font-weight:650;font-size:14.5px;text-decoration:none;cursor:pointer;transition:opacity .15s;line-height:1.3;letter-spacing:-.01em}
+.btn:hover{opacity:.86}
+.btn.light{background:var(--panel);color:var(--ink);border-color:var(--line-2)}
+.btn.light:hover{background:var(--soft);opacity:1}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.msg{font-size:13px;min-height:19px;margin-top:12px;line-height:1.55}
+.msg.note{color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);line-height:1.65;margin-top:16px}
+
+/* conditions */
+.terms{padding:8px 0 10px;border-top:1px solid var(--line);padding-top:34px}
+.sec-label{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.terms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.term b{display:block;font-size:13.5px;font-weight:680;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+.term span{display:block;margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted)}
 @media(max-width:900px){.terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.terms-grid{grid-template-columns:1fr}}
 
 /* CTA panel */
-main{padding-bottom:60px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-top:22px;overflow:hidden;min-width:0;scroll-margin-top:84px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--line)}
-.panel-head h2{font-size:18px;font-weight:760;letter-spacing:-.03em}
-.panel-head .who{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.panel-head .who b{color:#173769;font-weight:700;overflow-wrap:anywhere}
-.panel-body{padding:22px 20px 24px}
-.panel-body .sub{font-size:15px;color:var(--muted);max-width:640px;line-height:1.7}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;padding:13px 22px;font-weight:750;font-size:15.5px;text-decoration:none;cursor:pointer;transition:.15s}
-.btn:hover{background:var(--brand-600);border-color:var(--brand-600)}
-.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.light:hover{background:#f3f6fc}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.msg{font-size:13px;min-height:19px;margin-top:10px;line-height:1.5}
-.msg.note{color:var(--muted)}
-.fine{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:14px}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+main{padding-bottom:64px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:26px;overflow:hidden;min-width:0;scroll-margin-top:84px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:16px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.panel-head .who{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.panel-head .who b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.panel-body{padding:22px 22px 24px}
+.panel-body .sub{font-size:14px;color:var(--muted);max-width:640px;line-height:1.7}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0}
 @media(max-width:760px){.flow{grid-template-columns:1fr}}
-.flow li{list-style:none;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.55;color:var(--muted);min-width:0}
-.flow li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
-.flow{padding:0;margin-bottom:0}
+.flow li{list-style:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.6;color:var(--muted);min-width:0}
+.flow li b{display:block;color:var(--ink);font-size:13px;font-weight:650;margin-bottom:4px;letter-spacing:-.01em}
 
 /* footer */
-footer{background:#0b1220;color:#9fb0cc;font-size:13px;padding:30px 0 34px}
-footer a{color:#cfe0ff;text-decoration:none}
-footer a:hover{text-decoration:underline}
-footer .cols{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
-footer .biz{color:#8fa0bb;font-size:12px;line-height:1.6}
-footer .biz a{color:#cfe0ff}
+footer{background:var(--side);border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 32px}
+footer b{color:var(--ink);font-weight:700}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .cols{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px}
+footer .biz{color:var(--muted);font-size:12px;line-height:1.65}
+footer .biz a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:520px){
   .wrap{padding:0 16px}
-  .hero{padding:38px 0 36px}
+  .hero{padding:34px 0 28px}
   .panel-body{padding:18px 16px 20px}
-  .panel-head{padding:13px 14px}
+  .panel-head{padding:13px 16px}
 }
 </style>
+<script>try{document.documentElement.dataset.dxTheme=localStorage.getItem('dx-theme')||'light'}catch{}</script>
 </head>
 <body>
 
 <header class="dx-sitebar"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small data-dx-ko="AI 프롬프트" data-dx-en="AI Prompts">AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small data-dx-ko="서비스 홍보" data-dx-en="Launch Service">서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/"><strong>AppConnect</strong><small data-dx-ko="개발자 커뮤니티" data-dx-en="Developer Community">개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small data-dx-ko="게임 · 앱" data-dx-en="Games · Apps">게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small data-dx-ko="3D 세계 지도" data-dx-en="3D World Map">3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small data-dx-ko="운영 채널" data-dx-en="Channels">운영 채널</small></a></nav></details><span class="dx-current" data-i18n="nav.current">파트너</span></div><div class="dx-local-controls"><a class="dx-action dx-desktop" href="/launchdesk/#pricing" data-i18n="nav.pricing">가격</a><a class="dx-action" href="/account/" data-i18n="nav.mypage">계정</a><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true" class="on">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="dx-action dx-strong dx-desktop" href="/account/?tab=partner&amp;mode=signup" data-i18n="nav.cta">파트너 화면</a></div></div></header>
 
+<section class="pt-top">
+  <div class="wrap">
+    <a class="hero-back" href="/launchdesk/" data-i18n="hero.back">← LaunchDesk 소개로 돌아가기</a>
+    <button type="button" id="themeSwitch" class="pt-theme" data-i18n="theme">테마 전환</button>
+  </div>
+</section>
+
 <section class="hero">
   <div class="wrap">
-    <a class="hero-back" href="/launchdesk/" data-i18n="hero.back">← LaunchDesk 소개로 돌아가기</a><br>
-    <span class="eyebrow">LAUNCHDESK PARTNER PROGRAM</span>
-    <h1 data-i18n-html="hero.title">LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오</h1>
-    <p class="lead" data-i18n="hero.lead">추천 링크로 유료 주문이 나오면 결제 금액의 20%를 USD로 정산합니다.</p>
-    <div class="roi" role="group" aria-labelledby="roiLabel">
-      <div class="roi-head" id="roiLabel"><span data-i18n="roi.label">1건 소개마다 20%</span></div>
-      <div class="roi-grid">
-        <div class="roi-cell"><span class="roi-plan">Starter</span><span class="roi-line">$39 <i>→</i> <b>$7.80</b></span></div>
-        <div class="roi-cell"><span class="roi-plan">Growth</span><span class="roi-line">$59 <i>→</i> <b>$11.80</b></span></div>
-        <div class="roi-cell"><span class="roi-plan">Max</span><span class="roi-line">$159 <i>→</i> <b>$31.80</b></span></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">LAUNCHDESK PARTNER PROGRAM</p>
+        <h1 data-i18n-html="hero.title">LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오</h1>
+        <p class="lead" data-i18n="hero.lead">추천 링크로 유료 주문이 나오면 결제 금액의 20%를 USD로 정산합니다.</p>
+        <div class="hero-cta">
+          <a class="btn" id="heroCta" data-cta-btn href="/account/?tab=partner&amp;mode=signup" data-i18n="hero.cta">파트너 시작하기 →</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-cta">
-      <a class="btn" id="heroCta" data-cta-btn href="/account/?tab=partner&amp;mode=signup" data-i18n="hero.cta">파트너 시작하기 →</a>
+      <div class="roi" role="group" aria-labelledby="roiLabel">
+        <div class="roi-head" id="roiLabel"><span data-i18n="roi.label">1건 소개마다 20%</span></div>
+        <div class="roi-grid">
+          <div class="roi-cell"><span class="roi-plan">Starter</span><span class="roi-line">$39 <i>→</i> <b class="is-gain">$7.80</b></span></div>
+          <div class="roi-cell"><span class="roi-plan">Growth</span><span class="roi-line">$59 <i>→</i> <b class="is-gain">$11.80</b></span></div>
+          <div class="roi-cell"><span class="roi-plan">Max</span><span class="roi-line">$159 <i>→</i> <b class="is-gain">$31.80</b></span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="terms">
   <div class="wrap">
+    <p class="sec-label" data-i18n="terms.label">PARTNER TERMS</p>
     <div class="terms-grid">
       <div class="term"><b data-i18n="t1.b">유료 결제 20% 수익</b><span data-i18n="t1.s">추천 코드로 유입된 유료 결제 금액의 20% (환불·차지백 제외)</span></div>
       <div class="term"><b data-i18n="t2.b">Wise · Payoneer · PayPal (USD)</b><span data-i18n="t2.s">확정 수익 $30 이상부터 등록 · USD로 지급</span></div>
@@ -215,7 +239,7 @@ var I18N = {
     'title': 'LaunchDesk 파트너 · 수익 대시보드 — DX STUDIO',
     'desc': 'LaunchDesk 파트너 프로그램 — 추천 코드로 유입된 유료 주문의 20%를 Wise · Payoneer · PayPal(USD)로 정산받습니다. 가입비 0원, 신청 후 확인·승인.',
     'nav.current': '파트너', 'nav.pricing': '가격', 'nav.mypage': '계정', 'nav.cta': '파트너 화면',
-    'hero.back': '← LaunchDesk 소개로 돌아가기',
+    'hero.back': '← LaunchDesk 소개로 돌아가기', 'theme': '테마 전환', 'hero.eyebrow': 'LAUNCHDESK PARTNER PROGRAM', 'terms.label': '파트너 조건', 'title.partners': 'LaunchDesk 파트너 · 수익 대시보드',
     'hero.title': 'LaunchDesk를 소개하고<br><em>결제 금액의 20%</em>를 받으십시오',
     'hero.lead': '추천 링크로 유료 주문이 나오면 결제 금액의 20%를 USD로 정산합니다.',
     'hero.cta': '파트너 시작하기 →', 'roi.label': '1건 소개마다 20%',
@@ -244,7 +268,7 @@ var I18N = {
     'title': 'LaunchDesk Partners & Dashboard — DX STUDIO',
     'desc': 'LaunchDesk partner program — earn 20% of every paid order that comes through your referral code, paid via Wise, Payoneer or PayPal (USD). No sign-up fee; applications are reviewed before approval.',
     'nav.current': 'Partners', 'nav.pricing': 'Pricing', 'nav.mypage': 'Account', 'nav.cta': 'Partner page',
-    'hero.back': '← Back to LaunchDesk',
+    'hero.back': '← Back to LaunchDesk', 'theme': 'Theme', 'hero.eyebrow': 'LAUNCHDESK PARTNER PROGRAM', 'terms.label': 'Partners terms',
     'hero.title': 'Share LaunchDesk.<br><em>Earn 20%</em> of every paid order.',
     'hero.lead': 'Earn 20% of every paid order that comes through your referral link, paid out in USD.',
     'hero.cta': 'Start as a partner →', 'roi.label': '20% per referral',
@@ -320,6 +344,8 @@ function checkSession() {
   } catch (e) {}
 }
 window.addEventListener('load', checkSession);
+
+(function(){var root=document.documentElement,b=document.getElementById('themeSwitch');if(!b)return;function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=function(){root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch(e){}paint()}})();
 </script>
 </body>
 </html>

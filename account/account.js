@@ -25,6 +25,7 @@ var I18N = {
     'title': '계정 | DX STUDIO',
     'desc': 'DX STUDIO 통합 계정 — 이메일 하나로 로그인·회원가입하고 LaunchDesk 주문 내역과 LaunchDesk 20% 파트너 추천 코드·수익 대시보드를 이용합니다.',
     'h1': '계정',
+    'crumb.account': '계정',
     'lead': '이메일 하나로 전체 서비스를 이용합니다.',
     'boot': '로그인 상태를 확인하고 있어요.',
     'theme': '테마 전환',
@@ -172,6 +173,7 @@ var I18N = {
     'title': 'Account | DX STUDIO',
     'desc': 'DX STUDIO unified account — sign in or create an account with one email, see your LaunchDesk orders and the LaunchDesk 20% partner referral code & earnings dashboard.',
     'h1': 'Account',
+    'crumb.account': 'Account',
     'lead': 'One email for all DX STUDIO services.',
     'boot': 'Checking your session…',
     'theme': 'Theme',
@@ -502,6 +504,7 @@ function showView(v) {
   $('viewGuest').hidden = v !== 'guest';
   $('viewRecovery').hidden = v !== 'recovery';
   $('viewAccount').hidden = v !== 'account';
+  var sga = $('sideGroupAccount'); if (sga) sga.hidden = v !== 'account';
   if (v !== 'guest') $('legacyCard').hidden = true;
 }
 function showGuest() {
