@@ -1,4 +1,4 @@
-/* DX STUDIO — /tools/: affiliate tool example showcase (20 live /go/ tools).
+/* DX STUDIO — /tools/: affiliate tool example showcase (22 live /go/ tools).
    Follows the dx-toolkit palette so the page reads as part of the same site. */
 :root{
   --tp-bg:#f6f6f4; --tp-ink:#16181c; --tp-muted:#5b5f69; --tp-line:#e1e1e6; --tp-card:#ffffff;
@@ -426,6 +426,40 @@ body.tools-page{margin:0;background:var(--tp-bg);color:var(--tp-ink);font:450 15
 .pv-oa4 .oa-robe{fill:#6ee7b7}.pv-oa4 .oa-head,.pv-oa4 .oa-ear{fill:#d1fae5}
 .pv-oa4:before{border-radius:1px}
 
+/* 21. Julius AI — spreadsheet → chart + answer */
+.pv-julius{width:100%;display:flex;flex-direction:column;gap:8px}
+.pv-ju-row{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0}
+.pv-ju-sheet{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px;padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #cdd7f5;color:#1c2030}
+.pv-ju-table{display:flex;flex-direction:column;gap:2px}
+.pv-ju-tr{display:flex;justify-content:space-between;gap:6px;padding:2px 4px;border-radius:4px;font-size:8px;font-weight:600;line-height:1.35;color:#334155;white-space:nowrap}
+.pv-ju-tr span:last-child{font-variant-numeric:tabular-nums;color:#1d4ed8;font-weight:700}
+.pv-ju-tr.pv-ju-th{background:#eef3ff;color:#5b6b8c;font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:7px}
+.pv-ju-tr.pv-ju-th span:last-child{color:#5b6b8c}
+.pv-ju-card{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px;padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #cdd7f5;box-shadow:0 8px 18px #1d4ed814}
+.pv-ju-bars{display:flex;align-items:flex-end;gap:5px;height:58px;padding:0 4px;border-bottom:1px solid #dbe3f7}
+.pv-ju-bars i{flex:1 1 0;display:block;height:var(--h,50%);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#93c5fd,#1d4ed8)}
+.pv-ju-bars i.pv-ju-hi{background:linear-gradient(180deg,#60a5fa,#1d4ed8);box-shadow:0 0 0 1px #1d4ed866}
+.pv-ju-ans{align-self:flex-start;padding:1px 6px;border-radius:999px;background:#eef3ff;border:1px solid #cdd7f5;color:#1d4ed8;font-size:7.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+
+/* 22. Creatify — product URL → AI avatar video ad */
+.pv-creatify{width:100%;display:flex;flex-direction:column;gap:8px}
+.pv-cr-row{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0}
+.pv-cr-url{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #f3c4d2;color:#1c2030}
+.pv-cr-link{margin:0;padding:4px 6px;border-radius:6px;background:#fff5f8;border:1px solid #f8d3df;font:650 8.4px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1c2030;word-break:break-all}
+.pv-cr-tags{display:flex;flex-wrap:wrap;gap:4px}
+.pv-cr-tags span{padding:1px 6px;border-radius:999px;background:#fff1f5;border:1px solid #f8c4d4;color:#9f1239;font-size:7.5px;font-weight:700;white-space:nowrap}
+.pv-cr-phone{position:relative;flex:none;width:92px;aspect-ratio:9/16;max-height:168px;border-radius:11px;overflow:hidden;background:#2a0f1c;box-shadow:0 10px 20px #0000003d}
+.pv-cr-scene{position:absolute;inset:0;background:linear-gradient(165deg,#3b0d24 0%,#9f1239 55%,#fb7185 100%)}
+.pv-cr-head{position:absolute;left:50%;top:31%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe4d6 0%,#f6c6a8 70%,#e3a985 100%)}
+.pv-cr-body{position:absolute;left:50%;top:62%;width:78%;height:52%;transform:translateX(-50%);border-radius:42% 42% 10% 10%/48% 48% 8% 8%;background:linear-gradient(180deg,#fff1f2 0%,#fecdd3 100%)}
+.pv-cr-badge{position:absolute;z-index:2;left:6px;top:6px;padding:2px 5px;border-radius:999px;background:#00000073;color:#fff;font-size:6.5px;font-weight:750;letter-spacing:.03em;white-space:nowrap}
+.pv-cr-play{position:absolute;z-index:2;left:50%;top:44%;display:grid;place-items:center;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:#ffffff2e;border:1px solid #ffffff59}
+.pv-cr-play:after{content:"";border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.pv-cr-cap{position:absolute;z-index:2;left:5px;right:5px;bottom:22px;margin:0;padding:3px 4px;border-radius:5px;background:#000000a6;color:#fff;font-size:7.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-cr-cap mark{padding:0 2px;border-radius:2px;background:#fde047;color:#111}
+.pv-cr-bar{position:absolute;z-index:2;left:6px;right:6px;bottom:6px;height:3px;border-radius:2px;background:#ffffff45}
+.pv-cr-bar i{display:block;width:34%;height:100%;border-radius:2px;background:#fff}
+
 @media(max-width:370px){
   .pv-node small{display:none}
   .pv-termbody{font-size:9.5px}
@@ -436,4 +470,7 @@ body.tools-page{margin:0;background:var(--tp-bg);color:var(--tp-ink);font:450 15
   .pv-po-prompt p{font-size:8.5px}
   .pv-oa-prompt p{font-size:8.5px}
   .pv-cs-tools span{padding:2px 4px;font-size:6.5px}
+  .pv-ju-tr{font-size:7.2px}
+  .pv-ju-bars{height:50px}
+  .pv-cr-link{font-size:7.4px}
 }
