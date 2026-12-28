@@ -302,6 +302,7 @@ html[lang="ko"] details p,html[lang="ko"] .next li{line-height:1.75}
 .order-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;margin-top:38px}
 .form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
 .field{margin-bottom:15px}
+.field-hint{font-size:12px;color:var(--muted);line-height:1.65;margin:-6px 0 15px}
 .field label{display:block;font-size:12px;font-weight:800;letter-spacing:.02em;color:#3f4d63;margin-bottom:6px}
 .field label span{color:#94a3b8;font-weight:600}
 .field input,.field textarea,.field select{width:100%;border:1px solid #d6deec;border-radius:9px;padding:11px 12px;background:#fff;font-size:14.5px}
@@ -856,6 +857,7 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
           </div>
           <div class="field"><label for="f_ref" data-t="o.ref">Referral code <span>(optional)</span></label><input id="f_ref" name="ref" data-t="o.refPh" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="e.g. DXSTUDIO"></div>
           <div class="field"><label for="f_note" data-t="o.note">Additional information <span>(optional)</span></label><input id="f_note" name="note" data-t="o.note" placeholder="Launch date, competitors, regions, existing listings…"></div>
+          <p class="field-hint" data-t="o.refHint">A partner referral code and a StartupPerks STARTUP10 bonus can be used on the same order — both apply.</p>
           <div class="field">
             <label data-t="o.assets">Logo · screenshots <span>(optional)</span></label>
             <div class="dz-grid">
@@ -1144,6 +1146,7 @@ const KO = {
   'o.phName': '예: Acme Analytics',
   'o.pkg': '패키지',
   'o.note': "추가 정보 <span>(선택)</span>",
+  'o.refHint': '파트너 추천 코드와 StartupPerks STARTUP10 보너스는 같은 주문에 함께 사용할 수 있으며, 둘 다 적용됩니다.',
   'o.assets': '로고 · 스크린샷 <span>(선택)</span>',
   'o.aiTitle': 'URL 기반 AI 자동 작성',
   'o.aiHint': '앱·웹 URL을 입력하면 AI가 페이지를 분석해 제품 정보를 자동으로 작성합니다. 내용은 자유롭게 수정한 뒤 제출하십시오.',
@@ -1373,6 +1376,7 @@ const JA = {
  "o.phName": "例：Acme Analytics",
  "o.pkg": "パッケージ",
  "o.note": "追加情報 <span>（任意）</span>",
+ "o.refHint": "パートナーの紹介コードと StartupPerks の STARTUP10 ボーナスは同じ注文で併用でき、どちらも適用されます。",
  "o.assets": "ロゴ・スクリーンショット <span>（任意）</span>",
  "o.aiTitle": "URLベースのAI自動入力",
  "o.aiHint": "アプリ・ウェブのURLを入力すると、AIがページを分析して製品情報を自動で作成します。内容は自由に編集してから送信してください。",
@@ -1602,6 +1606,7 @@ const ZH = {
  "o.phName": "例：Acme Analytics",
  "o.pkg": "套餐",
  "o.note": "补充信息 <span>（选填）</span>",
+ "o.refHint": "合作伙伴推荐码与 StartupPerks 的 STARTUP10 奖励可在同一订单中同时使用，两者均适用。",
  "o.assets": "Logo · 截图 <span>（选填）</span>",
  "o.aiTitle": "基于网址的 AI 自动填写",
  "o.aiHint": "输入应用或网页网址，AI 会分析页面并自动填写产品信息。内容可自由修改后再提交。",
