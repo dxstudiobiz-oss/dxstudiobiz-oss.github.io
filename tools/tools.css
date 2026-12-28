@@ -1,4 +1,4 @@
-/* DX STUDIO — /tools/: affiliate tool example showcase (19 live /go/ tools).
+/* DX STUDIO — /tools/: affiliate tool example showcase (20 live /go/ tools).
    Follows the dx-toolkit palette so the page reads as part of the same site. */
 :root{
   --tp-bg:#f6f6f4; --tp-ink:#16181c; --tp-muted:#5b5f69; --tp-line:#e1e1e6; --tp-card:#ffffff;
@@ -403,6 +403,29 @@ body.tools-page{margin:0;background:var(--tp-bg);color:var(--tp-ink);font:450 15
 .pv-pt-voice i{flex:1 1 0;height:var(--h,8px);border-radius:1.5px;background:#ffffffd9}
 .pv-pt-voice span{flex:none;margin-left:1px;font:700 6.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff}
 
+/* 20. OpenArt — prompt → character in 4 styles */
+.pv-open{width:100%;display:flex;flex-direction:column;gap:8px}
+.pv-oa-row{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0}
+.pv-oa-prompt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #f6c9e8;color:#1c2030}
+.pv-oa-prompt p{margin:0;font-size:9.5px;font-weight:650;line-height:1.45;letter-spacing:-.01em;color:#1c2030}
+.pv-oa-tags{display:flex;flex-wrap:wrap;gap:4px}
+.pv-oa-tags span{padding:1px 6px;border-radius:999px;background:#fdf0fa;border:1px solid #f8c4e7;color:#a11674;font-size:7.5px;font-weight:700;white-space:nowrap}
+.pv-oa-grid{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:118px}
+.pv-oa-t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;aspect-ratio:4/5;padding:4px 5px;border-radius:8px;overflow:hidden;color:#fff;box-shadow:0 6px 14px #00000026}
+.pv-oa-t:before{content:"";position:absolute;z-index:0;top:8%;right:9%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0%,#ffffff80 55%,#ffffff00 72%)}
+.pv-oa-t b{position:relative;z-index:2;padding:1px 4px;border-radius:999px;background:#00000066;font-size:6.5px;font-weight:750;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
+.pv-oa-ch{position:absolute;z-index:1;left:50%;top:46%;width:56%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 0 #00000040)}
+.pv-oa-ch .oa-eye{fill:#1a1233}
+.pv-oa1{background:linear-gradient(160deg,#1b1464 0%,#5b2c9e 55%,#fb23c2 100%)}
+.pv-oa1 .oa-robe{fill:#ffe066}.pv-oa1 .oa-head,.pv-oa1 .oa-ear{fill:#fff3c4}
+.pv-oa2{background:linear-gradient(160deg,#7c2d12 0%,#ea580c 55%,#fbbf24 100%)}
+.pv-oa2 .oa-robe{fill:#fde68a}.pv-oa2 .oa-head,.pv-oa2 .oa-ear{fill:#fff7ed}
+.pv-oa3{background:linear-gradient(160deg,#134e4a 0%,#0f766e 55%,#99f6e4 100%)}
+.pv-oa3 .oa-robe{fill:#a7f3d0}.pv-oa3 .oa-head,.pv-oa3 .oa-ear{fill:#ecfdf5}
+.pv-oa4{background:linear-gradient(160deg,#1f2937 0%,#374151 55%,#10b981 100%)}
+.pv-oa4 .oa-robe{fill:#6ee7b7}.pv-oa4 .oa-head,.pv-oa4 .oa-ear{fill:#d1fae5}
+.pv-oa4:before{border-radius:1px}
+
 @media(max-width:370px){
   .pv-node small{display:none}
   .pv-termbody{font-size:9.5px}
@@ -411,5 +434,6 @@ body.tools-page{margin:0;background:var(--tp-bg);color:var(--tp-ink);font:450 15
   .pv-pt-lines li{font-size:7.6px}
   .pv-cb{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
   .pv-po-prompt p{font-size:8.5px}
+  .pv-oa-prompt p{font-size:8.5px}
   .pv-cs-tools span{padding:2px 4px;font-size:6.5px}
 }
