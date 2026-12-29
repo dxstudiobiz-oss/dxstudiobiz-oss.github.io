@@ -68,7 +68,7 @@
       "name": "Can I see the full list before I order?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Representative directories and package scope are shown on this page. The complete pool is private; the channels selected for your package and published links are included in your report."
+        "text": "Representative directories and package scope are shown on this page. The complete pool is private; the channels selected for your package and published links are included in your report. Before payment we confirm how many new directories we can cover for your product."
       }
     },
     {
@@ -109,6 +109,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Our verified submission pool holds 1,000+ channels. Every package starts from the 100-channel core pool, and Scale and Max draw from the reserve pool — any rejected or slow channel is replaced until the full count is met."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I’ve already listed on some directories myself. Do those count toward my package?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. List them in the “Already listed on” field and we skip those directories, then fill your full package count (e.g. Growth 60) with new directories — 100% replacement at no extra cost. The full list stays private, but before payment we confirm how many new directories we can actually cover for you."
       }
     }
   ]
@@ -856,8 +864,10 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
             </div>
           </div>
           <div class="field"><label for="f_ref" data-t="o.ref">Referral code <span>(optional)</span></label><input id="f_ref" name="ref" data-t="o.refPh" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="e.g. DXSTUDIO"></div>
-          <div class="field"><label for="f_note" data-t="o.note">Additional information <span>(optional)</span></label><input id="f_note" name="note" data-t="o.note" placeholder="Launch date, competitors, regions, existing listings…"></div>
+          <div class="field"><label for="f_note" data-t="o.note">Additional information <span>(optional)</span></label><input id="f_note" name="note" data-t="o.note" placeholder="Launch date, competitors, regions…"></div>
           <p class="field-hint" data-t="o.refHint">A partner referral code and a StartupPerks STARTUP10 bonus can be used on the same order — both apply.</p>
+          <div class="field"><label for="f_already" data-t="o.already">Already listed on <span>(optional)</span></label><input id="f_already" name="already_listed" data-t="o.alreadyPh" maxlength="300" autocomplete="off" placeholder="e.g. Product Hunt, Peerlist"></div>
+          <p class="field-hint" data-t="o.alreadyHint">Already on Product Hunt, Peerlist or other directories? List them here. We skip those and fill your full package count (e.g. Growth 60) with new directories — 100% replacement. The full list stays private, but before you pay we confirm how many new directories we can cover for you.</p>
           <div class="field">
             <label data-t="o.assets">Logo · screenshots <span>(optional)</span></label>
             <div class="dz-grid">
@@ -906,7 +916,7 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
         <aside class="aside">
           <h3 data-t="o.next">After you apply</h3>
           <ol class="next">
-            <li><span class="k">1</span><span data-t="o.n1"><b>Eligibility review.</b> We review your submission before payment. The package payment link appears on your confirmation and my page.</span></li>
+            <li><span class="k">1</span><span data-t="o.n1"><b>Eligibility review.</b> We review your submission before payment — if you’ve already listed on some directories, we confirm how many new ones we can cover. The package payment link appears on your confirmation and my page.</span></li>
             <li><span class="k">2</span><span data-t="o.n2"><b>Payment.</b> Eligible orders are paid through PayPal at the package price (USD). Card details are not collected on this site.</span></li>
             <li><span class="k">3</span><span data-t="o.n3"><b>Submission and reporting.</b> Submission is completed within 24 hours of payment confirmation. Approval and live timing vary by each platform's review. Rejected or slow channels are backfilled from the reserve pool until the count is met.</span></li>
           </ol>
@@ -930,12 +940,13 @@ html[data-lang="ja"] .hero h1{word-break:auto-phrase!important;overflow-wrap:nor
         <details><summary data-t="f.q2">What does the report include?</summary><p data-t="f.a2">A downloadable HTML report with dated publication links, channel categories and pending review status.</p></details>
         <details><summary data-t="f.q3">What’s your refund and edit policy?</summary><p data-t="f.a3">Ineligible orders are declined before submission and any payment is refunded in full. After work begins, unstarted channels are refundable. Copy edits are free before submission; afterward, changes follow the directory’s own rules.</p></details>
         <details><summary data-t="f.q4">What if a directory rejects or delays my listing?</summary><p data-t="f.a4">That slot stays open. We submit a replacement from our reserve directory pool, at no extra cost, until your package count is met — and every replacement link goes into the same report.</p></details>
-        <details><summary data-t="f.q5">Can I see the full list before I order?</summary><p data-t="f.a5">Representative directories and package scope are shown on this page. The complete pool is private; the channels selected for your package and published links are included in your report.</p></details>
+        <details><summary data-t="f.q5">Can I see the full list before I order?</summary><p data-t="f.a5">Representative directories and package scope are shown on this page. The complete pool is private; the channels selected for your package and published links are included in your report. Before payment we confirm how many new directories we can cover for your product.</p></details>
         <details><summary data-t="f.q6">Do I need to create accounts or verify email codes?</summary><p data-t="f.a6">No. We handle account creation and verification steps for the submissions. If your own login or company email is required, we notify you before starting. Updates or removals are handled on request.</p></details>
         <details><summary data-t="f.q7">What do you need from me?</summary><p data-t="f.a7">Product name, URL, one-line pitch, short description and email. Logos, screenshots and GitHub or X links are optional.</p></details>
         <details><summary data-t="f.q8">Do you accept illegal, adult, gambling or scam services?</summary><p data-t="f.a8">No. Products that are illegal, adult, gambling, scam, spam or otherwise violate directory policies are declined before submission. Any payment made for an ineligible order is refunded in full.</p></details>
         <details><summary data-t="f.q9">How do I pay?</summary><p data-t="f.a9">After eligibility review, pay through the PayPal link on your confirmation page or my page. Prices are fixed in USD ($39 / $59 / $89 / $129 / $159). No card details are collected by LaunchDesk; payments for ineligible orders are refunded in full.</p></details>
         <details><summary data-t="f.q10">Can you really fill 150 or 200 directories?</summary><p data-t="f.a10">Yes. Our verified submission pool holds 1,000+ channels. Every package starts from the 100-channel core pool, and Scale and Max draw from the reserve pool — any rejected or slow channel is replaced until the full count is met.</p></details>
+        <details><summary data-t="f.q11">I’ve already listed on some directories myself. Do those count toward my package?</summary><p data-t="f.a11">No. List them in the “Already listed on” field and we skip those directories, then fill your full package count (e.g. Growth 60) with new directories — 100% replacement at no extra cost. The full list stays private, but before payment we confirm how many new directories we can actually cover for you.</p></details>
       </div>
     </div>
   </section>
@@ -1146,6 +1157,8 @@ const KO = {
   'o.phName': '예: Acme Analytics',
   'o.pkg': '패키지',
   'o.note': "추가 정보 <span>(선택)</span>",
+  'o.already': '이미 등록된 곳 <span>(선택)</span>',
+  'o.alreadyHint': 'Product Hunt, Peerlist 등에 이미 직접 등록한 곳이 있으면 적어 주십시오. 해당 곳은 빼고 주문하신 수량(예: Growth 60곳)만큼 새로운 디렉터리로 100% 대체해 채워 드립니다. 전체 리스트는 비공개로 유지하되, 결제 전에 실제로 새로 등록 가능한 수량을 먼저 확인해 드립니다.',
   'o.refHint': '파트너 추천 코드와 StartupPerks STARTUP10 보너스는 같은 주문에 함께 사용할 수 있으며, 둘 다 적용됩니다.',
   'o.assets': '로고 · 스크린샷 <span>(선택)</span>',
   'o.aiTitle': 'URL 기반 AI 자동 작성',
@@ -1164,7 +1177,7 @@ const KO = {
   'o.submit': "신청 접수",
   'o.fine': "입력 정보는 제품 등록 목적으로만 사용하며 뉴스레터 발송이나 정보 판매에는 사용하지 않습니다. 사전 검수 후 PayPal 결제를 진행하며 결제 전에는 제출하지 않습니다. 부적합 주문의 기결제 금액은 전액 환불합니다.",
   'o.next': "신청 후 진행 절차",
-  'o.n1': "<b>등록 적합성 검토.</b> 결제 전 신청 내용을 검토합니다. 결제 링크는 접수 확인 화면과 마이페이지에 표시됩니다.",
+  'o.n1': "<b>등록 적합성 검토.</b> 결제 전 신청 내용을 검토하며, 이미 등록한 곳이 있으면 새로 등록 가능한 수량을 함께 안내합니다. 결제 링크는 접수 확인 화면과 마이페이지에 표시됩니다.",
   'o.n2': "<b>결제.</b> 검수 통과 후 패키지별 USD 금액을 PayPal로 결제합니다. 카드 정보는 수집하지 않습니다.",
   'o.n3': "<b>제출 및 결과 확인.</b> 제출은 결제 확인 후 24시간 이내에 진행됩니다. 승인·라이브 반영 시점은 각 플랫폼 심사 기준에 따라 다릅니다. 반려되거나 늦어지는 채널은 예비 풀에서 추가 제출해 수량을 채웁니다.",
   'o.b1': "이메일 문의",
@@ -1181,7 +1194,7 @@ const KO = {
   'f.q4': "게시가 반려되거나 지연되면 어떻게 됩니까?",
   'f.a4': "해당 슬롯은 완료되지 않은 것으로 처리해 빈자리로 관리합니다. 예비 디렉터리 풀에서 대체 채널을 추가 비용 없이 제출해 약정 수량을 채울 때까지 진행하며, 대체 게시 링크도 같은 리포트에 포함됩니다.",
   'f.q5': '결제 전에 전체 목록을 확인할 수 있습니까?',
-  'f.a5': "이 페이지에서 대표 디렉터리와 패키지 범위를 확인할 수 있습니다. 전체 목록은 비공개이며 선택한 패키지의 제출 대상과 게시 링크는 리포트로 제공합니다.",
+  'f.a5': "이 페이지에서 대표 디렉터리와 패키지 범위를 확인할 수 있습니다. 전체 목록은 비공개이며 선택한 패키지의 제출 대상과 게시 링크는 리포트로 제공합니다. 결제 전에 실제로 새로 등록 가능한 수량을 먼저 확인해 드립니다.",
   'f.q6': "계정 생성이나 인증을 직접 해야 합니까?",
   'f.a6': "아니요. 등록에 필요한 계정 생성과 인증 절차는 저희가 처리합니다. 고객 계정이나 회사 이메일이 필요한 경우에는 작업 전에 안내해 드립니다. 수정·삭제 요청은 접수 후 처리합니다.",
   'f.q7': '제가 준비할 항목은 무엇입니까?',
@@ -1192,6 +1205,8 @@ const KO = {
   'f.a9': "사전 검수 통과 후 접수 확인 화면 또는 마이페이지의 PayPal 링크에서 결제합니다. 금액은 USD 기준 $39 / $59 / $89 / $129 / $159이며 카드 정보는 수집하지 않습니다. 부적합 주문의 기결제 금액은 전액 환불합니다.",
   'f.q10': '150곳·200곳도 실제로 채워집니까?',
   'f.a10': "네. 검증된 제출 채널 풀은 1,000곳이 넘습니다. 모든 패키지는 핵심 100곳 풀에서 시작하고, Scale·Max 패키지는 예비 풀에서 채웁니다. 반려되거나 늦어지는 채널은 수량이 다 찰 때까지 대체 제출합니다.",
+  'f.q11': '이미 직접 등록한 디렉터리가 있으면 패키지 수량에 포함됩니까?',
+  'f.a11': "아니요. 신청서의 ‘이미 등록된 곳’ 칸에 적어 주시면 그 디렉터리는 제외하고 주문하신 수량(예: Growth 60곳)만큼 새로운 디렉터리로 100% 대체해 채워 드립니다. 추가 비용은 없습니다. 전체 리스트는 비공개로 유지하되, 결제 전에 실제로 새로 등록 가능한 수량을 먼저 확인해 드립니다.",
   'ft.fine': '가격은 USD 기준입니다. 디렉터리 목록과 가격은 2026년 12월 기준입니다. LaunchDesk는 나열된 디렉터리와 제휴 관계가 없습니다.',
   'ft.privacy': '개인정보처리방침',
   'ft.tag': ' — DX Studio가 만든 서비스',
@@ -1376,6 +1391,8 @@ const JA = {
  "o.phName": "例：Acme Analytics",
  "o.pkg": "パッケージ",
  "o.note": "追加情報 <span>（任意）</span>",
+ "o.already": "すでに登録済みのサイト <span>（任意）</span>",
+ "o.alreadyHint": "Product Hunt、Peerlist などにすでにご自身で登録したサイトがあればご記入ください。そのサイトは除き、ご注文の数量（例：Growth 60か所）と同じ数を新しいディレクトリで100%代替して埋めます。全体のリストは非公開のまま、決済前に実際に新規登録できる数量を先に確認してご案内します。",
  "o.refHint": "パートナーの紹介コードと StartupPerks の STARTUP10 ボーナスは同じ注文で併用でき、どちらも適用されます。",
  "o.assets": "ロゴ・スクリーンショット <span>（任意）</span>",
  "o.aiTitle": "URLベースのAI自動入力",
@@ -1394,7 +1411,7 @@ const JA = {
  "o.submit": "申し込み受付",
  "o.fine": "入力情報は製品登録の目的にのみ使用し、ニュースレター送信や情報販売には使用しません。事前審査後にPayPal決済を行い、決済前には提出しません。不適格な注文の既決済金額は全額返金します。",
  "o.next": "申し込み後の進行手順",
- "o.n1": "<b>登録適格性の審査。</b>決済前に申し込み内容を審査します。決済リンクは受付確認画面とマイページに表示されます。",
+ "o.n1": "<b>登録適格性の審査。</b>決済前に申し込み内容を審査し、すでに登録済みのサイトがある場合は新規登録できる数量をあわせてご案内します。決済リンクは受付確認画面とマイページに表示されます。",
  "o.n2": "<b>決済。</b>審査通過後、パッケージごとのUSD金額をPayPalで決済します。カード情報は収集しません。",
  "o.n3": "<b>提出および結果の確認。</b>提出は決済確認後24時間以内に行います。承認・掲載反映の時期は各プラットフォームの審査基準によって異なります。却下されたり遅れるチャンネルは予備プールから追加提出して数量を満たします。",
  "o.b1": "メールでの問い合わせ",
@@ -1411,7 +1428,7 @@ const JA = {
  "f.q4": "掲載が却下されたり遅れた場合はどうなりますか？",
  "f.a4": "その枠は未完了として扱い、空き枠として管理します。予備ディレクトリプールから代替チャンネルを追加費用なしで提出し、約束の数量を満たすまで進めます。代替の掲載リンクも同じレポートに含まれます。",
  "f.q5": "決済前に全体のリストを確認できますか？",
- "f.a5": "このページで代表的なディレクトリとパッケージの範囲を確認できます。全体のリストは非公開で、選択したパッケージの提出対象と掲載リンクはレポートで提供します。",
+ "f.a5": "このページで代表的なディレクトリとパッケージの範囲を確認できます。全体のリストは非公開で、選択したパッケージの提出対象と掲載リンクはレポートで提供します。決済前に実際に新規登録できる数量を先に確認してご案内します。",
  "f.q6": "アカウント作成や認証を自分で行う必要がありますか？",
  "f.a6": "いいえ。提出に必要なアカウント作成と認証は当方が対応します。お客様のアカウントや会社のメールが必要な場合は、作業前にご案内します。変更・削除のご依頼は承って対応します。",
  "f.q7": "用意するものは何ですか？",
@@ -1422,6 +1439,8 @@ const JA = {
  "f.a9": "事前審査の通過後、受付確認画面またはマイページのPayPalリンクから決済します。金額はUSD基準で$39 / $59 / $89 / $129 / $159、カード情報は収集しません。不適格な注文の既決済金額は全額返金します。",
  "f.q10": "150か所・200か所も本当に埋まりますか？",
  "f.a10": "はい。厳選された提出チャンネルのプールは1,000か所以上あります。すべてのパッケージは主要100か所のプールから始まり、Scale・Maxパッケージは予備プールから埋めます。却下・遅延したチャンネルは数量が埋まるまで代替提出します。",
+ "f.q11": "すでに自分で登録したディレクトリがある場合、パッケージの数量に含まれますか？",
+ "f.a11": "いいえ。申込フォームの「すでに登録済みのサイト」欄にご記入ください。該当ディレクトリは除き、ご注文の数量（例：Growth 60か所）と同じ数を新しいディレクトリで100%代替して埋めます。追加費用はかかりません。全体のリストは非公開のまま、決済前に実際に新規登録できる数量を先に確認してご案内します。",
  "ft.fine": "料金はUSD基準です。ディレクトリ一覧と料金は2026年12月時点のものです。LaunchDeskは掲載先のディレクトリと提携関係にありません。",
  "ft.privacy": "プライバシーポリシー",
  "ft.tag": " — DX Studio が作ったサービス",
@@ -1606,6 +1625,8 @@ const ZH = {
  "o.phName": "例：Acme Analytics",
  "o.pkg": "套餐",
  "o.note": "补充信息 <span>（选填）</span>",
+ "o.already": "已登记过的站点 <span>（选填）</span>",
+ "o.alreadyHint": "如果您已在 Product Hunt、Peerlist 等站点自行登记过，请填写在这里。我们会跳过这些站点，用新的目录 100% 补足您订购的数量（例如 Growth 60 个）。完整名单保持不公开，但付款前我们会先确认实际可新登记的站点数量并告知您。",
  "o.refHint": "合作伙伴推荐码与 StartupPerks 的 STARTUP10 奖励可在同一订单中同时使用，两者均适用。",
  "o.assets": "Logo · 截图 <span>（选填）</span>",
  "o.aiTitle": "基于网址的 AI 自动填写",
@@ -1624,7 +1645,7 @@ const ZH = {
  "o.submit": "提交申请",
  "o.fine": "所填信息仅用于产品登记，不用于发送简报或出售信息。审核后再通过 PayPal 付款，审核通过前不会提交。不合格订单的已付金额全额退还。",
  "o.next": "申请后的流程",
- "o.n1": "<b>审核登记适格性。</b>付款前审核申请内容。付款链接会显示在受理确认画面和我的页面。",
+ "o.n1": "<b>审核登记适格性。</b>付款前审核申请内容；如已有登记过的站点，会一并告知可新登记的数量。付款链接会显示在受理确认画面和我的页面。",
  "o.n2": "<b>付款。</b>审核通过后，按套餐的 USD 金额通过 PayPal 付款。不收集银行卡信息。",
  "o.n3": "<b>提交与结果确认。</b>提交在确认付款后 24 小时内进行。批准与上线时间因各平台的审核标准而异。被拒绝或延误的渠道会从备用池补充提交以补足数量。",
  "o.b1": "邮件咨询",
@@ -1641,7 +1662,7 @@ const ZH = {
  "f.q4": "上架被拒绝或延误怎么办？",
  "f.a4": "该名额按未完成处理并计为空置。从备用目录池中不另收费地提交替代渠道，直到补足约定数量。替代上架链接也会写进同一份报告。",
  "f.q5": "付款前能看到完整名单吗？",
- "f.a5": "本页可查看代表性目录和套餐范围。完整名单不公开，所选套餐的提交对象和上架链接会以报告形式提供。",
+ "f.a5": "本页可查看代表性目录和套餐范围。完整名单不公开，所选套餐的提交对象和上架链接会以报告形式提供。付款前我们会先确认实际可新登记的站点数量并告知您。",
  "f.q6": "需要我自己创建账号或进行认证吗？",
  "f.a6": "不需要。提交所需的账号创建与验证由我们处理。如需客户账号或公司邮箱，会在作业前告知。修改或删除请求受理后处理。",
  "f.q7": "我需要准备什么？",
@@ -1652,6 +1673,8 @@ const ZH = {
  "f.a9": "审核通过后，在受理确认画面或我的页面的 PayPal 链接付款。金额以 USD 计：$39 / $59 / $89 / $129 / $159，不收集银行卡信息。不合格订单的已付金额全额退还。",
  "f.q10": "150 个 · 200 个也真的能填满吗？",
  "f.a10": "是的。精选提交渠道池超过 1,000 个。所有套餐都从核心 100 个池开始，Scale · Max 套餐从备用池补满。被拒绝或延误的渠道会一直补充提交直到数量填满。",
+ "f.q11": "我已经自己登记过一些目录，这些会算在套餐数量里吗？",
+ "f.a11": "不会。请在申请表的「已登记过的站点」一栏填写。我们会跳过这些目录，用新的目录 100% 补足您订购的数量（例如 Growth 60 个），不另收费用。完整名单保持不公开，但付款前我们会先确认实际可新登记的站点数量并告知您。",
  "ft.fine": "价格以 USD 计价。目录名单与价格为 2026 年 12 月的信息。LaunchDesk 与所列目录没有合作关系。",
  "ft.privacy": "隐私政策",
  "ft.tag": " — 由 DX Studio 打造的服务",
@@ -1727,7 +1750,7 @@ const PH_KO = {
   'o.name': '예: Acme Analytics', 'o.url': 'https://acme.com',
   'o.tag': '인디 SaaS를 위한 프라이버시 우선 분석', 'o.desc': '기능과 대상 사용자, 차별점을 2~4문장으로 작성',
   'o.cat': '예: AI 툴 · 인디 앱 개발자, 인디 창업자',
-  'o.email': 'you@company.com', 'o.note': '런치 일정, 경쟁사, 지역, 이미 등록한 곳 등',
+  'o.email': 'you@company.com', 'o.note': '런치 일정, 경쟁사, 지역 등', 'o.alreadyPh': '예: Product Hunt, Peerlist',
   'o.refPh': '예: DXSTUDIO',
   'o.links': 'GitHub, X, 데모 영상 등',
   'o.aiPh': 'https://apps.apple.com/… 또는 https://your-app.com',
@@ -1737,7 +1760,7 @@ const PH_JA = {
   'o.name': '例：Acme Analytics', 'o.url': 'https://acme.com',
   'o.tag': 'インディーSaaSのためのプライバシー重視の分析', 'o.desc': '機能・対象ユーザー・強みを2〜4文で記述',
   'o.cat': '例：AIツール · インディーアプリ開発者、インディー創業者',
-  'o.email': 'you@company.com', 'o.note': 'ローンチ予定、競合、地域、すでに登録した場所など',
+  'o.email': 'you@company.com', 'o.note': 'ローンチ予定、競合、地域など', 'o.alreadyPh': '例：Product Hunt、Peerlist',
   'o.refPh': '例：DXSTUDIO',
   'o.links': 'GitHub、X、デモ動画など',
   'o.aiPh': 'https://apps.apple.com/… または https://your-app.com',
@@ -1747,7 +1770,7 @@ const PH_ZH = {
   'o.name': '例：Acme Analytics', 'o.url': 'https://acme.com',
   'o.tag': '专为独立 SaaS 打造的隐私优先分析工具', 'o.desc': '用 2~4 句话写明功能、目标用户和差异点',
   'o.cat': '例：AI 工具 · 独立应用开发者，独立创业者',
-  'o.email': 'you@company.com', 'o.note': '发布时间、竞品、地区、已登记的站点等',
+  'o.email': 'you@company.com', 'o.note': '发布时间、竞品、地区等', 'o.alreadyPh': '例：Product Hunt、Peerlist',
   'o.refPh': '例：DXSTUDIO',
   'o.links': 'GitHub、X、演示视频等',
   'o.aiPh': 'https://apps.apple.com/… 或 https://your-app.com',
@@ -2153,6 +2176,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
   const tagline = $('#f_tagline').value.trim();
   const desc = $('#f_desc').value.trim();
   const note = $('#f_note').value.trim();
+  const already = $('#f_already').value.trim();
   const category = $('#f_category').value.trim();
   const links = $('#f_links').value.trim();
   if (uploadingCount > 0 || shotItems.some(s => !s.url)){
@@ -2200,6 +2224,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
     'Screenshots: ' + (shots.join(', ') || '-'),
     'Extra links: ' + (links || '-'),
     'Notes: ' + (note || '-'),
+    'Already listed on: ' + (already || '-'),
     'Sent from: ' + location.href
   ];
   mailtoHref = 'mailto:kslee@dxstudio.dev?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
@@ -2226,6 +2251,7 @@ $('#orderForm').addEventListener('submit', async (e) => {
     'Customer email': email,
     'Referral code': refCode || '-',
     Notes: note || '-',
+    'Already listed on': already || '(not provided)',
     Source: location.href
   };
 
@@ -2236,7 +2262,8 @@ $('#orderForm').addEventListener('submit', async (e) => {
     desc,
     category ? 'Category / target: ' + category : '',
     links ? 'Extra links: ' + links : '',
-    note ? 'Notes: ' + note : ''
+    note ? 'Notes: ' + note : '',
+    already ? 'Already listed on: ' + already : ''
   ].filter(Boolean).join('\n\n');
   try{
     saved = await createOrder({
