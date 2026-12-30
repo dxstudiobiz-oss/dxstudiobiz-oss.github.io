@@ -236,7 +236,8 @@
   }
 
   /* ── dialog ────────────────────────────────────────────── */
-  var currentId = null;
+  var currentId = null, histOpen = false;
+  function isModalState() { return !!(history.state && history.state.dxPromptModal); }
   function dialogHTML(it) {
     var ko = L() === "ko";
     var sub = it.model + " · " + it.ratio + " · " + T("chars", { n: fmt(it.chars) }) + " · " + topicName(it.topic);
@@ -269,11 +270,38 @@
       foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgSource")) + "</a>";
     }
     window.tk.openDialog({ title: itemTitle(it), sub: T("dlgSub"), body: dialogHTML(it), foot: foot });
-    try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (e) {}
+    try {
+      var st = { dxPromptModal: id };
+      var hash = "#" + encodeURIComponent(id);
+      if (histOpen) history.replaceState(st, "", hash);
+      else { history.pushState(st, "", hash); histOpen = true; }
+    } catch (e) {}
   }
   function closeHash() {
     currentId = null;
-    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+    histOpen = false;
+    if (isModalState()) { try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener("popstate", function (e) {
+    var st = e.state;
+    if (st && st.dxPromptModal) {
+      if (!ITEMS[st.dxPromptModal]) return;
+      histOpen = true;
+      openItem(st.dxPromptModal);
+      return;
+    }
+    histOpen = false;
+    var dlg = $("tkDialog");
+    if (dlg && dlg.open && window.tk) window.tk.closeDialog();
+  });
+  function pruneNew() {
+    Array.prototype.forEach.call(document.querySelectorAll(".col-updated[data-updated]"), function (n) {
+      var t = Date.parse(n.getAttribute("data-updated") + "T23:59:59+09:00");
+      if (isFinite(t) && Date.now() - t > 14 * 86400000) {
+        var b = n.querySelector(".col-new");
+        if (b) b.remove();
+      }
+    });
   }
 
   /* ── events ────────────────────────────────────────────── */
@@ -310,6 +338,7 @@
   }
 
   function init() {
+    pruneNew();
     elGrid = $("muGrid"); elSearch = $("muSearch"); elTopics = $("muTopics"); elKinds = $("muKinds");
     elCount = $("muCount"); elReset = $("muReset"); elEmpty = $("muEmpty"); elLoading = $("muLoading");
     if (elSearch) {

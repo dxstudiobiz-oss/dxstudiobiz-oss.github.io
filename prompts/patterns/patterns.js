@@ -56,6 +56,8 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
 
   var PATTERNS = [], CATS = [], CATMAP = {};
+  var openId = null, histOpen = false;
+  function isModalState() { return !!(history.state && history.state.dxPromptModal); }
   var state = { q: "", cat: "all" };
   var elSearch = $("#ptSearch"), elCats = $("#ptCats"), elGrid = $("#ptGrid"),
     elCount = $("#ptCount"), elReset = $("#ptReset"), elEmpty = $("#ptEmpty"), elLoading = $("#ptLoading");
@@ -134,6 +136,33 @@
       (p.usr ? '<div class="pt-code-head"><span class="tk-code-label">' + esc(T("bodyUser")) + '</span><button type="button" class="tk-btn" data-copy="usr" data-id="' + esc(p.id) + '">' + esc(T("bodyUser")) + "</button></div>" +
         '<pre class="tk-code">' + esc(p.usr) + "</pre>" : "");
     window.tk.openDialog({ title: p.id, sub: T("sub", { cat: cat, kb: kb(sizeOf(p)) }), body: body, foot: "" });
+    openId = p.id;
+    try {
+      var st = { dxPromptModal: p.id };
+      if (histOpen) history.replaceState(st, "");
+      else { history.pushState(st, ""); histOpen = true; }
+    } catch (e) {}
+  }
+  function closeHash() {
+    openId = null; histOpen = false;
+    if (isModalState()) { try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener("popstate", function (e) {
+    var st = e.state;
+    if (st && st.dxPromptModal) {
+      var p = byId(st.dxPromptModal);
+      if (p) { histOpen = true; openPattern(p); }
+      return;
+    }
+    histOpen = false; openId = null;
+    var dlg = $("#tkDialog");
+    if (dlg && dlg.open && window.tk) window.tk.closeDialog();
+  });
+  function pruneNew() {
+    $$(".col-updated[data-updated]").forEach(function (n) {
+      var t = Date.parse(n.getAttribute("data-updated") + "T23:59:59+09:00");
+      if (isFinite(t) && Date.now() - t > 14 * 86400000) { var b = n.querySelector(".col-new"); if (b) b.remove(); }
+    });
   }
 
   function doCopy(p, kind, btn) {
@@ -199,6 +228,9 @@
     if (!PATTERNS.length) return;
     renderChips(); render();
   });
+  pruneNew();
+  var ptDlg = $("#tkDialog");
+  if (ptDlg) ptDlg.addEventListener("close", closeHash);
 
   if (elLoading) { var lp = elLoading.querySelector("p"); if (lp) lp.textContent = T("load"); }
   fetch("patterns-data.json").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (data) {

@@ -216,6 +216,7 @@
         '<span class="col-badge' + (isImg ? " is-image" : "") + '">' + esc(badgeText) + "</span>" +
         (it.ratio ? '<span class="col-ratio">' + esc(it.ratio) + "</span>" : "") +
         (it.isAiExample ? '<span class="col-aiflag">' + esc(T("aiBadge")) + "</span>" : "") +
+        (it.isNew ? '<span class="col-newflag">NEW</span>' : "") +
         "</button>";
     } else {
       var meta = [it.duration].filter(Boolean).join(" · ");
@@ -284,7 +285,8 @@
   }
 
   /* ── dialog ────────────────────────────────────────────── */
-  var currentId = null;
+  var currentId = null, histOpen = false;
+  function isModalState() { return !!(history.state && history.state.dxPromptModal); }
   function dialogHTML(it) {
     var hasThumb = !!it.thumb;
     var hasVideo = !!it.video;
@@ -351,11 +353,40 @@
     if (it.sourceUrl) foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgSource")) + "</a>";
     if (!foot && DATA.source && DATA.source.url) foot = '<a class="tk-btn tk-btn-ghost" href="' + esc(DATA.source.url) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgGithub")) + "</a>";
     window.tk.openDialog({ title: itemTitle(it), sub: T("dlgSub"), body: dialogHTML(it), foot: foot });
-    try { history.replaceState(null, "", "#" + encodeURIComponent(id)); } catch (e) {}
+    // Back button / gesture closes only this dialog: one history entry while a prompt is open.
+    try {
+      var st = { dxPromptModal: id };
+      var hash = "#" + encodeURIComponent(id);
+      if (histOpen) history.replaceState(st, "", hash);
+      else { history.pushState(st, "", hash); histOpen = true; }
+    } catch (e) {}
   }
   function closeHash() {
     currentId = null;
-    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+    histOpen = false;
+    // Closed by the visitor (×, backdrop, Esc) while our entry is on top → step back so the URL cleans up.
+    if (isModalState()) { try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener("popstate", function (e) {
+    var st = e.state;
+    if (st && st.dxPromptModal) {
+      if (!ITEMS[st.dxPromptModal]) return;
+      histOpen = true;
+      openItem(st.dxPromptModal);
+      return;
+    }
+    histOpen = false;
+    var dlg = $("tkDialog");
+    if (dlg && dlg.open && window.tk) window.tk.closeDialog();
+  });
+  function pruneNew() {
+    Array.prototype.forEach.call(document.querySelectorAll(".col-updated[data-updated]"), function (n) {
+      var t = Date.parse(n.getAttribute("data-updated") + "T23:59:59+09:00");
+      if (isFinite(t) && Date.now() - t > 14 * 86400000) {
+        var b = n.querySelector(".col-new");
+        if (b) b.remove();
+      }
+    });
   }
 
   /* ── events ────────────────────────────────────────────── */
@@ -392,6 +423,7 @@
   }
 
   function init() {
+    pruneNew();
     elGrid = $("colGrid"); elSearch = $("colSearch"); elTopics = $("colTopics"); elKinds = $("colKinds");
     elKindRow = $("colKindRow"); elCount = $("colCount"); elReset = $("colReset"); elEmpty = $("colEmpty"); elLoading = $("colLoading");
     if (elSearch) {
