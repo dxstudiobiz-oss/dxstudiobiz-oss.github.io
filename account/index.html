@@ -86,6 +86,15 @@ html[data-dx-theme=dark] .ac-body .dx-footer{background:#111113;border-top-color
 .ac-field input::placeholder{color:var(--ac-faint)}
 .ac-field input:focus,.ac-field select:focus{outline:none;border-color:var(--ac-ink);box-shadow:0 0 0 3px rgba(128,128,128,.16)}
 .ac-field small{font-size:12px;color:var(--ac-muted);line-height:1.5}
+/* signup newsletter opt-in (unchecked by default) */
+.ac-check{margin-top:2px}
+.ac-field.ac-check label{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:600;line-height:1.5;color:var(--ac-ink);cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.ac-field.ac-check input[type=checkbox]{flex:none;width:18px;height:18px;margin:1px 0 0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;accent-color:var(--ac-ink);cursor:pointer}
+.ac-field.ac-check input[type=checkbox]:focus{box-shadow:none}
+.ac-field.ac-check input[type=checkbox]:focus-visible{outline:2px solid var(--ac-ink);outline-offset:2px}
+.ac-field.ac-check .ac-check-t{display:block;min-width:0}
+.ac-field.ac-check .ac-check-t b{display:block;font-weight:600;color:var(--ac-ink);line-height:1.5}
+.ac-field.ac-check .ac-check-t small{display:block;margin-top:2px;font-size:12px;font-weight:450;color:var(--ac-muted);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .ac-seg{display:flex;flex-wrap:wrap;gap:6px}
 .ac-seg button{border:1px solid var(--ac-line-2);background:var(--ac-card);color:var(--ac-ink);border-radius:9px;padding:9px 13px;font:inherit;font-size:13px;font-weight:550;cursor:pointer;line-height:1.35;text-align:left}
 .ac-seg button.on{border-color:var(--ac-ink);background:var(--ac-soft);color:var(--ac-ink);font-weight:650}
@@ -306,6 +315,12 @@ table.recent td b{font-variant-numeric:tabular-nums;font-weight:650}
         <button type="button" id="purposePartner" aria-pressed="false" data-i18n="optPartner">LaunchDesk 20% 파트너도 시작</button>
       </div>
       <small id="purposeHint" role="status" aria-live="polite"></small>
+    </div>
+    <div class="ac-field ac-check" id="newsOptField" hidden>
+      <label for="newsOptIn">
+        <input id="newsOptIn" type="checkbox" name="news_opt_in">
+        <span class="ac-check-t"><b data-i18n="newsOpt.label">주간 뉴스레터도 함께 받아보기 (선택)</b><small data-i18n="newsOpt.hint">매주 인기 AI 프롬프트와 신규 도구·소식을 보내드립니다. 언제든 해지할 수 있습니다.</small></span>
+      </label>
     </div>
     <div class="ac-row">
       <button type="submit" id="authSubmit" class="ac-btn">로그인</button>
@@ -530,4 +545,4 @@ table.recent td b{font-variant-numeric:tabular-nums;font-weight:650}
 </section>
 </main>
 </div>
-<nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261228a"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>
+<nav class="dx-mobile" aria-label="바로가기"><a href="/" data-en="Home">홈</a><a href="/prompts/" data-en="Prompts">프롬프트</a><a href="/games/" data-en="Games">게임</a><a href="/app-exchange/" data-en="Apps">커뮤니티</a><a href="/account/" data-en="My page">마이페이지</a></nav><footer class="dx-footer" id="contact"><div class="dx-footer-inner"><a class="dx-footer-brand" href="/">DX STUDIO</a><nav aria-label="사이트 안내"><a href="/about/" data-en="About">회사 소개</a><a href="/notes/" data-en="Dev blog">개발 블로그</a><a href="/quote/" data-en="Get a quote">견적 문의</a><a href="/terms.html" data-en="Terms">이용약관</a><a href="/privacy.html" data-en="Privacy">개인정보처리방침</a></nav><p class="biz" data-en="DX Studio (디엑스스튜디오) · Representative Lee Kwan-Seung · Business registration no. 404-45-01177 · Room 502-314, 581 Cheongneung-daero, Namdong-gu, Incheon, Republic of Korea · <a href='mailto:kslee@dxstudio.dev'>kslee@dxstudio.dev</a>"><b>디엑스스튜디오 (DX STUDIO)</b> · 대표 이관승 · 사업자등록번호 404-45-01177 · 인천광역시 남동구 청능대로 581, 502-314호실 (논현동, 광성프라자) · <a href="mailto:kslee@dxstudio.dev">kslee@dxstudio.dev</a></p><p class="dx-copyright">© 2026 DX STUDIO</p></div></footer><script defer src="/assets/dx-auth.js?v=2"></script><script defer src="/account/account.js?v=20261230a"></script><script>(()=>{const root=document.documentElement,b=document.getElementById('themeSwitch');function paint(){b.setAttribute('aria-pressed',String(root.dataset.dxTheme==='dark'))}paint();b.onclick=()=>{root.dataset.dxTheme=root.dataset.dxTheme==='dark'?'light':'dark';try{localStorage.setItem('dx-theme',root.dataset.dxTheme)}catch{}paint()}})()</script></body></html>

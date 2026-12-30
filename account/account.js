@@ -167,7 +167,9 @@ var I18N = {
     'cm.paidout': '지급 완료', 'cm.unpaid': '정산 대기',
     'news.copy': '매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기', 'news.btn': '받아보기', 'news.ph': '이메일 주소',
     'news.subscribed': '구독 완료', 'news.already': '이미 구독 중', 'news.on': '✓ 주간 뉴스레터 구독 중',
-    'news.invalid': '이메일 주소를 확인해 주세요.', 'news.error': '잠시 후 다시 시도해 주세요.'
+    'news.invalid': '이메일 주소를 확인해 주세요.', 'news.error': '잠시 후 다시 시도해 주세요.',
+    'newsOpt.label': '주간 뉴스레터도 함께 받아보기 (선택)',
+    'newsOpt.hint': '매주 인기 AI 프롬프트와 신규 도구·소식을 보내드립니다. 언제든 해지할 수 있습니다.'
   },
   en: {
     'title': 'Account | DX STUDIO',
@@ -315,7 +317,9 @@ var I18N = {
     'cm.paidout': 'Paid out', 'cm.unpaid': 'Pending payout',
     'news.copy': 'Weekly AI prompts, new tools & updates', 'news.btn': 'Subscribe', 'news.ph': 'Email address',
     'news.subscribed': 'Subscribed', 'news.already': 'Already subscribed', 'news.on': '✓ Subscribed to DX STUDIO WEEKLY',
-    'news.invalid': 'Please check your email address.', 'news.error': 'Something went wrong. Please try again.'
+    'news.invalid': 'Please check your email address.', 'news.error': 'Something went wrong. Please try again.',
+    'newsOpt.label': 'Also send me the weekly newsletter (optional)',
+    'newsOpt.hint': 'Weekly picks of popular AI prompts and new tools. Unsubscribe anytime.'
   }
 };
 
@@ -424,18 +428,91 @@ function setNewsSubscribed(on) {
   if (changed) { state.newsState = ''; renderNewsMsg(); }
   renderNewsBar();
 }
+var newsStatusSeq = 0;
 async function loadNewsStatus() {
+  var seq = ++newsStatusSeq;
   if (!state.session || !state.sb) { setNewsSubscribed(false); return; }
   var uid = state.session.user && state.session.user.id;
   try {
     var r = await state.sb.rpc('get_my_newsletter_status');
     if (r && r.error) throw r.error;
+    if (seq !== newsStatusSeq) return;
     if (!state.session || (state.session.user && state.session.user.id) !== uid) return;
     setNewsSubscribed(!!(r && r.data === true));
   } catch (e) {
     console.warn('newsletter status', e);
-    if (state.session && state.session.user && state.session.user.id === uid) setNewsSubscribed(false);
+    if (seq === newsStatusSeq && state.session && state.session.user && state.session.user.id === uid) setNewsSubscribed(false);
   }
+}
+/* signup newsletter opt-in — same public RPC + payload as the top newsletter bar (#newsForm) */
+var NEWS_OPTIN_KEY = 'acct.newsOptIn';
+var NEWS_OPTIN_DONE_KEY = 'acct.newsOptDone';
+var newsSignupInflight = {};
+function setPendingNewsOptIn(email) {
+  try { localStorage.setItem(NEWS_OPTIN_KEY, JSON.stringify({ email: String(email || '').trim().toLowerCase(), t: Date.now() })); } catch (e) {}
+}
+function newsOptDone(email) {
+  try { return (localStorage.getItem(NEWS_OPTIN_DONE_KEY) || '') === String(email || '').trim().toLowerCase(); } catch (e) { return false; }
+}
+function setNewsOptDone(email) {
+  try { localStorage.setItem(NEWS_OPTIN_DONE_KEY, String(email || '').trim().toLowerCase()); } catch (e) {}
+}
+function takePendingNewsOptIn(email) {
+  try {
+    var raw = localStorage.getItem(NEWS_OPTIN_KEY); if (!raw) return false;
+    var o = JSON.parse(raw);
+    if (!o || !o.email) { localStorage.removeItem(NEWS_OPTIN_KEY); return false; }
+    if (o.email !== String(email || '').trim().toLowerCase()) return false;
+    if (Date.now() - (Number(o.t) || 0) > 30 * 24 * 3600 * 1000) { localStorage.removeItem(NEWS_OPTIN_KEY); return false; }
+    localStorage.removeItem(NEWS_OPTIN_KEY); return true;
+  } catch (e) { return false; }
+}
+function newsMetaOptIn(session) {
+  try { return !!(session && session.user && session.user.user_metadata && session.user.user_metadata.dx_newsletter === '1'); } catch (e) { return false; }
+}
+function clearNewsMetaOptIn() {
+  try {
+    if (!state.sb || !newsMetaOptIn(state.session)) return;
+    Promise.resolve(state.sb.auth.updateUser({ data: { dx_newsletter: '' } })).then(function (r) {
+      if (r && r.data && r.data.user && state.session) state.session = Object.assign({}, state.session, { user: r.data.user });
+    }).catch(function () {});
+  } catch (e) {}
+}
+function newsletterSubscribe(email) {
+  return fetch(NEWS_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: NEWS_ANON, Authorization: 'Bearer ' + NEWS_ANON },
+    body: JSON.stringify({ p_email: email, p_locale: lang, p_source: 'account' })
+  })
+    .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+    .then(function (res) {
+      if (!(res.ok && res.data && res.data.ok)) throw Error('subscribe_newsletter failed: ' + String((res.data && (res.data.message || res.data.code)) || res.ok));
+      return res.data;
+    });
+}
+/* fire-and-forget after signup — a newsletter failure must never fail the signup itself */
+function subscribeOnSignup(email) {
+  var addr = String(email || '').trim();
+  var key = addr.toLowerCase();
+  if (!validNewsEmail(addr)) return Promise.resolve();
+  if (newsOptDone(addr)) { clearNewsMetaOptIn(); return Promise.resolve(); }
+  if (newsSignupInflight[key]) return newsSignupInflight[key];
+  newsSignupInflight[key] = newsletterSubscribe(addr)
+    .then(function (data) {
+      var already = data && data.status === 'already';
+      setNewsOptDone(addr);
+      try { localStorage.setItem('dx-newsletter-sub', '1'); } catch (ex) {}
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup', { source: 'account', status: already ? 'already' : 'subscribed' }); } catch (ex) {}
+      if (state.session && state.email && key === state.email.toLowerCase()) { setNewsSubscribed(true); loadNewsStatus(); }
+      clearNewsMetaOptIn();
+      return data;
+    })
+    .catch(function (err) {
+      console.warn('signup newsletter', err);
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup', { source: 'account', status: 'error' }); } catch (ex) {}
+    })
+    .then(function (r) { delete newsSignupInflight[key]; return r; });
+  return newsSignupInflight[key];
 }
 function validNick(x) {
   var v = String(x || '').trim();
@@ -533,6 +610,7 @@ function setAuthMode(mode, keepMsg) {
   $('pwHint').hidden = !up;
   $('pw2Field').hidden = !up; if (!up) $('a_pw2').value = '';
   $('purposeField').hidden = !up;
+  if ($('newsOptField')) $('newsOptField').hidden = !up;
   if ($('authSwitch')) $('authSwitch').hidden = !up;
   $('forgotRow').hidden = up;
   if (!keepMsg && state.authMsg && state.authMsg.type === 'err') { state.authMsg = null; renderMsgs(); }
@@ -566,11 +644,16 @@ $('authForm').addEventListener('submit', async function (e) {
   try {
     if (up) {
       var partner = state.purpose === 'partner';
+      var optIn = !!($('newsOptIn') && $('newsOptIn').checked);
       try { if (partner) localStorage.setItem(PURPOSE_KEY, 'partner'); else localStorage.removeItem(PURPOSE_KEY); } catch (e) {}
-      var r = await state.sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: redirectTo(), data: { dx_purpose: partner ? 'partner' : '', dx_ref: getRef() } } });
+      var r = await state.sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: redirectTo(), data: { dx_purpose: partner ? 'partner' : '', dx_ref: getRef(), dx_newsletter: optIn ? '1' : '' } } });
       if (r.error) throw r.error;
+      var du = r.data && r.data.user;
+      var dup = !!(du && Array.isArray(du.identities) && du.identities.length === 0);
+      if (optIn && !dup) { setPendingNewsOptIn(email); subscribeOnSignup(email); }
       if (r.data && r.data.session) { await onSignedIn(r.data.session); }
       else { state.authMsg = { type: 'ok', key: 'err.confirm' }; state.showResend = true; renderResend(); renderMsgs(); }
+      if ($('newsOptIn')) $('newsOptIn').checked = false;
     } else {
       var r2 = await state.sb.auth.signInWithPassword({ email: email, password: pw });
       if (r2.error) throw r2.error;
@@ -703,6 +786,7 @@ function resetToGuest() {
   state.enteredSig = ''; state.tab = 'member'; state.legacyName = null; state.authMsg = null;
   state.actMsg = null; state.regMsg = null; state.payoutMsg = null; state.codeState = null; state.codeText = '';
   state.newsSubscribed = false; state.newsState = '';
+  if ($('newsOptIn')) $('newsOptIn').checked = false;
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   renderNewsPrefill(); renderNewsMsg(); renderNewsBar();
   showGuest();
@@ -1252,7 +1336,9 @@ async function onSignedIn(session) {
   state.view = 'account';
   showView('account');
   renderNewsPrefill();
+  var pendingNewsOptIn = takePendingNewsOptIn(state.email) || newsMetaOptIn(session);
   loadNewsStatus();
+  if (pendingNewsOptIn) subscribeOnSignup(state.email);
   renderWho(); renderMemberStatic(); renderBridge(); renderOrders(); renderMotion(); renderGlance();
   if (!wasAccount) setTab(defaultTab(), { silent: true });
   loadBridge();
