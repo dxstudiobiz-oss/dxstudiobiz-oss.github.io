@@ -73,6 +73,16 @@
 .exchange-theme .ac-trust[hidden]{display:none}
 @media(max-width:520px){.exchange-theme .ac-trust{font-size:11.5px;padding:4px 9px}}
 </style>
+<style id="ac-feedback-rule">
+/* Feedback-first gate: 3+ feedback on other developers' apps before free perks, with a small "my feedback n/3" badge. */
+.ac-feedback-rule{margin:.85rem 0 0;padding:.6rem .7rem;border-radius:9px;border:1px solid #3a3a3c;background:#242426;color:#e3e3e6;font-size:12px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ac-feedback-rule p{margin:0}
+.ac-feedback-rule .ac-feedback-progress{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:5px;color:#a8a8ad;font-size:11.5px;line-height:1.5}
+.ac-feedback-rule .ac-feedback-count{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid #4b4b4f;background:#2c2c2f;color:#ededee;font-size:11.5px;font-weight:800;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ac-feedback-rule .ac-feedback-progress.is-done .ac-feedback-count{border-color:#ededee;background:#ededee;color:#181819}
+.ac-feedback-rule .ac-feedback-state{color:#ededee;font-weight:700}
+.ac-feedback-rule [hidden]{display:none!important}
+</style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1186027996487922" crossorigin="anonymous"></script></head>
 <body class="dx-appconnect">
 <header class="dx-sitebar dx-dark"><div class="dx-bar-inner"><div class="dx-brand-group"><a href="/" class="dx-home" aria-label="DX STUDIO 홈"><svg class="dx-brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 11.5H21.5A20.5 20.5 0 0 1 21.5 52.5H7.5Z M16.2 20.2H21.2A11.8 11.8 0 0 1 21.2 43.8H16.2Z"/><path fill="currentColor" d="M28.6 5.5H38.6L59 58.5H49Z"/><path fill="#F5C443" d="M49.4 5.5H59.4L38 58.5H28Z"/></svg><span class="dx-wordmark">DX STUDIO</span></a><details class="dx-project-menu"><summary aria-label="프로젝트 이동"><span data-dx-ko="프로젝트" data-dx-en="Projects" data-dx-ja="プロジェクト" data-dx-zh="项目">프로젝트</span><span class="dx-chevron" aria-hidden="true"></span></summary><nav class="dx-project-pop" aria-label="프로젝트 이동"><a class="dx-project-link" href="/prompts/"><strong>MotionPrompt</strong><small>AI 프롬프트</small></a><a class="dx-project-link" href="/launchdesk/"><strong>LaunchDesk</strong><small>서비스 홍보</small></a><a class="dx-project-link" href="/app-exchange/" aria-current="page"><strong>AppConnect</strong><small>개발자 커뮤니티</small></a><a class="dx-project-link" href="/games/"><strong>Apps &amp; Games</strong><small>게임 · 앱</small></a><a class="dx-project-link" href="/hanbando-sky/"><strong>ONNURI</strong><small>3D 세계 지도</small></a><a class="dx-project-link" href="/styles/"><strong>Styles</strong><small data-dx-ko="디자인 스타일 · DESIGN.md" data-dx-en="Design Styles · DESIGN.md" data-dx-ja="デザインスタイル・DESIGN.md" data-dx-zh="设计风格 · DESIGN.md">디자인 스타일 · DESIGN.md</small></a><a class="dx-project-link" href="/channels/"><strong>YouTube</strong><small>운영 채널</small></a></nav></details><span class="dx-current">AppConnect</span></div><div class="dx-local-controls"><div class="lang dx-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false" title="日本語 (JA)" aria-label="日本語 (JA)"><span class="dx-lang-full">日本語</span><span class="dx-lang-short">JA</span></button><button type="button" data-lang="zh" aria-pressed="false" title="中文 (ZH)" aria-label="中文 (ZH)"><span class="dx-lang-full">中文</span><span class="dx-lang-short">中</span></button></div><nav class="dx-account-local" aria-label="계정"><a class="dx-action" href="/account/?next=apps" id="nav-login">로그인</a><a class="dx-action dx-strong" href="/account/?mode=signup&amp;next=apps" id="nav-join">회원가입</a><a class="dx-action dx-strong" href="/account/" id="nav-account" hidden>마이페이지</a></nav></div></div></header>
@@ -221,7 +231,15 @@
     </div>
     <ol id="exchange-track" aria-label="이달의 앱 순위"></ol>
     <p class="exchange-sub">이번 달 활동 점수에 앱별 댓글·좋아요·보너스를 더해 매겨요. 댓글에 ‘도움됨’을 받거나 테스트에 참여하면 활동 점수가 쌓여요.</p>
-    <p class="exchange-perk">앱만 올려도 <b>해외 디렉터리 10곳 무료 등록</b><span class="perk-note">실제 앱(스토어·웹 링크 포함) 기준 · 계정당 1회</span></p>
+    <div class="ac-feedback-rule" id="acFeedbackRule">
+      <p class="ac-feedback-line" data-dx-ko="무료 혜택 신청 전, 다른 개발자 앱에 피드백 3건+ 남기기" data-dx-en="Before applying for free perks, leave 3+ feedback on other developers’ apps" data-dx-ja="無料特典の申請前に、他の開発者のアプリへフィードバック3件以上" data-dx-zh="申请免费福利前，先给其他开发者的应用留下 3 条以上反馈">무료 혜택 신청 전, 다른 개발자 앱에 피드백 3건+ 남기기</p>
+      <p class="ac-feedback-progress" id="acFeedbackBadge" hidden>
+        <span class="ac-feedback-label" data-dx-ko="내 피드백" data-dx-en="My feedback" data-dx-ja="自分のフィードバック" data-dx-zh="我的反馈">내 피드백</span>
+        <b class="ac-feedback-count" id="acFeedbackCount">0/3</b>
+        <span class="ac-feedback-state" id="acFeedbackState" hidden></span>
+      </p>
+    </div>
+    <p class="exchange-perk"><span data-dx-ko="피드백 3건+ 남기면" data-dx-en="Leave 3+ feedback, then get" data-dx-ja="フィードバック3件以上で" data-dx-zh="留下 3 条以上反馈即可获得">피드백 3건+ 남기면</span> <b data-dx-ko="해외 디렉터리 10곳 무료 등록" data-dx-en="Free listing on 10 global directories" data-dx-ja="海外ディレクトリ10か所へ無料登録" data-dx-zh="免费登记到 10 个海外目录">해외 디렉터리 10곳 무료 등록</b><span class="perk-note" data-dx-ko="실제 앱(스토어·웹 링크 포함) 기준 · 계정당 1회" data-dx-en="Real apps (with store or web link) · once per account" data-dx-ja="実際のアプリ（ストア・Webリンク含む）基準 · アカウント当たり1回" data-dx-zh="以真实应用（含商店 · 网页链接）为准 · 每个账号 1 次">실제 앱(스토어·웹 링크 포함) 기준 · 계정당 1회</span></p>
     <aside aria-labelledby="launchdesk-awards-title" id="launchdesk-awards" class="launchdesk-awards">
       <h3 id="launchdesk-awards-title">월간 TOP 3 혜택</h3>
       <p>1~3위 앱에는 <a href="/launchdesk/">LaunchDesk</a> 홍보 디렉터리 제출을 무료로 해 드려요.</p>
@@ -230,7 +248,7 @@
         <dt>2위</dt><dd>Growth · 60곳</dd>
         <dt>3위</dt><dd>Starter · 30곳</dd>
       </dl>
-      <p class="exchange-sub">월말 순위 기준. 앱 이름을 적어 <a href="mailto:kslee@dxstudio.dev?subject=LaunchDesk%20TOP%203">메일</a>로 신청해 주세요.</p>
+      <p class="exchange-sub"><span data-dx-ko="월말 순위 기준. 피드백 3건+ 남긴 뒤 앱 이름을 적어" data-dx-en="Based on the end-of-month ranking. Leave 3+ feedback, then write your app name and" data-dx-ja="月末ランキング基準。フィードバック3件以上を残してから、アプリ名を書いて" data-dx-zh="按月末排行计算。留下 3 条以上反馈后，写上应用名称并">월말 순위 기준. 피드백 3건+ 남긴 뒤 앱 이름을 적어</span> <a href="mailto:kslee@dxstudio.dev?subject=LaunchDesk%20TOP%203"><span data-dx-ko="메일" data-dx-en="email" data-dx-ja="メール" data-dx-zh="邮件">메일</span></a><span data-dx-ko="로 신청해 주세요." data-dx-en=" to apply." data-dx-ja="で申し込んでください。" data-dx-zh="申请。">로 신청해 주세요.</span></p>
     </aside>
   </section>
   <nav class="quick-start" aria-label="빠른 시작">
@@ -289,5 +307,55 @@
 })();
 </script>
 <script defer src="/assets/app-exchange/i18n.js?v=20261227a"></script>
+<script>
+(function(){
+  // Feedback-first gate: count my comments on other developers' apps and show "내 피드백 n/3" once logged in.
+  var badge=document.getElementById('acFeedbackBadge'),countEl=document.getElementById('acFeedbackCount'),stateEl=document.getElementById('acFeedbackState');
+  if(!badge||!countEl||!stateEl)return;
+  var API='/api/app-exchange/',GOAL=3;
+  var DONE={ko:'✓ 신청 가능',en:'✓ Ready to apply',ja:'✓ 申請可能',zh:'✓ 可申请'};
+  function lang(){var l=(document.documentElement.lang||'ko').slice(0,2);return DONE[l]?l:'ko';}
+  function getJSON(path){
+    return fetch(API+path,{signal:AbortSignal.timeout(9000)})
+      .then(function(r){return r.ok?r.json():null;})
+      .catch(function(){return null;});
+  }
+  function paint(count){
+    var n=Math.min(count,GOAL),done=n>=GOAL;
+    countEl.textContent=n+'/'+GOAL;
+    badge.classList.toggle('is-done',done);
+    if(done){
+      stateEl.dataset.dxKo=DONE.ko;stateEl.dataset.dxEn=DONE.en;stateEl.dataset.dxJa=DONE.ja;stateEl.dataset.dxZh=DONE.zh;
+      stateEl.textContent=DONE[lang()];
+      stateEl.hidden=false;
+    }else{
+      stateEl.hidden=true;
+    }
+    badge.hidden=false;
+  }
+  async function countMine(){
+    var me=await getJSON('me');
+    var name=me&&me.account&&me.account.name;
+    if(!name)return;
+    var count=0,ok=false;
+    for(var page=1;page<=5;page++){
+      var data=await getJSON('posts?page='+page);
+      if(!data||!Array.isArray(data.posts))break;
+      ok=true;
+      var others=data.posts.filter(function(p){return p&&!p.mine&&typeof p.id==='string';});
+      for(var i=0;i<others.length&&count<GOAL;i+=4){
+        var chunk=others.slice(i,i+4);
+        var lists=await Promise.all(chunk.map(function(p){return getJSON('comments?post='+encodeURIComponent(p.id));}));
+        lists.forEach(function(res){
+          if(res&&Array.isArray(res.comments))count+=res.comments.filter(function(c){return c&&c.name===name;}).length;
+        });
+      }
+      if(count>=GOAL||!data.more)break;
+    }
+    if(ok)paint(count);
+  }
+  countMine();
+})();
+</script>
 </body>
 </html>
