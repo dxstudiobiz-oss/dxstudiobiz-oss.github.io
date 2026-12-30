@@ -177,6 +177,16 @@
       ' data-ko="' + esc(STR.ko[labelKey]) + '" data-en="' + esc(STR.en[labelKey]) + '" data-ja="' + esc(STR.ja[labelKey]) + '" data-zh="' + esc(STR.zh[labelKey]) + '"' +
       ' data-done-ko="' + esc(STR.ko.copied) + '" data-done-en="' + esc(STR.en.copied) + '" data-done-ja="' + esc(STR.ja.copied) + '" data-done-zh="' + esc(STR.zh.copied) + '">' + esc(T(labelKey)) + "</button>";
   }
+  function creditHTML(it, cls) {
+    if (!it.credit) return "";
+    var repo = it.creditRepo
+      ? '<a href="' + esc(it.creditRepoUrl || it.creditUrl || "#") + '" target="_blank" rel="noopener nofollow">' + esc(it.creditRepo) + "</a> · "
+      : "";
+    var lic = it.creditUrl
+      ? '<a href="' + esc(it.creditUrl) + '" target="_blank" rel="noopener nofollow">' + esc(it.credit) + "</a>"
+      : esc(it.credit);
+    return '<p class="' + cls + '">' + repo + lic + "</p>";
+  }
   function cardHTML(it, idx) {
     var tags = "";
     var list = [it.model].filter(Boolean).concat((it.tags || []).slice(0, 2));
@@ -210,6 +220,7 @@
         '<h3 class="col-title">' + esc(itemTitle(it)) + "</h3>" +
         '<p class="col-sub' + (it.sumKo ? "" : " is-preview") + '" lang="' + (it.sumKo ? "ko" : "en") + '">' + esc(itemSub(it)) + "</p>" +
         '<div class="col-tags">' + tags + "</div>" +
+        creditHTML(it, "col-credit") +
       "</div>" +
       '<div class="col-actions">' +
         copyBtn(it, "tk-btn-pri", "copy") +
@@ -283,6 +294,7 @@
           '<p class="col-dlg-sum">' + esc(sum) + "</p>" +
           '<p class="col-dlg-sub">' + esc(sub) + "</p>" +
           '<div class="col-dlg-meta">' + meta + "</div>" +
+          creditHTML(it, "col-dlg-credit") +
         "</div>" +
       "</div>";
     var tips = "";

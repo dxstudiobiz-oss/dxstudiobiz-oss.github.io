@@ -132,3 +132,38 @@ body.col-page .tk-empty p.col-empty-sub{max-width:520px;margin-left:auto;margin-
 }
 
 .col-dlg-top.no-thumb{grid-template-columns:minmax(0,1fr)}
+
+/* ── 카드별 출처·라이선스 표기 (credit) ─────────────────────────────── */
+.col-credit{margin:2px 0 0;font-size:.6rem;line-height:1.45;color:var(--tk-muted);word-break:break-word;overflow-wrap:anywhere}
+.col-credit a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.col-credit a:hover{color:var(--tk-accent);border-bottom-color:currentColor}
+.col-dlg-credit{margin:6px 0 0;font-size:.72rem;line-height:1.5;color:var(--tk-muted);overflow-wrap:anywhere}
+.col-dlg-credit a{color:var(--tk-accent);text-decoration:none}
+.col-dlg-credit a:hover{text-decoration:underline}
+@media(max-width:760px){
+  .col-credit{font-size:.56rem;line-height:1.4}
+}
+
+/* ── 텍스트 카드 주제별 그라데이션 — Seedance · Video Kit · MiniMax H3 ── */
+.col-media.is-text[data-topic="anime3d"]{background:linear-gradient(140deg,#2b1b4a,#d0708a)}
+.col-media.is-text[data-topic="fantasy"]{background:linear-gradient(140deg,#1a1440,#6a3fbf)}
+.col-media.is-text[data-topic="food"]{background:linear-gradient(140deg,#3a2410,#c9862c)}
+.col-media.is-text[data-topic="fashion"]{background:linear-gradient(140deg,#2a1030,#b0387a)}
+.col-media.is-text[data-topic="horror"]{background:linear-gradient(140deg,#101418,#4a2a3a)}
+.col-media.is-text[data-topic="comedy"]{background:linear-gradient(140deg,#3a2a10,#c9a02c)}
+.col-media.is-text[data-topic="pet"]{background:linear-gradient(140deg,#14301a,#3a9a5a)}
+.col-media.is-text[data-topic="vlog"]{background:linear-gradient(140deg,#16263a,#3a7ab0)}
+.col-media.is-text[data-topic="sports"]{background:linear-gradient(140deg,#0f2a2a,#1f9a8a)}
+.col-media.is-text[data-topic="storyboard"]{background:linear-gradient(140deg,#1a1a24,#5a5f7a)}
+.col-media.is-text[data-topic="structure"]{background:linear-gradient(140deg,#1a2238,#4a5aa8)}
+.col-media.is-text[data-topic="dialogue"]{background:linear-gradient(140deg,#2a1a2a,#8a4a7a)}
+.col-media.is-text[data-topic="look"]{background:linear-gradient(140deg,#1a1a1a,#7a6a4a)}
+.col-media.is-text[data-topic="edit"]{background:linear-gradient(140deg,#1a2a22,#3a8a6a)}
+.col-media.is-text[data-topic="pov"]{background:linear-gradient(140deg,#101c2c,#2a5a9a)}
+.col-media.is-text[data-topic="film"]{background:linear-gradient(140deg,#1c1c2e,#6a5a9a)}
+.col-media.is-text[data-topic="action"]{background:linear-gradient(140deg,#3a1414,#c04a2a)}
+.col-media.is-text[data-topic="ad"]{background:linear-gradient(140deg,#2e1a10,#c07a2a)}
+.col-media.is-text[data-topic="anim"]{background:linear-gradient(140deg,#2a1a3a,#9a4ab0)}
+.col-media.is-text[data-topic="music"]{background:linear-gradient(140deg,#1a1030,#7a3ab0)}
+.col-media.is-text[data-topic="workflow"]{background:linear-gradient(140deg,#12222a,#3a7a8a)}
+.col-media.is-text[data-topic="mini"]{background:linear-gradient(140deg,#1e1e22,#6a6a7a)}
