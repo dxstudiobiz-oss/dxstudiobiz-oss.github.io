@@ -78,3 +78,12 @@ html[data-dx-theme="dark"] .dx-res-mini-tag{background:#2a332e;color:#b7c7bc}
  .dx-res-mini-n{font-size:1.18rem}
  .dx-res-mini-desc{font-size:.76rem}
 }
+
+/* MotionPrompt card — two cinematic clips side by side, faces kept in frame (object-position center 20%) */
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:2px;background:#14171b}
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(150deg,#3e4449,#191c20)}
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip>img,
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip>video{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:center 20%;display:block;grid-row:auto}
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip>video{opacity:0;pointer-events:none;transition:opacity .18s ease}
+.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip.has-frame>video{opacity:1}
+@media(prefers-reduced-motion:reduce){.dx-homepage .dx-res-hub .dx-prompt-art.dx-prompt-motion .dx-prompt-clip>video{transition:none}}
