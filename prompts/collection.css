@@ -167,3 +167,17 @@ body.col-page .tk-empty p.col-empty-sub{max-width:520px;margin-left:auto;margin-
 .col-media.is-text[data-topic="music"]{background:linear-gradient(140deg,#1a1030,#7a3ab0)}
 .col-media.is-text[data-topic="workflow"]{background:linear-gradient(140deg,#12222a,#3a7a8a)}
 .col-media.is-text[data-topic="mini"]{background:linear-gradient(140deg,#1e1e22,#6a6a7a)}
+
+/* ── 실제 미리보기(원본 썸네일·모달 영상 플레이어) — Seedance · Video Kit · MiniMax H3 ── */
+.col-seedance .col-media:not(.is-text){aspect-ratio:3/4}
+.col-minimaxh3 .col-media:not(.is-text){aspect-ratio:16/9}
+.col-videokit .col-media:not(.is-text){aspect-ratio:16/10}
+.col-media.has-video .col-play{transition:transform .15s ease,background .15s ease}
+.col-media.has-video:hover .col-play,.col-media.has-video:focus-visible .col-play{transform:scale(1.1);background:#0c0e14d9}
+.col-media.has-video::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,#0c0e1466);pointer-events:none}
+.col-dlg-media{flex:none;margin:0 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--tk-line);background:#000}
+.col-dlg-video{display:block;width:100%;height:auto;max-height:58dvh;background:#000;object-fit:contain}
+@media(max-width:760px){
+  .col-dlg-video{max-height:46dvh}
+  .col-media.has-video::after{height:26%}
+}

@@ -19,7 +19,8 @@
       dlgSub: "원문 프롬프트와 출처", promptLabel: "원문 프롬프트 (영어)",
       dlgCopy: "원문 복사", chars: "{n}자",
       dlgSource: "원본 출처 ↗", dlgUpstream: "GitHub 원본 파일 ↗", dlgGithub: "저장소 ↗",
-      dlgTips: "이 프로필의 규칙 · 함정", dlgOrig: "원제"
+      dlgTips: "이 프로필의 규칙 · 함정", dlgOrig: "원제",
+      watch: "원본 영상 보기", videoAria: "미리보기 영상"
     },
     en: {
       all: "All", reset: "Reset filters", count: "{n} of {total} shown",
@@ -30,7 +31,8 @@
       dlgSub: "Original prompt and source", promptLabel: "Original prompt (EN)",
       dlgCopy: "Copy original", chars: "{n} chars",
       dlgSource: "Original source ↗", dlgUpstream: "GitHub source file ↗", dlgGithub: "Repository ↗",
-      dlgTips: "Rules & pitfalls", dlgOrig: "Original title"
+      dlgTips: "Rules & pitfalls", dlgOrig: "Original title",
+      watch: "Watch original video", videoAria: "Preview video"
     },
     ja: {
       all: "すべて", reset: "フィルターを初期化", count: "{n} / {total} 件を表示",
@@ -41,7 +43,8 @@
       dlgSub: "原文プロンプトと出典", promptLabel: "原文プロンプト（英語）",
       dlgCopy: "原文をコピー", chars: "{n} 字",
       dlgSource: "元の出典 ↗", dlgUpstream: "GitHub 原文ファイル ↗", dlgGithub: "リポジトリ ↗",
-      dlgTips: "このプロフィールのルール・注意点", dlgOrig: "原題"
+      dlgTips: "このプロフィールのルール・注意点", dlgOrig: "原題",
+      watch: "元動画を見る", videoAria: "プレビュー動画"
     },
     zh: {
       all: "全部", reset: "重置筛选", count: "显示 {n} / {total} 条",
@@ -52,7 +55,8 @@
       dlgSub: "原文提示词与来源", promptLabel: "原文提示词（英文）",
       dlgCopy: "复制原文", chars: "{n} 字",
       dlgSource: "原始来源 ↗", dlgUpstream: "GitHub 原文件 ↗", dlgGithub: "仓库 ↗",
-      dlgTips: "该配置的规则与注意点", dlgOrig: "原标题"
+      dlgTips: "该配置的规则与注意点", dlgOrig: "原标题",
+      watch: "查看原视频", videoAria: "预览视频"
     }
   };
 
@@ -196,11 +200,13 @@
     tags += '<span class="col-chip">' + esc(topicName(it.topic)) + "</span>";
 
     var media;
+    var hasVideo = !!(it.video || it.videoPage);
     if (it.thumb) {
-      var isImg = it.kind === "image";
+      var isImg = it.kind === "image" || it.mediaKind === "image";
       var badgeText = it.model || kindName(it.kind);
-      media = '<button type="button" class="col-media" data-open="' + esc(it.id) + '" aria-label="' + esc(T("openAria") + ": " + itemTitle(it)) + '">' +
-        '<img src="' + esc(it.thumb) + '" alt="' + esc(itemTitle(it)) + '" width="' + (it.tw || 560) + '" height="' + (it.th || 560) + '"' + (idx < 8 ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async">' +
+      media = '<button type="button" class="col-media' + (hasVideo ? " has-video" : "") + '" data-open="' + esc(it.id) + '" aria-label="' + esc((hasVideo ? T("videoAria") + " · " : "") + T("openAria") + ": " + itemTitle(it)) + '">' +
+        '<img src="' + esc(it.thumb) + '" alt="' + esc(itemTitle(it)) + '" width="' + (it.tw || 560) + '" height="' + (it.th || 560) + '" loading="lazy" decoding="async"' + (idx < 4 ? ' fetchpriority="high"' : '') + '>' +
+        (hasVideo ? '<span class="col-play" aria-hidden="true">▶</span>' : "") +
         '<span class="col-badge' + (isImg ? " is-image" : "") + '">' + esc(badgeText) + "</span>" +
         (it.ratio ? '<span class="col-ratio">' + esc(it.ratio) + "</span>" : "") +
         "</button>";
@@ -274,6 +280,7 @@
   var currentId = null;
   function dialogHTML(it) {
     var hasThumb = !!it.thumb;
+    var hasVideo = !!it.video;
     var sub = [it.model, it.ratio, it.duration, T("chars", { n: fmt(it.chars || (it.prompt || "").length) }), topicName(it.topic)].filter(Boolean).join(" · ");
     var meta = "";
     (it.tags || []).forEach(function (t) { meta += '<span class="col-chip">' + esc(t) + "</span>"; });
@@ -286,17 +293,31 @@
     }
     var sum = itemSub(it);
     var orig = it.titleOrig && it.titleOrig !== itemTitle(it) ? '<p class="col-dlg-orig">' + esc(T("dlgOrig")) + ": " + esc(it.titleOrig) + "</p>" : "";
-    var top = '<div class="col-dlg-top' + (hasThumb ? "" : " no-thumb") + '">' +
-        (hasThumb ? '<div class="col-dlg-thumb"><img src="' + esc(it.thumb) + '" alt="' + esc(itemTitle(it)) + '" width="' + (it.tw || 560) + '" height="' + (it.th || 560) + '"></div>' : "") +
-        '<div class="col-dlg-info">' +
+    var info = '<div class="col-dlg-info">' +
           '<p class="col-dlg-en" lang="ko">' + esc(itemTitle(it)) + "</p>" +
           orig +
           '<p class="col-dlg-sum">' + esc(sum) + "</p>" +
           '<p class="col-dlg-sub">' + esc(sub) + "</p>" +
           '<div class="col-dlg-meta">' + meta + "</div>" +
           creditHTML(it, "col-dlg-credit") +
+        "</div>";
+    var top;
+    if (hasVideo) {
+      // 실제 원본 영상 — 모달에서 controls·playsinline·muted 로 바로 재생(썸네일을 poster 로 사용)
+      top = '<div class="col-dlg-media">' +
+          '<video class="col-dlg-video" controls playsinline muted preload="metadata" aria-label="' + esc(T("videoAria") + ": " + itemTitle(it)) + '"' +
+            (it.thumb ? ' poster="' + esc(it.thumb) + '"' : "") +
+            (it.tw ? ' width="' + it.tw + '"' : "") + (it.th ? ' height="' + it.th + '"' : "") + '>' +
+            '<source src="' + esc(it.video) + '" type="video/mp4">' +
+          "</video>" +
         "</div>" +
-      "</div>";
+        '<div class="col-dlg-top no-thumb">' + info + "</div>";
+    } else {
+      top = '<div class="col-dlg-top' + (hasThumb ? "" : " no-thumb") + '">' +
+          (hasThumb ? '<div class="col-dlg-thumb"><img src="' + esc(it.thumb) + '" alt="' + esc(itemTitle(it)) + '" width="' + (it.tw || 560) + '" height="' + (it.th || 560) + '"></div>' : "") +
+          info +
+        "</div>";
+    }
     var tips = "";
     if (it.tips && it.tips.length) {
       tips = '<p class="col-tips-title">' + esc(T("dlgTips")) + '</p><ul class="col-tips">' +
@@ -307,11 +328,17 @@
         copyBtn(it, "tk-btn-pri", "dlgCopy") + "</div>" +
       '<pre class="col-prompt" lang="en">' + esc(it.prompt) + "</pre>" + tips;
   }
+  function stopVideos() {
+    var dlg = $("tkDialog");
+    if (!dlg) return;
+    Array.prototype.forEach.call(dlg.querySelectorAll("video"), function (v) { try { v.pause(); } catch (e) {} });
+  }
   function openItem(id) {
     var it = ITEMS[id];
     if (!it || !window.tk) return;
     currentId = id;
     var foot = "";
+    if (it.videoPage || it.video) foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.videoPage || it.video) + '" target="_blank" rel="noopener nofollow">' + esc(T("watch")) + " ↗</a>";
     if (it.upstream) foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.upstream) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgUpstream")) + "</a>";
     if (it.githubUrl && it.githubUrl !== it.upstream) foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.githubUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgGithub")) + "</a>";
     if (it.sourceUrl) foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgSource")) + "</a>";
@@ -370,7 +397,7 @@
     }
     if (elReset) elReset.addEventListener("click", resetAll);
     var dlg = $("tkDialog");
-    if (dlg) dlg.addEventListener("close", closeHash);
+    if (dlg) dlg.addEventListener("close", function () { stopVideos(); closeHash(); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       var tag = (e.target && e.target.tagName) || "";
