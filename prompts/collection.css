@@ -92,7 +92,7 @@ body.col-page .tk-empty p.col-empty-sub{max-width:520px;margin-left:auto;margin-
   .col-actions{padding:6px 9px 9px;gap:5px}
   .col-actions .tk-btn{min-height:34px;padding:5px 7px;font-size:.72rem}
   .col-play{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:12px}
-  .col-badge,.col-ratio{padding:2px 6px;font-size:8.5px}
+  .col-badge,.col-ratio,.col-aiflag{padding:2px 6px;font-size:8.5px}
   .col-dlg-top{grid-template-columns:78px minmax(0,1fr);gap:10px}
   .col-dlg-thumb{width:78px;border-radius:9px}
   .col-frow{align-items:flex-start}
@@ -134,6 +134,8 @@ body.col-page .tk-empty p.col-empty-sub{max-width:520px;margin-left:auto;margin-
 .col-dlg-top.no-thumb{grid-template-columns:minmax(0,1fr)}
 
 /* ── 카드별 출처·라이선스 표기 (credit) ─────────────────────────────── */
+.col-aiflag{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#5b4bd6e6;color:#fff;font:700 9.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.col-aicredit{color:var(--tk-accent);font-weight:600}
 .col-credit{margin:2px 0 0;font-size:.6rem;line-height:1.45;color:var(--tk-muted);word-break:break-word;overflow-wrap:anywhere}
 .col-credit a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
 .col-credit a:hover{color:var(--tk-accent);border-bottom-color:currentColor}

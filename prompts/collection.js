@@ -20,7 +20,8 @@
       dlgCopy: "원문 복사", chars: "{n}자",
       dlgSource: "원본 출처 ↗", dlgUpstream: "GitHub 원본 파일 ↗", dlgGithub: "저장소 ↗",
       dlgTips: "이 프로필의 규칙 · 함정", dlgOrig: "원제",
-      watch: "원본 영상 보기", videoAria: "미리보기 영상"
+      watch: "원본 영상 보기", videoAria: "미리보기 영상",
+      aiBadge: "AI 생성 예시"
     },
     en: {
       all: "All", reset: "Reset filters", count: "{n} of {total} shown",
@@ -32,7 +33,8 @@
       dlgCopy: "Copy original", chars: "{n} chars",
       dlgSource: "Original source ↗", dlgUpstream: "GitHub source file ↗", dlgGithub: "Repository ↗",
       dlgTips: "Rules & pitfalls", dlgOrig: "Original title",
-      watch: "Watch original video", videoAria: "Preview video"
+      watch: "Watch original video", videoAria: "Preview video",
+      aiBadge: "AI-generated example"
     },
     ja: {
       all: "すべて", reset: "フィルターを初期化", count: "{n} / {total} 件を表示",
@@ -44,7 +46,8 @@
       dlgCopy: "原文をコピー", chars: "{n} 字",
       dlgSource: "元の出典 ↗", dlgUpstream: "GitHub 原文ファイル ↗", dlgGithub: "リポジトリ ↗",
       dlgTips: "このプロフィールのルール・注意点", dlgOrig: "原題",
-      watch: "元動画を見る", videoAria: "プレビュー動画"
+      watch: "元動画を見る", videoAria: "プレビュー動画",
+      aiBadge: "AI生成例"
     },
     zh: {
       all: "全部", reset: "重置筛选", count: "显示 {n} / {total} 条",
@@ -56,7 +59,8 @@
       dlgCopy: "复制原文", chars: "{n} 字",
       dlgSource: "原始来源 ↗", dlgUpstream: "GitHub 原文件 ↗", dlgGithub: "仓库 ↗",
       dlgTips: "该配置的规则与注意点", dlgOrig: "原标题",
-      watch: "查看原视频", videoAria: "预览视频"
+      watch: "查看原视频", videoAria: "预览视频",
+      aiBadge: "AI 生成示例"
     }
   };
 
@@ -182,14 +186,16 @@
       ' data-done-ko="' + esc(STR.ko.copied) + '" data-done-en="' + esc(STR.en.copied) + '" data-done-ja="' + esc(STR.ja.copied) + '" data-done-zh="' + esc(STR.zh.copied) + '">' + esc(T(labelKey)) + "</button>";
   }
   function creditHTML(it, cls) {
-    if (!it.credit) return "";
+    var out = "";
+    if (it.aiCredit) out += '<p class="' + cls + ' col-aicredit">' + esc(it.aiCredit) + "</p>";
+    if (!it.credit) return out;
     var repo = it.creditRepo
       ? '<a href="' + esc(it.creditRepoUrl || it.creditUrl || "#") + '" target="_blank" rel="noopener nofollow">' + esc(it.creditRepo) + "</a> · "
       : "";
     var lic = it.creditUrl
       ? '<a href="' + esc(it.creditUrl) + '" target="_blank" rel="noopener nofollow">' + esc(it.credit) + "</a>"
       : esc(it.credit);
-    return '<p class="' + cls + '">' + repo + lic + "</p>";
+    return out + '<p class="' + cls + '">' + repo + lic + "</p>";
   }
   function cardHTML(it, idx) {
     var tags = "";
@@ -209,6 +215,7 @@
         (hasVideo ? '<span class="col-play" aria-hidden="true">▶</span>' : "") +
         '<span class="col-badge' + (isImg ? " is-image" : "") + '">' + esc(badgeText) + "</span>" +
         (it.ratio ? '<span class="col-ratio">' + esc(it.ratio) + "</span>" : "") +
+        (it.isAiExample ? '<span class="col-aiflag">' + esc(T("aiBadge")) + "</span>" : "") +
         "</button>";
     } else {
       var meta = [it.duration].filter(Boolean).join(" · ");
