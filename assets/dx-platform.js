@@ -1,23 +1,14 @@
 /* Common project navigation; no account or analytics access. */
 (function(){
   "use strict";
-  /* One canonical project menu for every page: 3 groups · 8 items · all projects. */
+  /* One canonical project menu for every page: 5 entries — apps & games, LaunchDesk, resources hub, arcade, AppConnect. */
   const GROUPS=[
-    {label:{ko:"만들기",en:"Create",ja:"つくる",zh:"创建"},items:[
-      {href:"/prompts/",name:"MotionPrompt",desc:{ko:"AI 영상 프롬프트 22,816",en:"22,816 AI video prompts",ja:"AI動画プロンプト22,816件",zh:"22,816 条 AI 视频提示词"}},
-      {href:"/styles/",name:"Styles",desc:{ko:"웹 디자인 스타일 752 · DESIGN.md",en:"752 web design styles · DESIGN.md",ja:"Webデザインスタイル752種・DESIGN.md",zh:"752 种网页设计风格 · DESIGN.md"}},
-      {href:"/motion/",name:"UI Motion",desc:{ko:"UI 모션 프리셋 100",en:"100 UI motion presets",ja:"UIモーションプリセット100種",zh:"100 款 UI 动效预设"}},
-      {href:"/styles/video-styles/",name:"Video Styles",desc:{ko:"코드 영상 스타일 834",en:"834 code-made video styles",ja:"コード動画スタイル834種",zh:"834 种代码视频风格"}}
-    ]},
-    {label:{ko:"AI·디자인",en:"AI & Design",ja:"AI・デザイン",zh:"AI 与设计"},items:[
-      {href:"/agents/",name:"Agents",desc:{ko:"AI 에이전트 454",en:"454 AI agents",ja:"AIエージェント454種",zh:"454 款 AI 智能体"}},
-      {href:"/agents/video-skills/",name:"Video Skills",desc:{ko:"영상 제작 AI 스킬 37",en:"37 video-making AI skills",ja:"動画制作AIスキル37種",zh:"37 款视频制作 AI 技能"}},
-      {href:"/agents/game-dev-skills/",name:"Game Skills",desc:{ko:"게임 개발 AI 스태프·명령어 137",en:"137 game-dev AI staff & commands",ja:"ゲーム開発AIスタッフ・コマンド137種",zh:"137 款游戏开发 AI 员工与指令"}},
-      {href:"/agents/gemini-demolab/",name:"Gemini DemoLab",desc:{ko:"구글 제미나이 공식 스킬 4",en:"4 Google Gemini skills",ja:"Google Gemini 公式スキル4種",zh:"4 款 Google Gemini 官方技能"}},
-      {href:"/taste/",name:"Taste",desc:{ko:"디자인 방향 76 · 팔레트 64",en:"76 design directions · 64 palettes",ja:"デザイン方向76・パレット64",zh:"76 种设计方向 · 64 套配色"}}
-    ]},
-    {label:{ko:"판매·홍보",en:"Sell & Promote",ja:"販売・プロモーション",zh:"销售与推广"},items:[
-      {href:"/launchdesk/",name:"LaunchDesk",desc:{ko:"글로벌 1,000+ 채널 마케팅",en:"Global 1,000+ channel marketing",ja:"グローバル1,000+チャンネル集客",zh:"全球 1,000+ 渠道营销"}}
+    {items:[
+      {href:"/games/",name:{ko:"앱 · 게임",en:"Apps & Games",ja:"アプリ・ゲーム",zh:"应用与游戏"},desc:{ko:"모바일 앱·게임 7종 · 토스 미니앱 3종",en:"7 mobile apps & games · 3 Toss mini-apps",ja:"モバイルアプリ・ゲーム7種・Tossミニアプリ3種",zh:"7 款移动应用与游戏 · 3 款 Toss 小程序"}},
+      {href:"/launchdesk/",name:"LaunchDesk",desc:{ko:"글로벌 1,000+ 채널 마케팅",en:"Global 1,000+ channel marketing",ja:"グローバル1,000+チャンネル集客",zh:"全球 1,000+ 渠道营销"}},
+      {href:"/resources/",name:{ko:"리소스",en:"Resources",ja:"リソース",zh:"资源"},desc:{ko:"프롬프트 · 스타일 · 모션 · 스킬 허브",en:"Prompts · styles · motion · skills hub",ja:"プロンプト・スタイル・モーション・スキル",zh:"提示词 · 风格 · 动效 · 技能中心"}},
+      {href:"/games/arcade/",name:{ko:"아케이드",en:"Arcade",ja:"アーケード",zh:"街机"},desc:{ko:"웹게임 · 인디 게임",en:"Web games · indie games",ja:"Webゲーム・インディーゲーム",zh:"网页游戏 · 独立游戏"}},
+      {href:"/app-exchange/",name:"AppConnect",desc:{ko:"개발자 커뮤니티 · 앱 테스트",en:"Developer community · app testing",ja:"開発者コミュニティ・アプリテスト",zh:"开发者社区 · 应用测试"}}
     ]}
   ];
   function locAttrs(node,d){
@@ -38,17 +29,20 @@
     GROUPS.forEach(group=>{
       const box=document.createElement("div");
       box.className="dx-project-group";
-      const label=document.createElement("p");
-      label.className="dx-project-label";
-      locAttrs(label,group.label);
-      box.appendChild(label);
+      if(group.label){
+        const label=document.createElement("p");
+        label.className="dx-project-label";
+        locAttrs(label,group.label);
+        box.appendChild(label);
+      }
       group.items.forEach(item=>{
         const a=document.createElement("a");
         a.className="dx-project-link";
         a.href=item.href;
         if(isCurrent(item.href))a.setAttribute("aria-current","page");
         const strong=document.createElement("strong");
-        strong.textContent=item.name;
+        if(item.name&&typeof item.name==="object")locAttrs(strong,item.name);
+        else strong.textContent=item.name;
         const small=document.createElement("small");
         locAttrs(small,item.desc);
         a.appendChild(strong);
@@ -57,18 +51,6 @@
       });
       frag.appendChild(box);
     });
-    const all=document.createElement("a");
-    all.className="dx-project-all";
-    all.href="/#products";
-    const allStrong=document.createElement("strong");
-    locAttrs(allStrong,{ko:"전체 프로젝트 보기",en:"All projects",ja:"全プロジェクトを見る",zh:"查看全部项目"});
-    const arrow=document.createElement("span");
-    arrow.className="dx-project-all-arrow";
-    arrow.setAttribute("aria-hidden","true");
-    arrow.textContent="→";
-    all.appendChild(allStrong);
-    all.appendChild(arrow);
-    frag.appendChild(all);
     pop.replaceChildren(frag);
   }
   function buildStoreLinks(){

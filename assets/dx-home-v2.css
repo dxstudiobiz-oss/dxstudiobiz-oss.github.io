@@ -1,0 +1,79 @@
+/* DX STUDIO home v2 (2026-12-30) — 4 core cards + resources hub strip. Loaded after dx-home-polish.css on the homepage only. */
+.dx-homepage .dx-home-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch}
+.dx-homepage .dx-home-grid>*{min-width:0}
+.dx-homepage .dx-home-grid>.dx-hg-6{grid-column:span 6}
+.dx-homepage .dx-home-grid>.dx-hg-12{grid-column:span 12}
+.dx-homepage .dx-home-grid .dx-project-card{height:100%}
+.dx-homepage .dx-home-grid .dx-project-art{height:auto;aspect-ratio:16/7.2;flex:none}
+
+/* Resource hub hero — one video clip + six stat tiles, horizontal on desktop. */
+.dx-homepage .dx-home-grid>.dx-card-res-hero>.dx-project-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);width:100%;height:100%}
+.dx-homepage .dx-card-res-hero .dx-project-art{height:100%;min-height:clamp(230px,21vw,300px);aspect-ratio:auto;border-bottom:0;align-self:stretch}
+.dx-homepage .dx-card-res-hero .dx-card-body{justify-content:center;padding:26px 30px;min-height:0}
+.dx-homepage .dx-card-res-hero .dx-card-title h2{font-size:clamp(1.35rem,2.2vw,1.8rem)}
+.dx-homepage .dx-card-res-hero .dx-card-body p{max-width:36ch;font-size:.94rem}
+.dx-res-art{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);width:100%;height:100%;background:#171b20}
+.dx-res-art .dx-prompt-clip{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(150deg,#3e4449,#191c20)}
+.dx-res-art .dx-prompt-clip>img,.dx-res-art .dx-prompt-clip>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.dx-res-art .dx-prompt-clip>video{opacity:0;pointer-events:none;transition:opacity .18s ease}
+.dx-res-art .dx-prompt-clip.has-frame>video{opacity:1}
+.dx-res-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;align-content:center;background:linear-gradient(140deg,#1b2a24,#14201c 68%,#17262f);min-width:0}
+.dx-res-tiles>span{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid #ffffff1f;border-radius:9px;background:#ffffff0d;min-width:0}
+.dx-res-tiles b{font-size:clamp(17px,1.9vw,25px);font-weight:800;letter-spacing:-.05em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.dx-res-tiles em{font-style:normal;font-size:clamp(9px,.9vw,11.5px);font-weight:600;color:#b9c7bd;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-res-cta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.86rem;font-weight:700;color:#253c32}
+.dx-res-cta-sub{font-weight:600;font-size:.78rem;color:var(--hub-muted)}
+@media(hover:hover){.dx-homepage .dx-card-resources:hover .dx-res-cta-main{text-decoration:underline;text-underline-offset:3px}}
+.dx-res-cta-main:after{content:" →"}
+
+/* Resource hub strip — every moved section as one compact link row. */
+.dx-homepage .dx-hub-strip{display:flex;flex-direction:column;gap:13px;padding:18px 20px 20px;border:1px solid var(--hub-line);border-radius:var(--hub-radius);background:#fff;min-width:0}
+.dx-homepage .dx-hub-strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dx-homepage .dx-hub-strip-head h2{margin:4px 0 0;font-size:clamp(1.12rem,1.8vw,1.42rem);font-weight:750;letter-spacing:-.034em;line-height:1.24;color:var(--hub-ink)}
+.dx-homepage .dx-hub-strip-head h2 a{color:inherit;text-decoration:none}
+.dx-homepage .dx-hub-strip-head h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.dx-homepage .dx-hub-strip-all{flex:none;font-size:13px;font-weight:700;color:#253c32;text-decoration:none;white-space:nowrap}
+.dx-homepage .dx-hub-strip-all:hover{text-decoration:underline;text-underline-offset:3px}
+.dx-homepage .dx-hub-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
+.dx-homepage .dx-hub-links li{min-width:0}
+.dx-homepage .dx-hub-links a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:40px;padding:9px 12px;border:1px solid #e4e7e1;border-radius:9px;background:#fafbf9;color:var(--hub-ink);text-decoration:none;font-size:13px;line-height:1.3;min-width:0;overflow:hidden}
+.dx-homepage .dx-hub-links a:hover{border-color:#a6afa4;background:#fff}
+.dx-homepage .dx-hub-links a:focus-visible{outline:2px solid #49664c;outline-offset:2px}
+.dx-homepage .dx-hub-links b{font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dx-homepage .dx-hub-links span{color:var(--hub-muted);font-size:11.5px;font-weight:600;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+
+/* Dark theme */
+html[data-dx-theme="dark"] .dx-homepage .dx-hub-strip{background:#1d2421;border-color:#37423d}
+html[data-dx-theme="dark"] .dx-homepage .dx-hub-links a{background:#232b27;border-color:#37423d;color:#e2e9e5}
+html[data-dx-theme="dark"] .dx-homepage .dx-hub-links a:hover{border-color:#5b6a61}
+html[data-dx-theme="dark"] .dx-homepage .dx-res-cta,
+html[data-dx-theme="dark"] .dx-homepage .dx-hub-strip-all{color:#cfe6d6}
+
+@media(max-width:1000px){
+ .dx-homepage .dx-home-grid{gap:14px}
+ .dx-homepage .dx-home-grid .dx-project-art{aspect-ratio:16/8}
+ .dx-homepage .dx-card-res-hero .dx-project-art{min-height:clamp(190px,34vw,280px)}
+ .dx-homepage .dx-card-res-hero .dx-card-body{padding:20px 22px}
+ .dx-homepage .dx-hub-links{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:860px){
+ .dx-homepage .dx-home-grid{grid-template-columns:1fr}
+ .dx-homepage .dx-home-grid>.dx-hg-6,.dx-homepage .dx-home-grid>.dx-hg-12{grid-column:auto}
+ .dx-homepage .dx-home-grid>.dx-motion-card-wrap>.dx-project-card{display:flex;flex-direction:column}
+ .dx-homepage .dx-card-res-hero .dx-project-art{height:auto;min-height:0;aspect-ratio:16/9}
+ .dx-homepage .dx-card-res-hero .dx-card-body{padding:17px 18px 19px;min-height:0}
+}
+@media(max-width:520px){
+ .dx-homepage .dx-home-grid{gap:14px}
+ .dx-homepage .dx-home-grid .dx-project-art,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-res-hero .dx-project-art{aspect-ratio:16/10;height:auto;min-height:0}
+ .dx-homepage .dx-home-grid .dx-card-body,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-card-body{padding:13px 14px 15px;min-height:0}
+ .dx-homepage .dx-home-grid .dx-card-title h2,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-card-title h2{font-size:1.28rem}
+ .dx-homepage .dx-res-tiles>span:nth-child(n+5){display:none}
+ .dx-homepage .dx-res-tiles{padding:7px;gap:5px}
+ .dx-homepage .dx-res-tiles>span{padding:6px 7px}
+ .dx-homepage .dx-hub-strip{padding:15px 14px 16px}
+ .dx-homepage .dx-hub-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .dx-homepage .dx-hub-links a{padding:8px 10px;min-height:38px;font-size:12.5px}
+ .dx-homepage .dx-hub-links span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.dx-res-art .dx-prompt-clip>video{transition:none}}
