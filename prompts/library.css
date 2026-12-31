@@ -349,23 +349,21 @@ body.library{
 .library .mp-panel{min-width:0}
 .library .mp-new{display:inline-flex;align-items:center;padding:3px 6px;border-radius:999px;background:#ffd166;color:#231a00;font:800 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em}
 
-/* 최신 영상 모음집 카드 */
-.library .mp-cols{margin:2px 0 20px}
-.library .mp-cols-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px}
-.library .mp-cols-head h2{margin:0;font-size:1.02rem;font-weight:740;letter-spacing:-.03em;color:#f1eef7}
-.library .mp-cols-head h2 small{font-size:.74rem;font-weight:600;color:#9d99a8;margin-left:4px}
-.library .mp-cols-sort{font-size:.74rem;color:#8f8b9a}
-.library .mp-col-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.library .mp-col-card{display:flex;flex-direction:column;min-width:0;border:1px solid #35343b;border-radius:12px;background:#1a1a1e;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,background .15s}
-.library .mp-col-card:hover{border-color:#8d7ad8;background:#1f1e25}
-.library .mp-col-thumb{display:block;position:relative;width:100%;aspect-ratio:16/10;background:#111114;overflow:hidden}
-.library .mp-col-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.library .mp-col-body{display:flex;flex-direction:column;gap:4px;padding:10px 11px 11px;min-width:0}
-.library .mp-col-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.68rem;color:#9d99a8;line-height:1.2}
-.library .mp-col-count{font-weight:700;color:#cfc8e6}
+/* 최신 영상 모음집 — 1줄 콤팩트 칩 바 */
+.library .mp-cols{margin:2px 0 12px}
+.library .mp-cols-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.library .mp-cols-head h2{margin:0;font-size:.92rem;font-weight:730;letter-spacing:-.03em;color:#f1eef7}
+.library .mp-cols-head h2 small{font-size:.72rem;font-weight:600;color:#9d99a8;margin-left:4px}
+.library .mp-cols-sort{font-size:.72rem;color:#8f8b9a}
+.library .mp-col-chips{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:1px 0 2px;-webkit-overflow-scrolling:touch}
+.library .mp-col-chips::-webkit-scrollbar{display:none}
+.library .mp-col-chip{display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 11px;border:1px solid #3a3941;border-radius:999px;background:#1b1b1f;color:#ebe7f3;font-size:.79rem;font-weight:680;line-height:1;white-space:nowrap;text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+.library .mp-col-chip:hover,.library .mp-col-chip:focus-visible{border-color:#8d7ad8;background:#25232d;color:#fff}
+.library .mp-col-chip-name{letter-spacing:-.01em}
+.library .mp-col-chip .mp-col-count{font-size:.72rem;font-weight:600;color:#a9a3bb;font-variant-numeric:tabular-nums}
+.library .mp-col-chip:hover .mp-col-count{color:#d6cdf2}
+.library .mp-new-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffd166;flex:none}
 .library .mp-col-date{color:#8f8b9a}
-.library .mp-col-title{font-size:.92rem;font-weight:720;letter-spacing:-.02em;line-height:1.3;color:#f1eef7}
-.library .mp-col-desc{font-size:.74rem;line-height:1.45;color:#a8a4b2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* 카테고리 패널 (이미지·게임·글·디자인) */
 .library .mp-panel-head{margin:6px 0 12px}
@@ -393,7 +391,6 @@ body.library{
 .library .card-new{position:absolute;z-index:2;top:10px;right:52px;padding:4px 7px;border-radius:999px;background:#ffd166;color:#231a00;font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;pointer-events:none}
 
 @media(max-width:1040px){
-  .library .mp-col-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .library .mp-hub{margin:0 0 12px}
@@ -403,9 +400,10 @@ body.library{
   .library .mp-tab>span:not(.mp-tab-i){min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .library .mp-tab-ext{display:none}
   .library .mp-tab-i{font-size:1.05rem}
-  .library .mp-col-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .library .mp-col-card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
-  .library .mp-col-card:last-child:nth-child(odd) .mp-col-thumb{width:42%;flex:none;aspect-ratio:auto;min-height:96px}
+  .library .mp-cols{margin:2px 0 10px}
+  .library .mp-cols-head{margin-bottom:5px}
+  .library .mp-col-chips{gap:5px}
+  .library .mp-col-chip{height:28px;padding:0 9px;font-size:.74rem}
   .library .mp-card-new,.library .card-new{top:6px;right:42px;padding:3px 6px;font-size:9px}
   .library .mp-cat-grid{grid-template-columns:1fr}
 }
