@@ -6,15 +6,15 @@
 .dx-homepage .dx-home-grid .dx-project-card{height:100%}
 .dx-homepage .dx-home-grid .dx-project-art{height:auto;aspect-ratio:16/7.2;flex:none}
 
-/* Resource hub hero — two cinematic clips side by side (faces kept in frame) + stat chips under the copy. */
-.dx-homepage .dx-home-grid>.dx-card-res-hero>.dx-project-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);width:100%;height:100%}
-.dx-homepage .dx-card-res-hero .dx-project-art{height:100%;min-height:clamp(230px,21vw,300px);aspect-ratio:auto;border-bottom:0;align-self:stretch}
+/* Resource hub hero — two compact 2:3 portrait cards centered on a dark stage (faces kept small) + stat chips under the copy. */
+.dx-homepage .dx-home-grid>.dx-card-res-hero>.dx-project-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);width:100%;height:100%}
+.dx-homepage .dx-card-res-hero .dx-project-art{height:100%;min-height:clamp(230px,21vw,300px);aspect-ratio:auto;border-bottom:0;align-self:stretch;padding:clamp(14px,1.6vw,20px);box-sizing:border-box;background:radial-gradient(ellipse at 50% 42%,#2a2e36 0%,#181a1f 58%,#0f1115 100%)}
 .dx-homepage .dx-card-res-hero .dx-card-body{justify-content:center;padding:26px 30px;min-height:0}
 .dx-homepage .dx-card-res-hero .dx-card-title h2{font-size:clamp(1.35rem,2.2vw,1.8rem)}
 .dx-homepage .dx-card-res-hero .dx-card-body p{max-width:36ch;font-size:.94rem}
-.dx-res-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:2px;width:100%;height:100%;background:#14171b}
-.dx-res-art .dx-prompt-clip{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(150deg,#3e4449,#191c20)}
-.dx-res-art .dx-prompt-clip>img,.dx-res-art .dx-prompt-clip>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.dx-res-art{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.3vw,16px);width:100%;height:100%;background:none}
+.dx-res-art .dx-prompt-clip{position:relative;flex:0 1 auto;height:100%;max-height:236px;aspect-ratio:2/3;min-width:0;min-height:0;overflow:hidden;border-radius:12px;background:linear-gradient(150deg,#3e4449,#191c20);box-shadow:0 12px 26px #0000006b,0 0 0 1px #ffffff1f}
+.dx-res-art .dx-prompt-clip>img,.dx-res-art .dx-prompt-clip>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .dx-res-art .dx-prompt-clip>video{opacity:0;pointer-events:none;transition:opacity .18s ease}
 .dx-res-art .dx-prompt-clip.has-frame>video{opacity:1}
 .dx-res-chips{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:10px}
@@ -54,7 +54,7 @@ html[data-dx-theme="dark"] .dx-homepage .dx-res-chips b{color:#e6efe9}
 @media(max-width:1000px){
  .dx-homepage .dx-home-grid{gap:14px}
  .dx-homepage .dx-home-grid .dx-project-art{aspect-ratio:16/8}
- .dx-homepage .dx-card-res-hero .dx-project-art{min-height:clamp(190px,34vw,280px)}
+ .dx-homepage .dx-card-res-hero .dx-project-art{min-height:clamp(190px,34vw,280px);padding:14px}
  .dx-homepage .dx-card-res-hero .dx-card-body{padding:20px 22px}
  .dx-homepage .dx-hub-links{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 }
@@ -62,12 +62,13 @@ html[data-dx-theme="dark"] .dx-homepage .dx-res-chips b{color:#e6efe9}
  .dx-homepage .dx-home-grid{grid-template-columns:1fr}
  .dx-homepage .dx-home-grid>.dx-hg-6,.dx-homepage .dx-home-grid>.dx-hg-12{grid-column:auto}
  .dx-homepage .dx-home-grid>.dx-motion-card-wrap>.dx-project-card{display:flex;flex-direction:column}
- .dx-homepage .dx-card-res-hero .dx-project-art{height:auto;min-height:0;aspect-ratio:16/9}
+ .dx-homepage .dx-card-res-hero .dx-project-art{height:auto;min-height:0;aspect-ratio:16/9;max-height:300px;padding:14px}
  .dx-homepage .dx-card-res-hero .dx-card-body{padding:17px 18px 19px;min-height:0}
 }
 @media(max-width:520px){
  .dx-homepage .dx-home-grid{gap:14px}
- .dx-homepage .dx-home-grid .dx-project-art,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-res-hero .dx-project-art{aspect-ratio:16/10;height:auto;min-height:0}
+ .dx-homepage .dx-home-grid .dx-project-art,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-project-art,.dx-homepage .dx-card-res-hero .dx-project-art{aspect-ratio:16/10;height:auto;min-height:0;padding:12px}
+ .dx-homepage .dx-card-res-hero .dx-res-art .dx-prompt-clip{max-height:206px;border-radius:10px}
  .dx-homepage .dx-home-grid .dx-card-body,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-card-body{padding:13px 14px 15px;min-height:0}
  .dx-homepage .dx-home-grid .dx-card-title h2,.dx-homepage .dx-home-grid .dx-motion-card-wrap .dx-card-title h2{font-size:1.28rem}
  .dx-homepage .dx-res-chips{gap:4px 5px;margin-top:8px}
