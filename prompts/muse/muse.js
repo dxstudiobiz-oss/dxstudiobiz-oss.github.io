@@ -1,4 +1,4 @@
-/* Muse AI Prompts — /prompts/muse/ — museaigen/awesome-muse-prompts (MIT), 126 prompts.
+/* Muse AI Prompts — /prompts/muse/ — museaigen/awesome-muse-prompts (MIT), 143 prompts (126 + 17 synced 2027-01-01).
    Vanilla JS on top of /assets/dx-toolkit.js (window.tk). Copy → "복사" becomes "복사됨" for 1.6s. */
 (function () {
   "use strict";
@@ -318,7 +318,7 @@
   });
 
   function load() {
-    fetch("data/prompts.json?v=20261228a").then(function (r) {
+    fetch("data/prompts.json?v=20270101a").then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function (d) {
