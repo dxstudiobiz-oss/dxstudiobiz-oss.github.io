@@ -397,7 +397,7 @@ body.library{
 }
 @media(max-width:760px){
   .library .mp-hub{margin:0 0 12px}
-  .library .mp-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:8px}
+  .library .mp-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:8px}
   .library .mp-tab{min-height:52px;padding:6px 2px;font-size:.7rem;flex-direction:column;gap:2px;justify-content:center;text-align:center;white-space:nowrap;line-height:1.15;letter-spacing:-.02em}
   .library .mp-tab b{font-size:.66rem}
   .library .mp-tab>span:not(.mp-tab-i){min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

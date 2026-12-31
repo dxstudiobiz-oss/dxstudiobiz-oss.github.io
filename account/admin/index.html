@@ -164,6 +164,7 @@ html[data-dx-theme=dark] .ad-partner.pending{border-color:#4d3b12}
   <button type="button" role="tab" id="tabBtn-partners" aria-selected="false" data-tab="partners">파트너 심사 <span class="ad-count" id="cntPartners"></span></button>
   <button type="button" role="tab" id="tabBtn-orders" aria-selected="false" data-tab="orders">최근 주문 · 웹게임</button>
   <button type="button" role="tab" id="tabBtn-app" aria-selected="false" data-tab="app">AppConnect</button>
+  <button type="button" role="tab" id="tabBtn-shares" aria-selected="false" data-tab="shares">유저 공유 <span class="ad-count" id="cntShares"></span></button>
 </div>
   <div class="ad-side-foot">
     <a class="ad-foot-link" href="/account/">← DX STUDIO 계정</a>
@@ -243,6 +244,16 @@ html[data-dx-theme=dark] .ad-partner.pending{border-color:#4d3b12}
         </div>
       </div>
     </section>
+
+    <section id="tab-shares" role="tabpanel" aria-labelledby="tabBtn-shares" hidden>
+      <div class="ad-sec">
+        <div class="ad-card" style="margin-top:14px">
+          <h2 class="ad-h2">유저 프롬프트 공유 승인 <small id="shareCounts"></small></h2>
+          <div id="shareList"></div>
+          <p class="ad-empty" id="shareEmpty" hidden>아직 유저가 공유한 영상·프롬프트가 없습니다.</p>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 </div>
@@ -255,7 +266,7 @@ html[data-dx-theme=dark] .ad-partner.pending{border-color:#4d3b12}
 function $(id){return document.getElementById(id);}
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
 
-var state={sb:null,session:null,email:'',overview:null,app:null,loading:false,tab:'summary'};
+var state={sb:null,session:null,email:'',overview:null,app:null,shares:null,loading:false,tab:'summary'};
 
 var ORDER_ST={pending:['접수 대기','amber'],awaiting_payment:['결제 대기','amber'],in_progress:['진행 중','blue'],completed:['완료','green'],on_hold:['보류','grey'],refunded:['환불','grey']};
 var GAME_ST={new:['신규','amber'],reviewing:['검토 중','blue'],published:['게시','green'],rejected:['반려','grey'],spam:['스팸','grey']};
@@ -297,7 +308,7 @@ function showGate(title,desc,linkHref,linkText){
 /* ---------- tabs ---------- */
 function setTab(tab){
   state.tab=tab;
-  ['summary','partners','orders','app'].forEach(function(k){
+  ['summary','partners','orders','app','shares'].forEach(function(k){
     var on=k===tab;
     $('tabBtn-'+k).classList.toggle('on',on);
     $('tabBtn-'+k).setAttribute('aria-selected',on?'true':'false');
@@ -529,7 +540,113 @@ function renderApp(){
   });
 }
 
-function renderAll(){renderSummary();renderPartners();renderOrders();renderApp();}
+function renderAll(){renderSummary();renderPartners();renderOrders();renderApp();renderShares();}
+
+/* ---------- user prompt shares review ---------- */
+var SHARE_ST={pending:['승인 대기','amber'],approved:['공개','green'],rejected:['반려','grey']};
+var SHARE_PF={youtube:'YouTube',x:'X',tiktok:'TikTok'};
+function sortedShares(items){
+  var rank={pending:0,approved:1,rejected:2};
+  return (items||[]).slice().sort(function(a,b){
+    var d=(rank[a.status]!=null?rank[a.status]:9)-(rank[b.status]!=null?rank[b.status]:9);
+    if(d)return d;
+    return String(b.created_at||'').localeCompare(String(a.created_at||''));
+  });
+}
+function renderShares(){
+  var d=state.shares||{}; var c=d.counts||{}; var items=sortedShares(d.items);
+  $('shareCounts').textContent='승인 대기 '+num(c.pending)+' · 공개 '+num(c.approved)+' · 반려 '+num(c.rejected)+' · 전체 '+num(c.total);
+  $('cntShares').textContent=c.pending?String(c.pending):'';
+  var list=$('shareList'); list.replaceChildren();
+  $('shareEmpty').hidden=items.length>0;
+  items.forEach(function(it){list.appendChild(shareCard(it));});
+}
+function shareCard(it){
+  var card=el('article','ad-partner'+(it.status==='pending'?' pending':''));
+  card.dataset.id=it.id;
+  var head=el('div','ad-p-head');
+  var codeBox=el('div','ad-p-code');
+  codeBox.appendChild(el('span',null,it.title||'(제목 없음)'));
+  var st=SHARE_ST[it.status]||[it.status,'grey'];
+  codeBox.appendChild(badge(st[0],st[1]));
+  var dateBox=el('div','ad-p-date',kst(it.created_at)+' KST');
+  head.appendChild(codeBox); head.appendChild(dateBox);
+  card.appendChild(head);
+
+  var dl=el('dl','ad-dl');
+  function row(k,node){dl.appendChild(el('dt',null,k));var dd=el('dd');if(typeof node==='string')dd.textContent=node;else dd.appendChild(node);dl.appendChild(dd);}
+  row('작성자',(it.author_name||'크리에이터')+' · '+(it.user_email||'—'));
+  row('모델',(it.model_tag||'—')+' · '+(SHARE_PF[it.platform]||it.platform||'—'));
+  var linkWrap=document.createElement('span');
+  if(it.video_url&&/^https:\/\//i.test(it.video_url)){
+    var a=document.createElement('a'); a.href=it.video_url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=it.video_url; linkWrap.appendChild(a);
+  }else linkWrap.textContent=it.video_url||'—';
+  row('영상 링크',linkWrap);
+  var pv=el('div',null,it.prompt_text||'');
+  pv.style.whiteSpace='pre-wrap'; pv.style.maxHeight='180px'; pv.style.overflow='auto'; pv.style.fontSize='12px'; pv.style.lineHeight='1.55';
+  row('프롬프트',pv);
+  if(it.note)row('메모',it.note);
+  row('집계','♡ '+num(it.likes_count)+' · 신고 '+num(it.reports_count)+(it.reports_count?' !':''));
+  card.appendChild(dl);
+
+  var review=el('div','ad-review');
+  var rr=el('div','ad-review-row');
+  var btns=el('div','ad-review-btns');
+  if(it.status!=='approved'){var ok=el('button','ad-btn ok','승인');ok.type='button';ok.addEventListener('click',function(){reviewShare(it.id,'approved',card);});btns.appendChild(ok);}
+  if(it.status!=='rejected'){var no=el('button','ad-btn danger','반려');no.type='button';no.addEventListener('click',function(){reviewShare(it.id,'rejected',card);});btns.appendChild(no);}
+  var del=el('button','ad-btn danger','삭제');del.type='button';del.addEventListener('click',function(){deleteShare(it.id,card);});btns.appendChild(del);
+  rr.appendChild(btns); review.appendChild(rr);
+  var msg=el('p','ad-pmsg'); msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
+  review.appendChild(msg);
+  card.appendChild(review);
+  return card;
+}
+var busyShare=false;
+async function reviewShare(id,status,card){
+  if(busyShare)return;
+  if(!state.sb||!state.session){showGate('운영자 로그인이 필요합니다','다시 로그인한 뒤 시도해 주십시오.');return;}
+  busyShare=true;
+  var btns=card.querySelectorAll('.ad-review-btns button'); btns.forEach(function(b){b.disabled=true;});
+  var msg=card.querySelector('.ad-pmsg'); msg.textContent='저장 중…'; msg.className='ad-pmsg';
+  try{
+    var r=await state.sb.rpc('admin_set_prompt_share_status',{p_id:id,p_status:status});
+    if(r.error)throw r.error;
+    var items=(state.shares&&state.shares.items)||[];
+    items.forEach(function(it){if(it.id===id)it.status=status;});
+    recountShares(); renderShares();
+    toast((status==='approved'?'승인':'반려')+' 완료');
+  }catch(e){
+    var m=String((e&&e.message)||e||'');
+    msg.textContent=/insufficient_privilege/i.test(m)?'운영자 권한이 없습니다.':(/share_not_found/i.test(m)?'항목을 찾을 수 없습니다.':'저장하지 못했습니다. '+(m||'다시 시도하십시오.'));
+    msg.className='ad-pmsg err';
+    btns.forEach(function(b){b.disabled=false;});
+  }finally{busyShare=false;}
+}
+async function deleteShare(id,card){
+  if(busyShare)return;
+  if(!state.sb||!state.session){showGate('운영자 로그인이 필요합니다','다시 로그인한 뒤 시도해 주십시오.');return;}
+  busyShare=true;
+  var btns=card.querySelectorAll('.ad-review-btns button'); btns.forEach(function(b){b.disabled=true;});
+  var msg=card.querySelector('.ad-pmsg'); msg.textContent='삭제 중…'; msg.className='ad-pmsg';
+  try{
+    var r=await state.sb.rpc('admin_delete_prompt_share',{p_id:id});
+    if(r.error)throw r.error;
+    var d=state.shares||{}; d.items=(d.items||[]).filter(function(it){return it.id!==id;});
+    state.shares=d; recountShares(); renderShares();
+    toast('삭제 완료');
+  }catch(e){
+    var m=String((e&&e.message)||e||'');
+    msg.textContent=/insufficient_privilege/i.test(m)?'운영자 권한이 없습니다.':'삭제하지 못했습니다. '+(m||'다시 시도하십시오.');
+    msg.className='ad-pmsg err';
+    btns.forEach(function(b){b.disabled=false;});
+  }finally{busyShare=false;}
+}
+function recountShares(){
+  var d=state.shares||{}; var items=d.items||[];
+  var c={total:items.length,pending:0,approved:0,rejected:0};
+  items.forEach(function(it){if(c[it.status]!=null)c[it.status]++;});
+  d.counts=c; state.shares=d;
+}
 
 /* ---------- load ---------- */
 async function load(){
@@ -571,6 +688,7 @@ async function load(){
       throw r.error;
     }
     state.overview=r.data||{};
+    try{var sr=await state.sb.rpc('admin_list_prompt_shares'); if(!sr.error&&sr.data) state.shares=sr.data; else state.shares=state.shares||{counts:{},items:[]};}catch(e){state.shares=state.shares||{counts:{},items:[]};}
     $('gate').hidden=true; $('app').hidden=false;
     renderAll(); setTab(state.tab);
     setStatus('');

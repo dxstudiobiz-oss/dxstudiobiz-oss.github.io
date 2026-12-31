@@ -67,6 +67,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="style.css?v=dx7">
 <link rel="stylesheet" href="library.css?v=20261230e">
+<link rel="stylesheet" href="community.css?v=20261231a">
 
 <link rel="stylesheet" href="/prompts/analytics.css?v=20261218a">
 <link rel="stylesheet" href="/prompts/promo.css?v=20261225a">
@@ -130,6 +131,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
         <button type="button" role="tab" id="mpTab-game" class="mp-tab" aria-selected="false" aria-controls="mpPanel-game" data-mptab="game" tabindex="-1"><span class="mp-tab-i" aria-hidden="true">🎮</span><span data-dx-ko="게임" data-dx-en="Game" data-dx-ja="ゲーム" data-dx-zh="游戏">게임</span><b>14</b></button>
         <button type="button" role="tab" id="mpTab-writing" class="mp-tab" aria-selected="false" aria-controls="mpPanel-writing" data-mptab="writing" tabindex="-1"><span class="mp-tab-i" aria-hidden="true">✍️</span><span data-dx-ko="글·분석" data-dx-en="Writing" data-dx-ja="文章・分析" data-dx-zh="写作·分析">글·분석</span><b>251</b></button>
         <button type="button" role="tab" id="mpTab-design" class="mp-tab" aria-selected="false" aria-controls="mpPanel-design" data-mptab="design" tabindex="-1"><span class="mp-tab-i" aria-hidden="true">🎨</span><span data-dx-ko="웹·디자인" data-dx-en="Web · Design" data-dx-ja="Web・デザイン" data-dx-zh="网页·设计">웹·디자인</span><span class="mp-tab-ext" aria-hidden="true">↗</span></button>
+        <button type="button" role="tab" id="mpTab-community" class="mp-tab" aria-selected="false" aria-controls="mpPanel-community" data-mptab="community" tabindex="-1"><span class="mp-tab-i" aria-hidden="true">🎞️</span><span data-dx-ko="유저 공유" data-dx-en="Community" data-dx-ja="ユーザー共有" data-dx-zh="用户分享">유저 공유</span><b id="mpTabCommunityCount">0</b></button>
       </div>
     </section>
     <div class="mp-panel" id="mpPanel-video" role="tabpanel" aria-labelledby="mpTab-video" data-mppanel="video">
@@ -221,6 +223,23 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
           <span class="mp-cat-art" aria-hidden="true"><b>↗</b><em>Resources · Design</em></span>
           <span class="mp-cat-body"><span class="mp-cat-kicker" data-dx-ko="외부 페이지로 이동 ↗" data-dx-en="Opens another page ↗" data-dx-ja="別ページへ移動 ↗" data-dx-zh="前往其他页面 ↗">외부 페이지로 이동 ↗</span><span class="mp-cat-title">/resources/#design</span><span class="mp-cat-desc" data-dx-ko="웹 디자인 스타일 752종 · UI 모션 100종 · Taste 76방향 — 리소스 허브에서 보기" data-dx-en="752 web design styles · 100 UI motion presets · 76 design directions — see the resources hub" data-dx-ja="Webデザインスタイル752種・UIモーション100種・Taste 76方向 — リソースハブで見る" data-dx-zh="752 种网页设计风格 · 100 款 UI 动效 · 76 个 Taste 方向 — 在资源中心查看">웹 디자인 스타일 752종 · UI 모션 100종 · Taste 76방향 — 리소스 허브에서 보기</span><span class="mp-cat-foot"><span class="mp-col-date" data-dx-ko="리소스 허브 ↗" data-dx-en="Resources hub ↗" data-dx-ja="リソースハブ ↗" data-dx-zh="资源中心 ↗">리소스 허브 ↗</span><span class="mp-cat-go">/resources/#design ↗</span></span></span>
         </a>
+      </div>
+    </div>
+    <div class="mp-panel pc-wrap" id="mpPanel-community" role="tabpanel" aria-labelledby="mpTab-community" data-mppanel="community" hidden>
+      <div class="pc-head">
+        <div>
+          <h2 data-dx-ko="유저 공유" data-dx-en="Community" data-dx-ja="ユーザー共有" data-dx-zh="用户分享">유저 공유</h2>
+          <p data-dx-ko="유저가 직접 만든 AI 영상과 프롬프트를 공유합니다. X · YouTube · TikTok 링크로 올리고, 마음에 드는 프롬프트는 1클릭 복사." data-dx-en="Creators share their own AI videos and prompts. Post an X · YouTube · TikTok link, and copy any prompt in one click." data-dx-ja="ユーザーが作ったAI動画とプロンプトを共有します。X・YouTube・TikTokのリンクで投稿し、気に入ったプロンプトはワンクリックでコピー。" data-dx-zh="用户分享自己制作的 AI 视频和提示词。用 X · YouTube · TikTok 链接投稿，喜欢的提示词一键复制。">유저가 직접 만든 AI 영상과 프롬프트를 공유합니다. X · YouTube · TikTok 링크로 올리고, 마음에 드는 프롬프트는 1클릭 복사.</p>
+        </div>
+        <button type="button" class="pc-cta" id="pcOpenForm"><span aria-hidden="true">＋</span> <span data-dx-ko="내 영상·프롬프트 공유" data-dx-en="Share your video &amp; prompt" data-dx-ja="動画・プロンプトを共有" data-dx-zh="分享我的视频与提示词">내 영상·프롬프트 공유</span></button>
+      </div>
+      <div class="pc-chips" id="pcFilters" role="group" aria-label="모델 필터" data-aria-ko="모델 필터" data-aria-en="Filter by model" data-aria-ja="モデルフィルター" data-aria-zh="模型筛选"></div>
+      <p class="pc-status" id="pcStatus" role="status" aria-live="polite"></p>
+      <div class="pc-grid" id="pcGrid"></div>
+      <div class="pc-empty" id="pcEmpty" hidden>
+        <strong id="pcEmptyTitle">아직 공유된 영상이 없어요</strong>
+        <p id="pcEmptyDesc">첫 번째 크리에이터가 되어 AI 영상과 프롬프트를 공유해 보세요.</p>
+        <button type="button" class="pc-cta" id="pcEmptyCta"><span data-dx-ko="첫 영상 공유하기" data-dx-en="Share the first video" data-dx-ja="最初の動画を共有" data-dx-zh="分享第一个视频">첫 영상 공유하기</span></button>
       </div>
     </div>
     <section class="dx-news" aria-labelledby="mpNewsCopyTop">
@@ -325,6 +344,57 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 </dialog>
 <dialog id="about" aria-label="데이터 출처 및 라이선스"><div class="about-inner"><div class="detail-top"><span class="eyebrow">DATA & CREDITS</span><button id="closeAbout" class="close" aria-label="닫기">×</button></div><h2 data-zh="数据来源与使用规范">데이터 출처 및 사용 기준</h2><p data-zh="MotionPrompt 是一个收录公开 AI 视频与原始提示词的非商业资料画廊。视频通过外部原始地址或 X 官方帖子嵌入播放，本站不会重新生成内容。点击加载 X 帖子时，可能会向 X 传递连接信息。">MotionPrompt는 공개된 AI 영상과 원본 프롬프트를 찾아보는 비상업적 자료 갤러리입니다. 영상은 외부 원본 주소 또는 X 공식 게시물 임베드에서 재생되며 이 사이트에서 새로 생성하지 않습니다. X 게시물 불러오기를 누르면 X에 접속 정보가 전달될 수 있습니다.</p><div id="sourceStats"></div><h3 data-zh="搜索数据说明">검색 데이터 안내</h3><p data-zh="视频时长、画面比例、分辨率基于公开数据集标注的信息以及从实际文件读取的值，确认前会显示为未知。画廊只收录可以复制原文的资料；仅提供场景摘要、或疑似正文被截断的资料会被排除。视频以原始 URL 或 X 官方嵌入提供，每个视频能否播放取决于原始来源的状态，原作者的权利保持不变。我的使用排序基于当前浏览器中实际的查看、播放、复制与收藏记录，并非全体用户的排行。原始提示词与来源提供的英文翻译会加以区分，本站不进行翻译或重新生成。同一提示词在多个模型下生成的视频会作为模型对比单独收录。">영상 길이, 화면 비율, 해상도는 공개 데이터셋의 명시된 정보 및 실제 파일에서 읽은 값에 기반합니다. 확인 전에는 미확인으로 표시합니다. 갤러리에는 원문을 복사할 수 있는 자료만 등록합니다. 원문 대신 장면 요약만 제공되거나 본문 끝이 잘린 것으로 의심되는 자료는 제외합니다. 영상은 원본 URL 또는 X 공식 임베드로 제공되며 각 영상의 재생 가능 여부는 원본 상태에 따라 다릅니다. 원작자 권리는 별도로 유지됩니다. 내 이용순은 현재 브라우저의 실제 열람·재생·복사·저장 기록을 기준으로 합니다. 전체 이용자 인기순은 아닙니다. 원문과 출처가 제공한 영어 번역을 구분하며, 이 사이트에서 번역·재생성하지 않습니다. 동일한 프롬프트를 여러 모델로 생성한 영상은 모델 비교용으로 별도 등록합니다.</p><p data-zh="取自 APIModels 的 Muse 资料提供公开原文和直接视频链接，数据集的分类与元数据遵循 CC BY 4.0。各提示词与视频本身的权利归原作者所有，并非所有视频的版权和商业使用权限都已确认，请查看来源和作者的使用条款。侵权或删除请求可通过底部的内容举报提交。原始内容被删除或限制播放时，画廊中也可能无法播放。">APIModels에서 가져온 Muse 자료는 공개 원문과 직접 영상 링크를 제공하며, 데이터셋의 분류·메타데이터는 CC BY 4.0에 따릅니다. 각 프롬프트·영상 자체의 권리는 원작자에게 있습니다. 개별 영상의 저작권과 상업 이용 권한이 모두 확인된 것은 아닙니다. 출처와 원작자의 이용 조건을 확인해 주세요. 권리 침해 또는 삭제 요청은 하단 콘텐츠 신고로 접수할 수 있습니다. 원본이 삭제되거나 재생을 제한하면 갤러리에서도 재생되지 않을 수 있습니다.</p><p data-zh="Muse Video 2 资料来自 APIModels、BeatAPI、mofa-si 三个上游仓库（MIT），每条均保留原作者与原始 X 帖子出处，并按上游来源分别标注。仓库的策展许可为 MIT，提示词与视频本身的权利仍归原作者所有。">Muse Video 2 자료는 APIModels·BeatAPI·mofa-si의 공개 저장소(MIT)에서 수집했으며, 각 항목에 원작자와 원본 X 게시물 출처, 상위 저장소 출처를 표기했습니다. 저장소의 큐레이션 라이선스는 MIT이며 프롬프트·영상 자체의 권리는 원작자에게 있습니다.</p><p data-zh="2026-12-24 新增：APIModels Seedance 2.5（数据 CC BY 4.0，MIT 代码；已剔除 6 条 reconstructed 与无可用视频条目）、Ofox AI Video Prompts（CC0 1.0；三条模型：Seedance 2.5 / Hailuo 3 / Wan 3.0，视频与预览图由 ofox.ai 提供）、LemGen Trending Prompts（MIT；仅 Seedance 2.0 视频，署名 C Dance AI）。每条均保留原作者与原帖链接，并与既有目录按正文及 X 帖子 ID 去重。">2026-12-24 추가: APIModels Seedance 2.5(데이터 CC BY 4.0·코드 MIT, reconstructed 6건과 재생 불가 영상 제외), Ofox AI Video Prompts(CC0 1.0, Seedance 2.5·Hailuo 3·Wan 3.0 — 영상·미리보기는 ofox.ai 제공), LemGen Trending Prompts(MIT, Seedance 2.0 영상만, C Dance AI 제작)를 수집했습니다. 각 항목에 원작자·원본 게시물 링크를 남겼고, 기존 카탈로그와 본문 및 X 게시물 ID 기준으로 중복을 제거했습니다.</p><button class="secondary" id="closeAboutBottom" data-zh="关闭">닫기</button></div></dialog>
 <dialog id="compareDialog" aria-label="Same prompt across models"><div class="about-inner"><div class="detail-top"><h2 data-zh="相同提示词 · Same prompt">같은 프롬프트 · Same prompt</h2><button id="closeCompare" class="close" aria-label="Close">×</button></div><div id="compareList"></div></div></dialog><div id="toast" class="toast" hidden role="status"></div>
+<dialog id="pcDialog" class="pc-dialog" aria-labelledby="pcDialogTitle">
+  <div class="pc-dialog-in">
+    <div class="pc-dialog-top"><h2 id="pcDialogTitle" data-dx-ko="내 영상·프롬프트 공유" data-dx-en="Share your video &amp; prompt" data-dx-ja="動画・プロンプトを共有" data-dx-zh="分享我的视频与提示词">내 영상·프롬프트 공유</h2><button type="button" class="close" id="pcClose" aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></div>
+    <div class="pc-gate" id="pcGate" hidden>
+      <p data-dx-ko="영상과 프롬프트를 공유하려면 로그인이 필요합니다. 무료 계정으로 로그인한 뒤 다시 눌러 주세요." data-dx-en="Sign in to share your video and prompt. Log in with a free account, then try again." data-dx-ja="動画とプロンプトを共有するにはログインが必要です。無料アカウントでログインしてから、もう一度お試しください。" data-dx-zh="分享视频和提示词需要登录。请先用免费账户登录，然后重试。">영상과 프롬프트를 공유하려면 로그인이 필요합니다. 무료 계정으로 로그인한 뒤 다시 눌러 주세요.</p>
+      <a class="pc-btn primary" id="pcLoginLink" href="/account/?next=/prompts/"><span data-dx-ko="로그인하고 공유하기 →" data-dx-en="Sign in and share →" data-dx-ja="ログインして共有 →" data-dx-zh="登录并分享 →">로그인하고 공유하기 →</span></a>
+    </div>
+    <form id="pcForm" novalidate>
+      <p class="pc-dialog-sub" data-dx-ko="X · YouTube · TikTok 영상 링크와 사용한 프롬프트를 올려 주세요. 관리자 확인 후 공개됩니다." data-dx-en="Post an X · YouTube · TikTok video link along with the prompt. It goes live after review." data-dx-ja="X・YouTube・TikTok の動画リンクと使用したプロンプトを投稿してください。管理者確認後に公開されます。" data-dx-zh="请上传 X · YouTube · TikTok 视频链接和使用的提示词，管理员审核后公开。">X · YouTube · TikTok 영상 링크와 사용한 프롬프트를 올려 주세요. 관리자 확인 후 공개됩니다.</p>
+      <div class="pc-field">
+        <label for="pcTitle"><span data-dx-ko="제목" data-dx-en="Title" data-dx-ja="タイトル" data-dx-zh="标题">제목</span></label>
+        <input type="text" id="pcTitle" name="title" maxlength="120" autocomplete="off" placeholder="예: 달 위를 걷는 고양이" data-ph-ko="예: 달 위를 걷는 고양이" data-ph-en="e.g. A cat walking on the moon" data-ph-ja="例：月を歩く猫" data-ph-zh="例：走在月球上的猫">
+      </div>
+      <div class="pc-field">
+        <label for="pcUrl"><span data-dx-ko="영상 링크" data-dx-en="Video link" data-dx-ja="動画リンク" data-dx-zh="视频链接">영상 링크</span></label>
+        <input type="url" id="pcUrl" name="video_url" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://x.com/... / https://youtube.com/... / https://tiktok.com/...">
+        <span class="pc-urlhint" id="pcUrlHint"></span>
+      </div>
+      <div class="pc-field">
+        <label for="pcModel"><span data-dx-ko="사용 모델" data-dx-en="Model used" data-dx-ja="使用モデル" data-dx-zh="使用的模型">사용 모델</span></label>
+        <select id="pcModel" name="model_tag"></select>
+      </div>
+      <div class="pc-field">
+        <label for="pcPrompt"><span data-dx-ko="프롬프트 본문" data-dx-en="Prompt" data-dx-ja="プロンプト本文" data-dx-zh="提示词正文">프롬프트 본문</span> <small data-dx-ko="10~4,000자" data-dx-en="10–4,000 chars" data-dx-ja="10～4,000字" data-dx-zh="10~4,000 字">10~4,000자</small></label>
+        <textarea id="pcPrompt" name="prompt_text" maxlength="4000" placeholder="영상을 만든 프롬프트 원문을 그대로 붙여넣어 주세요." data-ph-ko="영상을 만든 프롬프트 원문을 그대로 붙여넣어 주세요." data-ph-en="Paste the exact prompt you used." data-ph-ja="動画を作ったプロンプト原文をそのまま貼り付けてください。" data-ph-zh="请粘贴制作视频时使用的提示词原文。"></textarea>
+      </div>
+      <div class="pc-field">
+        <label for="pcNote"><span data-dx-ko="짧은 메모" data-dx-en="Short note" data-dx-ja="ひとことメモ" data-dx-zh="简短备注">짧은 메모</span> <small data-dx-ko="선택 · 300자" data-dx-en="optional · 300 chars" data-dx-ja="任意・300字" data-dx-zh="选填 · 300 字">선택 · 300자</small></label>
+        <textarea id="pcNote" class="pc-note-in" name="note" maxlength="300" placeholder="팁, 설정값, 참고한 스타일 등 (선택)" data-ph-ko="팁, 설정값, 참고한 스타일 등 (선택)" data-ph-en="Tips, settings, style references (optional)" data-ph-ja="コツ、設定値、参考スタイルなど（任意）" data-ph-zh="技巧、参数设置、参考风格等（选填）"></textarea>
+      </div>
+      <label class="pc-agree"><input type="checkbox" id="pcAgree" name="agree"><span data-dx-ko="본인이 만들었거나 허락을 받은 영상이며, 저작권·초상권 침해나 성적·폭력적 내용이 없음을 확인합니다." data-dx-en="I confirm this is my own video or I have permission, and it does not infringe copyright or likeness rights or contain sexual or violent content." data-dx-ja="自分で制作した、または許可を得た動画であり、著作権・肖像権の侵害や性的・暴力的な内容がないことを確認します。" data-dx-zh="我确认这是本人制作或已获授权的视频，不含侵犯版权、肖像权或色情、暴力内容。">본인이 만들었거나 허락을 받은 영상이며, 저작권·초상권 침해나 성적·폭력적 내용이 없음을 확인합니다.</span></label>
+      <p class="pc-formerr" id="pcFormErr" role="alert"></p>
+      <div class="pc-formfoot">
+        <button type="button" class="pc-btn" id="pcCancel" data-dx-ko="취소" data-dx-en="Cancel" data-dx-ja="キャンセル" data-dx-zh="取消">취소</button>
+        <button type="submit" class="pc-btn primary" id="pcSubmit" data-dx-ko="등록 요청" data-dx-en="Submit for review" data-dx-ja="登録申請" data-dx-zh="提交审核">등록 요청</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<dialog id="pcReportDialog" class="pc-dialog" aria-labelledby="pcReportTitle">
+  <div class="pc-dialog-in">
+    <div class="pc-dialog-top"><h2 id="pcReportTitle" data-dx-ko="영상 신고" data-dx-en="Report video" data-dx-ja="動画を報告" data-dx-zh="举报视频">영상 신고</h2><button type="button" class="close" id="pcReportClose" aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close" data-aria-ja="閉じる" data-aria-zh="关闭">×</button></div>
+    <p class="pc-dialog-sub" data-dx-ko="어떤 문제가 있는지 선택해 주세요. 검토 후 조치합니다." data-dx-en="Choose the issue. We will review it and take action." data-dx-ja="どのような問題か選択してください。確認後に対応します。" data-dx-zh="请选择问题类型，我们会核实处理。">어떤 문제가 있는지 선택해 주세요. 검토 후 조치합니다.</p>
+    <div class="pc-reasons" id="pcReasons" role="radiogroup"></div>
+    <p class="pc-formerr" id="pcReportErr" role="alert"></p>
+    <div class="pc-formfoot">
+      <button type="button" class="pc-btn" id="pcReportCancel" data-dx-ko="취소" data-dx-en="Cancel" data-dx-ja="キャンセル" data-dx-zh="取消">취소</button>
+      <button type="button" class="pc-btn primary" id="pcReportSubmit" data-dx-ko="신고하기" data-dx-en="Report" data-dx-ja="報告する" data-dx-zh="举报">신고하기</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="mpNudge" class="mp-nudge" aria-labelledby="mpNudgeTitle" aria-describedby="mpNudgeDesc">
   <div class="mp-nudge-card">
     <button type="button" class="mp-nudge-x" id="mpNudgeClose" aria-label="닫기">×</button>
@@ -353,6 +423,7 @@ body:has(.mp-feed[open]){overflow:hidden}.media .media-fallback{background:linea
 <script src="/assets/dx-auth.js?v=2"></script><script src="tool-links.js?v=20261226a" defer></script>
 <script defer src="/assets/dx-affiliate.js?v=20261227a"></script><script src="app.js?v=dx33" defer></script>
 <script src="/prompts/copy-nudge.js?v=20261223a" defer></script>
+<script src="/prompts/community.js?v=20261231a" defer></script>
 <script src="pwa.js" defer></script>
 <script src="/assets/dx-newsletter.js?v=20261227a" defer></script><section id="mp-analytics-panel" aria-labelledby="mp-analytics-title" hidden>
   <h2 id="mp-analytics-title" data-ko="방문 통계" data-en="Website analytics" data-ja="アクセス解析" data-zh="访问统计">방문 통계</h2>
