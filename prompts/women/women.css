@@ -1,0 +1,106 @@
+/* Muse AI Prompts — museaigen/awesome-muse-prompts (MIT) 126종 — /prompts/muse/
+   Builds on /assets/dx-toolkit.css (--tk-* tokens, light + dark). */
+.mu-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mu-hero-links .tk-quote-link{margin-top:0}
+
+/* 3초 사용법 */
+.mu-howto{margin:0 0 14px;padding:16px 18px 15px;border:1px solid var(--tk-line);border-radius:16px;background:var(--tk-card)}
+.mu-howto h2{margin:0 0 10px;font-size:1.04rem;font-weight:760;letter-spacing:-.03em;line-height:1.35;color:var(--tk-ink);word-break:keep-all;overflow-wrap:anywhere}
+.mu-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mu-step{min-width:0;padding:12px 13px;border:1px solid var(--tk-line);border-radius:13px;background:var(--tk-soft)}
+.mu-step h3{display:flex;align-items:center;gap:7px;margin:0;font-size:.9rem;font-weight:720;letter-spacing:-.02em;line-height:1.35;color:var(--tk-ink);word-break:keep-all;overflow-wrap:anywhere}
+.mu-num{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--tk-accent);color:var(--tk-accent-ink);font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mu-step p{margin:7px 0 0;font-size:.8rem;line-height:1.6;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+.mu-step p b{color:var(--tk-ink);font-weight:700}
+.mu-step code{font:600 .78em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tk-ink);background:var(--tk-card);border:1px solid var(--tk-line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere;word-break:break-word}
+
+/* 툴바 */
+.mu-toolbar{margin:0 0 10px}
+.mu-frow{display:flex;align-items:center;gap:8px;min-width:0;margin:8px 0 0}
+.mu-flabel{flex:none;min-width:38px;font-size:.74rem;font-weight:700;color:var(--tk-muted);letter-spacing:.01em}
+.mu-frow .tk-filters{flex:1;min-width:0}
+.mu-resultbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.mu-resultbar #muCount{font-size:.8rem;font-weight:650;color:var(--tk-muted);font-variant-numeric:tabular-nums}
+
+/* 카드 그리드 */
+.mu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;align-items:stretch}
+.mu-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--tk-line);border-radius:16px;background:var(--tk-card);overflow:hidden;box-shadow:0 1px 2px #17181b0a,0 10px 26px -24px #17181b40;transition:border-color .15s,box-shadow .15s}
+.mu-card:hover{border-color:var(--tk-accent);box-shadow:0 2px 4px #17181b12,0 14px 30px -24px #17181b52}
+.mu-card[hidden]{display:none!important}
+.mu-media{position:relative;display:block;width:100%;aspect-ratio:3/4;margin:0;padding:0;border:0;border-bottom:1px solid var(--tk-line);background:var(--tk-soft);overflow:hidden;cursor:pointer}
+.mu-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.mu-media:hover img{transform:scale(1.035)}
+.mu-media:focus-visible{outline:2px solid var(--tk-accent);outline-offset:-2px}
+.mu-badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:#0c0e14b8;color:#fff;font:700 9.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mu-badge.is-image{background:#5b4bd6d9}
+.mu-ratio{position:absolute;right:8px;top:8px;padding:3px 7px;border-radius:999px;background:#0c0e14b8;color:#fff;font:700 9.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mu-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#0c0e1499;color:#fff;font-size:14px;line-height:1;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff33;opacity:.92}
+.mu-body{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;padding:10px 11px 6px}
+.mu-title{margin:0;font-size:.9rem;font-weight:740;letter-spacing:-.025em;line-height:1.38;color:var(--tk-ink);word-break:keep-all;overflow-wrap:anywhere}
+.mu-sum{margin:0;font-size:.775rem;line-height:1.55;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+.mu-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:3px}
+.mu-chip{display:inline-flex;align-items:center;max-width:100%;padding:2px 7px;border-radius:999px;background:var(--tk-chip);color:var(--tk-chip-ink);font-size:.65rem;font-weight:650;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-chip.is-model{background:var(--tk-accent-soft);color:var(--tk-accent)}
+.mu-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 11px 11px}
+.mu-actions .tk-btn{flex:0 0 auto;min-height:36px;padding:6px 9px;font-size:.76rem;font-weight:700;white-space:nowrap}
+
+/* 푸터 안내 문구 */
+.mu-note{margin:12px 0 0;font-size:.76rem;line-height:1.55;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+.mu-note b{color:var(--tk-ink);font-weight:680}
+
+/* 원문 다이얼로그 */
+body.mu-page #tkDialog.tk-dialog{width:min(860px,calc(100vw - 20px))}
+.mu-dlg-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
+.mu-dlg-thumb{width:112px;aspect-ratio:3/4;border-radius:11px;overflow:hidden;border:1px solid var(--tk-line);background:var(--tk-soft)}
+.mu-dlg-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.mu-dlg-info{min-width:0;display:flex;flex-direction:column;gap:5px}
+.mu-dlg-en{margin:0;font-size:.84rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--tk-ink);overflow-wrap:anywhere}
+.mu-dlg-sum{margin:0;font-size:.86rem;line-height:1.55;color:var(--tk-ink);word-break:keep-all;overflow-wrap:anywhere}
+.mu-dlg-sub{margin:0;font-size:.78rem;line-height:1.5;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+.mu-dlg-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.mu-dlg-meta .mu-chip{font-size:.68rem}
+.mu-dlg-meta a.mu-chip{text-decoration:none;background:var(--tk-accent-soft);color:var(--tk-accent)}
+.mu-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 0}
+.mu-code-head .tk-code-label{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tk-muted)}
+.mu-code-head .tk-btn{flex:0 0 auto;min-height:34px;padding:5px 12px;font-size:.78rem;font-weight:700}
+body.mu-page .tk-dialog .mu-prompt{flex:none;margin:8px 0 0;max-height:46dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:500 12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 13px;border-radius:12px;background:var(--tk-code-bg);color:var(--tk-code-ink);border:1px solid var(--tk-line)}
+.mu-dlg-foot-note{margin:0;font-size:.72rem;line-height:1.5;color:var(--tk-muted);word-break:keep-all;overflow-wrap:anywhere}
+
+/* 출처 · 라이선스 */
+.mu-page .tk-attr-src p{margin:0}
+.mu-license{display:inline-block;margin-top:6px!important;padding:4px 10px;border-radius:8px;background:var(--tk-soft);border:1px solid var(--tk-line);font:700 .78rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tk-ink)}
+.mu-attr-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.mu-attr-list li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--tk-line);border-radius:999px;background:var(--tk-card);font-size:.73rem;font-weight:650;color:var(--tk-muted)}
+.mu-attr-list li b{color:var(--tk-ink);font-weight:740}
+.mu-page .tk-attr details{margin-top:10px}
+.mu-page .tk-attr details pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:260px;overflow:auto}
+
+body.mu-page .tk-empty p.mu-empty-sub{max-width:520px;margin-left:auto;margin-right:auto}
+
+@media(max-width:1040px){
+  .mu-grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+}
+@media(max-width:760px){
+  .mu-howto{padding:13px 13px 12px;border-radius:14px}
+  .mu-steps{grid-template-columns:1fr;gap:8px}
+  .mu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mu-card{border-radius:14px}
+  .mu-body{padding:8px 9px 5px;gap:4px}
+  .mu-title{font-size:.84rem;line-height:1.36}
+  .mu-sum{font-size:.72rem;line-height:1.5}
+  .mu-tags{display:none}
+  .mu-actions{padding:6px 9px 9px;gap:5px}
+  .mu-actions .tk-btn{min-height:34px;padding:5px 7px;font-size:.72rem}
+  .mu-play{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:12px}
+  .mu-badge,.mu-ratio{padding:2px 6px;font-size:8.5px}
+  .mu-dlg-top{grid-template-columns:78px minmax(0,1fr);gap:10px}
+  .mu-dlg-thumb{width:78px;border-radius:9px}
+  .mu-frow{align-items:flex-start}
+  .mu-flabel{padding-top:6px}
+}
+@media(max-width:380px){
+  .mu-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .mu-card,.mu-media img{transition:none}
+}
