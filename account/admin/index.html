@@ -27,7 +27,9 @@ a{color:inherit}
 /* shell */
 .ad-shell{display:grid;grid-template-columns:244px minmax(0,1fr);max-width:1360px;margin:0 auto;min-height:100vh;background:linear-gradient(to right,var(--side) 243px,var(--line) 243px,var(--line) 244px,var(--bg) 244px)}
 .ad-side{background:var(--side);border-right:1px solid var(--line);padding:20px 14px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}
-.ad-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+.ad-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;text-decoration:none;color:inherit}
+.ad-brand:hover{text-decoration:none;color:inherit}
+.ad-brand:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
 .ad-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.04em;flex:none}
 .ad-brand-name{display:flex;flex-direction:column;font-size:14.5px;font-weight:750;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
 .ad-brand-name small{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-top:2px}
@@ -157,7 +159,7 @@ html[data-dx-theme=dark] .ad-partner.pending{border-color:#4d3b12}
 <body>
 <div class="ad-shell">
 <aside class="ad-side" aria-label="운영 메뉴">
-  <div class="ad-brand"><span class="ad-mark" aria-hidden="true">D</span><span class="ad-brand-name">DX STUDIO<small>Admin</small></span></div>
+  <a class="ad-brand" href="/" aria-label="DX STUDIO 홈으로"><span class="ad-mark" aria-hidden="true">D</span><span class="ad-brand-name">DX STUDIO<small>Admin</small></span></a>
   <p class="ad-side-label">Overview</p>
 <div class="ad-tabs" role="tablist" aria-label="운영 대시보드 영역">
   <button type="button" role="tab" id="tabBtn-summary" class="on" aria-selected="true" data-tab="summary">핵심 요약</button>
