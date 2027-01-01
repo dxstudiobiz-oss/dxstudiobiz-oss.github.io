@@ -461,7 +461,7 @@
   </div>
 </section>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
-<script defer src="/assets/web-monetization.js?v=20261227a"></script>
+<script defer src="/assets/web-monetization.js?v=20270101a"></script>
 
 <script>
 (function(){
@@ -754,10 +754,13 @@
   function renderTraffic(){
     if(!trafficBox || !trafficData) return;
     var d = trafficData;
-    if(trafficKicker) trafficKicker.textContent = tr('최근 30일 실측 트래픽', 'Measured traffic · last 30 days', '直近30日の実測トラフィック', '最近 30 天实测流量');
-    if(trafficPeriod) trafficPeriod.textContent = (d.period && d.period.from && d.period.to) ? d.period.from + ' – ' + d.period.to + ' (UTC)' : '';
+    if(trafficKicker) trafficKicker.textContent = tr('실측 트래픽 · 일별 고유 방문자 합', 'Measured traffic · sum of daily unique visitors', '実測トラフィック · 日別ユニーク訪問者の合計', '实测流量 · 每日独立访客之和');
+    var tDays = Number(d.days_with_data) || 0;
+    var tFrom = d.first_day || (d.period && d.period.from) || '';
+    var tTo = (d.period && d.period.to) || '';
+    if(trafficPeriod) trafficPeriod.textContent = (tFrom && tTo) ? tFrom + ' – ' + tTo + ' (UTC) · ' + (tDays ? tDays + tr('일', ' days', '日', ' 天') : '') : '';
     var stats = [
-      { k: tr('30일 방문자', 'Visitors · 30 days', '30日間の訪問者', '30 天访客'), v: trafficNum(d.visitors) },
+      { k: tr('일별 고유 방문자 합 (재방문 중복)', 'Daily unique visitors (sum)', '日別ユニーク訪問者の合計', '每日独立访客之和'), v: trafficNum(d.visitors) },
       { k: tr('페이지뷰', 'Page views', 'ページビュー', '页面浏览'), v: trafficNum(d.page_views) },
       { k: tr('요청', 'Requests', 'リクエスト', '请求'), v: trafficNum(d.requests) }
     ];
@@ -776,10 +779,10 @@
     }
     if(trafficFoot){
       trafficFoot.textContent = tr(
-        '출처: Cloudflare Analytics (dxstudio.dev) · 갱신 ' + (d.updated_at_kst || '') + ' · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 요청 수 기준',
-        'Source: Cloudflare Analytics (dxstudio.dev) · updated ' + (d.updated_at_kst || '') + ' · visitors = daily unique visitors summed (repeat visits counted again) · countries by requests',
-        '出典: Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 訪問者は日別ユニーク訪問者の合計（再訪問は重複計上）、国はリクエスト数基準',
-        '来源：Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 访客为每日独立访客之和（重复访问再次计数），国家按请求数统计'
+        '출처: Cloudflare Analytics (dxstudio.dev) · 갱신 ' + (d.updated_at_kst || '') + ' · 방문자는 일별 고유 방문자 합(재방문 중복 포함 · 30일 순방문자 아님)',
+        'Source: Cloudflare Analytics (dxstudio.dev) · updated ' + (d.updated_at_kst || '') + ' · visitors = daily unique visitors summed (repeat visits counted again, not 30-day unique visitors)',
+        '出典: Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 訪問者は日別ユニーク訪問者の合計（再訪問は重複計上・30日間のユニーク訪問者ではありません）',
+        '来源：Cloudflare Analytics (dxstudio.dev) · 更新 ' + (d.updated_at_kst || '') + ' · 访客为每日独立访客之和（重复访问再次计数，不是 30 天去重访客）'
       );
     }
     trafficBox.hidden = false;

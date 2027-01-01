@@ -107,6 +107,9 @@ def build_stats(groups: list[dict], now: datetime, date_from: str, date_to: str)
                 countries[code] = countries.get(code, 0) + int(row.get("requests") or 0)
 
     top = sorted(countries.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_COUNTRIES]
+    first_day = ""
+    if groups:
+        first_day = ((groups[0].get("dimensions") or {}).get("date") or "").strip()
     return {
         "zone": "dxstudio.dev",
         "source": "Cloudflare Analytics (httpRequests1dGroups)",
@@ -114,6 +117,9 @@ def build_stats(groups: list[dict], now: datetime, date_from: str, date_to: str)
         "updated_at_kst": now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
         "period": {"from": date_from, "to": date_to, "days": WINDOW_DAYS, "timezone": "UTC"},
         "days_with_data": len(groups),
+        # First UTC day that actually has data (the domain went live 2026-12-07;
+        # 12-01..12-06 have no rows). Used for honest "first_day ~ to (N days)" labels.
+        "first_day": first_day or date_from,
         # Sum of Cloudflare's daily unique visitors (uniq.uniques) over the window.
         "visitors": visitors,
         "page_views": page_views,

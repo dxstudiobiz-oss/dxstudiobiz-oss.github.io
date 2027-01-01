@@ -46,7 +46,12 @@ window.DX_TOOL_LINKS = {
     submagic:   { name: "Submagic",   url: "https://dxstudio.dev/go/submagic/",    affiliate: true },
     opusclip:   { name: "OpusClip",   url: "https://dxstudio.dev/go/opusclip/",    affiliate: true },
     higgsfield: { name: "Higgsfield", url: "https://dxstudio.dev/go/higgsfield/",  affiliate: true },
-    firecrawl:  { name: "Firecrawl",  url: "https://dxstudio.dev/go/firecrawl/",   affiliate: true }
+    firecrawl:  { name: "Firecrawl",  url: "https://dxstudio.dev/go/firecrawl/",   affiliate: true },
+
+    /* ── 2027-01-01 추가: 영상 생성 제휴 pollo · 신규 승인 fishaudio · kolbo (CodeRabbit은 리다이렉트 금지 조건이라 넣지 않음) ── */
+    pollo:      { name: "Pollo AI",    url: "https://dxstudio.dev/go/pollo/",      affiliate: true },
+    fishaudio:  { name: "Fish Audio",  url: "https://dxstudio.dev/go/fishaudio/",  affiliate: true },
+    kolbo:      { name: "Kolbo.AI",    url: "https://dxstudio.dev/go/kolbo/",      affiliate: true }
   },
   /* catalog model name → tool key (unlisted model = button hidden) */
   models: {
@@ -80,5 +85,7 @@ window.DX_TOOL_LINKS = {
     "Ovi 11": "ovi",
     "MOVA 360p (Emu3.5)": "mova",
     "MOVA 360p (NanoBanana 2)": "mova"
-  }
+  },
+  /* 복사 직후 추천 버튼(프롬프트 → 영상 호환 제휴 생성 서비스). 순서대로 표시 */
+  videoReco: ["pixverse", "higgsfield", "pixeldojo", "pollo"]
 };

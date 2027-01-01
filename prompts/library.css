@@ -332,6 +332,18 @@ body.library{
 .library .mp-tool-open-note{font-size:.74rem;line-height:1.35;color:#b1adbf}
 @media(max-width:760px){.library .mp-tool-open{padding:9px 11px}.library .mp-tool-open-k{font-size:.85rem}.library .mp-tool-open-note{font-size:.7rem}}
 
+/* ── 복사 직후 비팝업 제휴 추천 (2027-01-01) ─────────────────────── */
+.library .mp-copy-reco{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;padding:9px 11px;border:1px solid #45405a;border-radius:9px;background:#1d1c24;color:#e9e3ff;font-size:.8rem;line-height:1.35}
+.library .mp-copy-reco[hidden]{display:none!important}
+.library .mp-copy-reco-k{font-weight:700;letter-spacing:-.01em}
+.library .mp-copy-reco-btns{display:flex;flex-wrap:wrap;gap:6px}
+.library .mp-copy-reco-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 11px;border:1px solid #45405a;border-radius:999px;background:#262338;color:#f1eefb;font-size:.78rem;font-weight:680;text-decoration:none;white-space:nowrap}
+.library .mp-copy-reco-btn:hover,.library .mp-copy-reco-btn:focus-visible{border-color:#a998e8;background:#2e2a42;color:#fff;text-decoration:none}
+.library .mp-copy-reco-close{flex:none;margin-left:auto;width:30px;height:30px;border:1px solid #45405a;border-radius:999px;background:transparent;color:#b6b3c3;font-size:1rem;line-height:1;cursor:pointer}
+.library .mp-copy-reco-close:hover,.library .mp-copy-reco-close:focus-visible{color:#fff;border-color:#a998e8}
+.library .mp-copy-reco-note{flex-basis:100%;font-size:.68rem;color:#a7a5af}
+@media(max-width:760px){.library .mp-copy-reco{padding:8px 10px}.library .mp-copy-reco-k{font-size:.76rem}.library .mp-copy-reco-btn{min-height:34px;padding:6px 11px;font-size:.75rem}}
+
 /* ── 카테고리 5탭 허브 (2026-12-30) ─────────────────────────────── */
 .library .mp-hub{margin:0 0 16px}
 .library .mp-hub-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}

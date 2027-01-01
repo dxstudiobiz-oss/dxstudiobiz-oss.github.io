@@ -1,0 +1,9 @@
+{
+  "updated_at": "2027-01-01",
+  "note": "Conditional sponsor slots on /prompts/, /styles/, /motion/, /. When a slot has active=false (or no name/url) the slot element stays hidden (display:none, 0px) — no empty banner is shown. To fill a slot, set active=true, id, name, url, tagline (localized fields optional).",
+  "slots": {
+    "prompts-top": { "active": false, "id": "", "name": "", "url": "", "tagline": "", "tagline_en": "", "tagline_ja": "", "tagline_zh": "" },
+    "styles-top": { "active": false, "id": "", "name": "", "url": "", "tagline": "", "tagline_en": "", "tagline_ja": "", "tagline_zh": "" },
+    "motion-top": { "active": false, "id": "", "name": "", "url": "", "tagline": "", "tagline_en": "", "tagline_ja": "", "tagline_zh": "" }
+  }
+}

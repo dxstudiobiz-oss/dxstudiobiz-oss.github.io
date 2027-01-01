@@ -396,17 +396,18 @@
     if(!trafficEl || !trafficData) return;
     var v = Number(trafficData.visitors).toLocaleString('en-US');
     var p = Number(trafficData.page_views).toLocaleString('en-US');
+    var days = Number(trafficData.days_with_data) || 0;
     trafficEl.innerHTML = tr(
-      'dxstudio.dev 최근 30일 · 방문자 <b>' + v + '</b>명 · 페이지뷰 <b>' + p + '</b> →',
-      'dxstudio.dev last 30 days · <b>' + v + '</b> visitors · <b>' + p + '</b> pageviews →',
-      'dxstudio.dev 直近30日 · 訪問者 <b>' + v + '</b>人 · ページビュー <b>' + p + '</b> →',
-      'dxstudio.dev 最近 30 天 · 访客 <b>' + v + '</b> 人 · 页面浏览 <b>' + p + '</b> →'
+      'dxstudio.dev · ' + days + '일 집계 · 일별 고유 방문자 합 <b>' + v + '</b>명 · 페이지뷰 <b>' + p + '</b> →',
+      'dxstudio.dev · ' + days + ' days measured · daily unique visitors (sum) <b>' + v + '</b> · pageviews <b>' + p + '</b> →',
+      'dxstudio.dev · 実測' + days + '日 · 日別ユニーク訪問者の合計 <b>' + v + '</b>人 · ページビュー <b>' + p + '</b> →',
+      'dxstudio.dev · 实测 ' + days + ' 天 · 每日独立访客之和 <b>' + v + '</b> 人 · 页面浏览 <b>' + p + '</b> →'
     );
     trafficEl.title = tr(
-      'dxstudio.dev 전체 사이트 최근 30일 실측 트래픽 · 상세 보기',
-      'dxstudio.dev whole-site traffic, last 30 days (Cloudflare) · View details',
-      'dxstudio.dev サイト全体の直近30日実測トラフィック · 詳細を見る',
-      'dxstudio.dev 全站最近 30 天实测流量 · 查看详情'
+      'dxstudio.dev 전체 사이트 실측 트래픽 · 일별 고유 방문자 합(재방문 중복 포함) · 상세 보기',
+      'dxstudio.dev whole-site traffic · daily unique visitor sum (repeat visits counted again) · View details',
+      'dxstudio.dev サイト全体の実測トラフィック · 日別ユニーク訪問者の合計（再訪問は重複計上）· 詳細を見る',
+      'dxstudio.dev 全站实测流量 · 每日独立访客之和（重复访问再次计数）· 查看详情'
     );
     trafficEl.hidden = false;
   }

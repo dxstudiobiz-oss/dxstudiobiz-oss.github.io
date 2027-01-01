@@ -10,6 +10,7 @@
     "timezone": "UTC"
   },
   "days_with_data": 25,
+  "first_day": "2026-12-07",
   "visitors": 126996,
   "page_views": 235985,
   "requests": 3261833,

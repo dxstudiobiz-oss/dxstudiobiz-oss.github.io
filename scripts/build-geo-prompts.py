@@ -195,7 +195,9 @@ def model_head(model, slug, count, kcnt, title, desc, url, ld_blocks):
         '<link rel="stylesheet" href="/prompts/style.css?v=dx6">'
         '<link rel="stylesheet" href="/assets/dx-platform.css?v=20261223-mob1">'
         '<script defer src="/assets/dx-platform.js?v=20261218-hub1"></script>'
-        f'<style>{EXTRA_CSS}</style></head>'
+        f'<style>{EXTRA_CSS}</style>'
+        '<script defer src="/assets/web-monetization-config.js?v=20261209a"></script>'
+        '<script defer src="/assets/web-monetization.js?v=20270101a"></script></head>'
     )
     return head
 

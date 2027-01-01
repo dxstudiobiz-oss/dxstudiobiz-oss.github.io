@@ -59,11 +59,20 @@
   };
   var arcade = path === "/games/arcade/" || path === "/games/arcade/index.html";
   var note = path.match(/^\/notes\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  // 2027-01-01: MotionPrompt model pages (/prompts/models/<slug>/) get their own tracked route
+  // instead of falling back to "/".
+  var modelSlug = path.match(/^\/prompts\/models\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  var modelIndex = path === "/prompts/models/" || path === "/prompts/models/index.html";
   var route = routes[path];
   if (!route && !arcade && note) {
     var noteTitle = (document.title || "").replace(/\s+/g, " ").trim().slice(0, 90);
     route = ["/notes/" + note[1] + "/", noteTitle || "Notes — DX STUDIO"];
   }
+  if (!route && modelSlug) {
+    var modelTitle = (document.title || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    route = ["/prompts/models/" + modelSlug[1] + "/", modelTitle || "MotionPrompt — Model prompts"];
+  }
+  if (!route && modelIndex) route = ["/prompts/models/", "MotionPrompt — Model prompts"];
   if (!route) route = arcade ? ["/games/arcade/", "DX STUDIO — Mini Games"] : ["/", "DX STUDIO"];
   var pageLocation = window.location.origin + route[0];
 
@@ -91,8 +100,8 @@
   }
 
   // Conversion events: only fixed event names and non-personal fields are accepted.
-  var EVENTS = ["create_order", "create_quote", "gumroad_click", "paypal_click", "sponsor_inquiry_click", "motion_copy_prompt", "motion_copy_css"];
-  var PARAMS = ["source", "topic", "package", "amount", "preset"];
+  var EVENTS = ["create_order", "create_quote", "gumroad_click", "paypal_click", "sponsor_inquiry_click", "sponsor_click", "motion_copy_prompt", "motion_copy_css"];
+  var PARAMS = ["source", "topic", "package", "amount", "preset", "slot", "sponsor_id"];
   window.dxTrack = function (event, params) {
     if (!started || choice !== "allow" || EVENTS.indexOf(event) === -1) return;
     var clean = { page_location: pageLocation };

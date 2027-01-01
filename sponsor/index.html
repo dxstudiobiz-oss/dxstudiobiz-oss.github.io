@@ -174,6 +174,7 @@ html[data-dx-theme=dark] .sp-hero{background:radial-gradient(940px 460px at 88% 
 .hero-badge .dx-partner{font-size:12.5px;padding:5px 13px 5px 11px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero-note{margin-top:15px;font-size:12.5px;color:var(--dim);font-weight:550;line-height:1.5}
+.hero-flow{margin-top:6px;font-size:12.5px;color:var(--ink-2);font-weight:650;line-height:1.5}
 
 /* hero price card */
 .sp-pricecard{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;box-shadow:0 30px 60px -44px rgba(13,17,23,.45),0 2px 6px rgba(13,17,23,.04)}
@@ -241,6 +242,9 @@ html[data-dx-theme=dark] .pace-formula{color:var(--muted)}
 .ctry-val{font-family:var(--display);font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .ctry-pct{font-family:var(--mono);font-size:12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .ctry-note{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
+.ctry-hk{margin-top:4px;font-size:12px;line-height:1.6;color:var(--muted)}
+.ctry-ga4{margin-top:10px;padding:11px 13px;border:1px dashed var(--line-2);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px 12px}
+.ctry-ga4 b{font-weight:700}
 .aud-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .aud{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px}
 .aud-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
@@ -353,6 +357,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
 .btn-pp-line{border-color:var(--pp-line);background:transparent;color:var(--pp-ink)}
 .btn-pp-line:hover{border-color:var(--pp-acc);color:var(--pp-acc)}
 .pp-note{margin-top:14px;font-size:12px;line-height:1.65;color:var(--pp-dim)}
+.pp-cpm{margin-top:8px;font-size:12px;line-height:1.55;color:var(--pp-dim)}
 .terms{display:grid;gap:0}
 .terms li{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--pp-line);align-items:flex-start}
 .terms li:first-child{border-top:0;padding-top:4px}
@@ -490,14 +495,15 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
           <a class="btn btn-line" href="mailto:kslee@dxstudio.dev?subject=DX%20STUDIO%20Founding%20Sponsor%20(%2449%2Fmo)" data-i18n="cta_email">kslee@dxstudio.dev 이메일 보내기</a>
         </div>
         <p class="hero-note" data-i18n="hero_note">계약 기간 자유 · 언제든 해지 가능 · 클릭·노출 리포트 제공</p>
+        <p class="hero-flow" data-i18n="hero_flow">진행 순서: 문의 → 1영업일 내 회신 → PayPal 인보이스 → 게재</p>
       </div>
 
-      <aside class="sp-pricecard" aria-label="Featured Top Listing · 3 sites — $49 / month">
+      <aside class="sp-pricecard" aria-label="Featured Top Listing · 3 sites — $49 / 30 days">
         <div class="pc-top">
           <span class="pc-tag" data-i18n="hero_card_tag">FEATURED TOP LISTING · 3 SITES</span>
           <span class="pc-slot">1 / 1</span>
         </div>
-        <div class="pc-price"><span class="cur">$</span>49<span class="mo" data-i18n="per_month">/ 월</span></div>
+        <div class="pc-price"><span class="cur">$</span>49<span class="mo" data-i18n="per_month">/ 30일</span></div>
         <p class="pc-line" data-i18n="hero_card_line">세 곳 전체 상단 고정 · 1자리 한정</p>
         <ul class="pc-list">
           <li data-i18n="pc_li1">Featured Top Listing · $29~$99 / 30일 (1사이트 $29 · 세 곳 $49 · 프리미엄 $99)</li>
@@ -520,39 +526,42 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
 
       <div class="stats">
         <div class="stat">
-          <span class="stat-k" data-i18n="tr_k_visitors">방문자 · 30일</span>
-          <strong class="stat-v"><span id="tsVisitors">55,967</span></strong>
-          <span class="stat-sub" id="tsVisitorsSub">일별 고유 방문자 합(재방문 중복 포함) · 월 환산 ≈ 88k+</span>
+          <span class="stat-k" id="tsVisitorsK" data-i18n="tr_k_visitors">일별 고유 방문자 합 · 2026-12-07~2026-12-31 (25일)</span>
+          <strong class="stat-v"><span id="tsVisitors">126,996</span></strong>
+          <span class="stat-sub" id="tsVisitorsSub">IP 기준 하루 단위 고유 방문자의 합 · 재방문자는 날마다 다시 셈 (30일 순방문자 아님)</span>
         </div>
         <div class="stat">
-          <span class="stat-k" data-i18n="tr_k_pv">페이지뷰 · 30일</span>
-          <strong class="stat-v"><span id="tsPv">90,792</span></strong>
-          <span class="stat-sub" id="tsPvSub">30일 누적 페이지뷰 · 월 환산 ≈ 143k+</span>
+          <span class="stat-k" id="tsPvK" data-i18n="tr_k_pv">페이지뷰 · 실측 25일 (봇 포함)</span>
+          <strong class="stat-v"><span id="tsPv">235,985</span></strong>
+          <span class="stat-sub" id="tsPvSub">누적 페이지뷰 · 크롤러·스크래퍼 포함</span>
         </div>
         <div class="stat">
-          <span class="stat-k" data-i18n="tr_k_req">요청 · 30일</span>
-          <strong class="stat-v"><span id="tsReq">1,325,481</span></strong>
-          <span class="stat-sub" id="tsReqSub">모든 리소스 요청 · 월 환산 ≈ 2M+</span>
+          <span class="stat-k" id="tsReqK" data-i18n="tr_k_req">요청 · 실측 25일</span>
+          <strong class="stat-v"><span id="tsReq">3,261,833</span></strong>
+          <span class="stat-sub" id="tsReqSub">모든 리소스 요청 (JS·이미지·데이터 포함)</span>
         </div>
         <div class="stat">
           <span class="stat-k" data-i18n="tr_k_days">데이터 일수</span>
-          <strong class="stat-v"><span id="tsDays">19</span><small data-i18n="unit_days">일</small></strong>
-          <span class="stat-sub" id="tsDaysSub">30일 중 실측 집계일</span>
+          <strong class="stat-v"><span id="tsDays">25</span><small data-i18n="unit_days">일</small></strong>
+          <span class="stat-sub" id="tsDaysSub">30일 창 중 실측 집계일 · 2026-12-07~2026-12-31 (25일) · 그 이전은 도메인 연결 전</span>
         </div>
       </div>
 
       <div class="pace">
         <div class="pace-main">
-          <span class="pace-k" data-i18n="tr_pace_k">월 환산 페이지뷰 페이스</span>
-          <div class="pace-val"><span class="hi" id="tsPace">≈ 143k+</span><span class="pace-unit" data-i18n="tr_pace_unit">PV / 월</span></div>
+          <span class="pace-k" data-i18n="tr_real_k">최근 7일 실측 (2026-12-25~31) · 봇 포함</span>
+          <div class="pace-val"><span class="hi" id="tsRealPv">156.6k</span><span class="pace-unit" data-i18n="tr_real_unit">페이지뷰 · 봇 약 38% 포함</span></div>
         </div>
-        <p class="pace-formula" id="tsFormula">90,792 PV ÷ 19일 × 30일 = 143,356 PV</p>
+        <div class="pace-notes">
+          <p class="pace-formula" id="tsRealNote" data-i18n="tr_real_note">사람 브라우저 추정 ≈ 9.7만 PV / 7일 · 방문 116.7k 중 봇 ≈ 50.7% (Go 스크래퍼 45.6k + 명시 크롤러 13.6k) — 월 환산·외삽 없음</p>
+          <p class="pace-formula" id="tsGa4Note" data-i18n="tr_ga4_note">GA4 동의 사용자 2026-12: 9,315명 (하한 · 동의한 방문자만 집계, 동의율 미상)</p>
+        </div>
         <div class="pace-upd">
           <small><span data-i18n="tr_upd_k">갱신 시각</span> · <span class="live-dot is-off" id="tsState">저장된 실측값</span></small>
-          <b id="tsUpdated">2026-12-26 08:17 KST</b>
+          <b id="tsUpdated">2027-01-01 08:59 KST</b>
         </div>
       </div>
-      <p class="traffic-foot" id="tsFoot">출처: Cloudflare Analytics (dxstudio.dev) · 기간 2026-11-25 – 2026-12-25 (UTC) · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 요청 수 기준 · 매일 자동 갱신</p>
+      <p class="traffic-foot" id="tsFoot">출처: Cloudflare Analytics (dxstudio.dev) · 실측 2026-12-07 – 2026-12-31 (UTC) · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 전체 요청 대비 비중 · 매일 자동 갱신</p>
 
       <div class="mcp-row">
         <a class="mcp-chip" href="https://serverdex.io/server/io-github-dxstudiobiz-oss-motionprompt-mcp" target="_blank" rel="noopener">
@@ -575,18 +584,23 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
 
       <div class="ctry-card">
         <div class="ctry-head">
-          <h3 data-i18n="au_chart_h">국가별 요청 비중</h3>
-          <span id="ctryTotal">상위 5개국 합계 1,007,026 요청</span>
+          <h3 data-i18n="au_chart_h">국가별 요청 비중 (전체 요청 대비)</h3>
+          <span id="ctryTotal">전체 요청 3,261,833건 중 상위 5개국</span>
         </div>
-        <div class="ctry-stack" id="ctryStack" aria-hidden="true"><i style="width:31.19%;background:#E8B62B"></i><i style="width:28.41%;background:#6250bc"></i><i style="width:22.64%;background:#2f7d5b"></i><i style="width:10.04%;background:#d9793f"></i><i style="width:7.71%;background:#1f4fd8"></i></div>
+        <div class="ctry-stack" id="ctryStack" aria-hidden="true"><i style="width:23.58%;background:#E8B62B"></i><i style="width:19.67%;background:#6250bc"></i><i style="width:14.06%;background:#2f7d5b"></i><i style="width:9.69%;background:#d9793f"></i><i style="width:4.68%;background:#1f4fd8"></i></div>
         <ol class="ctry-list" id="ctryList">
-          <li class="ctry-row"><span class="ctry-code">US</span><span class="ctry-name">미국</span><span class="ctry-track"><span class="ctry-bar" style="width:100%;background:#E8B62B"></span></span><span class="ctry-val">314,140</span><span class="ctry-pct">31.2%</span></li>
-          <li class="ctry-row"><span class="ctry-code">JP</span><span class="ctry-name">일본</span><span class="ctry-track"><span class="ctry-bar" style="width:91.1%;background:#6250bc"></span></span><span class="ctry-val">286,102</span><span class="ctry-pct">28.4%</span></li>
-          <li class="ctry-row"><span class="ctry-code">KR</span><span class="ctry-name">대한민국</span><span class="ctry-track"><span class="ctry-bar" style="width:72.6%;background:#2f7d5b"></span></span><span class="ctry-val">228,040</span><span class="ctry-pct">22.6%</span></li>
-          <li class="ctry-row"><span class="ctry-code">HK</span><span class="ctry-name">홍콩</span><span class="ctry-track"><span class="ctry-bar" style="width:32.2%;background:#d9793f"></span></span><span class="ctry-val">101,080</span><span class="ctry-pct">10.0%</span></li>
-          <li class="ctry-row"><span class="ctry-code">ID</span><span class="ctry-name">인도네시아</span><span class="ctry-track"><span class="ctry-bar" style="width:24.7%;background:#1f4fd8"></span></span><span class="ctry-val">77,664</span><span class="ctry-pct">7.7%</span></li>
+          <li class="ctry-row"><span class="ctry-code">US</span><span class="ctry-name">미국</span><span class="ctry-track"><span class="ctry-bar" style="width:100%;background:#E8B62B"></span></span><span class="ctry-val">769,398</span><span class="ctry-pct">23.6%</span></li>
+          <li class="ctry-row"><span class="ctry-code">JP</span><span class="ctry-name">일본</span><span class="ctry-track"><span class="ctry-bar" style="width:83.4%;background:#6250bc"></span></span><span class="ctry-val">641,541</span><span class="ctry-pct">19.7%</span></li>
+          <li class="ctry-row"><span class="ctry-code">KR</span><span class="ctry-name">대한민국</span><span class="ctry-track"><span class="ctry-bar" style="width:59.6%;background:#2f7d5b"></span></span><span class="ctry-val">458,610</span><span class="ctry-pct">14.1%</span></li>
+          <li class="ctry-row"><span class="ctry-code">HK</span><span class="ctry-name">홍콩</span><span class="ctry-track"><span class="ctry-bar" style="width:41.1%;background:#d9793f"></span></span><span class="ctry-val">316,024</span><span class="ctry-pct">9.7%</span></li>
+          <li class="ctry-row"><span class="ctry-code">ID</span><span class="ctry-name">인도네시아</span><span class="ctry-track"><span class="ctry-bar" style="width:19.9%;background:#1f4fd8"></span></span><span class="ctry-val">152,818</span><span class="ctry-pct">4.7%</span></li>
         </ol>
-        <p class="ctry-note" id="ctryNote">US · JP · KR 세 나라가 상위 5개국 요청의 82.3%를 차지합니다.</p>
+        <p class="ctry-note" id="ctryNote">US · JP · KR 세 나라가 전체 요청의 57.3%를 차지합니다.</p>
+        <p class="ctry-hk" id="ctryHkNote" data-i18n="au_hk_note">HK 요청의 약 23%는 자동 스크래퍼(Go-http-client) — 사람 기준 비중은 이보다 낮습니다.</p>
+        <div class="ctry-ga4">
+          <b data-i18n="au_ga4_h">GA4 동의 사용자 기준 (2026-12 · 9,315명 = 하한)</b>
+          <span>CN 22.4% · JP 16.9% · US 15.7% · KR 11.7% · HK 6.2%</span>
+        </div>
       </div>
 
       <div class="aud-grid">
@@ -716,9 +730,9 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       </header>
 
       <p class="feat-live">
-        <span class="feat-live-k" data-i18n="ft_live_k">실측 트래픽 · 최근 30일</span>
-        <b><span id="featVisitors">55,967</span><small data-i18n="ft_live_v">방문자</small></b>
-        <b><span id="featPv">90,792</span><small data-i18n="ft_live_pv">페이지뷰</small></b>
+        <span class="feat-live-k" data-i18n="ft_live_k">실측 트래픽 · 일별 고유 방문자 합</span>
+        <b><span id="featVisitors">126,996</span><small data-i18n="ft_live_v">일별 고유 방문자 합</small></b>
+        <b><span id="featPv">235,985</span><small data-i18n="ft_live_pv">페이지뷰 (봇 포함)</small></b>
         <span data-i18n="ft_live_asof">Cloudflare Analytics · 매일 자동 갱신</span>
       </p>
 
@@ -788,14 +802,15 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       <div class="price-panel">
         <div class="price-left">
           <span class="pp-eyebrow" data-i18n="pr_eyebrow">FEATURED TOP LISTING · 3 SITES</span>
-          <div class="price-big"><span class="cur">$</span>49<span class="per" data-i18n="per_month">/ 월</span></div>
+          <div class="price-big"><span class="cur">$</span>49<span class="per" data-i18n="per_month">/ 30일</span></div>
           <p class="pp-tag" data-i18n="pr_tag">창립 단독 스폰서 · 1자리 한정</p>
-          <p class="pp-sub" data-i18n="pr_price_sub">월 $49 · 3곳 전체 노출 · 30일 고정</p>
+          <p class="pp-sub" data-i18n="pr_price_sub">$49 / 30일 · 3곳 전체 노출 · 1자리 단독</p>
           <div class="pp-ctas">
             <a class="btn btn-gold" href="/quote/?topic=sponsor" data-i18n="cta_book">이 자리 예약하기</a>
             <a class="btn btn-pp-line" href="mailto:kslee@dxstudio.dev?subject=DX%20STUDIO%20Founding%20Sponsor%20(%2449%2Fmo)" data-i18n="cta_email">kslee@dxstudio.dev 이메일 보내기</a>
           </div>
-          <p class="pp-note" data-i18n="pr_note">버튼을 누르면 견적 문의 폼에 스폰서 슬롯($49/mo · 1자리 단독) 내용이 미리 채워집니다. 문의 후 조건을 확정하면 게재를 시작합니다.</p>
+          <p class="pp-note" data-i18n="pr_note">버튼을 누르면 견적 문의 폼에 스폰서 슬롯($49/30일 · 1자리 단독) 내용이 미리 채워집니다. 문의 후 조건을 확정하면 게재를 시작합니다.</p>
+          <p class="pp-cpm" id="ppCpm" data-i18n="pr_cpm">사람 PV 기준 CPM ≈ $0.12 — 최근 7일 사람 추정 9.7만 PV를 30일로 환산(≈42만 PV)해 $49 ÷ 420 × 1,000. (30일 환산은 추정치)</p>
         </div>
 
         <ul class="terms">
@@ -855,7 +870,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
   </div>
 </section>
 <script defer src="/assets/web-monetization-config.js?v=20261209a"></script>
-<script defer src="/assets/web-monetization.js?v=20261227a"></script>
+<script defer src="/assets/web-monetization.js?v=20270101a"></script>
 
 <script>
 (function(){
@@ -865,18 +880,19 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
 
   /* ---------- static fallback (matches assets/data/traffic-stats.json) ---------- */
   var FALLBACK = {
-    visitors: 55967,
-    page_views: 90792,
-    requests: 1325481,
-    days_with_data: 19,
-    updated_at_kst: '2026-12-26 08:17 KST',
-    period: { from: '2026-11-25', to: '2026-12-25', days: 30 },
+    visitors: 126996,
+    page_views: 235985,
+    requests: 3261833,
+    days_with_data: 25,
+    first_day: '2026-12-07',
+    updated_at_kst: '2027-01-01 08:59 KST',
+    period: { from: '2026-12-01', to: '2026-12-31', days: 30 },
     top_countries: [
-      { code: 'US', requests: 314140 },
-      { code: 'JP', requests: 286102 },
-      { code: 'KR', requests: 228040 },
-      { code: 'HK', requests: 101080 },
-      { code: 'ID', requests: 77664 }
+      { code: 'US', requests: 769398 },
+      { code: 'JP', requests: 641541 },
+      { code: 'KR', requests: 458610 },
+      { code: 'HK', requests: 316024 },
+      { code: 'ID', requests: 152818 }
     ]
   };
 
@@ -912,7 +928,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       cta_email: 'kslee@dxstudio.dev 이메일 보내기',
       hero_note: '계약 기간 자유 · 언제든 해지 가능 · 클릭·노출 리포트 제공',
       hero_card_tag: 'FEATURED TOP LISTING · 3 SITES',
-      per_month: '/ 월',
+      per_month: '/ 30일',
       hero_card_line: '세 곳 전체 상단 고정 · 1자리 한정',
       pc_li1: 'Featured Top Listing · $29~$99 / 30일 (1사이트 $29 · 세 곳 $49 · 프리미엄 $99)',
       pc_li2: 'MotionPrompt · Styles · UI Motion 세 곳 상단 노출',
@@ -921,31 +937,35 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_kicker: '실측 트래픽 · CLOUDFLARE ANALYTICS',
       tr_h2: '지금 이 사이트의 실측 트래픽',
       tr_sub: 'Cloudflare Analytics 실측값을 매일 자동 갱신해 이 페이지에 그대로 불러옵니다.',
-      tr_k_visitors: '방문자 · 30일',
-      tr_sub_visitors: '일별 고유 방문자 합(재방문 중복 포함)',
-      tr_k_pv: '페이지뷰 · 30일',
-      tr_sub_pv: '30일 누적 페이지뷰',
-      tr_k_req: '요청 · 30일',
-      tr_sub_req: '모든 리소스 요청',
+      tr_k_visitors: '일별 고유 방문자 합 · {from}~{to} ({days}일)',
+      tr_sub_visitors: 'IP 기준 하루 단위 고유 방문자의 합 · 재방문자는 날마다 다시 셈 (30일 순방문자 아님)',
+      tr_k_pv: '페이지뷰 · 실측 {days}일 (봇 포함)',
+      tr_sub_pv: '누적 페이지뷰 · 크롤러·스크래퍼 포함',
+      tr_k_req: '요청 · 실측 {days}일',
+      tr_sub_req: '모든 리소스 요청 (JS·이미지·데이터 포함)',
       tr_k_days: '데이터 일수',
-      tr_sub_days: '30일 중 실측 집계일',
+      tr_sub_days: '30일 창 중 실측 집계일 · {from}~{to} ({days}일) · 그 이전은 도메인 연결 전',
       unit_days: '일',
-      tr_pace_k: '월 환산 페이지뷰 페이스',
-      tr_pace_unit: 'PV / 월',
-      tr_pace_formula: '{pv} PV ÷ {days}일 × {period}일 = {pace} PV',
-      tr_pace_short: '월 환산 ≈ {n}',
+      tr_real_k: '최근 7일 실측 (2026-12-25~31) · 봇 포함',
+      tr_real_unit: '페이지뷰 · 봇 약 38% 포함',
+      tr_real_note: '사람 브라우저 추정 ≈ 9.7만 PV / 7일 · 방문 116.7k 중 봇 ≈ 50.7% (Go 스크래퍼 45.6k + 명시 크롤러 13.6k) — 월 환산·외삽 없음',
+      tr_ga4_note: 'GA4 동의 사용자 2026-12: 9,315명 (하한 · 동의한 방문자만 집계, 동의율 미상)',
+      au_hk_note: 'HK 요청의 약 23%는 자동 스크래퍼(Go-http-client) — 사람 기준 비중은 이보다 낮습니다.',
+      au_ga4_h: 'GA4 동의 사용자 기준 (2026-12 · 9,315명 = 하한)',
+      pr_cpm: '사람 PV 기준 CPM ≈ $0.12 — 최근 7일 사람 추정 9.7만 PV를 30일로 환산(≈42만 PV)해 $49 ÷ 420 × 1,000. (30일 환산은 추정치)',
+      hero_flow: '진행 순서: 문의 → 1영업일 내 회신 → PayPal 인보이스 → 게재',
       tr_upd_k: '갱신 시각',
       tr_live: '실시간 연결됨',
       tr_saved: '저장된 실측값',
-      tr_foot: '출처: Cloudflare Analytics (dxstudio.dev) · 기간 {from} – {to} (UTC) · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 요청 수 기준 · 매일 자동 갱신',
+      tr_foot: '출처: Cloudflare Analytics (dxstudio.dev) · 실측 {from} – {to} (UTC) · 방문자는 일별 고유 방문자 합(재방문 중복 포함), 국가는 전체 요청 대비 비중 · 매일 자동 갱신',
       mcp_rank: 'Serverdex AI & Agents · 4,109개 중',
       mcp_registry: 'Official MCP Registry active',
       au_kicker: '오디언스 · 상위 국가',
       au_h2: '어느 나라에서 보고 있나',
-      au_sub: '상위 5개국의 요청 수 기준 비중입니다. AI 개발자, 디자이너, 웹 엔지니어가 프롬프트와 디자인 시스템을 찾아 방문합니다.',
-      au_chart_h: '국가별 요청 비중',
-      au_chart_total: '상위 5개국 합계 {total} 요청',
-      au_top3_note: '{codes} 세 나라가 상위 5개국 요청의 {pct}%를 차지합니다.',
+      au_sub: '상위 5개국의 요청 수를 전체 요청 대비 비중으로 표시합니다. 국가 분포는 요청(봇·리소스 포함) 기준이며, 동의한 방문자 기준(GA4)은 아래에 함께 적었습니다.',
+      au_chart_h: '국가별 요청 비중 (전체 요청 대비)',
+      au_chart_total: '전체 요청 {total}건 중 상위 5개국',
+      au_top3_note: '{codes} 세 나라가 전체 요청의 {pct}%를 차지합니다.',
       au_card1_h: 'AI 개발자',
       au_card1_p: 'MotionPrompt에서 30개 AI 모델의 영상 22,816개와 원본 프롬프트를 검색하는 빌더. Muse Video, Seedance 2.0, Kling 3.0 Omni, Veo 3.1, Sora 2, Grok Imagine Video 등을 비교합니다.',
       au_card2_h: '디자이너',
@@ -977,11 +997,11 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       mk_prompt_line: '프롬프트 원문',
       pr_kicker: '단가 · 조건',
       pr_h2: '단가와 조건, 그대로 공개합니다',
-      pr_sub: '월 $49(30일) 하나로 MotionPrompt · Styles · UI Motion 세 곳 전체 상단에 노출됩니다. 1개 사이트만 원하면 Featured Listing $29, 프리미엄 노출은 $99입니다. 계약 기간은 자유, 언제든 해지, 클릭·노출 리포트를 제공합니다.',
+      pr_sub: '$49 / 30일 하나로 MotionPrompt · Styles · UI Motion 세 곳 전체 상단에 노출됩니다. 1개 사이트만 원하면 Featured Listing $29, 프리미엄 노출은 $99입니다. 계약 기간은 자유, 언제든 해지, 클릭·노출 리포트를 제공합니다.',
       pr_eyebrow: 'FEATURED TOP LISTING · 3 SITES',
       pr_tag: '창립 단독 스폰서 · 1자리 한정',
-      pr_price_sub: '월 $49 · 3곳 전체 노출 · 30일 고정',
-      pr_note: '버튼을 누르면 견적 문의 폼에 스폰서 슬롯($49/mo · 1자리 단독) 내용이 미리 채워집니다. 문의 후 조건을 확정하면 게재를 시작합니다.',
+      pr_price_sub: '$49 / 30일 · 3곳 전체 노출 · 1자리 단독',
+      pr_note: '버튼을 누르면 견적 문의 폼에 스폰서 슬롯($49 / 30일 · 1자리 단독) 내용이 미리 채워집니다. 문의 후 조건을 확정하면 게재를 시작합니다.',
       pr_f1_t: '3곳 전체 노출',
       pr_f1_d: 'MotionPrompt · Styles · UI Motion 세 곳 상단에 같은 배너가 들어갑니다.',
       pr_f2_t: '창립 단독 스폰서 · 1자리 한정',
@@ -1001,9 +1021,9 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft_kicker: 'FEATURED TOP LISTING · 30일 고정',
       ft_h2: '맨 위에 30일 고정 노출 — Featured Top Listing',
       ft_sub: '방문자가 결과를 보기 전에 먼저 보는 자리입니다. 사이트별 1자리, 30일 단위 $29·$49·$99. 아래 실측 트래픽은 Cloudflare Analytics가 매일 자동 갱신합니다.',
-      ft_live_k: '실측 트래픽 · 최근 30일',
-      ft_live_v: '방문자',
-      ft_live_pv: '페이지뷰',
+      ft_live_k: '실측 트래픽 · 일별 고유 방문자 합',
+      ft_live_v: '일별 고유 방문자 합',
+      ft_live_pv: '페이지뷰 (봇 포함)',
       ft_live_asof: 'Cloudflare Analytics · 매일 자동 갱신',
       ft_per: '/ 30일',
       ft1_name: 'FEATURED LISTING',
@@ -1019,7 +1039,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft2_d: 'MotionPrompt · Styles · UI Motion 세 곳 맨 위에 같은 배너가 30일간 노출됩니다.',
       ft2_l1: '3곳 상단 배너 · 경쟁 광고 0',
       ft2_l2: '/prompts/ 상단 칩 · 하단 카드 포함',
-      ft2_l3: '월 단위 연장 · 언제든 해지',
+      ft2_l3: '30일 단위 연장 · 언제든 해지',
       ft2_l4: '클릭 · 노출 리포트 제공',
       ft2_cta: 'Featured 자리 예약 →',
       ft3_name: 'FEATURED TOP LISTING PLUS',
@@ -1069,7 +1089,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       cta_email: 'Email kslee@dxstudio.dev',
       hero_note: 'Flexible term · cancel anytime · click & impression report',
       hero_card_tag: 'FEATURED TOP LISTING · 3 SITES',
-      per_month: '/ month',
+      per_month: '/ 30 days',
       hero_card_line: 'Top of all three sites · single slot',
       pc_li1: 'Featured Top Listing · $29–$99 / 30 days (one site $29 · all three $49 · premium $99)',
       pc_li2: 'Top placement on MotionPrompt, Styles and UI Motion',
@@ -1078,31 +1098,35 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_kicker: 'LIVE TRAFFIC · CLOUDFLARE ANALYTICS',
       tr_h2: 'The traffic this site is getting right now',
       tr_sub: 'Numbers are pulled live from Cloudflare Analytics and refreshed daily by GitHub Actions.',
-      tr_k_visitors: 'Visitors · 30 days',
-      tr_sub_visitors: 'Sum of daily unique visitors (repeat visits counted again)',
-      tr_k_pv: 'Page views · 30 days',
-      tr_sub_pv: 'Page views over 30 days',
-      tr_k_req: 'Requests · 30 days',
-      tr_sub_req: 'All resource requests',
+      tr_k_visitors: 'Sum of daily unique visitors · {from}–{to} ({days} days)',
+      tr_sub_visitors: 'Daily unique visitors by IP, summed across days — repeat visitors are counted again each day (not 30-day unique visitors)',
+      tr_k_pv: 'Page views · {days} days measured (bots included)',
+      tr_sub_pv: 'Cumulative page views · crawlers and scrapers included',
+      tr_k_req: 'Requests · {days} days measured',
+      tr_sub_req: 'All resource requests (JS, images, data included)',
       tr_k_days: 'Days with data',
-      tr_sub_days: 'Days with measurements out of 30',
+      tr_sub_days: 'Days measured inside the 30-day window · {from}–{to} ({days} days) · earlier days predate the domain going live',
       unit_days: ' days',
-      tr_pace_k: 'Monthly pace · page views',
-      tr_pace_unit: 'PV / month',
-      tr_pace_formula: '{pv} PV ÷ {days} days × {period} days = {pace} PV',
-      tr_pace_short: 'Mo. pace ≈ {n}',
+      tr_real_k: 'Last 7 days measured (2026-12-25–31) · bots included',
+      tr_real_unit: 'page views · ≈38% bots included',
+      tr_real_note: 'Human-browser estimate ≈ 97k PV / 7 days · bots ≈ 50.7% of 116.7k visits (Go scraper 45.6k + declared crawlers 13.6k) — no extrapolation',
+      tr_ga4_note: 'GA4 consenting users 2026-12: 9,315 (lower bound — only visitors who allowed analytics; consent rate unknown)',
+      au_hk_note: 'About 23% of HK requests are an automated scraper (Go-http-client) — the human share is lower.',
+      au_ga4_h: 'GA4 consenting users (2026-12 · 9,315 = lower bound)',
+      pr_cpm: 'CPM ≈ $0.12 on the human-traffic estimate — 97k human PV / 7 days scaled to ≈420k / 30 days: $49 ÷ 420 × 1,000. (the 30-day figure is an estimate)',
+      hero_flow: 'How it works: inquiry → reply within 1 business day → PayPal invoice → go live',
       tr_upd_k: 'Updated',
       tr_live: 'Live connection',
       tr_saved: 'Showing saved measurement',
-      tr_foot: 'Source: Cloudflare Analytics (dxstudio.dev) · period {from} – {to} (UTC) · visitors = sum of daily unique visitors (repeat visits counted again) · countries by requests · auto-refreshed daily',
+      tr_foot: 'Source: Cloudflare Analytics (dxstudio.dev) · measured {from} – {to} (UTC) · visitors = sum of daily unique visitors (repeat visits counted again); countries = share of all requests · auto-refreshed daily',
       mcp_rank: 'Serverdex AI & Agents · of 4,109',
       mcp_registry: 'Official MCP Registry active',
       au_kicker: 'AUDIENCE · TOP COUNTRIES',
       au_h2: 'Where the audience is',
-      au_sub: 'Share of requests from the top five countries. AI developers, designers and web engineers come here for prompts and design systems.',
-      au_chart_h: 'Requests by country',
-      au_chart_total: '{total} requests across the top 5',
-      au_top3_note: '{codes} make up {pct}% of top-five requests.',
+      au_sub: 'Top five countries shown as a share of all requests. Country split is by requests (bots and assets included); consenting-visitor share (GA4) is shown alongside below.',
+      au_chart_h: 'Share of all requests by country',
+      au_chart_total: '{total} total requests · top 5 countries',
+      au_top3_note: '{codes} account for {pct}% of all requests.',
       au_card1_h: 'AI developers',
       au_card1_p: 'Builders searching 22,816 AI video clips and source prompts across 30 models on MotionPrompt — Muse Video, Seedance 2.0, Kling 3.0 Omni, Veo 3.1, Sora 2, Grok Imagine Video and more.',
       au_card2_h: 'Designers',
@@ -1134,11 +1158,11 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       mk_prompt_line: 'Source prompt',
       pr_kicker: 'PRICING & TERMS',
       pr_h2: 'Price and terms, in the open',
-      pr_sub: 'One price of $49 (30 days) puts you across the tops of MotionPrompt, Styles and UI Motion. One site only is the Featured Listing at $29; premium placements are $99. Flexible term, cancel anytime, click and impression report included.',
+      pr_sub: '$49 / 30 days puts you across the top of MotionPrompt, Styles and UI Motion. One site only is the Featured Listing at $29; premium placements are $99. Flexible term, cancel anytime, click and impression report included.',
       pr_eyebrow: 'FEATURED TOP LISTING · 3 SITES',
       pr_tag: 'Founding Sole Sponsor · 1 slot only',
-      pr_price_sub: '$49 / month · all three sites · 30 days',
-      pr_note: 'The buttons open the quote form pre-filled for the sponsor slot ($49/mo · exclusive single slot). Placement starts once we confirm the terms after your inquiry.',
+      pr_price_sub: '$49 / 30 days · all three sites · exclusive single slot',
+      pr_note: 'The buttons open the quote form pre-filled for the sponsor slot ($49 / 30 days · exclusive single slot). Placement starts once we confirm the terms after your inquiry.',
       pr_f1_t: 'All three sites included',
       pr_f1_d: 'The same banner runs at the top of MotionPrompt, Styles and UI Motion.',
       pr_f2_t: 'Founding Sole Sponsor · 1 slot only',
@@ -1158,9 +1182,9 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft_kicker: 'FEATURED TOP LISTING · 30 DAYS',
       ft_h2: 'A fixed 30-day spot at the top — Featured Top Listing',
       ft_sub: 'The spot visitors see before the results. One slot per site, $29 · $49 · $99 for 30 days. The live numbers below refresh daily from Cloudflare Analytics.',
-      ft_live_k: 'LIVE TRAFFIC · LAST 30 DAYS',
-      ft_live_v: 'visitors',
-      ft_live_pv: 'pageviews',
+      ft_live_k: 'LIVE TRAFFIC · SUM OF DAILY UNIQUE VISITORS',
+      ft_live_v: 'daily unique visitors (sum)',
+      ft_live_pv: 'page views (bots incl.)',
       ft_live_asof: 'Cloudflare Analytics · refreshed daily',
       ft_per: '/ 30 days',
       ft1_name: 'FEATURED LISTING',
@@ -1176,7 +1200,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft2_d: 'One banner at the top of MotionPrompt, Styles and UI Motion for 30 days.',
       ft2_l1: 'Top banner on all three sites · zero competing ads',
       ft2_l2: 'Includes /prompts/ top chip and bottom card',
-      ft2_l3: 'Extend monthly · cancel anytime',
+      ft2_l3: 'Renew in 30-day terms · cancel anytime',
       ft2_l4: 'Click and impression report',
       ft2_cta: 'Book the Featured spot →',
       ft3_name: 'FEATURED TOP LISTING PLUS',
@@ -1226,7 +1250,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       cta_email: 'kslee@dxstudio.dev にメールする',
       hero_note: '契約期間自由 · いつでも解約可能 · クリック／インプレッションレポート提供',
       hero_card_tag: 'FEATURED TOP LISTING · 3 SITES',
-      per_month: '/ 月',
+      per_month: '/ 30日',
       hero_card_line: '3サイト上部に固定・1枠限定',
       pc_li1: 'Featured Top Listing · $29〜$99 / 30日（1サイト $29・3サイト $49・プレミアム $99）',
       pc_li2: 'MotionPrompt・Styles・UI Motion 3サイト上部に掲載',
@@ -1235,31 +1259,35 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_kicker: '実測トラフィック · CLOUDFLARE ANALYTICS',
       tr_h2: 'このサイトの実測トラフィック',
       tr_sub: 'Cloudflare Analytics の実測値を毎日自動で更新し、このページにそのまま読み込みます。',
-      tr_k_visitors: '訪問者 · 30日',
-      tr_sub_visitors: '日別ユニーク訪問者の合計（再訪問は重複計上）',
-      tr_k_pv: 'ページビュー · 30日',
-      tr_sub_pv: '30日間の累計ページビュー',
-      tr_k_req: 'リクエスト · 30日',
-      tr_sub_req: '全リソースへのリクエスト',
+      tr_k_visitors: '日別ユニーク訪問者の合計 · {from}〜{to}（{days}日）',
+      tr_sub_visitors: 'IP基準の日別ユニーク訪問者の合計 · 再訪問者は毎日重複計上（30日間のユニーク訪問者ではありません）',
+      tr_k_pv: 'ページビュー · 実測 {days}日（ボット含む）',
+      tr_sub_pv: '累計ページビュー · クローラー・スクレーパー含む',
+      tr_k_req: 'リクエスト · 実測 {days}日',
+      tr_sub_req: '全リソースへのリクエスト（JS・画像・データ含む）',
       tr_k_days: 'データ日数',
-      tr_sub_days: '30日のうち実測データがある日数',
+      tr_sub_days: '30日間のうち実測データがある日 · {from}〜{to}（{days}日）· それ以前はドメイン接続前',
       unit_days: '日',
-      tr_pace_k: '月換算ページビューのペース',
-      tr_pace_unit: 'PV / 月',
-      tr_pace_formula: '{pv} PV ÷ {days}日 × {period}日 = {pace} PV',
-      tr_pace_short: '月換算 ≈ {n}',
+      tr_real_k: '直近7日の実測（2026-12-25〜31）· ボット含む',
+      tr_real_unit: 'ページビュー · ボット約38%含む',
+      tr_real_note: '人間のブラウザ推定 ≈ 9.7万PV / 7日 · 訪問116.7kのうちボット ≈ 50.7%（Goスクレーパー45.6k + 明示クローラー13.6k）— 月換算・外挿なし',
+      tr_ga4_note: 'GA4同意ユーザー 2026-12: 9,315人（下限 · 同意した訪問者のみ集計、同意率不明）',
+      au_hk_note: 'HKリクエストの約23%は自動スクレーパー（Go-http-client）— 人間基準の割合はこれより低くなります。',
+      au_ga4_h: 'GA4同意ユーザー基準（2026-12 · 9,315人 = 下限）',
+      pr_cpm: '実測の人間PV基準CPM ≈ $0.12 — 直近7日の人間推定9.7万PVを30日換算（≈42万PV）し $49 ÷ 420 × 1,000。（月換算は推定）',
+      hero_flow: '進行: お問い合わせ → 1営業日以内に返信 → PayPal 請求書 → 掲載開始',
       tr_upd_k: '更新時刻',
       tr_live: 'リアルタイム接続',
       tr_saved: '保存済みの実測値',
-      tr_foot: '出典: Cloudflare Analytics (dxstudio.dev) · 期間 {from} – {to} (UTC) · 訪問者は日別ユニーク訪問者の合計（再訪問は重複計上）、国はリクエスト数順 · 毎日自動更新',
+      tr_foot: '出典: Cloudflare Analytics (dxstudio.dev) · 実測 {from} – {to} (UTC) · 訪問者は日別ユニーク訪問者の合計（再訪問は重複計上）、国は全リクエストに対する割合 · 毎日自動更新',
       mcp_rank: 'Serverdex AI & Agents · 4,109件中',
       mcp_registry: 'Official MCP Registry にて active',
       au_kicker: 'オーディエンス · 上位国',
       au_h2: 'どこの国から見られているか',
-      au_sub: '上位5カ国のリクエスト数に基づく比率です。AI開発者・デザイナー・Webエンジニアがプロンプトとデザインシステムを探して訪れます。',
-      au_chart_h: '国別リクエスト比率',
-      au_chart_total: '上位5カ国合計 {total} リクエスト',
-      au_top3_note: '{codes} の3カ国で上位5カ国のリクエストの {pct}% を占めます。',
+      au_sub: '上位5カ国のリクエスト数を全リクエストに対する割合で示します。国別はリクエスト（ボット・リソース含む）基準で、同意した訪問者基準（GA4）を下に併記しています。',
+      au_chart_h: '国別リクエスト割合（全リクエスト比）',
+      au_chart_total: '全リクエスト {total}件のうち上位5カ国',
+      au_top3_note: '{codes} の3カ国で全リクエストの {pct}% を占めます。',
       au_card1_h: 'AI開発者',
       au_card1_p: 'MotionPrompt で30モデルのAI動画22,816件と元プロンプトを検索するビルダー。Muse Video、Seedance 2.0、Kling 3.0 Omni、Veo 3.1、Sora 2、Grok Imagine Video などを比較しています。',
       au_card2_h: 'デザイナー',
@@ -1291,11 +1319,11 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       mk_prompt_line: '元プロンプト',
       pr_kicker: '料金 · 条件',
       pr_h2: '料金と条件をすべて公開します',
-      pr_sub: '月額$49（30日）ひとつで MotionPrompt・Styles・UI Motion の3サイト上部全体に掲載されます。1サイトだけなら Featured Listing $29、プレミアム表示は $99。契約期間は自由、いつでも解約可能、クリック・インプレッションレポート付きです。',
+      pr_sub: '$49 / 30日ひとつで MotionPrompt・Styles・UI Motion の3サイト上部全体に掲載されます。1サイトだけなら Featured Listing $29、プレミアム表示は $99。契約期間は自由、いつでも解約可能、クリック・インプレッションレポート付きです。',
       pr_eyebrow: 'FEATURED TOP LISTING · 3 SITES',
       pr_tag: '創設単独スポンサー・1枠限定',
-      pr_price_sub: '月額$49・3サイト全体・30日固定',
-      pr_note: 'ボタンを押すと、見積もりフォームにスポンサー枠（$49/mo・1枠限定）の内容が事前入力されます。お問い合わせ後に条件を確定し、掲載を開始します。',
+      pr_price_sub: '$49 / 30日 · 3サイト全体 · 独占1枠',
+      pr_note: 'ボタンを押すと、見積もりフォームにスポンサー枠（$49 / 30日 · 1枠限定）の内容が事前入力されます。お問い合わせ後に条件を確定し、掲載を開始します。',
       pr_f1_t: '3サイト全体に掲載',
       pr_f1_d: 'MotionPrompt・Styles・UI Motion の3サイト上部に同じバナーが入ります。',
       pr_f2_t: '創設単独スポンサー・1枠限定',
@@ -1315,9 +1343,9 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft_kicker: 'FEATURED TOP LISTING · 30日固定',
       ft_h2: '最上部に30日間固定表示 — Featured Top Listing',
       ft_sub: '訪問者が検索結果より先に目にする枠です。1サイト1枠、30日単位で $29・$49・$99。下の実測値は Cloudflare Analytics から毎日自動更新されます。',
-      ft_live_k: '実測トラフィック · 直近30日',
-      ft_live_v: '訪問者',
-      ft_live_pv: 'ページビュー',
+      ft_live_k: '実測トラフィック · 日別ユニーク訪問者の合計',
+      ft_live_v: '日別ユニーク訪問者の合計',
+      ft_live_pv: 'ページビュー（ボット含む）',
       ft_live_asof: 'Cloudflare Analytics · 毎日自動更新',
       ft_per: '/ 30日',
       ft1_name: 'FEATURED LISTING',
@@ -1333,7 +1361,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft2_d: 'MotionPrompt・Styles・UI Motion の3サイト最上部に同じバナーを30日間表示します。',
       ft2_l1: '3サイト上部バナー · 競合広告なし',
       ft2_l2: '/prompts/ 上部チップ・下部カード込み',
-      ft2_l3: '月単位で延長 · いつでも解約可能',
+      ft2_l3: '30日単位で更新 · いつでも解約可能',
       ft2_l4: 'クリック・表示レポート付き',
       ft2_cta: 'Featured枠を予約する →',
       ft3_name: 'FEATURED TOP LISTING PLUS',
@@ -1383,7 +1411,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       cta_email: '发邮件至 kslee@dxstudio.dev',
       hero_note: '合作期限自由 · 随时可取消 · 提供点击与曝光报告',
       hero_card_tag: 'FEATURED TOP LISTING · 3 SITES',
-      per_month: '/ 月',
+      per_month: '/ 30 天',
       hero_card_line: '三个网站顶部展示 · 仅 1 席',
       pc_li1: 'Featured Top Listing · $29~$99 / 30 天（单站 $29 · 三站 $49 · 尊享 $99）',
       pc_li2: '在 MotionPrompt、Styles 和 UI Motion 顶部展示',
@@ -1392,31 +1420,35 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       tr_kicker: '实测流量 · CLOUDFLARE ANALYTICS',
       tr_h2: '这个网站现在的真实流量',
       tr_sub: '数据来自 Cloudflare Analytics 实测值，每天自动更新并直接加载到这个页面。',
-      tr_k_visitors: '访客 · 30 天',
-      tr_sub_visitors: '每日独立访客之和（重复访问再次计数）',
-      tr_k_pv: '页面浏览 · 30 天',
-      tr_sub_pv: '30 天累计页面浏览',
-      tr_k_req: '请求 · 30 天',
-      tr_sub_req: '所有资源请求',
+      tr_k_visitors: '每日独立访客之和 · {from}~{to}（{days} 天）',
+      tr_sub_visitors: '按 IP 统计的每日独立访客之和 · 重复访问每天再次计数（不是 30 天去重访客）',
+      tr_k_pv: '页面浏览 · 实测 {days} 天（含机器人）',
+      tr_sub_pv: '累计页面浏览 · 含爬虫与抓取程序',
+      tr_k_req: '请求 · 实测 {days} 天',
+      tr_sub_req: '所有资源请求（含 JS、图片、数据）',
       tr_k_days: '数据天数',
-      tr_sub_days: '30 天中有实测数据的天数',
+      tr_sub_days: '30 天窗口中有实测数据的天数 · {from}~{to}（{days} 天）· 更早日期为域名接入前',
       unit_days: ' 天',
-      tr_pace_k: '月折算页面浏览速度',
-      tr_pace_unit: 'PV / 月',
-      tr_pace_formula: '{pv} PV ÷ {days} 天 × {period} 天 = {pace} PV',
-      tr_pace_short: '月折算 ≈ {n}',
+      tr_real_k: '最近 7 天实测（2026-12-25~31）· 含机器人',
+      tr_real_unit: '页面浏览 · 含约 38% 机器人',
+      tr_real_note: '人类浏览器估算 ≈ 9.7 万 PV / 7 天 · 访问 116.7k 中机器人 ≈ 50.7%（Go 抓取 45.6k + 明确爬虫 13.6k）— 不做月折算外推',
+      tr_ga4_note: 'GA4 同意用户 2026-12：9,315 人（下限 · 仅统计同意分析的访客，同意率未知）',
+      au_hk_note: 'HK 请求中约 23% 是自动抓取程序（Go-http-client）— 按人类计算的占比会更低。',
+      au_ga4_h: 'GA4 同意用户口径（2026-12 · 9,315 人 = 下限）',
+      pr_cpm: '按实测人类 PV 估算 CPM ≈ $0.12 — 最近 7 天人类估算 9.7 万 PV 折算 30 天（≈42 万 PV）：$49 ÷ 420 × 1,000。（月折算为估算）',
+      hero_flow: '流程：咨询 → 1 个工作日内回复 → PayPal 账单 → 上线展示',
       tr_upd_k: '更新时间',
       tr_live: '已实时连接',
       tr_saved: '显示已保存的实测值',
-      tr_foot: '来源：Cloudflare Analytics (dxstudio.dev) · 时间 {from} – {to} (UTC) · 访客为每日独立访客之和（重复访问再次计数），国家按请求数统计 · 每日自动更新',
+      tr_foot: '来源：Cloudflare Analytics (dxstudio.dev) · 实测 {from} – {to} (UTC) · 访客为每日独立访客之和（重复访问再次计数），国家为占全部请求的比例 · 每日自动更新',
       mcp_rank: 'Serverdex AI & Agents · 4,109 个中',
       mcp_registry: 'Official MCP Registry active',
       au_kicker: '受众 · 主要国家',
       au_h2: '访客来自哪些国家',
-      au_sub: '前 5 个国家的请求数占比。AI 开发者、设计师和网页工程师来这里寻找提示词和设计系统。',
-      au_chart_h: '各国请求占比',
-      au_chart_total: '前 5 国合计 {total} 次请求',
-      au_top3_note: '{codes} 三国占前 5 国请求的 {pct}%。',
+      au_sub: '前 5 个国家按全部请求数的占比显示。国家分布按请求（含机器人与资源）统计，同意访客口径（GA4）并列在下方。',
+      au_chart_h: '各国请求占比（占全部请求）',
+      au_chart_total: '全部请求 {total} 次中的前 5 国',
+      au_top3_note: '{codes} 三国占全部请求的 {pct}%。',
       au_card1_h: 'AI 开发者',
       au_card1_p: '在 MotionPrompt 上搜索 30 个 AI 模型的 22,816 条视频和原始提示词的开发者。他们在比较 Muse Video、Seedance 2.0、Kling 3.0 Omni、Veo 3.1、Sora 2、Grok Imagine Video 等模型。',
       au_card2_h: '设计师',
@@ -1448,11 +1480,11 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       mk_prompt_line: '原始提示词',
       pr_kicker: '价格 · 条款',
       pr_h2: '价格与条款，完全公开',
-      pr_sub: '每月 $49（30 天）即可覆盖 MotionPrompt、Styles、UI Motion 三个网站的全部顶部位置。只要单个网站可选 Featured Listing $29，尊享曝光为 $99。期限自由，随时可取消，并提供点击与曝光报告。',
+      pr_sub: '$49 / 30 天即可覆盖 MotionPrompt、Styles、UI Motion 三个网站的全部顶部位置。只要单个网站可选 Featured Listing $29，尊享曝光为 $99。期限自由，随时可取消，并提供点击与曝光报告。',
       pr_eyebrow: 'FEATURED TOP LISTING · 3 SITES',
       pr_tag: '创始独家赞助 · 仅 1 席',
-      pr_price_sub: '每月 $49 · 三个网站全覆盖 · 30 天',
-      pr_note: '点击按钮后，报价咨询表单会自动填入赞助位（$49/mo · 独家 1 席）的内容。咨询后确认条款即开始投放。',
+      pr_price_sub: '$49 / 30 天 · 三个网站全覆盖 · 独家 1 席',
+      pr_note: '点击按钮后，报价咨询表单会自动填入赞助位（$49 / 30 天 · 独家 1 席）的内容。咨询后确认条款即开始投放。',
       pr_f1_t: '三个网站全覆盖',
       pr_f1_d: '同一个横幅会出现在 MotionPrompt、Styles 和 UI Motion 的顶部。',
       pr_f2_t: '创始独家赞助 · 仅 1 席',
@@ -1472,9 +1504,9 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft_kicker: 'FEATURED TOP LISTING · 30 天固定',
       ft_h2: '顶部固定展示 30 天 — Featured Top Listing',
       ft_sub: '访客在浏览结果之前最先看到的展示位。每个网站 1 席，按 30 天计价：$29 · $49 · $99。下方实测数据由 Cloudflare Analytics 每日自动更新。',
-      ft_live_k: '实测流量 · 最近 30 天',
-      ft_live_v: '访客',
-      ft_live_pv: '页面浏览',
+      ft_live_k: '实测流量 · 每日独立访客之和',
+      ft_live_v: '每日独立访客之和',
+      ft_live_pv: '页面浏览（含机器人）',
       ft_live_asof: 'Cloudflare Analytics · 每日自动更新',
       ft_per: '/ 30 天',
       ft1_name: 'FEATURED LISTING',
@@ -1490,7 +1522,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       ft2_d: '在 MotionPrompt、Styles、UI Motion 三个网站顶部展示同一横幅，持续 30 天。',
       ft2_l1: '三个网站顶部横幅 · 无竞争广告',
       ft2_l2: '含 /prompts/ 顶部标签 · 底部卡片',
-      ft2_l3: '可按月续期 · 随时取消',
+      ft2_l3: '按 30 天续期 · 随时可取消',
       ft2_l4: '提供点击与曝光报告',
       ft2_cta: '预订 Featured 位置 →',
       ft3_name: 'FEATURED TOP LISTING PLUS',
@@ -1554,6 +1586,7 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
       page_views: Number(d.page_views) || 0,
       requests: Number(d.requests) || 0,
       days_with_data: Number(d.days_with_data) || 0,
+      first_day: d.first_day || '',
       updated_at_kst: d.updated_at_kst || d.updated_at || '',
       period: (d.period && typeof d.period === 'object') ? d.period : {},
       top_countries: countries
@@ -1567,8 +1600,10 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
   function renderTraffic(){
     var d = state.traffic, t = dict();
     var days = Number(d.days_with_data) || 30;
-    var pdays = Number(d.period && d.period.days) || 30;
     var v = Number(d.visitors) || 0, pv = Number(d.page_views) || 0, rq = Number(d.requests) || 0;
+    var from = d.first_day || (d.period && d.period.from) || '—';
+    var to = (d.period && d.period.to) || '—';
+    var vars = { from: from, to: to, days: fmt(days) };
 
     setText('tsVisitors', fmt(v));
     setText('tsPv', fmt(pv));
@@ -1577,21 +1612,16 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
     setText('tsReq', fmt(rq));
     setText('tsDays', fmt(days));
 
-    var paceV = Math.round(v / days * pdays);
-    var pacePv = Math.round(pv / days * pdays);
-    var paceRq = Math.round(rq / days * pdays);
-
-    setText('tsPace', '≈ ' + compactPlus(pacePv));
-    setText('tsFormula', tpl(t.tr_pace_formula, { pv: fmt(pv), days: fmt(days), period: fmt(pdays), pace: fmt(pacePv) }));
-    setText('tsVisitorsSub', t.tr_sub_visitors + ' · ' + tpl(t.tr_pace_short, { n: compactPlus(paceV) }));
-    setText('tsPvSub', t.tr_sub_pv + ' · ' + tpl(t.tr_pace_short, { n: compactPlus(pacePv) }));
-    setText('tsReqSub', t.tr_sub_req + ' · ' + tpl(t.tr_pace_short, { n: compactPlus(paceRq) }));
-    setText('tsDaysSub', t.tr_sub_days);
+    /* No monthly extrapolation: only measured values and the dated 7-day / GA4 notes. */
+    setText('tsVisitorsK', tpl(t.tr_k_visitors, vars));
+    setText('tsPvK', tpl(t.tr_k_pv, vars));
+    setText('tsReqK', tpl(t.tr_k_req, vars));
+    setText('tsVisitorsSub', t.tr_sub_visitors);
+    setText('tsPvSub', t.tr_sub_pv);
+    setText('tsReqSub', t.tr_sub_req);
+    setText('tsDaysSub', tpl(t.tr_sub_days, vars));
     setText('tsUpdated', d.updated_at_kst || '—');
-    setText('tsFoot', tpl(t.tr_foot, {
-      from: (d.period && d.period.from) || '—',
-      to: (d.period && d.period.to) || '—'
-    }));
+    setText('tsFoot', tpl(t.tr_foot, { from: from, to: to }));
 
     var st = $('tsState');
     if(st){
@@ -1608,12 +1638,13 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
     if(!list.length || !stack || !ol) return;
 
     var sum = list.reduce(function(a, c){ return a + (Number(c.requests) || 0); }, 0);
+    var totalReq = Number(d.requests) || sum; /* share of ALL requests, not just the top-5 sum */
     var max = list.reduce(function(a, c){ return Math.max(a, Number(c.requests) || 0); }, 0);
 
     var stackHtml = '', rowsHtml = '';
     list.forEach(function(c, i){
       var req = Number(c.requests) || 0;
-      var share = sum ? req / sum * 100 : 0;
+      var share = totalReq ? req / totalReq * 100 : 0;
       var width = max ? req / max * 100 : 0;
       var color = COLORS[i % COLORS.length];
       stackHtml += '<i style="width:' + share.toFixed(2) + '%;background:' + color + '"></i>';
@@ -1628,11 +1659,11 @@ html[data-dx-theme=dark] .price-panel{--pp-bg:var(--surface);--pp-ink:var(--ink)
     stack.innerHTML = stackHtml;
     ol.innerHTML = rowsHtml;
 
-    setText('ctryTotal', tpl(t.au_chart_total, { total: fmt(sum) }));
+    setText('ctryTotal', tpl(t.au_chart_total, { total: fmt(totalReq) }));
 
     var sorted = list.slice().sort(function(a, b){ return (Number(b.requests) || 0) - (Number(a.requests) || 0); });
     var top3sum = sorted.slice(0, 3).reduce(function(a, c){ return a + (Number(c.requests) || 0); }, 0);
-    var top3pct = sum ? top3sum / sum * 100 : 0;
+    var top3pct = totalReq ? top3sum / totalReq * 100 : 0;
     var codes = sorted.slice(0, 3).map(function(c){ return c.code; }).join(' · ');
     setText('ctryNote', tpl(t.au_top3_note, { codes: codes, pct: top3pct.toFixed(1) }));
   }
