@@ -4,7 +4,7 @@
   /* One canonical project menu for every page: 5 entries — apps & games, LaunchDesk, resources hub, arcade, AppConnect. */
   const GROUPS=[
     {items:[
-      {href:"/games/",name:{ko:"앱 · 게임",en:"Apps & Games",ja:"アプリ・ゲーム",zh:"应用与游戏"},desc:{ko:"모바일 앱·게임 12종 (출시 6 · 준비 6) · 토스 미니앱 3종",en:"12 mobile apps & games (6 out · 6 coming) · 3 Toss mini-apps",ja:"モバイルアプリ・ゲーム12種（リリース6・準備6）・Tossミニアプリ3種",zh:"12 款移动应用与游戏（已上线 6 · 准备 6）· 3 款 Toss 小程序"}},
+      {href:"/games/",name:{ko:"앱 · 게임",en:"Apps & Games",ja:"アプリ・ゲーム",zh:"应用与游戏"},desc:{ko:"모바일 앱·게임 12종 (출시 8 · 준비 4) · 토스 미니앱 3종",en:"12 mobile apps & games (8 out · 4 coming) · 3 Toss mini-apps",ja:"モバイルアプリ・ゲーム12種（リリース8・準備4）・Tossミニアプリ3種",zh:"12 款移动应用与游戏（已上线 8 · 准备 4）· 3 款 Toss 小程序"}},
       {href:"/launchdesk/",name:"LaunchDesk",desc:{ko:"1,000+ 채널 중 선별 · 최대 200곳 등록 대행",en:"Pick from 1,000+ channels · up to 200 submissions",ja:"1,000+チャンネルから選定・最大200か所へ掲載代行",zh:"从 1,000+ 渠道中精选 · 最多代办 200 处提交"}},
       {href:"/resources/",name:{ko:"리소스",en:"Resources",ja:"リソース",zh:"资源"},desc:{ko:"프롬프트 · 스타일 · 모션 · 스킬 허브",en:"Prompts · styles · motion · skills hub",ja:"プロンプト・スタイル・モーション・スキル",zh:"提示词 · 风格 · 动效 · 技能中心"}},
       {href:"/games/arcade/",name:{ko:"아케이드",en:"Arcade",ja:"アーケード",zh:"街机"},desc:{ko:"웹게임 · 인디 게임",en:"Web games · indie games",ja:"Webゲーム・インディーゲーム",zh:"网页游戏 · 独立游戏"}},
