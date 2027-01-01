@@ -136,3 +136,24 @@ main{padding:24px 32px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .quick-guide{flex:none;font-size:.77rem;color:var(--accent);white-space:nowrap;text-decoration:none}.quick-guide:hover{text-decoration:underline}@media(max-width:760px){.quick-guide{font-size:.71rem;max-width:none;white-space:nowrap;line-height:1.2}}
+
+/* Korean search helpers: related chips + similar/popular fallback */
+.mp-suggest{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 2px 0}
+.mp-suggest[hidden]{display:none}
+.mp-suggest-label{font-size:.76rem;color:var(--muted);font-weight:650;margin-right:2px}
+.mp-suggest-chip{border:1px solid #343a4b;background:#171b27;color:#c9c2ff;border-radius:999px;padding:5px 11px;font-size:.8rem;line-height:1.25;white-space:nowrap;transition:border-color .15s,background .15s}
+.mp-suggest-chip:hover{border-color:var(--accent);background:#231f38;color:#fff}
+.mp-fallback{margin:26px 0 4px;padding:18px 16px 16px;border:1px solid #2a3040;border-radius:12px;background:#151925}
+.mp-fallback[hidden]{display:none}
+.mp-fb-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.mp-fb-head h3{margin:0;font-size:1.05rem;letter-spacing:-.03em;color:#fff}
+.mp-fb-head span{font-size:.8rem;color:var(--muted)}
+.mp-fb-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mp-fb-item{display:flex;align-items:center;gap:10px;min-width:0;width:100%;text-align:left;padding:8px;border:1px solid #282e3d;border-radius:10px;background:var(--surface);color:var(--text)}
+.mp-fb-item:hover{border-color:#6d5bb1}
+.mp-fb-thumb{flex:none;width:64px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#222638}
+.mp-fb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mp-fb-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mp-fb-meta b{font-size:.84rem;font-weight:650;line-height:1.35;color:#e8ebf5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mp-fb-meta small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.mp-suggest{margin-top:8px;gap:5px}.mp-suggest-chip{padding:5px 9px;font-size:.76rem}.mp-fallback{padding:14px 12px}.mp-fb-list{grid-template-columns:1fr}.mp-fb-thumb{width:56px}}

@@ -209,6 +209,15 @@ table.recent td b{font-variant-numeric:tabular-nums;font-weight:650}
 :lang(ko) .ac-news-sub{word-break:keep-all;overflow-wrap:anywhere}
 .ac-news.is-sub{border-color:var(--ac-line);background:var(--ac-ok-bg)}
 @media(max-width:640px){.ac-news{padding:10px 12px}.ac-news-copy{flex-basis:100%;font-size:12.5px}.ac-news-row{flex:1 1 100%}.ac-news-input{flex:1 1 auto;width:auto}}
+/* signup perks (guest view) */
+.ac-perks{box-sizing:border-box;margin:0 0 16px;padding:12px 14px;border:1px solid var(--ac-line);border-radius:12px;background:var(--ac-soft);color:var(--ac-muted);font-size:12.5px;line-height:1.4}
+.ac-perks-title{margin:0 0 8px;font-weight:680;color:var(--ac-ink);font-size:13px}
+.ac-perks-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ac-perks-list li{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;padding:5px 9px;border:1px solid var(--ac-line);border-radius:999px;background:var(--ac-card);min-width:0}
+.ac-perks-list b{font-weight:680;color:var(--ac-ink);white-space:nowrap}
+.ac-perks-list span{color:var(--ac-muted)}
+:lang(ko) .ac-perks-list span{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){.ac-perks{padding:11px 12px}.ac-perks-list li{padding:4px 8px;font-size:12px}}
 
 .ac-divider{height:1px;background:var(--ac-line);margin:22px 0}
 .ac-legacy{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
@@ -282,16 +291,15 @@ table.recent td b{font-variant-numeric:tabular-nums;font-weight:650}
 <p class="ac-lead" data-i18n="lead">이메일 하나로 전체 서비스를 이용합니다.</p>
 <p id="notice" class="ac-notice" role="status" aria-live="polite" data-i18n="boot">로그인 상태를 확인하고 있어요.</p>
 
-<section class="ac-news" id="newsBar" aria-labelledby="acNewsCopy">
-  <form id="newsForm" class="ac-news-form" novalidate>
-    <p class="ac-news-copy" id="acNewsCopy" data-i18n="news.copy">매주 인기 AI 프롬프트 · 신규 도구·소식 받아보기</p>
-    <div class="ac-news-row">
-      <input id="newsEmail" class="ac-news-input" type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="이메일 주소" aria-label="이메일 주소">
-      <button id="newsBtn" class="ac-news-btn" type="submit" data-i18n="news.btn">받아보기</button>
-    </div>
-    <p id="newsMsg" class="ac-news-msg" role="status" aria-live="polite" hidden></p>
-  </form>
-  <p id="newsSub" class="ac-news-sub" data-i18n="news.on" role="status" aria-live="polite" hidden>✓ 주간 뉴스레터 구독 중</p>
+<section class="ac-perks" id="acPerks" aria-labelledby="acPerksTitle">
+  <p class="ac-perks-title" id="acPerksTitle" data-i18n="perks.title">가입하면 이런 걸 할 수 있어요</p>
+  <ul class="ac-perks-list">
+    <li><b data-i18n="perks.p1b">저장함</b><span data-i18n="perks.p1s">저장한 프롬프트 모아보기</span></li>
+    <li><b data-i18n="perks.p2b">AppConnect</b><span data-i18n="perks.p2s">내 활동 기록·프로필 관리</span></li>
+    <li><b data-i18n="perks.p3b">LaunchDesk</b><span data-i18n="perks.p3s">주문 진행 상황 확인</span></li>
+    <li><b data-i18n="perks.p4b">내 웹게임</b><span data-i18n="perks.p4s">등록 신청 현황</span></li>
+    <li><b data-i18n="perks.p5b">파트너</b><span data-i18n="perks.p5s">추천 코드·수익 대시보드</span></li>
+  </ul>
 </section>
 
 <section id="legacyCard" class="ac-card ac-legacy" hidden><p id="legacyText"></p><div class="ac-row" style="margin-top:0"><a class="dx-outline-button" href="/app-exchange/mypage/" data-i18n="legacyOpen">AppConnect 내 활동</a><button type="button" id="legacyOut" class="dx-outline-button" data-i18n="signOut">로그아웃</button></div></section>

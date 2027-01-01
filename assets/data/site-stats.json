@@ -1,0 +1,19 @@
+{
+  "generatedBy": "scripts/build-site-stats.py",
+  "sources": {
+    "games": "/games/index.html",
+    "prompts": "/prompts/data/manifest.json"
+  },
+  "mobileGames": {
+    "total": 12,
+    "released": 6,
+    "upcoming": 6
+  },
+  "tossMiniApps": 3,
+  "prompts": {
+    "total": 22816,
+    "unique": 14772,
+    "models": 30,
+    "sources": 13
+  }
+}

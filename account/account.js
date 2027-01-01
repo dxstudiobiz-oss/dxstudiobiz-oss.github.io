@@ -169,7 +169,13 @@ var I18N = {
     'news.subscribed': '구독 완료', 'news.already': '이미 구독 중', 'news.on': '✓ 주간 뉴스레터 구독 중',
     'news.invalid': '이메일 주소를 확인해 주세요.', 'news.error': '잠시 후 다시 시도해 주세요.',
     'newsOpt.label': '주간 뉴스레터도 함께 받아보기 (선택)',
-    'newsOpt.hint': '매주 인기 AI 프롬프트와 신규 도구·소식을 보내드립니다. 언제든 해지할 수 있습니다.'
+    'newsOpt.hint': '매주 인기 AI 프롬프트와 신규 도구·소식을 보내드립니다. 언제든 해지할 수 있습니다.',
+    'perks.title': '가입하면 이런 걸 할 수 있어요',
+    'perks.p1b': '저장함', 'perks.p1s': '저장한 프롬프트 모아보기',
+    'perks.p2b': 'AppConnect', 'perks.p2s': '내 활동 기록·프로필 관리',
+    'perks.p3b': 'LaunchDesk', 'perks.p3s': '주문 진행 상황 확인',
+    'perks.p4b': '내 웹게임', 'perks.p4s': '등록 신청 현황',
+    'perks.p5b': '파트너', 'perks.p5s': '추천 코드·수익 대시보드'
   },
   en: {
     'title': 'Account | DX STUDIO',
@@ -319,7 +325,13 @@ var I18N = {
     'news.subscribed': 'Subscribed', 'news.already': 'Already subscribed', 'news.on': '✓ Subscribed to DX STUDIO WEEKLY',
     'news.invalid': 'Please check your email address.', 'news.error': 'Something went wrong. Please try again.',
     'newsOpt.label': 'Also send me the weekly newsletter (optional)',
-    'newsOpt.hint': 'Weekly picks of popular AI prompts and new tools. Unsubscribe anytime.'
+    'newsOpt.hint': 'Weekly picks of popular AI prompts and new tools. Unsubscribe anytime.',
+    'perks.title': 'What you can do with an account',
+    'perks.p1b': 'Saved', 'perks.p1s': 'Keep your saved prompts in one place',
+    'perks.p2b': 'AppConnect', 'perks.p2s': 'Activity history & profile settings',
+    'perks.p3b': 'LaunchDesk', 'perks.p3s': 'Check order progress',
+    'perks.p4b': 'My web games', 'perks.p4s': 'Submission status',
+    'perks.p5b': 'Partner', 'perks.p5s': 'Referral code & earnings dashboard'
   }
 };
 
@@ -581,6 +593,7 @@ function showView(v) {
   $('viewGuest').hidden = v !== 'guest';
   $('viewRecovery').hidden = v !== 'recovery';
   $('viewAccount').hidden = v !== 'account';
+  var perks = $('acPerks'); if (perks) perks.hidden = v !== 'guest';
   var sga = $('sideGroupAccount'); if (sga) sga.hidden = v !== 'account';
   if (v !== 'guest') $('legacyCard').hidden = true;
 }
@@ -1456,7 +1469,7 @@ setInterval(function () {
 window.addEventListener('pageshow', function (e) { if (e.persisted && state.view === 'account' && state.session) { loadOrders(); loadDashboard(); } });
 
 /* ---------------------------------------------------------------- top newsletter bar submit */
-$('newsForm').addEventListener('submit', function (e) {
+(function(){ var newsForm = $('newsForm'); if (!newsForm) return; newsForm.addEventListener('submit', function (e) {
   e.preventDefault();
   if (state.newsBusy) return;
   var form = $('newsForm'), inp = $('newsEmail'), btn = $('newsBtn');
@@ -1489,7 +1502,7 @@ $('newsForm').addEventListener('submit', function (e) {
     })
     .catch(function () { setNewsMsg('error'); })
     .then(function () { state.newsBusy = false; btn.disabled = false; form.removeAttribute('aria-busy'); });
-});
+}); })();
 
 boot();
 })();
