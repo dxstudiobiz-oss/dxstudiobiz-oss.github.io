@@ -1,4 +1,4 @@
-/* Muse AI Prompts — /prompts/muse/ — museaigen/awesome-muse-prompts (MIT), 143 prompts (126 + 17 synced 2027-01-01).
+/* Muse AI Prompts — /prompts/muse/ — museaigen/awesome-muse-prompts (MIT), 143 prompts + apimodels/muse-video-prompts (CC BY 4.0), 153 prompts (2027-01-02).
    Vanilla JS on top of /assets/dx-toolkit.js (window.tk). Copy → "복사" becomes "복사됨" for 1.6s. */
 (function () {
   "use strict";
@@ -19,7 +19,7 @@
       emptyTitle: "검색 결과가 없습니다.", emptyBody: "다른 검색어나 주제·종류를 골라 보세요.",
       dlgSub: "Muse Video·Muse Image 프롬프트 원문", promptLabel: "원문 프롬프트 (영어)",
       dlgCopy: "원문 복사", chars: "{n}자", tagsLabel: "태그",
-      dlgSource: "X 원문 게시물 ↗", dlgUpstream: "museaigen.com 페이지 ↗", dlgGithub: "GitHub prompts.json ↗",
+      dlgSource: "X 원문 게시물 ↗", dlgUpstream: "원본 페이지 ↗", dlgGithub: "GitHub prompts.json ↗", dlgAuthor: "원작자",
       searchPh: "무엇을 찾나요? (예: 셀피, 남자친구 POV, 레트로, 눈)",
       note: "프롬프트는 원문(영어) 그대로입니다. 복사해서 Muse Video·Muse Image에 붙여 넣고, [참고 이미지]가 필요한 항목은 인물 사진을 함께 넣어 주세요."
     },
@@ -33,7 +33,7 @@
       emptyTitle: "Nothing matched.", emptyBody: "Try another keyword, topic or kind.",
       dlgSub: "Muse Video / Muse Image prompt original", promptLabel: "Original prompt (EN)",
       dlgCopy: "Copy original", chars: "{n} chars", tagsLabel: "Tags",
-      dlgSource: "Original X post ↗", dlgUpstream: "museaigen.com page ↗", dlgGithub: "GitHub prompts.json ↗",
+      dlgSource: "Original X post ↗", dlgUpstream: "Source page ↗", dlgGithub: "GitHub prompts.json ↗", dlgAuthor: "Creator",
       searchPh: "Search (e.g. selfie, boyfriend POV, retro, snow)",
       note: "Prompts are kept in the original English. Copy one and paste it into Muse Video or Muse Image — items that reference a character image need your own photo attached."
     },
@@ -47,7 +47,7 @@
       emptyTitle: "該当する結果がありません。", emptyBody: "別のキーワードやトピック・種類をお試しください。",
       dlgSub: "Muse Video・Muse Image プロンプト原文", promptLabel: "原文プロンプト（英語）",
       dlgCopy: "原文をコピー", chars: "{n} 字", tagsLabel: "タグ",
-      dlgSource: "X 元ポスト ↗", dlgUpstream: "museaigen.com ページ ↗", dlgGithub: "GitHub prompts.json ↗",
+      dlgSource: "X 元ポスト ↗", dlgUpstream: "原文ページ ↗", dlgGithub: "GitHub prompts.json ↗", dlgAuthor: "作者",
       searchPh: "検索（例：セルフィー、彼氏POV、レトロ、雪）",
       note: "プロンプトは原文（英語）のままです。コピーして Muse Video・Muse Image に貼り付け、参照画像が必要な項目は人物写真も添えてください。"
     },
@@ -61,7 +61,7 @@
       emptyTitle: "没有匹配的结果。", emptyBody: "换个关键词，或换一个主题、类型试试。",
       dlgSub: "Muse Video・Muse Image 提示词原文", promptLabel: "原文提示词（英文）",
       dlgCopy: "复制原文", chars: "{n} 字", tagsLabel: "标签",
-      dlgSource: "X 原始帖子 ↗", dlgUpstream: "museaigen.com 页面 ↗", dlgGithub: "GitHub prompts.json ↗",
+      dlgSource: "X 原始帖子 ↗", dlgUpstream: "原页面 ↗", dlgGithub: "GitHub prompts.json ↗", dlgAuthor: "作者",
       searchPh: "搜索（如：自拍、男友 POV、复古、雪）",
       note: "提示词保留英文原文。复制后粘贴到 Muse Video 或 Muse Image；需要参考图的条目请同时上传人物照片。"
     }
@@ -195,7 +195,8 @@
 
   function haystack(it) {
     return [it.id, it.titleEn, it.titleKo, it.titleZh, it.sumKo, it.sumEn, it.model, it.ratio,
-      (it.tags || []).join(" "), it.topic, topicName(it.topic), it.prompt].join(" ").toLowerCase();
+      (it.tags || []).join(" "), (it.tagsKo || []).join(" "), it.topic, topicName(it.topic),
+      it.sourceId || "", it.sourceRepo || "", it.author || "", it.license || "", it.prompt].join(" ").toLowerCase();
   }
 
   function renderCards() {
@@ -242,6 +243,12 @@
     var ko = L() === "ko";
     var sub = it.model + " · " + it.ratio + " · " + T("chars", { n: fmt(it.chars) }) + " · " + topicName(it.topic);
     var meta = (it.tags || []).map(function (t) { return '<span class="mu-chip">' + esc(t) + "</span>"; }).join("");
+    if (it.authorUrl) {
+      meta += '<a class="mu-chip" href="' + esc(it.authorUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgAuthor")) + " " + esc(it.author || "") + "</a>";
+    }
+    if (it.license) {
+      meta += '<span class="mu-chip">' + esc(it.license) + "</span>";
+    }
     if (it.sourceUrl) {
       meta += '<a class="mu-chip" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgSource")) + "</a>";
     }
@@ -260,12 +267,17 @@
         '<button type="button" class="tk-btn tk-btn-pri" data-copy="' + esc(it.id) + '" data-ko="' + esc(STR.ko.dlgCopy) + '" data-en="' + esc(STR.en.dlgCopy) + '" data-ja="' + esc(STR.ja.dlgCopy) + '" data-zh="' + esc(STR.zh.dlgCopy) + '" data-done-ko="' + esc(STR.ko.copied) + '" data-done-en="' + esc(STR.en.copied) + '" data-done-ja="' + esc(STR.ja.copied) + '" data-done-zh="' + esc(STR.zh.copied) + '">' + esc(T("dlgCopy")) + "</button></div>" +
       '<pre class="mu-prompt" lang="en">' + esc(it.prompt) + "</pre>";
   }
+  function sourceFor(it) {
+    if (it.sourceRepo && DATA && DATA.museVideoSource && it.sourceRepo === DATA.museVideoSource.repo) return DATA.museVideoSource;
+    return DATA.source;
+  }
   function openItem(id) {
     var it = ITEMS[id];
     if (!it || !window.tk) return;
     currentId = id;
+    var src = sourceFor(it);
     var foot = '<a class="tk-btn tk-btn-ghost" href="' + esc(it.upstream) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgUpstream")) + "</a>" +
-      '<a class="tk-btn tk-btn-ghost" href="' + esc(DATA.source.url) + '/blob/main/' + esc(DATA.source.upstreamFile) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgGithub")) + "</a>";
+      '<a class="tk-btn tk-btn-ghost" href="' + esc(src.url) + '/blob/main/' + esc(src.upstreamFile) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgGithub")) + "</a>";
     if (it.sourceUrl) {
       foot += '<a class="tk-btn tk-btn-ghost" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener nofollow">' + esc(T("dlgSource")) + "</a>";
     }
@@ -318,7 +330,7 @@
   });
 
   function load() {
-    fetch("data/prompts.json?v=20270101a").then(function (r) {
+    fetch("data/prompts.json?v=20270102a").then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function (d) {
