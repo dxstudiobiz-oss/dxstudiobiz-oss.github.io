@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "updated_at": "2027-01-02T09:00:00Z",
+  "apps": {
+    "starmage": {
+      "enabled": true,
+      "latest_version": "4.0.7",
+      "released_version": {
+        "android": "4.0.6",
+        "ios": "4.0.7"
+      },
+      "min_version": {
+        "android": "4.0.6",
+        "ios": "4.0.7"
+      },
+      "store_url": {
+        "android": "https://play.google.com/store/apps/details?id=com.dxstudio.starmage",
+        "ios": "https://apps.apple.com/app/id6838999924"
+      },
+      "title": "업데이트가 필요해요",
+      "message": "새 버전이 출시됐어요. 원활한 플레이를 위해 최신 버전으로 업데이트해 주세요."
+    }
+  }
+}
