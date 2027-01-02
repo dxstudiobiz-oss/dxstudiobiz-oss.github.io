@@ -303,23 +303,8 @@
     @media(max-width:480px){.mg-board .sec-head h2{font-size:24px}}
     .mg-confetti{position:absolute;top:8px;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:mg-fall .95s ease-in forwards}
     @keyframes mg-fall{to{transform:translate(var(--dx),190px) rotate(560deg);opacity:0}}
-    /* ---------- Likes · one-line comments · in-page player ---------- */
+    /* ---------- in-page player modal ---------- */
     .wa-card,.wa-indie{position:relative}
-    .wa-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 16px 16px;margin-top:0}
-    .wa-indie .wa-actions{padding:0 14px 14px}
-    .wa-act{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid #2d2d5e;background:#11122a;color:#c9cdf5;font:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s,transform .12s;-webkit-tap-highlight-color:transparent}
-    .wa-act:hover{border-color:#7dffb2;color:#fff}
-    .wa-act:active{transform:scale(.96)}
-    .wa-act:focus-visible{outline:3px solid rgba(255,228,94,.6);outline-offset:2px}
-    .wa-like-ico{font-size:15px;line-height:1;color:#ff7ab5}
-    .wa-like.on{border-color:#ff5fa2;background:rgba(42,8,30,.72);color:#ffd0e6}
-    .wa-like.on .wa-like-ico{color:#ff5fa2}
-    .wa-like.pop .wa-like-ico{animation:wa-pop .28s ease}
-    @keyframes wa-pop{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
-    .wa-act-n{font-variant-numeric:tabular-nums;min-width:1ch;text-align:left}
-    .wa-plays{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;border:1px solid #2d2d5e;background:#11122a;color:#c9cdf5;font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:default;user-select:none}
-    .wa-plays[hidden]{display:none}
-    .wa-plays-ico{font-size:9px;color:#7dffb2;line-height:1}
     .wa-embed-badge{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(125,255,178,.94);color:#06210f;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:.02em;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none}
     .wa-embed-badge::before{content:"▶";font-size:8px}
 
@@ -339,43 +324,6 @@
     .dxp-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#b8bdf0;background:#070713;pointer-events:none}
     .dxp-load[hidden]{display:none}
     @media(max-width:560px){.dxp-bar{padding:6px 8px;gap:5px}.dxp-name{font-size:13px}.dxp-open-t{display:none}.dxp-openlink{padding:0 9px}}
-
-    /* one-line comment sheet */
-    .dxc-modal{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center}
-    .dxc-modal[hidden]{display:none}
-    .dxc-backdrop{position:absolute;inset:0;background:rgba(4,4,14,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-    .dxc-card{position:relative;width:min(540px,100%);max-height:min(660px,88vh);display:flex;flex-direction:column;background:#0b0c1e;border:1px solid #2a2a5c;border-radius:16px 16px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.55);color:#eef0ff;overflow:hidden}
-    @media(min-width:640px){.dxc-modal{align-items:center;padding:16px}.dxc-card{border-radius:16px}}
-    .dxc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1f1f42}
-    .dxc-title{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .dxc-title small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#8f96ff;margin-bottom:2px}
-    .dxc-x{flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:1px solid #35356b;background:#14142a;color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
-    .dxc-x:hover{border-color:#ff7ab5;color:#ff9ec8}
-    .dxc-list{flex:1 1 auto;min-height:110px;max-height:44vh;overflow-y:auto;padding:2px 14px;margin:0;list-style:none;display:flex;flex-direction:column;overflow-x:hidden}
-    .dxc-empty{padding:26px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#8f96ff}
-    .dxc-item{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #191a3c}
-    .dxc-item:last-child{border-bottom:0}
-    .dxc-main{min-width:0;flex:1 1 auto}
-    .dxc-meta{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-    .dxc-nick{font-size:12.5px;font-weight:900;color:#ffe45e;overflow-wrap:anywhere}
-    .dxc-time{font-size:10.5px;font-weight:700;color:#7c81b8;white-space:nowrap}
-    .dxc-body{margin-top:2px;font-size:13px;line-height:1.5;color:#eef0ff;word-break:break-word;overflow-wrap:anywhere}
-    .dxc-del{flex:0 0 auto;align-self:flex-start;border:1px solid #3a3a6e;background:transparent;color:#aab0e8;border-radius:8px;padding:3px 7px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
-    .dxc-del:hover{border-color:#ff7ab5;color:#ff9ec8}
-    .dxc-del:disabled{opacity:.5;cursor:default}
-    .dxc-form{padding:10px 14px 12px;border-top:1px solid #1f1f42;background:#0a0b1a;display:flex;flex-direction:column;gap:7px}
-    .dxc-nickin,.dxc-bodyin{width:100%;min-width:0;height:38px;border-radius:9px;border:1px solid #35356b;background:#0b0b1c;color:#fff;padding:0 10px;font:inherit}
-    .dxc-nickin{font-size:12.5px;font-weight:700}
-    .dxc-bodyin{flex:1 1 auto;font-size:13px;font-weight:600}
-    .dxc-nickin::placeholder,.dxc-bodyin::placeholder{color:#7c81b8}
-    .dxc-nickin:focus,.dxc-bodyin:focus{outline:none;border-color:#7dffb2;box-shadow:0 0 0 3px rgba(125,255,178,.16)}
-    .dxc-row{display:flex;gap:6px}
-    .dxc-sub{flex:0 0 auto;height:38px;border:0;border-radius:9px;background:#ffe45e;color:#11111f;font:inherit;font-size:13px;font-weight:900;padding:0 14px;cursor:pointer;white-space:nowrap}
-    .dxc-sub:disabled{opacity:.55;cursor:default}
-    .dxc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:16px}
-    .dxc-err{margin:0;font-size:11.5px;font-weight:800;color:#ff9b9b;line-height:1.3}
-    .dxc-count{flex:0 0 auto;font-size:11px;font-weight:700;color:#7c81b8;font-variant-numeric:tabular-nums}
-    @media(max-width:640px){.dxc-list{max-height:40vh}}
 
 /* slim promo strip under the indie section → LaunchDesk */
 .wa-promo{margin:20px 0 0}
@@ -1265,32 +1213,12 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
 <div class="dxp-modal" id="dxpModal" hidden>
   <div class="dxp-bar">
     <strong class="dxp-name" id="dxpName"></strong>
-    <button type="button" class="wa-act wa-like" id="dxpLike" aria-pressed="false"><span class="wa-like-ico" aria-hidden="true">♡</span><span class="wa-act-n">0</span></button>
-    <button type="button" class="wa-act wa-cmt" id="dxpComments"><span aria-hidden="true">💬</span><span class="wa-act-n">0</span></button>
     <a class="dxp-openlink" id="dxpOpen" href="#" target="_blank" rel="noopener noreferrer"><span class="dxp-open-t">새 창에서 열기</span><span aria-hidden="true">↗</span></a>
     <button type="button" class="dxp-close" id="dxpClose" aria-label="닫기">✕</button>
   </div>
   <div class="dxp-stage">
     <iframe class="dxp-frame" id="dxpFrame" title="" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
     <div class="dxp-load" id="dxpLoad">불러오는 중…</div>
-  </div>
-</div>
-<div class="dxc-modal" id="dxcModal" hidden>
-  <div class="dxc-backdrop" data-dxc-close></div>
-  <div class="dxc-card" role="dialog" aria-modal="true" aria-labelledby="dxcTitle">
-    <div class="dxc-head">
-      <div class="dxc-title" id="dxcTitle"><small>💬 <span id="dxcKicker">COMMENTS</span></small><span id="dxcGameName"></span></div>
-      <button type="button" class="dxc-x" data-dxc-close aria-label="닫기">✕</button>
-    </div>
-    <ul class="dxc-list" id="dxcList"></ul>
-    <form class="dxc-form" id="dxcForm" novalidate autocomplete="off">
-      <input class="dxc-nickin" id="dxcNick" type="text" maxlength="20" autocomplete="off" aria-label="닉네임 (선택)">
-      <div class="dxc-row">
-        <input class="dxc-bodyin" id="dxcBody" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" aria-label="한 줄 댓글">
-        <button class="dxc-sub" id="dxcSub" type="submit">등록</button>
-      </div>
-      <div class="dxc-foot"><span class="dxc-err" id="dxcErr" role="alert"></span><span class="dxc-count" id="dxcCount">0/140</span></div>
-    </form>
   </div>
 </div>
 <script>
@@ -1431,9 +1359,9 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
 <script>
   (function(){
     "use strict";
-    /* Web Arcade — likes + one-line comments (Supabase RPC, anon key + RLS) + in-page player modal */
-    var SB="https://czloroteotthrhgzuj.supabase.co";
-    var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6bG9yb3Rlb3R0aHJoemhnenVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzcwNTAsImV4cCI6MjExMjIxMzA1MH0.nlctQfxay0oI9eipzNQr23FgON-WngoHC428mChxdOs";
+    /* Web Arcade — in-page iframe player modal only.
+       The old likes/comments/play-count backend Supabase backend no longer resolves,
+       so no social requests are sent and no empty ♡ 0 / 💬 0 action bars are rendered on the cards. */
     var cards=Array.prototype.slice.call(document.querySelectorAll("article[data-game-id]"));
     if(!cards.length)return;
     var byId={};cards.forEach(function(c){byId[c.getAttribute("data-game-id")]=c;});
@@ -1442,223 +1370,8 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
     function cardName(id){var c=byId[id];if(!c)return id;var t=c.querySelector(".wa-title, h3");return t?t.textContent.replace(/\s+/g," ").trim():id;}
     function cardUrl(id){var c=byId[id];if(!c)return "";var a=c.querySelector("a.wa-card-link");return a?a.getAttribute("href")||"":"";}
 
-    /* ---------- anonymous client hash (SHA-256 of a random browser id; no personal data) ---------- */
-    var hashP=null;
-    function toHex(buf){var a=new Uint8Array(buf),s="";for(var i=0;i<a.length;i++)s+=("0"+a[i].toString(16)).slice(-2);return s;}
-    function fallbackHash(str){
-      var h1=0xdeadbeef,h2=0x41c6ce57;
-      for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
-      h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
-      h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-      var a=(h1>>>0).toString(16),b=(h2>>>0).toString(16),c=((h1^h2)>>>0).toString(16),d=Math.imul(h1,h2)>>>0;
-      var out=("00000000"+a).slice(-8)+("00000000"+b).slice(-8)+("00000000"+c).slice(-8)+("00000000"+d.toString(16)).slice(-8);
-      return out.slice(0,64);
-    }
-    function getHash(){
-      if(hashP)return hashP;
-      var uid=null;try{uid=localStorage.getItem("dx_arcade_uid_v1");}catch(e){}
-      if(!uid||!/^[a-z0-9]{16,40}$/.test(uid)){
-        var ch="abcdef0123456789";uid="";for(var i=0;i<16;i++)uid+=ch.charAt(Math.floor(Math.random()*ch.length));
-        try{localStorage.setItem("dx_arcade_uid_v1",uid);}catch(e){}
-      }
-      var src="dxarcade-v1:"+uid;
-      if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
-        try{hashP=crypto.subtle.digest("SHA-256",new TextEncoder().encode(src)).then(toHex).catch(function(){return fallbackHash(src);});}
-        catch(e){hashP=Promise.resolve(fallbackHash(src));}
-      }else hashP=Promise.resolve(fallbackHash(src));
-      return hashP;
-    }
-    function rpc(fn,payload){
-      return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":ANON,"Authorization":"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify(payload)})
-        .then(function(r){return r.text().then(function(tx){var d=null;try{d=JSON.parse(tx);}catch(e){}return {ok:r.ok,status:r.status,data:d};});});
-    }
-
-    var STATS={};
-    function st(id){return STATS[id]||(STATS[id]={likes:0,comments:0,liked:false});}
-
-    /* ---------- build action bars on every game card ---------- */
-    cards.forEach(function(card){
-      var id=card.getAttribute("data-game-id");
-      var bar=document.createElement("div");bar.className="wa-actions";bar.setAttribute("data-actions",id);
-      var lb=document.createElement("button");lb.type="button";lb.className="wa-act wa-like";lb.setAttribute("data-like",id);lb.setAttribute("aria-pressed","false");
-      lb.innerHTML='<span class="wa-like-ico" aria-hidden="true">♡</span><span class="wa-act-n">0</span>';
-      var cb=document.createElement("button");cb.type="button";cb.className="wa-act wa-cmt";cb.setAttribute("data-comments",id);
-      cb.innerHTML='<span aria-hidden="true">💬</span><span class="wa-act-n">0</span>';
-      var pb=document.createElement("span");pb.className="wa-plays";pb.setAttribute("data-plays",id);pb.hidden=true;
-      pb.innerHTML='<span class="wa-plays-ico" aria-hidden="true">▶</span><span class="wa-act-n">0</span>';
-      bar.appendChild(lb);bar.appendChild(cb);bar.appendChild(pb);card.appendChild(bar);
-    });
-
-    function renderCounts(gid){
-      var s=st(gid);
-      document.querySelectorAll('[data-like="'+gid+'"]').forEach(function(el){
-        el.classList.toggle("on",!!s.liked);
-        el.setAttribute("aria-pressed",s.liked?"true":"false");
-        var ic=el.querySelector(".wa-like-ico");if(ic)ic.textContent=s.liked?"♥":"♡";
-        var n=el.querySelector(".wa-act-n");if(n)n.textContent=String(s.likes);
-        var nm=cardName(gid);
-        var lab=nm+" "+T("좋아요","Like");
-        el.setAttribute("aria-label",s.liked?T("좋아요 취소","Unlike")+": "+nm:lab);
-        el.title=s.liked?T("좋아요 취소","Unlike"):T("좋아요","Like");
-      });
-      document.querySelectorAll('[data-comments="'+gid+'"]').forEach(function(el){
-        var n=el.querySelector(".wa-act-n");if(n)n.textContent=String(s.comments);
-        el.setAttribute("aria-label",T("댓글 보기","View comments")+": "+cardName(gid));
-        el.title=T("댓글","Comments");
-      });
-    }
-    function popLike(gid){
-      document.querySelectorAll('[data-like="'+gid+'"]').forEach(function(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");});
-    }
-    function setCount(gid,comments){if(typeof comments==="number")st(gid).comments=comments;renderCounts(gid);}
-
-    /* ---------- play counter (anon RPC increment_arcade_play / get_arcade_plays) ---------- */
-    var PLAYS={};
-    function renderPlays(gid){
-      var n=PLAYS[gid]|0;
-      document.querySelectorAll('[data-plays="'+gid+'"]').forEach(function(el){
-        el.hidden=!(n>0);
-        var num=el.querySelector(".wa-act-n");if(num)num.textContent=String(n);
-        var lab=T("플레이 수","Play count")+": "+cardName(gid)+" · "+n;
-        el.setAttribute("aria-label",lab);el.title=lab;
-      });
-    }
-    function loadPlays(){
-      fetch(SB+"/rest/v1/rpc/get_arcade_plays",{method:"POST",headers:{"apikey":ANON,"Authorization":"Bearer "+ANON,"Content-Type":"application/json"},body:"{}"})
-        .then(function(r){return r.ok?r.json():null;})
-        .then(function(rows){if(!Array.isArray(rows))return;rows.forEach(function(row){if(!row||!row.slug)return;PLAYS[row.slug]=Number(row.plays)||0;renderPlays(row.slug);});})
-        .catch(function(){});
-    }
-    function recordPlay(gid){
-      if(!gid||!byId[gid])return;
-      try{if(sessionStorage.getItem("dx_played_"+gid))return;sessionStorage.setItem("dx_played_"+gid,"1");}catch(e){}
-      try{
-        fetch(SB+"/rest/v1/rpc/increment_arcade_play",{method:"POST",keepalive:true,headers:{"apikey":ANON,"Authorization":"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_slug:gid})})
-          .then(function(r){return r.ok?r.json():null;})
-          .then(function(v){if(v===null||v===undefined||isNaN(Number(v)))return;PLAYS[gid]=Math.max(PLAYS[gid]|0,Number(v));renderPlays(gid);})
-          .catch(function(){});
-      }catch(e){}
-    }
-
-    /* ---------- likes ---------- */
-    document.addEventListener("click",function(e){
-      var b=e.target&&e.target.closest?e.target.closest(".wa-like[data-like]"):null;if(!b)return;
-      var gid=b.getAttribute("data-like");if(!gid||b.getAttribute("data-busy"))return;
-      b.setAttribute("data-busy","1");
-      getHash().then(function(h){return rpc("toggle_arcade_like",{p_game_id:gid,p_client_hash:h});})
-        .then(function(res){
-          b.removeAttribute("data-busy");
-          if(res.ok&&res.data&&res.data[0]){
-            st(gid).liked=!!res.data[0].liked;st(gid).likes=res.data[0].like_count|0;
-            renderCounts(gid);popLike(gid);
-          }
-        }).catch(function(){b.removeAttribute("data-busy");});
-    });
-
-    /* ---------- stats ---------- */
-    function loadStats(){
-      getHash().then(function(h){return rpc("get_arcade_stats",{p_client_hash:h});})
-        .then(function(res){
-          if(!res.ok||!Array.isArray(res.data))return;
-          res.data.forEach(function(r){var x=st(r.game_id);x.likes=r.like_count|0;x.comments=r.comment_count|0;x.liked=!!r.liked;renderCounts(r.game_id);});
-        }).catch(function(){});
-    }
-
-    /* ---------- comment sheet ---------- */
-    var cModal=$("dxcModal"),cList=$("dxcList"),cGameName=$("dxcGameName"),cForm=$("dxcForm"),cNick=$("dxcNick"),cBody=$("dxcBody"),cErr=$("dxcErr"),cCount=$("dxcCount"),cSub=$("dxcSub"),cKicker=$("dxcKicker");
-    var cGame=null,cBusy=false,cReturnFocus=null;
-    function setErr(t){cErr.textContent=t||"";}
-    function errText(m){
-      switch(m){
-        case "rate_limited":return T("너무 빨라요. 잠시 후 다시 시도해 주세요.","Too fast — please wait a moment.");
-        case "duplicate":return T("같은 댓글을 방금 남겼어요.","You just posted that same comment.");
-        case "blocked_url":return T("링크는 댓글에 넣을 수 없어요.","Links aren't allowed in comments.");
-        case "blocked_word":return T("사용할 수 없는 표현이 포함되어 있어요.","That comment contains a blocked word.");
-        case "bad_body":return T("댓글은 1~140자로 입력해 주세요.","Please enter 1–140 characters.");
-        case "bad_nickname":return T("닉네임은 최대 20자예요.","Nickname must be 20 characters or fewer.");
-        default:return T("댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.","Couldn't post your comment. Please try again.");
-      }
-    }
-    function fmtTime(iso){var d=new Date(iso);if(isNaN(d.getTime()))return "";var p=function(n){return (n<10?"0":"")+n;};return (d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
-    function emptyRow(text){var li=document.createElement("li");li.className="dxc-empty";li.textContent=text;return li;}
-    function renderComments(list){
-      cList.innerHTML="";
-      if(!list||!list.length){cList.appendChild(emptyRow(T("아직 댓글이 없어요. 첫 한 줄을 남겨 보세요.","No comments yet — leave the first one.")));return;}
-      list.forEach(function(c){
-        var li=document.createElement("li");li.className="dxc-item";
-        var main=document.createElement("div");main.className="dxc-main";
-        var meta=document.createElement("div");meta.className="dxc-meta";
-        var nick=document.createElement("span");nick.className="dxc-nick";nick.textContent=c.nickname||"";
-        var tm=document.createElement("span");tm.className="dxc-time";tm.textContent=fmtTime(c.created_at);
-        meta.appendChild(nick);meta.appendChild(tm);
-        var body=document.createElement("div");body.className="dxc-body";body.textContent=c.body||"";
-        main.appendChild(meta);main.appendChild(body);li.appendChild(main);
-        if(c.mine){
-          var del=document.createElement("button");del.type="button";del.className="dxc-del";del.setAttribute("data-del",c.id);del.textContent=T("삭제","Delete");
-          li.appendChild(del);
-        }
-        cList.appendChild(li);
-      });
-    }
-    function loadComments(){
-      if(!cGame)return;var gid=cGame;
-      cList.innerHTML="";cList.appendChild(emptyRow(T("댓글을 불러오는 중…","Loading comments…")));
-      getHash().then(function(h){return rpc("get_arcade_comments",{p_game_id:gid,p_client_hash:h});})
-        .then(function(res){
-          if(cGame!==gid)return;
-          if(!res.ok||!Array.isArray(res.data)){cList.innerHTML="";cList.appendChild(emptyRow(T("댓글을 불러오지 못했어요.","Couldn't load comments.")));return;}
-          renderComments(res.data);
-        }).catch(function(){if(cGame!==gid)return;cList.innerHTML="";cList.appendChild(emptyRow(T("댓글을 불러오지 못했어요.","Couldn't load comments.")));});
-    }
-    function openComments(gid,fromEl){
-      if(!gid||!cModal)return;
-      cGame=gid;cReturnFocus=fromEl||null;cBusy=false;setErr("");cBody.value="";cCount.textContent="0/140";
-      cGameName.textContent=cardName(gid);
-      try{var n=localStorage.getItem("dx_arcade_nick_v1");if(n)cNick.value=n;}catch(e){}
-      cModal.hidden=false;loadComments();
-      var x=cModal.querySelector(".dxc-x");if(x)x.focus();
-    }
-    function closeComments(){
-      if(!cModal||cModal.hidden)return;
-      cModal.hidden=true;cGame=null;
-      if(cReturnFocus&&cReturnFocus.focus)try{cReturnFocus.focus();}catch(e){}
-    }
-    cForm.addEventListener("submit",function(e){
-      e.preventDefault();
-      if(cBusy||!cGame)return;
-      var gid=cGame,nick=(cNick.value||"").trim(),body=(cBody.value||"").trim();
-      var blen=Array.from(body).length;
-      if(blen<1){setErr(T("댓글을 입력해 주세요.","Please write a comment."));cBody.focus();return;}
-      if(blen>140){setErr(T("댓글은 1~140자로 입력해 주세요.","Please enter 1–140 characters."));cBody.focus();return;}
-      if(Array.from(nick).length>20){setErr(T("닉네임은 최대 20자예요.","Nickname must be 20 characters or fewer."));cNick.focus();return;}
-      setErr("");cBusy=true;cSub.disabled=true;cSub.textContent=T("등록 중…","Posting…");
-      try{localStorage.setItem("dx_arcade_nick_v1",nick);}catch(e){}
-      getHash().then(function(h){return rpc("post_arcade_comment",{p_game_id:gid,p_nickname:nick,p_body:body,p_client_hash:h});})
-        .then(function(res){
-          cBusy=false;cSub.disabled=false;cSub.textContent=T("등록","Post");
-          if(res.ok&&res.data&&res.data[0]){
-            cBody.value="";cCount.textContent="0/140";
-            setCount(gid,res.data[0].comment_count|0);
-            if(cGame===gid)loadComments();
-          }else{
-            setErr(errText(res.data&&res.data.message));
-          }
-        }).catch(function(){cBusy=false;cSub.disabled=false;cSub.textContent=T("등록","Post");setErr(T("댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.","Couldn't post your comment. Please try again."));});
-    });
-    cBody.addEventListener("input",function(){cCount.textContent=Array.from(cBody.value||"").length+"/140";});
-    cList.addEventListener("click",function(e){
-      var b=e.target&&e.target.closest?e.target.closest(".dxc-del"):null;if(!b)return;
-      var id=b.getAttribute("data-del"),gid=cGame;if(!id||!gid||b.disabled)return;
-      b.disabled=true;
-      getHash().then(function(h){return rpc("delete_arcade_comment",{p_id:id,p_client_hash:h});})
-        .then(function(res){
-          if(res.ok&&res.data&&res.data[0]&&res.data[0].deleted){setCount(gid,res.data[0].comment_count|0);if(cGame===gid)loadComments();}
-          else{b.disabled=false;}
-        }).catch(function(){b.disabled=false;});
-    });
-
     /* ---------- in-page iframe player (only cards with data-embed="true") ---------- */
-    var pModal=$("dxpModal"),pFrame=$("dxpFrame"),pLoad=$("dxpLoad"),pName=$("dxpName"),pOpen=$("dxpOpen"),pLike=$("dxpLike"),pComments=$("dxpComments"),pClose=$("dxpClose");
+    var pModal=$("dxpModal"),pFrame=$("dxpFrame"),pLoad=$("dxpLoad"),pName=$("dxpName"),pOpen=$("dxpOpen"),pClose=$("dxpClose");
     var pGame=null;
     if(pFrame){
       pFrame.addEventListener("load",function(){
@@ -1669,16 +1382,12 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
       if(!gid||!pModal)return;
       var url=cardUrl(gid);if(!url)return;
       pGame=gid;
-      recordPlay(gid);
       pName.textContent=cardName(gid);
       pOpen.setAttribute("href",url);
-      pLike.setAttribute("data-like",gid);
-      pComments.setAttribute("data-comments",gid);
       pFrame.setAttribute("title",cardName(gid));
       pLoad.hidden=false;pLoad.textContent=T("불러오는 중…","Loading…");
       pFrame.src=url;
       pModal.hidden=false;document.documentElement.classList.add("dxp-open");
-      renderCounts(gid);
       if(pClose)try{pClose.focus();}catch(e){}
     }
     function closePlayer(){
@@ -1692,9 +1401,6 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
     if(pClose)pClose.addEventListener("click",closePlayer);
     document.addEventListener("click",function(e){
       var tgt=e.target;if(!tgt||!tgt.closest)return;
-      if(tgt.closest("[data-dxc-close]")){closeComments();return;}
-      var cm=tgt.closest(".wa-cmt[data-comments]");
-      if(cm){openComments(cm.getAttribute("data-comments"),cm);return;}
       if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var a=tgt.closest("a.wa-card-link");
       if(!a)return;
@@ -1705,36 +1411,20 @@ html[data-lang="en"] .wa-hero h1{letter-spacing:-.025em}
     });
     document.addEventListener("keydown",function(e){
       if(e.key!=="Escape")return;
-      if(cModal&&!cModal.hidden){closeComments();return;}
       if(pModal&&!pModal.hidden)closePlayer();
     });
-    /* count a play when a card link is used (external new-tab cards call this in capture phase) */
-    document.addEventListener("click",function(e){
-      var tgt=e.target;if(!tgt||!tgt.closest)return;
-      var a=tgt.closest("a.wa-card-link");
-      if(a){var c=a.closest("article[data-game-id]");if(c){recordPlay(c.getAttribute("data-game-id"));return;}}
-      var op=tgt.closest("#dxpOpen");if(op&&pGame)recordPlay(pGame);
-    },true);
 
     /* ---------- language refresh ---------- */
     function applyLabels(){
-      if(cKicker)cKicker.textContent=T("댓글","Comments").toUpperCase();
-      var dx=cModal&&cModal.querySelector(".dxc-x");if(dx)dx.setAttribute("aria-label",T("닫기","Close"));
-      if(cNick){cNick.setAttribute("placeholder",T("닉네임 (선택)","Nickname (optional)"));cNick.setAttribute("aria-label",T("닉네임 (선택)","Nickname (optional)"));}
-      if(cBody){cBody.setAttribute("placeholder",T("한 줄 댓글 입력 (최대 140자)","Write a one-line comment (up to 140)"));cBody.setAttribute("aria-label",T("한 줄 댓글","One-line comment"));}
-      if(cSub&&!cBusy)cSub.textContent=T("등록","Post");
       if(pClose)pClose.setAttribute("aria-label",T("닫기","Close"));
       if(pOpen){var ot=pOpen.querySelector(".dxp-open-t");if(ot)ot.textContent=T("새 창에서 열기","Open in new tab");pOpen.setAttribute("aria-label",T("새 창에서 열기","Open in new tab"));}
       if(pLoad&&!pLoad.hidden)pLoad.textContent=T("불러오는 중…","Loading…");
-      cards.forEach(function(c){var g=c.getAttribute("data-game-id");renderCounts(g);renderPlays(g);});
     }
     if(window.MutationObserver){
       new MutationObserver(function(){applyLabels();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
     }
     applyLabels();
-    loadStats();
-    loadPlays();
-    window.DXARCADE_SOCIAL={openPlayer:openPlayer,closePlayer:closePlayer,openComments:openComments,loadStats:loadStats};
+    window.DXARCADE_SOCIAL={openPlayer:openPlayer,closePlayer:closePlayer};
   })();
 </script>
 </body></html>

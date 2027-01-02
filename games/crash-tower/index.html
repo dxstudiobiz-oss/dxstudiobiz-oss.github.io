@@ -207,6 +207,110 @@ html, body {
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 #toast.inUp { bottom: 1.2cqw; }
 
+/* ---------- 세로 화면(모바일 세로) 전용 하단 터치 컨트롤 패드 ---------- */
+#ppad { display: none; }
+@media (orientation: portrait) and (max-width: 820px) {
+  #cab { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  #stage { width: 100vw; height: 56.25vw; aspect-ratio: auto; flex: 0 0 auto; border-radius: 0; }
+  #crt { border-radius: 0; }
+
+  /* 오버레이(타이틀·업그레이드·결과)는 세로 화면 전체를 사용 */
+  .ov { position: fixed; inset: 0; padding: 54px 14px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; justify-content: flex-start; background: #030712; }
+  #titleOv { background: radial-gradient(ellipse at center, #0a1630 0%, #030712 86%); }
+  #upOv { background: #020610; }
+  #endOv { background: radial-gradient(ellipse at center, #0a1630 0%, #030712 86%); }
+  .ov > .titleInner, .ov > .panel { margin-top: auto; margin-bottom: auto; }
+  .panel { border-width: 2px; border-radius: 10px; padding: 16px 14px; }
+
+  #backLink { top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; padding: 7px 11px; border-width: 1px; border-radius: 8px; font-size: 12.5px; gap: 4px; }
+  .titleInner { gap: 12px; }
+  .logoImg { width: 88vw; }
+  .subKo { font-size: 24px; letter-spacing: 3px; text-shadow: 0 2px 0 #b34a00, 0 0 14px rgba(255, 190, 60, 0.55); }
+  .tagline { font-size: 11px; letter-spacing: 2px; margin-top: -4px; }
+
+  .btn { font-size: 16px; padding: 10px 16px; border-width: 2px; border-radius: 9px; letter-spacing: 0.5px; box-shadow: 0 3px 0 #0a1440, inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a1440; }
+  .btn.green { box-shadow: 0 3px 0 #063b1e; }
+  .btn.amber { box-shadow: 0 3px 0 #5a2c06; }
+  .btn.red { box-shadow: 0 3px 0 #430b08; }
+  .btn.ghost { box-shadow: 0 3px 0 #060b1c; }
+  .btn.big { font-size: 24px; padding: 14px 34px; }
+  .row { gap: 8px; }
+  .stageRow { margin-top: 2px; }
+  .stageRow .btn { font-size: 12.5px; padding: 8px 8px; min-width: 104px; line-height: 1.3; }
+  .stageRow .btn small { font-size: 10px; }
+  .stageRow .btn .stnum { font-size: 10px; }
+  .hint { font-size: 11px; line-height: 1.55; margin-top: 4px; padding: 0 8px; text-align: center; }
+
+  /* 업그레이드 랩 */
+  .upPanel { width: 100%; max-height: calc(100vh - 76px); gap: 8px; padding: 10px 8px; }
+  .upHead { gap: 8px; padding-bottom: 6px; border-bottom-width: 1px; flex-wrap: wrap; }
+  .upHead .title { font-size: 16px; letter-spacing: 1px; text-shadow: 0 1px 0 #06402a; }
+  .upHead .cur { margin-left: auto; gap: 8px; font-size: 12px; }
+  .upHead .btn { font-size: 13px; min-height: 44px; padding: 8px 12px; }
+  .upGrid { gap: 6px; padding-right: 0; }
+  .upRow { display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "head tiers" "act act"; gap: 6px 5px; padding: 7px 6px; border-width: 1px; border-radius: 6px; }
+  .upRow .lineHead { grid-area: head; width: auto; gap: 2px; }
+  .upRow .lineHead img { width: 26px; height: 26px; }
+  .upRow .lineHead .ln { font-size: 10.5px; }
+  .upRow .lineHead .ln small { font-size: 8.5px !important; }
+  .upRow .tiers { grid-area: tiers; gap: 3px; }
+  .tierChip { border-width: 1px; border-radius: 5px; padding: 4px 2px; }
+  .tierChip .tt { font-size: 8px; }
+  .tierChip .tn { font-size: 10.5px; }
+  .tierChip .ab { font-size: 8px; }
+  .upRow .actCol { grid-area: act; width: auto; flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .upRow .actCol .btn { flex: 1 1 46%; min-height: 46px; font-size: 12.5px; padding: 6px 8px; border-width: 2px; box-shadow: 0 2px 0 #0a1440; line-height: 1.2; }
+  .upRow .actCol .btn small { font-size: 10px; }
+  .upRow .actCol .desc { flex: 1 1 100%; font-size: 10.5px; line-height: 1.35; text-align: left; }
+  .upFoot { gap: 8px; padding-top: 6px; flex-wrap: wrap; border-top-width: 1px; }
+  .upFoot .hint { font-size: 10px; }
+  .upFoot .btn { font-size: 13px; min-height: 44px; padding: 8px 12px; }
+
+  /* 결과 */
+  .endPanel { min-width: 0; width: 100%; gap: 14px; }
+  .endPanel h1 { font-size: 32px; letter-spacing: 2px; text-shadow: 0 2px 0 #000; }
+  .endStats { font-size: 14px; line-height: 1.8; }
+  .endBtns { margin-top: 4px; }
+
+  #toast { position: fixed; left: 50%; top: calc(56.25vw + 8px); bottom: auto; transform: translateX(-50%) translateY(-8px); font-size: 13px; padding: 9px 14px; max-width: 90vw; border-width: 1px; border-radius: 8px; box-shadow: 0 0 12px rgba(53, 255, 138, 0.25); }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.inUp { bottom: auto; top: calc(8px + env(safe-area-inset-top, 0px)); }
+
+  #ppad {
+    display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
+    gap: 10px; padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    justify-content: space-between; overflow-y: auto; touch-action: pan-y;
+  }
+  .pp-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 800; color: #9fb3d9; text-align: center; line-height: 1.35; }
+  .pp-note b { color: #ffe45c; font-weight: 900; }
+  .pp-row { display: flex; gap: 10px; }
+  .pp-ctl { flex: 1 1 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .pp-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; font-size: 13px; font-weight: 900; color: #7dd8ff; }
+  .pp-head b { font-size: 18px; color: #ffe45c; font-variant-numeric: tabular-nums; }
+  .pp-btns { display: flex; gap: 8px; }
+  .pp-btn {
+    flex: 1 1 0; min-width: 44px; min-height: 72px; border: 2px solid #4c6aa8; border-radius: 14px;
+    background: linear-gradient(180deg, #24335e 0%, #101a38 100%); color: #fff; font-family: inherit;
+    font-weight: 900; font-size: 26px; line-height: 1; display: inline-flex; flex-direction: row;
+    align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 0 #060b1c; touch-action: none;
+  }
+  .pp-btn small { font-size: 11px; font-weight: 800; opacity: 0.85; }
+  .pp-btn:active, .pp-btn.down { transform: translateY(3px); box-shadow: 0 1px 0 #060b1c; filter: brightness(1.25); border-color: #8fb6ff; }
+  .pp-fire-row { align-items: stretch; }
+  .pp-fire { flex: 2.2 1 0; min-height: 104px; font-size: 30px; border-color: #7dffb8; background: linear-gradient(180deg, #27d47a 0%, #0d753c 100%); box-shadow: 0 5px 0 #063b1e; letter-spacing: 1px; }
+  .pp-fire:active, .pp-fire.down { box-shadow: 0 1px 0 #063b1e; }
+  .pp-side { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
+  .pp-side .pp-btn { min-height: 48px; flex: 1 1 0; font-size: 14px; border-radius: 12px; box-shadow: 0 3px 0 #060b1c; }
+  .pp-weapons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .pp-weapons .pp-btn { min-height: 60px; flex: none; font-size: 12.5px; padding: 4px 2px; flex-direction: column; gap: 1px; border-radius: 12px; box-shadow: 0 3px 0 #060b1c; }
+  .pp-weapons .pp-btn b { font-size: 15px; }
+  .pp-weapons .pp-btn small { font-size: 10px; letter-spacing: 0.3px; }
+  .pp-weapons .pp-btn.on { border-color: #3dff8a; background: linear-gradient(180deg, #16432f 0%, #0c2a1e 100%); color: #b8ffd8; }
+  .pp-weapons .pp-btn.on b { color: #ffe45c; }
+}
+
 </style>
 </head>
 <body>
@@ -215,6 +319,39 @@ html, body {
     <canvas id="cv" width="640" height="360"></canvas>
     <div id="crt"></div>
     <div id="ui"></div>
+  </div>
+  <div id="ppad" aria-label="세로 화면 터치 컨트롤">
+    <div class="pp-note"><span aria-hidden="true">&#8635;</span><span><b>가로 화면 권장</b> · 세로에서는 아래 패드로 조작하세요</span></div>
+    <div class="pp-row">
+      <div class="pp-ctl">
+        <div class="pp-head"><span>각도</span><b id="ppAng">45&deg;</b></div>
+        <div class="pp-btns">
+          <button type="button" class="pp-btn" data-pp="ang-" aria-label="각도 줄이기">&#8722;<small>각도</small></button>
+          <button type="button" class="pp-btn" data-pp="ang+" aria-label="각도 늘리기">+<small>각도</small></button>
+        </div>
+      </div>
+      <div class="pp-ctl">
+        <div class="pp-head"><span>파워</span><b id="ppPow">65%</b></div>
+        <div class="pp-btns">
+          <button type="button" class="pp-btn" data-pp="pow-" aria-label="파워 줄이기">&#8722;<small>파워</small></button>
+          <button type="button" class="pp-btn" data-pp="pow+" aria-label="파워 늘리기">+<small>파워</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="pp-weapons">
+      <button type="button" class="pp-btn" data-pp="slot" data-slot="ball"><b>1</b><small>BALL</small></button>
+      <button type="button" class="pp-btn" data-pp="slot" data-slot="tnt"><b>2</b><small>TNT</small></button>
+      <button type="button" class="pp-btn" data-pp="slot" data-slot="drill"><b>3</b><small>DRILL</small></button>
+      <button type="button" class="pp-btn" data-pp="slot" data-slot="drone"><b>4</b><small>DRONE</small></button>
+      <button type="button" class="pp-btn" data-pp="slot" data-slot="scan"><b>S</b><small>SCAN</small></button>
+    </div>
+    <div class="pp-row pp-fire-row">
+      <button type="button" class="pp-btn pp-fire" data-pp="fire" aria-label="발사">&#128293; 발사</button>
+      <div class="pp-side">
+        <button type="button" class="pp-btn" data-pp="mode" id="ppMode">고정 발사</button>
+        <button type="button" class="pp-btn" data-pp="upgrade">&#9881; 업그레이드</button>
+      </div>
+    </div>
   </div>
 </div>
 <script>
@@ -6375,6 +6512,87 @@ window.addEventListener('keyup', (e) => {
   }
 });
 
+// ---------- 세로 화면(모바일 세로) 전용 하단 터치 컨트롤 패드 ----------
+const PPAD = (() => {
+  const pad = $('ppad');
+  const mq = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-width: 820px)') : null;
+  if (!pad) return { sync() {}, matches: () => false };
+  const els = { ang: $('ppAng'), pow: $('ppPow'), mode: $('ppMode') };
+  const slotBtns = Array.prototype.slice.call(pad.querySelectorAll('[data-pp="slot"]'));
+  const play = (fn) => { if (G.state === 'play') fn(); };
+  const act = {
+    'ang-': () => play(() => adjustAimAngle(-1)),
+    'ang+': () => play(() => adjustAimAngle(1)),
+    'pow-': () => play(() => adjustAimPower(-2)),
+    'pow+': () => play(() => adjustAimPower(2)),
+  };
+  let repDelay = null, repT = null, activeBtn = null;
+  function stopHold() {
+    if (repDelay) { clearTimeout(repDelay); repDelay = null; }
+    if (repT) { clearInterval(repT); repT = null; }
+    if (activeBtn) { activeBtn.classList.remove('down'); activeBtn = null; }
+  }
+  pad.addEventListener('pointerdown', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('.pp-btn') : null;
+    if (!btn) return;
+    e.preventDefault();
+    const k = btn.getAttribute('data-pp');
+    stopHold();
+    SFX.unlock();
+    if (k === 'fire') {
+      btn.classList.add('down'); activeBtn = btn;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      if (G.state === 'play' && AIM.mode === 'CHARGE') { AIM.charging = true; AIM.chargeT = 0; AIM.pow = 0; }
+      else fire();
+      return;
+    }
+    if (k === 'slot') { selectSlot(btn.getAttribute('data-slot')); return; }
+    if (k === 'mode') { play(() => toggleAimMode()); return; }
+    if (k === 'upgrade') { SFX.select(); openUpgrade(); return; }
+    if (act[k]) {
+      btn.classList.add('down'); activeBtn = btn;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      act[k]();
+      repDelay = setTimeout(() => {
+        repDelay = null;
+        repT = setInterval(() => { if (activeBtn) { const kk = activeBtn.getAttribute('data-pp'); if (act[kk]) act[kk](); } }, 90);
+      }, 320);
+    }
+  });
+  function releaseHold() {
+    const wasFire = !!activeBtn && activeBtn.getAttribute('data-pp') === 'fire';
+    stopHold();
+    if (wasFire && AIM.charging) { AIM.charging = false; fire(); }
+  }
+  pad.addEventListener('pointerup', (e) => { if (e.target && e.target.closest && e.target.closest('.pp-btn')) { e.preventDefault(); releaseHold(); } });
+  pad.addEventListener('pointercancel', releaseHold);
+  pad.addEventListener('lostpointercapture', releaseHold);
+  pad.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  let lAng = '', lPow = '', lMode = '', lSlots = '';
+  function fmtAng(v) { const r = Math.round(v * 2) / 2; return (Math.abs(r - Math.round(r)) < 0.01 ? String(Math.round(r)) : r.toFixed(1)) + '\u00b0'; }
+  function sync() {
+    if (!mq || !mq.matches) return;
+    const a = fmtAng(AIM.ang);
+    if (els.ang && a !== lAng) { els.ang.textContent = a; lAng = a; }
+    const p = Math.round(AIM.pow) + '%';
+    if (els.pow && p !== lPow) { els.pow.textContent = p; lPow = p; }
+    const m = AIM.mode === 'CHARGE' ? '충전 발사' : '고정 발사';
+    if (els.mode && m !== lMode) { els.mode.textContent = m; lMode = m; }
+    const sk = G.state + '|' + G.selLine + '|' + (G.scanOn ? 1 : 0);
+    if (sk !== lSlots) {
+      lSlots = sk;
+      slotBtns.forEach((b) => {
+        const slot = b.getAttribute('data-slot');
+        const on = G.state === 'play' && (slot === 'scan' ? G.scanOn : G.selLine === slot);
+        b.classList.toggle('on', !!on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
+  return { sync, matches: () => !!(mq && mq.matches) };
+})();
+
 let lastT = 0;
 function loop(now) {
   if (!lastT) lastT = now;
@@ -6383,6 +6601,7 @@ function loop(now) {
   try {
     update(dt);
     render(ctx);
+    PPAD.sync();
   } catch (err) {
     console.error(err);
   }
@@ -6405,6 +6624,7 @@ window.CT = {
   openUpgrade, closeUpgrade, refreshUpgrade, explodeAt, checkSupports, computeLockTarget,
   boomFx, addPopup, damageCell, damageBlock, toggleSound, showTitle, saveProgress,
   refreshAimFromShot, solveAimThrough, adjustAimAngle, adjustAimPower, toggleAimMode, simBallistic, simRay, rayRange,
+  PPAD,
   endIntro() { G.introT = 0; },
   setTimer(t) { G.timer = t; },
   setLine(line, tier, path) { G.save.lines[line] = tier; if (path) G.save.paths[line] = path; saveProgress(); },
