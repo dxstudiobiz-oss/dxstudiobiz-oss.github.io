@@ -330,7 +330,7 @@
   });
 
   function load() {
-    fetch("data/prompts.json?v=20270102a").then(function (r) {
+    fetch("data/prompts.json?v=20270102b").then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function (d) {
