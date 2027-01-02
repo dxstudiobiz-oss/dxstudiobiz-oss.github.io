@@ -103,6 +103,7 @@
     if (!t) return slug || "";
     var l = L();
     if (l === "ko") return t.ko;
+    if (l === "ja") return t.ja || t.en;
     if (l === "zh") return t.zh || t.en;
     return t.en;
   }
